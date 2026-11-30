@@ -363,6 +363,31 @@
       .mbt-sur-papier .mbt-bon { color: #1f7a4d; }
       .mbt-sur-papier .mbt-moyen { color: #9a833f; }
       .mbt-sur-papier .mbt-mauvais { color: #b03a26; }
+
+      /* Les cases à remplir sont des <input type="text"> : la règle générale de style.css
+         (input[type="text"], plus spécifique que .mbt-case) leur donnait un fond presque noir.
+         Sur le papier de la séance, le texte foncé devenait alors illisible. On reprend donc
+         ces règles avec une spécificité supérieure. */
+      input[type="text"].mbt-case { width: 100%; min-width: 74px; background: transparent; border: none;
+        border-radius: 0; color: var(--accent, #c8b97a); padding: .5rem .4rem; font-weight: 400; }
+      input[type="text"].mbt-case:focus { background: rgba(200,185,122,.10); }
+      input[type="text"].mbt-case.mbt-juste { color: var(--accent2, #82d2a0); }
+      input[type="text"].mbt-case.mbt-faux  { color: var(--danger, #e6826e); }
+      .mbt-sur-papier input[type="text"].mbt-case { color: #17120c; background: transparent; }
+      .mbt-sur-papier input[type="text"].mbt-case:focus { background: rgba(154,131,63,.14); }
+      .mbt-sur-papier input[type="text"].mbt-case.mbt-juste { color: #1f7a4d; }
+      .mbt-sur-papier input[type="text"].mbt-case.mbt-faux  { color: #b03a26; }
+      input[type="text"].mbt-calc { background: rgba(255,255,255,.04); color: var(--text, #f0ece0);
+        border: 1px solid var(--border2, rgba(255,255,255,.16)); border-radius: 8px; padding: .5rem .7rem;
+        max-width: 420px; font-weight: 400; }
+      input[type="text"].mbt-calc:focus { background: rgba(255,255,255,.06); border-color: var(--accent, #c8b97a); }
+      input[type="text"].mbt-calc.mbt-juste { border-color: var(--accent2, #82d2a0); }
+      input[type="text"].mbt-calc.mbt-faux  { border-color: var(--danger, #e6826e); }
+      .mbt-sur-papier input[type="text"].mbt-calc { color: #17120c; background: rgba(31,26,19,.03);
+        border-color: rgba(31,26,19,.28); }
+      .mbt-sur-papier input[type="text"].mbt-calc:focus { background: rgba(31,26,19,.05); border-color: #9a833f; }
+      .mbt-sur-papier input[type="text"].mbt-calc.mbt-juste { border-color: #1f7a4d; }
+      .mbt-sur-papier input[type="text"].mbt-calc.mbt-faux  { border-color: #b03a26; }
     `;
     document.head.appendChild(s);
   }
