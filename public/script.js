@@ -1265,6 +1265,11 @@ async function lancerExamen(a) {
     zones: zones && decoupage && Array.isArray(zones.q) && zones.q.length === (decoupage.q || []).length ? zones : null };
   showView("examen", "examen");
   examPhase("sujet");
+  if (isPdf) console.info("[annales] sujet", a.id, "découpage:", !!decoupage, "valide:", qs.some(q => q._zi != null),
+    "zones:", !!zones, "retenues:", !!EXAM.zones, "pdf.js:", !!window.pdfjsLib, "image_url:", a.image_url);
+  /* Sujet découpé : le PDF complet est replié, chaque question montrera son énoncé. */
+  const decoupe = !!(isPdf && EXAM.zones && qs.some(q => q._zi != null) && window.pdfjsLib);
+  const noticeDecoupe = `Quand tu es prêt·e, lance le chronomètre : les questions s'afficheront une par une, chacune avec l'énoncé dont elle a besoin (texte, figures, documents). Le sujet complet reste disponible, replié, si tu veux le parcourir.`;
   const notice = isPdf
     ? `Prends d'abord connaissance du sujet <strong>en entier</strong>, comme le jour de l'épreuve. Quand tu es prêt·e, lance le chronomètre : tu composeras sur une <strong>copie unique</strong> (à l'écran ou sur papier), le sujet restant affiché à côté de ta rédaction.`
     : `Prends d'abord connaissance du sujet <strong>en entier</strong>, comme le jour de l'épreuve. Quand tu es prêt·e, lance le chronomètre — tu traiteras ensuite les questions une par une.`;
@@ -1276,15 +1281,17 @@ async function lancerExamen(a) {
       <h2>${escapeHtml(a.title)}</h2>
       <div class="annale-meta">${annaleMeta(a)}</div>
     </div>
-    <div class="exam-notice">${notice}</div>
-    ${isPdf
+    <div class="exam-notice">${decoupe ? noticeDecoupe : notice}</div>
+    ${decoupe
+      ? `<details class="exam-pdf-bar"><summary>\ud83d\udcc4 Voir le sujet complet (PDF)</summary><iframe class="annale-pdf" style="margin-top:0.6rem" src="${escapeHtml(a.image_url)}#view=FitH" title="Sujet PDF"></iframe></details>`
+      : isPdf
       ? `<iframe class="annale-pdf" src="${escapeHtml(a.image_url)}#view=FitH" title="Sujet PDF"></iframe>`
       : (a.image_url ? `<img class="annale-img" src="${escapeHtml(a.image_url)}" alt="Sujet complet">` : "")}
     <div class="annale-content">${nl2br(a.content)}</div>
     ${isPdf
       ? `<div class="exam-notice">Ce sujet comporte ${exercicesDe(qs, brutes).length} exercice(s) : ${
             exercicesDe(qs, brutes).map(escapeHtml).join(" \u00b7 ")
-          }, soit ${qs.length} question(s) \u00e0 traiter une par une. Tout l'\u00e9nonc\u00e9 se trouve dans le PDF ci-dessus.</div>`
+          }, soit ${qs.length} question(s) \u00e0 traiter une par une. ${decoupe ? "Chaque question s'affichera avec la partie de l'\u00e9nonc\u00e9 dont tu as besoin." : "Tout l'\u00e9nonc\u00e9 se trouve dans le PDF ci-dessus."}</div>`
       : qs.map(q => `<div class="annale-q"><div class="annale-q-enonce">${nl2br(q.enonce)}</div>${annaleFigure(q.figure)}</div>`).join("")}`;
   /* Sujet déjà commencé : proposer de reprendre là où l'élève s'était arrêté. */
   if (!a.test && qs.length) listerEnCours().then(liste => {
