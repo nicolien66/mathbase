@@ -1179,7 +1179,7 @@ function decoupageValide(d, brutes) {
 }
 function expanserDecoupage(brutes, d) {
   const nl = l => String(l || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
-  return d.q.map(s => {
+  return d.q.map((s, zi) => {
     /* Question ajoutée (absente du texte stocké) : on reprend les pages du PDF
        de l'exercice voisin, pour que le correcteur voie la bonne page. */
     const q = s.s >= 0 ? brutes[s.s]
@@ -1191,6 +1191,7 @@ function expanserDecoupage(brutes, d) {
     const ctx = s.c >= 0 && d.c ? d.c[s.c] : "";
     return Object.assign({}, q, w ? { interactif: w.interactif } : {}, {
       _label: exo + (s.l ? (numerote ? " · question " : " · ") + s.l : ""),
+      _zi: zi,   /* rang dans le découpage : sert à retrouver la question dans le PDF */
       _exercice: exo,
       enonce_correction: (ctx ? ctx + "\n\n" : "") + (numerote ? "Question " + s.l + " " : "") + s.t,
     });
@@ -1253,13 +1254,15 @@ async function lancerExamen(a) {
   clearTimeout(MEMO.minuteur);
   const brutes = annaleQuestions(a);
   const decoupage = await chargerDecoupage(a);
+  const zones = window.MB_ZONES ? await MB_ZONES.charger(a) : null;
   /* Un sujet en test arrive par une URL blob:, sans extension .pdf. */
   const isPdf = !!(a.image_url && (a.test || /\.pdf(\?|$)/i.test(a.image_url)));
   if (!brutes.length && !isPdf) { showToast("Ce sujet n'a pas encore de questions détaillées.", "error"); return; }
   // On compose sous-question par sous-question.
   const qs = expanserQuestions(brutes, decoupage);
   clearInterval(examTimer);
-  EXAM = { annale: a, qs, brutes, pdf: isPdf, index: 0, answers: Array(qs.length).fill(null), start: null };
+  EXAM = { annale: a, qs, brutes, pdf: isPdf, index: 0, answers: Array(qs.length).fill(null), start: null,
+    zones: zones && decoupage && Array.isArray(zones.q) && zones.q.length === (decoupage.q || []).length ? zones : null };
   showView("examen", "examen");
   examPhase("sujet");
   const notice = isPdf
@@ -1410,7 +1413,15 @@ function paintExamQuestion() {
   const saved = EXAM.answers[EXAM.index];
   const label = qLabel(q, EXAM.index);
   document.getElementById("exam-progress").textContent = `${label} \u2014 ${EXAM.index + 1} / ${EXAM.qs.length}`;
-  const pdfBar = EXAM.pdf && EXAM.annale.image_url
+  /* L'énoncé découpé dans le PDF : la question seule, ou l'exercice entier
+     avec la question surlignée quand les questions s'enchaînent. Le sujet
+     complet reste accessible, replié. */
+  const zone = EXAM.pdf && EXAM.zones && q._zi != null && window.MB_ZONES && MB_ZONES.utilisable(EXAM.zones, q._zi);
+  const pdfBar = zone
+    ? `<div class="az-hote" id="az-hote"></div>`
+      + `<details class="exam-pdf-bar"><summary>\ud83d\udcc4 Voir le sujet complet (PDF)</summary>`
+      + `<iframe class="annale-pdf" style="height:52vh;margin-top:0.6rem" src="${escapeHtml(EXAM.annale.image_url)}#view=FitH" title="Sujet PDF"></iframe></details>`
+    : EXAM.pdf && EXAM.annale.image_url
     ? `<details class="exam-pdf-bar" open><summary>\ud83d\udcc4 Sujet officiel (PDF) \u2014 clique pour masquer/afficher</summary>`
       + `<iframe class="annale-pdf" style="height:52vh;margin-top:0.6rem" src="${escapeHtml(EXAM.annale.image_url)}#view=FitH" title="Sujet PDF"></iframe>`
       + `<div class="exam-notice" style="margin-top:0.5rem">Le sujet complet (avec les figures) reste consultable ici. Ci-dessous, r\u00e9dige seulement la question demand\u00e9e.</div></details>`
@@ -1419,7 +1430,7 @@ function paintExamQuestion() {
   // reste en base pour le correcteur (enonce_correction) mais n'est pas affiché.
   const titreQ = `<div class="exam-q-title" style="font-family:'Playfair Display',Georgia,serif;`
     + `font-size:1.35rem;margin:.9rem 0 .3rem">${escapeHtml(label)}</div>`
-    + `<div class="exam-notice" style="margin-top:0">Traite <strong>uniquement</strong> cette question dans le sujet ci-dessus, puis r\u00e9dige ta r\u00e9ponse.</div>`;
+    + `<div class="exam-notice" style="margin-top:0">Traite <strong>uniquement</strong> cette question${zone ? "" : " dans le sujet ci-dessus"}, puis r\u00e9dige ta r\u00e9ponse.</div>`;
   const bar = baremeQuestion(q);
   const baremeHTML = bar
     ? `<div class="exam-bareme">Cette question vaut <strong>${String(bar).replace(".", ",")} point${bar > 1 ? "s" : ""}</strong> au barème du sujet.</div>`
@@ -1430,6 +1441,7 @@ function paintExamQuestion() {
   document.querySelectorAll("[data-go]").forEach(b => {
     b.onclick = () => allerQuestion(Number(b.dataset.go));
   });
+  if (zone) MB_ZONES.dessiner(document.getElementById("az-hote"), EXAM.zones, q._zi);
   const ta = document.getElementById("exam-answer");
   /* Une question PASSÉE reste ouverte : c'est tout l'intérêt d'y revenir.
      Une question déjà validée, elle, est figée — on ne se corrige pas après

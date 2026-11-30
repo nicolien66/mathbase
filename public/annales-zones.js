@@ -1,0 +1,154 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   ANNALES : l'énoncé de la question découpé dans le PDF officiel
+   public/annales-zones/<id>.json donne, pour chaque sujet, la position des
+   exercices et des questions dans le PDF (page, haut, bas, en points PDF).
+     · exercice à questions indépendantes (QCM, automatismes…) : on montre
+       la question seule ;
+     · exercice dont les questions s'enchaînent : on montre l'exercice entier
+       (énoncé commun, figures, questions précédentes), la question à traiter
+       surlignée, et on fait défiler jusqu'à elle.
+   Le rendu se fait dans le navigateur avec pdf.js, depuis le PDF déjà en
+   ligne : aucune image à stocker.
+   ═══════════════════════════════════════════════════════════════════════ */
+(function () {
+  "use strict";
+  const ZONES = {};      /* id → données de zones (ou null) */
+  const DOCS = {};       /* url → promesse du document pdf.js */
+  const PAGES = {};      /* url|page → promesse d'un canvas de la page rendue */
+  const ECHELLE = 2.2;   /* résolution de rendu (≈ 160 dpi) */
+
+  async function charger(a) {
+    if (!a || a.test || !a.id) return null;
+    const id = Number(a.id);
+    if (id in ZONES) return ZONES[id];
+    let z = null;
+    try {
+      const r = await fetch("/annales-zones/" + id + ".json");
+      if (r.ok) z = await r.json();
+    } catch (e) { z = null; }
+    /* le fichier doit correspondre au PDF actuellement publié */
+    if (z && a.image_url && z.pdf !== String(a.image_url).replace(/^\//, "")) z = null;
+    ZONES[id] = z;
+    return z;
+  }
+
+  function doc(url) {
+    if (!DOCS[url]) DOCS[url] = pdfjsLib.getDocument(url).promise;
+    return DOCS[url];
+  }
+  function page(url, n) {
+    const k = url + "|" + n;
+    if (!PAGES[k]) PAGES[k] = doc(url).then(d => d.getPage(n + 1)).then(async pg => {
+      const vp = pg.getViewport({ scale: ECHELLE });
+      const c = document.createElement("canvas");
+      c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+      await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+      return c;
+    });
+    return PAGES[k];
+  }
+
+  /* zone affichable pour la question n° zi : { morceaux, surligne, seule }
+     mode de l'exercice (décidé à l'analyse du sujet) :
+       q : questions indépendantes → consigne de l'exercice + la question ;
+       p : parties indépendantes   → introduction + la partie de la question ;
+       e : questions liées         → l'exercice entier. */
+  const hauteur = m => m.reduce((t, x) => t + x[2] - x[1], 0);
+  function cible(z, zi) {
+    const q = z && z.q && z.q[zi];
+    if (!q || !z.ex[q.e]) return null;
+    const ex = z.ex[q.e];
+    const intro = ex.intro || [];
+    if (ex.mode === "q" && q.z) {
+      const i = intro;   /* consigne et documents communs, même longs */
+      return { morceaux: i.concat(q.z), surligne: i.length ? q.z : null, seule: true };
+    }
+    /* questions liées : l'énoncé de l'exercice, puis seulement la question
+       demandée (ou son groupe : tout le « 2. » pour la question 2. b.) */
+    if (q.v) return { morceaux: q.v, surligne: q.z, seule: false, vue: true };
+    if (q.g && q.gk === "b") return { morceaux: q.g, surligne: q.z, seule: false };   /* bloc (problème rattaché à l'exercice) */
+    if (ex.mode === "p" && q.g) {
+      return { morceaux: intro.concat(q.g), surligne: q.z, seule: false, partie: true };
+    }
+    if (q.g) return { morceaux: q.g, surligne: q.z, seule: false };   /* bloc de l'exercice (problème rattaché) */
+    return { morceaux: ex.z, surligne: q.z, seule: false };
+  }
+
+  function utilisable(z, zi) { return !!(window.pdfjsLib && cible(z, zi)); }
+
+  /* Dessine la zone dans `hote` (un élément vide). */
+  async function dessiner(hote, z, zi) {
+    const c = cible(z, zi);
+    if (!c || !hote) return false;
+    const url = "/" + z.pdf.replace(/^\//, "");
+    hote.innerHTML = `<div class="az-charge">Chargement de l'énoncé…</div>`;
+    try {
+      const largeurs = c.morceaux.map(m => { const x = z.x[String(m[0])]; return x[1] - x[0]; });
+      const W = Math.max.apply(null, largeurs);
+      const toiles = [];
+      for (const m of c.morceaux) {
+        const [p, y0, y1] = m;
+        const [x0, x1] = z.x[String(p)];
+        const src = await page(url, p);
+        const cv = document.createElement("canvas");
+        cv.width = Math.round(W * ECHELLE);
+        cv.height = Math.max(1, Math.round((y1 - y0) * ECHELLE));
+        const g = cv.getContext("2d");
+        g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+        g.drawImage(src, x0 * ECHELLE, y0 * ECHELLE, (x1 - x0) * ECHELLE, (y1 - y0) * ECHELLE,
+          0, 0, (x1 - x0) * ECHELLE, (y1 - y0) * ECHELLE);
+        /* la question à traiter, surlignée */
+        let premier = null;
+        (c.surligne || []).forEach(([sp, sy0, sy1]) => {
+          if (sp !== p) return;
+          const a = Math.max(y0, sy0), b = Math.min(y1, sy1);
+          if (b <= a) return;
+          const ya = (a - y0) * ECHELLE, h = (b - a) * ECHELLE;
+          g.fillStyle = "rgba(214, 178, 72, 0.16)"; g.fillRect(0, ya, cv.width, h);
+          g.fillStyle = "rgba(196, 150, 30, 0.95)"; g.fillRect(0, ya, 7, h);
+          if (premier === null) premier = ya;
+        });
+        cv.className = "az-morceau";
+        cv.dataset.cible = premier === null ? "" : String(premier / cv.height);
+        toiles.push(cv);
+      }
+      hote.innerHTML = "";
+      const cadre = document.createElement("div");
+      cadre.className = "az-cadre" + (c.seule || c.vue ? " seule" : "");
+      if (c.vue) {   /* note au-dessus, pas de défilement interne */
+        const note = document.createElement("div");
+        note.className = "az-note";
+        note.textContent = "Énoncé de l'exercice, puis la question à traiter (surlignée).";
+        hote.appendChild(note);
+      }
+      toiles.forEach(t => cadre.appendChild(t));
+      hote.appendChild(cadre);
+      if (!c.seule && !c.vue) {
+        const note = document.createElement("div");
+        note.className = "az-note";
+        note.textContent = c.vue
+          ? "Énoncé de l'exercice, puis la question à traiter (surlignée)."
+          : c.partie
+          ? "Les parties de cet exercice sont indépendantes : seule la partie de la question est affichée, la question à traiter est surlignée."
+          : c.surligne
+          ? "Les questions de cet exercice s'enchaînent : l'exercice entier est affiché, la question à traiter est surlignée."
+          : "L'exercice entier est affiché.";
+        hote.insertBefore(note, cadre);
+        /* défile jusqu'à la question surlignée */
+        requestAnimationFrame(() => {
+          const t = toiles.find(x => x.dataset.cible !== "");
+          if (!t) return;
+          const y = t.offsetTop + parseFloat(t.dataset.cible) * t.clientHeight - 40;
+          cadre.scrollTop = Math.max(0, y);
+        });
+      }
+      return true;
+    } catch (e) {
+      console.error(e);
+      hote.innerHTML = `<div class="az-charge">L'énoncé n'a pas pu être découpé : ouvre le sujet complet ci-dessous.</div>`;
+      return false;
+    }
+  }
+
+  window.MB_ZONES = { charger, utilisable, dessiner };
+})();
