@@ -53,6 +53,15 @@
        q : questions indépendantes → consigne de l'exercice + la question ;
        p : parties indépendantes   → introduction + la partie de la question ;
        e : questions liées         → l'exercice entier. */
+  /* morceaux qui se chevauchent (une figure partagée) : un seul morceau */
+  function reunir(ms) {
+    const out = [];
+    ms.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(m => {
+      const d = out[out.length - 1];
+      if (d && d[0] === m[0] && m[1] <= d[2] + 6) d[2] = Math.max(d[2], m[2]); else out.push(m.slice());
+    });
+    return out;
+  }
   const hauteur = m => m.reduce((t, x) => t + x[2] - x[1], 0);
   function cible(z, zi) {
     const q = z && z.q && z.q[zi];
@@ -61,7 +70,7 @@
     const intro = ex.intro || [];
     if (ex.mode === "q" && q.z) {
       const i = intro;   /* consigne et documents communs, même longs */
-      return { morceaux: i.concat(q.z), surligne: i.length ? q.z : null, seule: true };
+      return { morceaux: reunir(i.concat(q.z)), surligne: i.length ? q.z : null, seule: true };
     }
     /* questions liées : l'énoncé de l'exercice, puis seulement la question
        demandée (ou son groupe : tout le « 2. » pour la question 2. b.) */
