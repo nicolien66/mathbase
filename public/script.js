@@ -436,7 +436,8 @@ function renderByChapter(data) {
     const duNiveau = !currentFilter || !m.niveaux || m.niveaux.includes(currentFilter);
     let gardes = duNiveau ? chapitres : chapitres.filter(c => byChap.has(c));
     /* carrousel des classes : au lycée, on ne garde que les chapitres de la ou des classes choisies */
-    if (classeGroupe !== "tous" && (m.niveaux || []).includes("lycee")) gardes = gardes.filter(chapitreDeLaClasse);
+    if (classeGroupe !== "tous" && ((m.niveaux || []).includes("lycee") || (window.MB_MAT && !MB_MAT.estMaths())))
+      gardes = gardes.filter(chapitreDeLaClasse);
     if (gardes.length) structure.push(Object.assign({}, m, { chapters: gardes }));
   });
 
@@ -526,10 +527,15 @@ function renderByChapter(data) {
     section.className = "fx";
     section.style.setProperty("--sc", couleur || "#c8b97a");
     const total = chapitres.reduce((n, c) => n + (byChap.get(c) || []).length, 0);
+    /* rubrique COURS : on compte (et on rend cliquables) les chapitres qui ont des leçons */
+    const enCoursF = rubriqueActive() === "cours";
+    const nbLecons = c => indexCours().filter(l => l.chapter === c && !l.bilan && l.competence).length;
+    const totalL = enCoursF ? chapitres.reduce((n, c) => n + nbLecons(c), 0) : 0;
     section.innerHTML =
       `<div class="fx-tete"><span class="fx-titre">${escapeHtml(titre)}</span>` +
       (desc ? `<span class="fx-desc">${escapeHtml(desc)}</span>` : "") +
-      `<span class="fx-total">${chapitres.length} chapitre${chapitres.length > 1 ? "s" : ""} · ${total} exercice${total > 1 ? "s" : ""}</span></div>`;
+      `<span class="fx-total">${chapitres.length} chapitre${chapitres.length > 1 ? "s" : ""} · ${enCoursF
+        ? totalL + " cours" : total + " exercice" + (total > 1 ? "s" : "")}</span></div>`;
     const ligne = document.createElement("div");
     ligne.className = "fx-ligne";
     const piste = document.createElement("div");
@@ -538,7 +544,8 @@ function renderByChapter(data) {
     ligne.appendChild(piste);
     chapitres.forEach((chap, i) => {
       const exs = byChap.get(chap) || [];
-      const n = exs.length;
+      const nL = enCoursF ? nbLecons(chap) : 0;
+      const n = enCoursF ? nL : exs.length;
       const st = document.createElement(n ? "button" : "div");
       st.className = "fx-station" + (n ? "" : " fx-vide");
       if (n) { st.type = "button"; st.onclick = () => openChapter(chap); st.title = "Ouvrir « " + chap + " »"; }
@@ -546,7 +553,7 @@ function renderByChapter(data) {
         `<span class="fx-num">${i + 1}</span>` +
         `<span class="fx-point"></span>` +
         `<span class="fx-nom">${escapeHtml(chap)}</span>` +
-        `<span class="fx-compte">${n ? n + " exercice" + (n > 1 ? "s" : "") : "à venir"}</span>`;
+        `<span class="fx-compte">${n ? n + (enCoursF ? " cours" : " exercice" + (n > 1 ? "s" : "")) : "à venir"}</span>`;
       piste.appendChild(st);
     });
     section.appendChild(coulissante(ligne));
@@ -572,11 +579,58 @@ function renderByChapter(data) {
     list.appendChild(frag);
     return;
   }
+  if (!idees && window.MB_MAT && !MB_MAT.estMaths() && classeGroupe === "tous" && window.THEMES_PAR_MATIERE && THEMES_PAR_MATIERE[MB_MAT.id]) {
+    rendreThemesSimples(THEMES_PAR_MATIERE[MB_MAT.id]);
+    list.appendChild(frag);
+    return;
+  }
   if (avecIdees) {
     const cleEx = ex => (ex.chapitre || "") + "|" + normaliseTitre((ex.famille && String(ex.famille).trim()) || ex.title || "");
     const parCle = new Map();
     data.forEach(ex => { const k = cleEx(ex); if (!parCle.has(k)) parCle.set(k, []); parCle.get(k).push(ex); });
     idees.forEach(g => { const f = friseIdee(g, parCle); if (f) frag.appendChild(f); });
+  }
+
+  /* ── Vue par thèmes d'une matière sans grandes idées (physique-chimie) ──
+     Chaque thème regroupe des groupes de chapitres (collège et lycée) de la
+     structure ; un bouton par thème, un clic ouvre ses frises. */
+  function rendreThemesSimples(THEMES) {
+    const groupes = t => structure.filter(m => t.groupes.includes(m.subject));
+    const frisesDe = t => groupes(t).map(m => frise((m.niveaux || []).includes("lycee") ? "LYCÉE" : "COLLÈGE",
+      (m.niveaux || []).includes("lycee") ? "Seconde, première et terminale." : "Cycle 4 : de la 5e à la 3e.", t.couleur, m.chapters));
+    const vivant = fr => fr.reduce((k, f) => k + f.querySelectorAll(".fx-station:not(.fx-vide)").length, 0);
+    const ouvert = THEMES.find(t => t.id === themeOuvert);
+    if (ouvert) {
+      const retour = document.createElement("div");
+      retour.className = "th-retour";
+      retour.innerHTML = `<button type="button" class="th-retour-btn">← Tous les thèmes</button>` +
+        `<span class="th-retour-nom"><span class="th-icone" style="--tc:${ouvert.couleur}">${ouvert.icone}</span>${escapeHtml(ouvert.nom)}</span>`;
+      retour.querySelector("button").onclick = () => { themeOuvert = null; renderByChapter(LOADED_EXERCISES); window.scrollTo({ top: 0 }); };
+      frag.appendChild(retour);
+      const fr = frisesDe(ouvert);
+      if (vivant(fr)) fr.forEach(f => frag.appendChild(f));
+      else { const v = document.createElement("p"); v.className = "th-vide"; v.textContent = "Rien dans cette rubrique pour ce thème pour l'instant."; frag.appendChild(v); }
+      return;
+    }
+    const grille = document.createElement("div");
+    grille.className = "th-grille";
+    [...new Set(THEMES.map(t => t.colonne))].forEach(col => {
+      const c = document.createElement("div");
+      c.className = "th-col";
+      c.innerHTML = `<h3 class="th-colonne">${escapeHtml(col)}</h3>`;
+      THEMES.filter(t => t.colonne === col).forEach(t => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "th-btn" + (vivant(frisesDe(t)) ? "" : " th-vide-btn");
+        b.style.setProperty("--tc", t.couleur);
+        b.innerHTML = `<span class="th-icone">${t.icone}</span>` +
+          `<span class="th-texte"><span class="th-nom">${escapeHtml(t.nom)}</span><span class="th-sous">${escapeHtml(t.sous)}</span></span>`;
+        b.onclick = () => { themeOuvert = t.id; renderByChapter(LOADED_EXERCISES); window.scrollTo({ top: 0 }); };
+        c.appendChild(b);
+      });
+      grille.appendChild(c);
+    });
+    frag.appendChild(grille);
   }
 
   /* ── Vue par thèmes ── */
@@ -1161,13 +1215,20 @@ function empreinteTexte(s) {
   for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
   return h.toString(36);
 }
+/* Fichiers de découpage d'un sujet : nommés par identifiant pour les
+   mathématiques, par nom de PDF pour les sujets fournis avec le site
+   (physique-chimie), dont l'identifiant dépend de la base. */
+function cleFichierAnnale(a) {
+  const m = String(a.image_url || "").match(/annales-pdf\/(pc-[\w-]+)\.pdf$/i);
+  return m ? m[1] : String(Number(a.id));
+}
 async function chargerDecoupage(a) {
   if (!a || a.test || !a.id) return null;
   const id = Number(a.id);
   if (id in DECOUPAGES) return DECOUPAGES[id];
   let d = null;
   try {
-    const r = await fetch("/annales-decoupage/" + id + ".json");
+    const r = await fetch("/annales-decoupage/" + cleFichierAnnale(a) + ".json");
     if (r.ok) d = await r.json();
   } catch (e) { d = null; }
   DECOUPAGES[id] = d;
@@ -1499,6 +1560,7 @@ async function submitExamAnswer() {
     // Source principale : le serveur rasterise ces pages du PDF et les joint à
     // l'appel, pour que le correcteur voie réellement la figure.
     pages: Array.isArray(q.pages) ? q.pages : null,
+    matiere: EXAM.annale.matiere || (window.MB_MAT ? MB_MAT.id : null),
     annale_url: EXAM.annale.pdf_serveur || EXAM.annale.image_url || null,
     /* Le barème du sujet : le correcteur note dessus plutôt que d'inventer
        une échelle. */
@@ -3623,7 +3685,8 @@ const RUBRIQUES = [
    ailleurs (physique-chimie), seules ENTRAÎNEMENT et ANNALES sont proposées. */
 if (window.MB_MAT && !MB_MAT.estMaths()) {
   for (let k = RUBRIQUES.length - 1; k >= 0; k--)
-    if (["cours", "tutoriel", "competitions"].includes(RUBRIQUES[k].id)) RUBRIQUES.splice(k, 1);
+    if (["tutoriel", "competitions"].includes(RUBRIQUES[k].id) ||
+        (RUBRIQUES[k].id === "cours" && !((window.COURS_INDEX_PAR_MATIERE || {})[MB_MAT.id] || []).length)) RUBRIQUES.splice(k, 1);
 }
 let rubrique = "entrainement";
 
@@ -3684,9 +3747,11 @@ function appliquerRubrique() {
   if (!vue) return;
   const t = TITRES_VUE[bibliotheque ? "bibliotheque" : "principale"];
   vue.querySelector(".browse-hero .hero-tag").textContent = t.tag;
-  vue.querySelector(".browse-hero h1").innerHTML = t.h1;
+  const nomM = window.MB_MAT ? MB_MAT.nom : "Mathématiques";
+  vue.querySelector(".browse-hero h1").innerHTML = t.h1
+    .replace("Mathématiques", escapeHtml(nomM)).replace("mathématiques", escapeHtml(nomM.toLowerCase()));
   const cl = document.getElementById("classes");
-  if (cl) cl.style.display = (ann || comp || (window.MB_MAT && !MB_MAT.estMaths())) ? "none" : "";
+  if (cl) cl.style.display = (ann || comp) ? "none" : "";
   vue.querySelector(".filter-section").style.display = (ann || comp) ? "none" : "";
   vue.querySelector(".grid-section").style.display = (ann || comp) ? "none" : "";
   document.getElementById("browse-annales").hidden = !ann;
@@ -3722,7 +3787,11 @@ function dessinerCompetitions(hote) {
 }
 
 /* ── Rubrique COURS ── */
-function indexCours() { return window.COURS_INDEX || []; }
+function indexCours() {
+  if (window.MB_MAT && !MB_MAT.estMaths())
+    return ((window.COURS_INDEX_PAR_MATIERE || {})[MB_MAT.id]) || [];
+  return window.COURS_INDEX || [];
+}
 
 /* Les cours d'une notion : ceux des mêmes chapitres qui travaillent au moins
    une des familles de la notion. Les chapitres concernés sont aussi rendus,
@@ -3960,7 +4029,10 @@ function notionDeLaClasse(n) {
 }
 function chapitreDeLaClasse(chap) {
   const cl = classesChoisies();
-  return !cl || cl.includes(LYCEE_CLASSE[chap]);
+  if (!cl) return true;
+  const pc = window.MB_MAT && !MB_MAT.estMaths() && window.PC_CLASSE ? PC_CLASSE[chap] : null;
+  const c = pc || LYCEE_CLASSE[chap];
+  return Array.isArray(c) ? c.some(x => cl.includes(x)) : cl.includes(c);
 }
 
 function rangClasse() { return CLASSES.findIndex(c => c.id === classeGroupe); }
@@ -4329,6 +4401,10 @@ document.querySelectorAll(".modal-overlay, .annale-modal").forEach(m => m.classL
   const nom = document.getElementById("home-matiere");
   if (tag) tag.textContent = "Polymates · " + MB_MAT.nom;
   if (nom) nom.textContent = MB_MAT.nom + ".";
+  const nomB = document.getElementById("browse-matiere");
+  if (nomB) nomB.textContent = MB_MAT.nom + ".";
+  const filigrane = { "physique-chimie": "⚛" }[MB_MAT.id];
+  if (filigrane) document.querySelector(".browse-hero")?.style.setProperty("--filigrane", `"${filigrane}"`);
   MB_MAT.propager(document);   // les liens conservent la matière
 })();
 

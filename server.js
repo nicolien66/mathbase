@@ -525,6 +525,50 @@ app.delete("/admin/users/:id", auth, requireAdmin, async (req, res) => {
   res.json({ ok: true });
 });
 
+/* ═══════════ ANNALES FOURNIES AVEC LE SITE ═══════════
+   Les sujets officiels de physique-chimie (bac, brevet de sciences) sont livrés
+   avec le code : data/annales-*.json décrit chaque sujet, son PDF est dans
+   public/annales-pdf/, son découpage dans public/annales-zones/ et
+   public/annales-decoupage/ (fichiers nommés comme le PDF). Au démarrage, on
+   ajoute les sujets absents de la base et on met à jour leurs questions ;
+   un sujet supprimé par un administrateur n'est pas recréé (liste des
+   suppressions dans annales_retirees). */
+async function importerAnnalesFournies() {
+  try {
+    await pool.query(`CREATE TABLE IF NOT EXISTS annales_retirees (image_url TEXT PRIMARY KEY)`);
+    const dossier = path.join(__dirname, "data");
+    if (!fs.existsSync(dossier)) return;
+    const retirees = new Set((await pool.query("SELECT image_url FROM annales_retirees")).rows.map(r => r.image_url));
+    let ajouts = 0, majs = 0;
+    for (const f of fs.readdirSync(dossier).filter(n => /^annales-.*\.json$/.test(n))) {
+      const liste = JSON.parse(fs.readFileSync(path.join(dossier, f), "utf8"));
+      for (const a of liste) {
+        if (!a.image_url || retirees.has(a.image_url)) continue;
+        if (!fs.existsSync(path.join(__dirname, "public", a.image_url))) continue;
+        const ex = await pool.query("SELECT id FROM annales WHERE image_url = $1 LIMIT 1", [a.image_url]);
+        if (ex.rows.length) {
+          await pool.query(
+            `UPDATE annales SET title=$1, exam=$2, year=$3, level=$4, classe=$5, subject=$6, duration=$7,
+               content=$8, questions=$9, matiere=$10 WHERE id=$11`,
+            [a.title, a.exam, a.year, a.level, a.classe, a.subject, a.duration, a.content,
+             JSON.stringify(a.questions || []), a.matiere, ex.rows[0].id]);
+          majs++;
+        } else {
+          await pool.query(
+            `INSERT INTO annales (title, exam, year, level, classe, subject, duration, content, image_url, questions, matiere)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
+            [a.title, a.exam, a.year, a.level, a.classe, a.subject, a.duration, a.content, a.image_url,
+             JSON.stringify(a.questions || []), a.matiere]);
+          ajouts++;
+        }
+      }
+    }
+    console.log("[annales] sujets fournis : " + ajouts + " ajouté(s), " + majs + " à jour");
+  } catch (e) {
+    console.error("[annales] import des sujets fournis impossible :", e.message);
+  }
+}
+
 /* ═══════════ ROUTES ANNALES ═══════════ */
 app.get("/annales", auth, async (req, res) => {
   const { level, exam, year, matiere } = req.query;
@@ -1377,8 +1421,13 @@ app.delete("/annales/:id", auth, requireAdmin, async (req, res) => {
     if (!Number.isInteger(id)) return res.status(400).json({ error: "Identifiant invalide." });
     /* On répond franchement quand rien n'a été supprimé : un « ok » silencieux
        sur zéro ligne laisse croire à une suppression qui n'a pas eu lieu. */
-    const r = await pool.query("DELETE FROM annales WHERE id = $1", [id]);
+    const r = await pool.query("DELETE FROM annales WHERE id = $1 RETURNING image_url", [id]);
     if (!r.rowCount) return res.status(404).json({ error: "Aucun sujet ne porte l'identifiant " + id + "." });
+    /* sujet fourni avec le site : on retient qu'il a été retiré, pour ne pas le recréer au démarrage */
+    const url = r.rows[0] && r.rows[0].image_url;
+    if (url) await pool.query(
+      "CREATE TABLE IF NOT EXISTS annales_retirees (image_url TEXT PRIMARY KEY)").catch(() => {});
+    if (url) await pool.query("INSERT INTO annales_retirees (image_url) VALUES ($1) ON CONFLICT DO NOTHING", [url]).catch(() => {});
     console.log("[annales] sujet " + id + " supprimé par " + (req.user && req.user.email || "?"));
     res.json({ ok: true, supprimes: r.rowCount });
   } catch (err) { res.status(500).json({ error: err.message }); }
@@ -1681,6 +1730,7 @@ async function initDB() {
   await pool.query(`ALTER TABLE annales ADD COLUMN IF NOT EXISTS matiere TEXT`);
   await pool.query(`UPDATE annales SET matiere = 'mathematiques' WHERE matiere IS NULL`);
   await pool.query(`CREATE INDEX IF NOT EXISTS idx_annales_matiere ON annales (matiere)`);
+  await importerAnnalesFournies();
   /* ── SIGNALEMENTS ──
      Ce que l'élève remonte après une épreuve : un énoncé illisible, une
      correction qui lui paraît fausse, une figure absente. C'est la seule
@@ -2396,7 +2446,8 @@ Lis-y l'énoncé exact, les figures, les codages (angles droits, égalités de l
 INTERDICTION : aucun texte d'énoncé ne t'est fourni à côté. Ne suppose donc RIEN qui ne se lise sur l'image — pas de point supplémentaire, pas de parallélisme deviné, pas de mesure reconstituée. Si un élément nécessaire est illisible ou hors cadre, dis-le franchement à l'élève et mets le verdict à "partial" plutôt que de deviner.
 La page peut contenir d'autres exercices : ne corrige que celui indiqué par le titre.`;
 
-  const prompt = `Tu es un professeur de mathématiques qui corrige la copie d'un élève, comme dans la marge d'un cahier. Tu es précis, bienveillant et tu tutoies l'élève.
+  const discipline = ({ "physique-chimie": "physique-chimie", svt: "SVT" })[String(exercise.matiere || "")] || "mathématiques";
+  const prompt = `Tu es un professeur de ${discipline} qui corrige la copie d'un élève, comme dans la marge d'un cahier. Tu es précis, bienveillant et tu tutoies l'élève.
 
 EXERCICE : ${exercise.title}${sourceCtx}
 

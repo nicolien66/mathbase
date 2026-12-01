@@ -1,0 +1,4434 @@
+[
+ {
+  "title": "Bac 2026 — Physique-chimie — Antilles-Guyane, jour 1",
+  "exam": "Bac",
+  "year": 2026,
+  "classe": "Terminale",
+  "level": "lycee",
+  "duration": 210,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-bac-2026-antilles-guyane-j1.pdf",
+  "content": "Bac 2026 — Physique-chimie — Antilles-Guyane, jour 1 — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 18,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 1. Composition en ions hydrogénocarbonate de la pastille de Vichy\nQ1 : Représenter la formule semi-développée de la base conjuguée de l’ion hydrogénocarbonate."
+   },
+   {
+    "pages": [
+     2,
+     3
+    ],
+    "pages_total": 18,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 1. Composition en ions hydrogénocarbonate de la pastille de Vichy\nQ2 : Justifier le caractère amphotère de l’ion hydrogénocarbonate HCO3 −."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 18,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 1. Composition en ions hydrogénocarbonate de la pastille de Vichy\nQ3 : Tracer le diagramme de prédominance des deux couples acide-base auxquels appartient l’ion hydrogénocarbonate."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 18,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 1. Composition en ions hydrogénocarbonate de la pastille de Vichy\nQ4 : En déduire que l’ion hydrogénocarbonate est la forme majoritaire contenue dans la solution S1."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 18,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 1. Composition en ions hydrogénocarbonate de la pastille de Vichy\nQ5 : Calculer la valeur de la masse 𝑚f d’ions hydrogénocarbonate contenus dans une pastille de Vichy."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 18,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 1. Composition en ions hydrogénocarbonate de la pastille de Vichy\nQ6 : Écrire l’équation de la réaction support du titrage."
+   },
+   {
+    "pages": [
+     3,
+     15
+    ],
+    "pages_total": 18,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 1. Composition en ions hydrogénocarbonate de la pastille de Vichy\nQ7 : Déterminer, en réalisant une construction sur l’ANNEXE 1 À RENDRE AVEC LA COPIE, la valeur du volume 𝑉E."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 18,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 1. Composition en ions hydrogénocarbonate de la pastille de Vichy\nQ8 : Calculer la valeur de la quantité de matière 𝑛1 d’ions hydrogénocarbonate titrés dans le volume 𝑉1."
+   },
+   {
+    "pages": [
+     3,
+     4
+    ],
+    "pages_total": 18,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 1. Composition en ions hydrogénocarbonate de la pastille de Vichy\nQ9 : Montrer que la masse 𝑚exp d’ions hydrogénocarbonate contenus dans une pastille de Vichy vaut 7,3 × 10−3 g."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 18,
+    "enonce": "Q10 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 1. Composition en ions hydrogénocarbonate de la pastille de Vichy\nQ10 : Vérifier si la masse 𝑚exp d’ions hydrogénocarbonate obtenue expérimentalement est compatible avec la valeur de référence 𝑚f calculée à partir des données du fabricant."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 18,
+    "enonce": "Q11 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 1. Composition en ions hydrogénocarbonate de la pastille de Vichy\nQ11 : Proposer une interprétation au résultat obtenu à la question précédente en considérant la composition des agents d’enrobage."
+   },
+   {
+    "pages": [
+     4,
+     2
+    ],
+    "pages_total": 18,
+    "enonce": "Q12 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 1. Composition en ions hydrogénocarbonate de la pastille de Vichy\nQ12 : Choisir, en justifiant, un indicateur coloré adapté au titrage de l’eau de Vichy. Préciser le changement de couleur observé."
+   },
+   {
+    "pages": [
+     4,
+     2
+    ],
+    "pages_total": 18,
+    "enonce": "Q13 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 1. Composition en ions hydrogénocarbonate de la pastille de Vichy\nQ13 : Calculer la valeur du volume, noté 𝑉Vichy , d’eau minérale de la station thermale qu’il faut boire pour ingérer la même quantité d’ions hydrogénocarbonate que celle contenue dans une pastille de Vichy. L’exprimer en mL et commenter le résultat."
+   },
+   {
+    "pages": [
+     5,
+     2
+    ],
+    "pages_total": 18,
+    "enonce": "Q14 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 2. Arôme contenu dans la pastille de Vichy\nQ14 : À partir de la figure 5, identifier le schéma du montage qui a été utilisé pour réaliser l’hydrodistillation de la solution."
+   },
+   {
+    "pages": [
+     5,
+     6
+    ],
+    "pages_total": 18,
+    "enonce": "Q15 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 2. Arôme contenu dans la pastille de Vichy\nQ15 : À partir de la figure 6, justifier le choix du dichlorométhane comme solvant d’extraction."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 18,
+    "enonce": "Q16 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 2. Arôme contenu dans la pastille de Vichy\nQ16 : En déduire la nature probable de l’arôme contenu dans une pastille de Vichy."
+   },
+   {
+    "pages": [
+     6,
+     7
+    ],
+    "pages_total": 18,
+    "enonce": "Q17 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 3. Composition en sucre d’une boisson à base de pastilles de Vichy\nQ17 : Déterminer le nombre de groupes hydroxyle apparaissant sur la représentation de la molécule de saccharose de la figure 9."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 18,
+    "enonce": "Q18 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Les 200 ans de la pastille de Vichy — 3. Composition en sucre d’une boisson à base de pastilles de Vichy\nQ18 : Vérifier l’information donnée par le fabriquant."
+   },
+   {
+    "pages": [
+     8
+    ],
+    "pages_total": 18,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le césium 137 et l’essai Trinity — 1. Étude de la désintégration des noyaux de césium 137\nQ1 : Donner la composition d’un noyau de césium 137."
+   },
+   {
+    "pages": [
+     8
+    ],
+    "pages_total": 18,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le césium 137 et l’essai Trinity — 1. Étude de la désintégration des noyaux de césium 137\nQ2 : Écrire l’équation de désintégration de type 𝛽 du césium 137."
+   },
+   {
+    "pages": [
+     8
+    ],
+    "pages_total": 18,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le césium 137 et l’essai Trinity — 1. Étude de la désintégration des noyaux de césium 137\nQ3 : Établir que l’évolution du nombre 𝑁 de noyaux de césium 137 au cours du temps est régie par l’équation différentielle : d𝑁 d𝑡= −𝜆∙𝑁"
+   },
+   {
+    "pages": [
+     8
+    ],
+    "pages_total": 18,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le césium 137 et l’essai Trinity — 1. Étude de la désintégration des noyaux de césium 137\nQ4 : Vérifier que 𝑁(𝑡) = 𝑁0∙e− 𝜆𝑡 est solution de l’équation différentielle précédente."
+   },
+   {
+    "pages": [
+     8,
+     9
+    ],
+    "pages_total": 18,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le césium 137 et l’essai Trinity — 1. Étude de la désintégration des noyaux de césium 137\nQ5 : Montrer que le temps de demi-vie est lié à la constante radioactive par la relation : 𝑡1/2 = ln 2 𝜆"
+   },
+   {
+    "pages": [
+     9,
+     15
+    ],
+    "pages_total": 18,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le césium 137 et l’essai Trinity — 1. Étude de la désintégration des noyaux de césium 137\nQ6 : Exploiter la courbe d’évolution du pourcentage de noyaux de césium 137 donnée dans l’ANNEXE 2 À RENDRE AVEC LA COPIE pour estimer la valeur de la constante radioactive du césium 137, exprimée en an−1. La construction graphique devra apparaître sur l’ANNEXE 2 À RENDRE AVEC LA COPIE."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 18,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le césium 137 et l’essai Trinity — 1. Étude de la désintégration des noyaux de césium 137\nQ7 : Recopier sur la copie la ligne 9 du programme et la compléter."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 18,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le césium 137 et l’essai Trinity — 2. Activité de la trinitite\nQ8 : Montrer que l'activité 𝐴(𝑡) d'un échantillon de trinitite est donnée par la relation 𝐴(𝑡) = 𝐴0·e−𝜆·𝑡, où 𝐴0 = 𝜆∙𝑁0 est l’activité de l’échantillon lors de sa formation."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 18,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le césium 137 et l’essai Trinity — 2. Activité de la trinitite\nQ9 : À partir des résultats de l’étude menée en 2010, déterminer la valeur de la masse de trinitite à partir de laquelle une demande de détention doit être effectuée en 2026. Commenter cette valeur."
+   },
+   {
+    "pages": [
+     11,
+     10
+    ],
+    "pages_total": 18,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – L’astéroïde 2024 PT5 — 1. Mouvement autour de la Terre\nQ1 : Donner l’expression vectorielle de la force 𝐹 T/L exercée par la Terre sur la Lune."
+   },
+   {
+    "pages": [
+     11,
+     10
+    ],
+    "pages_total": 18,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – L’astéroïde 2024 PT5 — 1. Mouvement autour de la Terre\nQ2 : En appliquant la deuxième loi de Newton, montrer que l’expression de la vitesse 𝑣L de la Lune est donnée par la relation : 𝐺∙𝑀T 𝑣L = √ 𝑑T/L"
+   },
+   {
+    "pages": [
+     11,
+     10
+    ],
+    "pages_total": 18,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – L’astéroïde 2024 PT5 — 1. Mouvement autour de la Terre\nQ3 : Déterminer l’expression de la période de révolution 𝑇 de la Lune autour de la Terre, en fonction de la distance 𝑑T/L, puis vérifier que l’on peut retrouver l'expression de la troisième loi de Kepler : 𝑑T/L 𝑇2 3 = 4𝜋2 𝐺∙𝑀T"
+   },
+   {
+    "pages": [
+     11,
+     10
+    ],
+    "pages_total": 18,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – L’astéroïde 2024 PT5 — 1. Mouvement autour de la Terre\nQ4 : Calculer la valeur de la distance Terre-Lune 𝑑T/L."
+   },
+   {
+    "pages": [
+     12,
+     11
+    ],
+    "pages_total": 18,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – L’astéroïde 2024 PT5 — 1. Mouvement autour de la Terre\nQ5 : Calculer la valeur du rayon de la sphère de Hill de la Terre."
+   },
+   {
+    "pages": [
+     12,
+     11
+    ],
+    "pages_total": 18,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – L’astéroïde 2024 PT5 — 1. Mouvement autour de la Terre\nQ6 : Indiquer si la Lune se situe dans la sphère de Hill de la Terre."
+   },
+   {
+    "pages": [
+     12,
+     11
+    ],
+    "pages_total": 18,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – L’astéroïde 2024 PT5 — 1. Mouvement autour de la Terre\nQ7 : À l’aide de la figure 2 et des réponses précédentes, donner un argument permettant d’expliquer la phrase de l’article « l’astéroïde est venu orbiter autour de la Terre entre novembre et janvier, sans jamais être capturé par sa gravité »."
+   },
+   {
+    "pages": [
+     13,
+     12
+    ],
+    "pages_total": 18,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – L’astéroïde 2024 PT5 — 2. Observation de l’astéroïde à l’œil nu\nQ8 : Montrer que la valeur de l’angle 𝜃 est égale à 1,9 × 10−8 rad lorsque l’observateur cherche à observer à l’œil nu deux points diamétralement opposés de l’astéroïde situé à la distance 𝑑A/T."
+   },
+   {
+    "pages": [
+     13,
+     12
+    ],
+    "pages_total": 18,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – L’astéroïde 2024 PT5 — 2. Observation de l’astéroïde à l’œil nu\nQ9 : En ne tenant compte que du pouvoir séparateur de l’œil, commenter la phrase de l’article : « Une deuxième lune temporaire qu’on ne pourra malheureusement pas distinguer à l’œil nu »."
+   },
+   {
+    "pages": [
+     13,
+     17
+    ],
+    "pages_total": 18,
+    "enonce": "Q10 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – L’astéroïde 2024 PT5 — 3. Observation de l’astéroïde avec une lunette astronomique\nQ10 : Sur le schéma de l’ANNEXE 3 À RENDRE AVEC LA COPIE, tracer la marche des deux rayons lumineux issus du point B, situé à l’infini, au travers de la lunette. Faire apparaitre l’image intermédiaire A1B1."
+   },
+   {
+    "pages": [
+     13,
+     10
+    ],
+    "pages_total": 18,
+    "enonce": "Q11 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – L’astéroïde 2024 PT5 — 3. Observation de l’astéroïde avec une lunette astronomique\nQ11 : Montrer que le grossissement de la lunette astronomique s’exprime par la relation : 𝐺= 𝑓1 𝑓2 ′ ′"
+   },
+   {
+    "pages": [
+     13,
+     10
+    ],
+    "pages_total": 18,
+    "enonce": "Q12 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – L’astéroïde 2024 PT5 — 3. Observation de l’astéroïde avec une lunette astronomique\nQ12 : Déterminer si la « Grande Lunette » de Meudon permet de distinguer deux points diamétralement opposés de l’astéroïde 2024 PT5."
+   }
+  ]
+ },
+ {
+  "title": "Bac 2026 — Physique-chimie — Antilles-Guyane, jour 2",
+  "exam": "Bac",
+  "year": 2026,
+  "classe": "Terminale",
+  "level": "lycee",
+  "duration": 210,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-bac-2026-antilles-guyane-j2.pdf",
+  "content": "Bac 2026 — Physique-chimie — Antilles-Guyane, jour 2 — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     2,
+     3
+    ],
+    "pages_total": 16,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Sécurité incendie — 1. La sirène d’alarme incendie\nQ1 : Déterminer la fréquence 𝑓2 du son n° 2 et préciser si cette fréquence est associée à un son plus grave ou plus aigu que le son n° 1."
+   },
+   {
+    "pages": [
+     3,
+     4
+    ],
+    "pages_total": 16,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Sécurité incendie — 1. La sirène d’alarme incendie\nQ2 : Déterminer la valeur de l’atténuation par absorption du niveau d’intensité sonore entre les points M et N, notée 𝐴, en décibels."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 16,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Sécurité incendie — 1. La sirène d’alarme incendie\nQ3 : Calculer la valeur du niveau d’intensité sonore, noté 𝐿, mesuré à 2,0 m, du son émis par la sirène à installer, puis déterminer sa classe."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 16,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Sécurité incendie — 2. Le sprinkler, un dispositif d’extinction automatique\nQ4 : Indiquer dans quel sens s’effectue le transfert thermique entre l’ampoule du sprinkler et l’air extérieur dans l’expérience réalisée au laboratoire. Justifier."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 16,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Sécurité incendie — 2. Le sprinkler, un dispositif d’extinction automatique\nQ5 : En appliquant le premier principe de la thermodynamique à l’ampoule pendant une durée 𝑡, montrer que : Δ𝜃 Δ𝑡= 𝜖∙𝑆∙√𝑣 𝐶 ∙(𝜃ext −𝜃(𝑡)) La relation précédente conduit à l’équation différentielle suivante :"
+   },
+   {
+    "pages": [
+     5,
+     6
+    ],
+    "pages_total": 16,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Sécurité incendie — 2. Le sprinkler, un dispositif d’extinction automatique\nQ6 : Résoudre l’équation différentielle pour établir que l’expression de la température 𝜃(𝑡) de l’ampoule en fonction du temps est : 𝜃(𝑡) = 𝜃ext + (𝜃0 −𝜃ext) e− t "
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 16,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Sécurité incendie — 2. Le sprinkler, un dispositif d’extinction automatique\nQ7 : À la date 𝑡= , calculer la valeur 𝜃( ) de la température de l’ampoule."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 16,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Sécurité incendie — 2. Le sprinkler, un dispositif d’extinction automatique\nQ8 : En déduire, à partir d’une lecture graphique sur la courbe de la figure 6, la valeur du temps caractéristique 𝜏."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 16,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Sécurité incendie — 2. Le sprinkler, un dispositif d’extinction automatique\nQ9 : Calculer la valeur de l’indice de temps de réponse 𝑅TI du sprinkler étudié."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 16,
+    "enonce": "Q10 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Sécurité incendie — 2. Le sprinkler, un dispositif d’extinction automatique\nQ10 : En utilisant la solution 𝜃(𝑡) = 𝜃ext+(𝜃0 −𝜃ext)·e− 𝑡  de l’équation différentielle, déterminer l’expression de la durée nécessaire, notée 𝑡rupt, pour que le sprinkler se déclenche à partir du moment où les fumées arrivent à son contact. On exprimera 𝑡rupt en fonction de 𝜃rupt, 𝜃0, 𝜃ext et 𝜏. Calculer la valeur de 𝑡rupt."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 16,
+    "enonce": "Q11 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Sécurité incendie — 3. La lance à incendie\nQ11 : En utilisant l’expression du débit volumique, montrer que la valeur de la vitesse de l’eau dans le tuyau au point A est 𝑣A = 5,2 m·s−1 , lorsque le débit volumique de la lance est maximal."
+   },
+   {
+    "pages": [
+     7,
+     8
+    ],
+    "pages_total": 16,
+    "enonce": "Q12 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Sécurité incendie — 3. La lance à incendie\nQ12 : En utilisant la relation de Bernoulli et les valeurs des pressions données figure 8, montrer que la valeur de la vitesse de l’eau à la sortie de la lance au point B est 𝑣B = 38 m·s−1."
+   },
+   {
+    "pages": [
+     8,
+     7
+    ],
+    "pages_total": 16,
+    "enonce": "Q13 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Sécurité incendie — 3. La lance à incendie\nQ13 : En appliquant la deuxième loi de Newton, déterminer les coordonnées 𝑎𝑥(𝑡) et 𝑎𝑧(𝑡) du vecteur accélération 𝑎⃗ du point M."
+   },
+   {
+    "pages": [
+     8,
+     7
+    ],
+    "pages_total": 16,
+    "enonce": "Q14 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Sécurité incendie — 3. La lance à incendie\nQ14 : Montrer que les équations horaires 𝑥(𝑡) et 𝑧(𝑡) du centre de masse M au cours de son mouvement sont : 𝑥(𝑡) = 𝑣B∙cos(𝛼)⋅𝑡 𝑧(𝑡) = −1 2 𝑔∙𝑡2 + 𝑣B∙sin(𝛼)∙𝑡+ 𝑧B On en déduit l’équation de la trajectoire du point M : 𝑧(𝑥) = − 2 𝑣B 2∙cos2(𝛼) 𝑥2 + tan(𝛼) ∙𝑥+ 𝑧B 𝑔 La portée correspond à la distance OP sur le schéma de la figure 9. Elle dépend de la valeur de l’angle 𝛼. On admettra que, dans la situation étudiée, la portée est maximale pour un angle 𝛼= 44,7°."
+   },
+   {
+    "pages": [
+     8,
+     7
+    ],
+    "pages_total": 16,
+    "enonce": "Q15 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Sécurité incendie — 3. La lance à incendie\nQ15 : Déterminer la valeur de la portée maximale, notée 𝑥max. Interpréter l’écart observé avec la valeur fournie dans la documentation donnée dans la figure 7."
+   },
+   {
+    "pages": [
+     9
+    ],
+    "pages_total": 16,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le paracétamol — 1. Contrôle de la teneur en principe actif\nQ1 : Écrire la formule semi-développée du paracétamol, puis entourer et nommer les groupes caractéristiques présents dans cette molécule."
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 16,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le paracétamol — 1. Contrôle de la teneur en principe actif\nQ2 : À l’aide des données sur les conductivités ioniques molaires et en négligeant l’effet de la dilution lors de l’ajout de la solution titrante, justifier qualitativement l’évolution de la pente de la courbe au cours du titrage, avant et après l’équivalence."
+   },
+   {
+    "pages": [
+     10,
+     15
+    ],
+    "pages_total": 16,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le paracétamol — 1. Contrôle de la teneur en principe actif\nQ3 : En faisant figurer la construction graphique sur la courbe de l’ANNEXE 1 À RENDRE AVEC LA COPIE, vérifier que la quantité de matière 𝑛p de paracétamol contenu dans le sachet vaut 𝑛p = 3,43×10−3 mol."
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 16,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le paracétamol — 1. Contrôle de la teneur en principe actif\nQ4 : Déterminer la valeur de la masse de paracétamol, notée 𝑚mes,  contenue dans le sachet et son incertitude-type associée, notée 𝑢(𝑚mes). Écrire le résultat de la mesure avec un nombre adapté de chiffres significatifs. On exprimera le résultat en milligramme."
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 16,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le paracétamol — 1. Contrôle de la teneur en principe actif\nQ5 : Discuter de la compatibilité entre la valeur de la masse de paracétamol mesurée, notée 𝑚mes, et la valeur de référence, notée 𝑚ref, indiquée sur la notice du médicament."
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 16,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le paracétamol — 2. Étude cinétique\nQ6 : Écrire l’expression de la vitesse volumique de disparition 𝑣P du paracétamol en fonction de sa concentration [C8H9NO2]."
+   },
+   {
+    "pages": [
+     11,
+     10
+    ],
+    "pages_total": 16,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le paracétamol — 2. Étude cinétique\nQ7 : En utilisant la réponse précédente et sachant que l’évolution de la concentration en paracétamol dans le sang suit une loi de vitesse d’ordre 1, montrer que : d[C8H9NO2] d𝑡 = −𝑘∙[C8H9NO2] 𝑘 représente la constante de vitesse."
+   },
+   {
+    "pages": [
+     11,
+     10
+    ],
+    "pages_total": 16,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le paracétamol — 2. Étude cinétique\nQ8 : En utilisant la courbe de la figure 1, montrer sans calcul que la vitesse de disparition du paracétamol diminue au cours du temps."
+   },
+   {
+    "pages": [
+     11,
+     10
+    ],
+    "pages_total": 16,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Le paracétamol — 2. Étude cinétique\nQ9 : Déterminer la valeur de la durée nécessaire pour que la valeur limite 𝑐lim soit atteinte depuis la prise du médicament. Expliquer l’écart avec les recommandations indiquées sur la notice."
+   },
+   {
+    "pages": [
+     12,
+     15
+    ],
+    "pages_total": 16,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Traitement de l’eau d’une piscine — 1. Formation des chloramines\nQ1 : Sur l’ANNEXE 2 À RENDRE AVEC LA COPIE, représenter les flèches courbes pour l’acte élémentaire n° 1. Indiquer, en justifiant, s’il s’agit d’une substitution, d’une addition ou d’une élimination."
+   },
+   {
+    "pages": [
+     12
+    ],
+    "pages_total": 16,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Traitement de l’eau d’une piscine — 1. Formation des chloramines\nQ2 : Établir l’équation de la réaction modélisée par le mécanisme réactionnel fourni."
+   },
+   {
+    "pages": [
+     12
+    ],
+    "pages_total": 16,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Traitement de l’eau d’une piscine — 2. L’ion hypochlorite au service de la désinfection\nQ3 : Donner la définition d’un acide au sens de Brönsted."
+   },
+   {
+    "pages": [
+     12
+    ],
+    "pages_total": 16,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Traitement de l’eau d’une piscine — 2. L’ion hypochlorite au service de la désinfection\nQ4 : Exprimer la constante d’acidité 𝐾A du couple acide hypochloreux / ion hypochlorite en fonction des concentrations en quantité de matière à l’équilibre [HCℓO]éq, [CℓO−]éq, [H3O+]éq et de la concentration standard 𝑐°."
+   },
+   {
+    "pages": [
+     12,
+     13
+    ],
+    "pages_total": 16,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Traitement de l’eau d’une piscine — 2. L’ion hypochlorite au service de la désinfection\nQ5 : Calculer le rapport des concentrations en quantité de matière [HCℓO]éq lorsque la [CℓO−]éq valeur du pH de l’eau de piscine est égale à 7,4."
+   },
+   {
+    "pages": [
+     13,
+     12
+    ],
+    "pages_total": 16,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Traitement de l’eau d’une piscine — 2. L’ion hypochlorite au service de la désinfection\nQ6 : Montrer que pour atteindre le seuil 𝑐m seuil = 2 mg·L−1 de « chlore libre », il est nécessaire que la concentration en quantité de matière en ions hypochlorite [CℓO−]éq dans l’eau de piscine étudiée soit égale à 1,7×10−5 mol·L−1."
+   },
+   {
+    "pages": [
+     13,
+     15
+    ],
+    "pages_total": 16,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Traitement de l’eau d’une piscine — 3. Obtention des ions hypochlorite par électrolyse\nQ7 : En s’appuyant sur ces équations, indiquer sur le schéma de l’ANNEXE 3 À RENDRE AVEC LA COPIE : - le sens de circulation des électrons dans les fils conducteurs ; - le sens du courant d’intensité 𝐼 ; - la polarité du générateur."
+   },
+   {
+    "pages": [
+     14,
+     13
+    ],
+    "pages_total": 16,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Traitement de l’eau d’une piscine — 3. Obtention des ions hypochlorite par électrolyse\nQ8 : Sachant que la concentration en quantité de matière en ions hypochlorite dans l’eau de piscine étudiée doit être égale à 1,7×10−5 mol·L−1 pour atteindre le seuil de la norme définie par l’AFSSET en chlore libre, calculer la durée Δ𝑡 nécessaire de l’électrolyse pour atteindre ce seuil."
+   }
+  ]
+ },
+ {
+  "title": "Bac 2026 — Physique-chimie — Asie, jour 1",
+  "exam": "Bac",
+  "year": 2026,
+  "classe": "Terminale",
+  "level": "lycee",
+  "duration": 210,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-bac-2026-asie-j1.pdf",
+  "content": "Bac 2026 — Physique-chimie — Asie, jour 1 — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     2,
+     11
+    ],
+    "pages_total": 12,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Acidité des sols — Partie 1 – pH d’un sol\nQ1 : Compléter le tableau présent sur l’ANNEXE p. 10 À RENDRE AVEC LA COPIE en identifiant les familles associées aux groupes caractéristiques qui y sont entourés. On les choisira parmi la liste suivante : acide carboxylique, alcool, aldéhyde, amide, cétone, ester."
+   },
+   {
+    "pages": [
+     2,
+     3
+    ],
+    "pages_total": 12,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Acidité des sols — Partie 1 – pH d’un sol\nQ2 : Préciser, parmi la liste ci-dessus, la famille qui contribue à l’acidité de la molécule."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Acidité des sols — Partie 1 – pH d’un sol\nQ3 : Donner la formule des espèces 1, 2 et 3 mentionnées sur le diagramme de distribution."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Acidité des sols — Partie 1 – pH d’un sol\nQ4 : Préciser, en justifiant, le terme qualifiant le comportement acido-basique de l’espèce 2."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Acidité des sols — Partie 1 – pH d’un sol\nQ5 : Donner l’expression littérale de la constante d’acidité KA1 en fonction des concentrations [H2CO3], [HCO3 - ] et [H3O+] et 𝑐0, la concentration standard (𝑐0 = 1 mol ⋅L−1) ."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Acidité des sols — Partie 1 – pH d’un sol\nQ6 : En déduire la relation pH = pKA1 + log ( [H2CO3]) [HCO3 −]"
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Acidité des sols — Partie 1 – pH d’un sol\nQ7 : Estimer la valeur de pKA1 en utilisant la figure 2. Vous justifierez la réponse à partir de la relation démontrée précédemment."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Acidité des sols — Partie 1 – pH d’un sol\nQ8 : Indiquer, en justifiant, l’espèce acido-basique issue du carbone atmosphérique prédominante dans la terre de Bruyère."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 12,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Acidité des sols — Partie 2 – Chaulage d’un sol\nQ9 : Écrire l’équation de la réaction modélisant la dissolution de Ca(OH)2(s) dans l’eau. Cette transformation est considérée comme totale."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 12,
+    "enonce": "Q10 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Acidité des sols — Partie 2 – Chaulage d’un sol\nQ10 : Montrer que la valeur de la concentration en ion hydroxyde de la solution aqueuse S d’hydroxyde de calcium est [HO-] = 3,38 ×10−2 mol·L−1."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 12,
+    "enonce": "Q11 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Acidité des sols — Partie 2 – Chaulage d’un sol\nQ11 : En déduire la valeur du pH de la solution S."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 12,
+    "enonce": "Q12 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Acidité des sols — Partie 2 – Chaulage d’un sol\nQ12 : Déterminer la valeur de la masse d’hydroxyde de calcium m(Ca(OH)2) nécessaire pour atteindre le pH désiré."
+   },
+   {
+    "pages": [
+     6
+    ],
+    "pages_total": 12,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Satellites de communication\nQ1 : Nommer le référentiel par rapport auquel le mouvement du centre de masse du satellite est étudié."
+   },
+   {
+    "pages": [
+     6,
+     11
+    ],
+    "pages_total": 12,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Satellites de communication\nQ2 : Compléter le schéma présent sur l’ANNEXE p. 10 À RENDRE AVEC LA COPIE en représentant sans souci d’échelle la force d’interaction gravitationnelle FOS⃗⃗⃗⃗⃗⃗⃗ ."
+   },
+   {
+    "pages": [
+     6
+    ],
+    "pages_total": 12,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Satellites de communication\nQ3 : Donner l’expression vectorielle de la force FOS⃗⃗⃗⃗⃗⃗⃗  dans le repère de Frenet en fonction de G, constante de gravitation universelle, m, MT, RT et h."
+   },
+   {
+    "pages": [
+     6
+    ],
+    "pages_total": 12,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Satellites de communication\nQ4 : En appliquant la deuxième loi de Newton, montrer que le mouvement circulaire de S est uniforme."
+   },
+   {
+    "pages": [
+     6,
+     7
+    ],
+    "pages_total": 12,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Satellites de communication\nQ5 : Définir la période de révolution T du satellite de centre de masse S."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 12,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Satellites de communication\nQ6 : Montrer que la valeur de l’altitude h du satellite géostationnaire de centre de masse S est environ h  36 000 km."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 12,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Satellites de communication\nQ7 : Comparer la valeur de la durée de transmission t1 d’un signal électromagnétique émis depuis la surface de la Terre vers un satellite géostationnaire à celle, notée t2, vers un satellite LEO, en orbite à 1000 km d’altitude."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 12,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Satellites de communication\nQ8 : En utilisant les calculs et les informations issues du document, donner les avantages et les inconvénients des satellites géostationnaire et LEO pour la transmission de données par le réseau internet."
+   },
+   {
+    "pages": [
+     8
+    ],
+    "pages_total": 12,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Sécurité acoustique\nQ1 : Calculer le niveau d’intensité sonore L1 perçu par cet ouvrier."
+   },
+   {
+    "pages": [
+     8,
+     9
+    ],
+    "pages_total": 12,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Sécurité acoustique\nQ2 : En déduire la conséquence auditive pour l’ouvrier en utilisant l’échelle des niveaux d’intensité sonore fournie dans le document."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 12,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Sécurité acoustique\nQ3 : Montrer que l’ouvrier perçoit un niveau d’intensité sonore Ltotal = 86 dB."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 12,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Sécurité acoustique\nQ4 : Indiquer si un mode de protection auditive est plus adapté qu’un autre pour l’ouvrier parmi ceux indiqués sur la figure 1."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 12,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Sécurité acoustique\nQ5 : Si on ne prend en compte que la machine d’usinage en fonctionnement, calculer la distance d’ à laquelle devrait se trouver l’ouvrier pour que le niveau d’intensité sonore soit inférieur au niveau d’intensité sonore maximal Lmax = 85 dB. Commenter."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 12,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Sécurité acoustique\nQ6 : Déterminer, en justifiant, le mode de protection que doit utiliser l’ouvrier parmi les deux présentés sur la figure 1."
+   }
+  ]
+ },
+ {
+  "title": "Bac 2026 — Physique-chimie — Asie, jour 2",
+  "exam": "Bac",
+  "year": 2026,
+  "classe": "Terminale",
+  "level": "lycee",
+  "duration": 210,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-bac-2026-asie-j2.pdf",
+  "content": "Bac 2026 — Physique-chimie — Asie, jour 2 — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 1 – Cible à atteindre\nQ1 : Exprimer les coordonnées du vecteur accélération du centre de masse M du projectile en appliquant la deuxième loi de Newton."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 1 – Cible à atteindre\nQ2 : Montrer que les équations horaires de son mouvement sont :"
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 1 – Cible à atteindre\nQ3 : En déduire que l’équation de la trajectoire du centre de masse M peut s’écrire :"
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 1 – Cible à atteindre\nQ4 : Déterminer et calculer la valeur de la hauteur HT de la table à régler pour débloquer la serrure."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 12,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 2 – Résistance à régler\nQ5 : Montrer que l’équation différentielle modélisant l’évolution de la tension uC aux bornes du condensateur lors de sa décharge s’écrit :"
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 12,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 2 – Résistance à régler\nQ6 : Vérifier que cette équation différentielle admet une solution de la forme :"
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 12,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 2 – Résistance à régler\nQ7 : Déterminer laquelle des trois courbes de décharge (annotées R1, R2, R3) correspond à la durée correcte de commande de rotation de l’aiguille pour ouvrir le coffre."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 12,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 2 – Résistance à régler\nQ8 : Déduire de la courbe choisie la valeur correspondante de la constante de temps de décharge 𝜏."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 12,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 2 – Résistance à régler\nQ9 : Calculer la valeur de la résistance R du conducteur ohmique que les joueurs doivent choisir pour ouvrir le coffre."
+   },
+   {
+    "pages": [
+     5,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q10 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 3 – Cellules à éclairer\nQ10 : Nommer le phénomène physique responsable de l’existence de l’alternance des zones sombres et lumineuses sur le fond de la boîte."
+   },
+   {
+    "pages": [
+     5,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q11 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 3 – Cellules à éclairer\nQ11 : Définir une interfrange i."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 12,
+    "enonce": "Q12 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 3 – Cellules à éclairer\nQ12 : Déterminer la valeur de l’écartement b des fentes à régler pour délivrer la clé."
+   },
+   {
+    "pages": [
+     7
+    ],
+    "pages_total": 12,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Datation\nQ1 : Choisir, en justifiant, la paire de noyaux atomiques isotopes parmi celles données ci-après : ( 86 37 Rb ; 86 38 Sr ) ou ( 86 38 Sr ; 87 38 Sr )."
+   },
+   {
+    "pages": [
+     7
+    ],
+    "pages_total": 12,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Datation\nQ2 : Écrire l’équation de la réaction de désintégration du rubidium 87 en strontium 87."
+   },
+   {
+    "pages": [
+     7
+    ],
+    "pages_total": 12,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Datation\nQ3 : En déduire le nom de la particule émise et le type de radioactivité mis en jeu."
+   },
+   {
+    "pages": [
+     7
+    ],
+    "pages_total": 12,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Datation\nQ4 : Donner une définition du temps de demi-vie t1/2 d’un isotope radioactif."
+   },
+   {
+    "pages": [
+     7,
+     8
+    ],
+    "pages_total": 12,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Datation\nQ5 : Montrer, à partir de la relation 1, que le temps de demi-vie t1/2 et la constante radioactive  sont liés par la relation : 𝜆 = ln (2) t1/2 ."
+   },
+   {
+    "pages": [
+     8,
+     7
+    ],
+    "pages_total": 12,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – Datation\nQ6 : Déterminer l’âge tR de la roche prélevée sur la Lune en exploitant l’ensemble des données ci-dessus. Commenter."
+   },
+   {
+    "pages": [
+     9
+    ],
+    "pages_total": 12,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Phytoremédiation\nQ1 : Définir l’équivalence d’un titrage."
+   },
+   {
+    "pages": [
+     9
+    ],
+    "pages_total": 12,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Phytoremédiation\nQ2 : Déterminer, en justifiant, l’oxydant et le réducteur intervenant lors du titrage du diiode"
+   },
+   {
+    "pages": [
+     9
+    ],
+    "pages_total": 12,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Phytoremédiation\nQ3 : Donner, à l’équivalence, la relation entre la quantité de matière de diiode n1(I2) et la"
+   },
+   {
+    "pages": [
+     9
+    ],
+    "pages_total": 12,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Phytoremédiation\nQ4 : Écrire la relation entre la quantité de matière de diiode formée n1 (I2) et celle des ions cuivre n0 (Cu2+) présents dans le volume V1. On pourra utiliser un tableau d’avancement."
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 12,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Phytoremédiation\nQ5 : En déduire que la valeur de la quantité de matière d’ions cuivre contenue dans le volume V1 est n0 (Cu2+) = 3,0 ×10− 4 mol."
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 12,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Phytoremédiation\nQ6 : Calculer la valeur de la masse m(Cu2+) de cuivre présent dans 1 kg de terre viticole"
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 12,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Phytoremédiation\nQ7 : Déterminer la valeur du nombre minimum Nmin de cycles de culture à réaliser pour atteindre la teneur limite en cuivre pour l’agriculture biologique."
+   }
+  ]
+ },
+ {
+  "title": "Bac 2026 — Physique-chimie — Amérique du Nord, jour 1",
+  "exam": "Bac",
+  "year": 2026,
+  "classe": "Terminale",
+  "level": "lycee",
+  "duration": 210,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-bac-2026-amerique-du-nord-j1.pdf",
+  "content": "Bac 2026 — Physique-chimie — Amérique du Nord, jour 1 — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 1. Captage de la molécule de dioxyde de carbone par la molécule d’éthanolamine\nQ1 : Reproduire, sur la copie, la formule topologique de la molécule d’éthanolamine. Entourer les groupes caractéristiques de la molécule puis nommer les familles fonctionnelles associées."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 1. Captage de la molécule de dioxyde de carbone par la molécule d’éthanolamine\nQ2 : Vérifier que la valeur de la concentration en quantité de matière C de la solution aqueuse d’éthanolamine à 20 % est de 3,3 mol⋅L−1."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 1. Captage de la molécule de dioxyde de carbone par la molécule d’éthanolamine\nQ3 : Représenter le diagramme de prédominance du couple acide-base de l’éthanolamine."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 1. Captage de la molécule de dioxyde de carbone par la molécule d’éthanolamine\nQ4 : Préciser, en justifiant, sous quelle forme acide ou basique est présente l’éthanolamine dans la solution."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 1. Captage de la molécule de dioxyde de carbone par la molécule d’éthanolamine\nQ5 : Donner l’expression du taux d’avancement 𝜏 de la réaction étudiée en fonction de l’avancement final xf et de l’avancement maximal xmax."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 1. Captage de la molécule de dioxyde de carbone par la molécule d’éthanolamine\nQ6 : Exprimer l’avancement maximal xmax en fonction de C et V. Le candidat pourra s’appuyer, si besoin, sur un tableau d’avancement."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 1. Captage de la molécule de dioxyde de carbone par la molécule d’éthanolamine\nQ7 : Montrer que le taux d’avancement 𝜏 peut s’exprimer : 𝜏 = C.10-pH"
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 1. Captage de la molécule de dioxyde de carbone par la molécule d’éthanolamine\nQ8 : Calculer la valeur du taux d’avancement 𝜏 et la commenter par rapport à la force de la base."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 1. Captage de la molécule de dioxyde de carbone par la molécule d’éthanolamine\nQ9 : Identifier un intermédiaire réactionnel en justifiant la réponse."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Q10 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 1. Captage de la molécule de dioxyde de carbone par la molécule d’éthanolamine\nQ10 : Recopier l’étape 1 et représenter par des flèches courbes le déplacement d’électrons. Justifier leur sens."
+   },
+   {
+    "pages": [
+     4,
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Q11 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 2. Contrôle qualité d’une solution d’éthanolamine\nQ11 : Choisir le matériel qui permet de préparer 250,0 mL de solution S50 à partir de la solution S en justifiant la verrerie choisie."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 10,
+    "enonce": "Q12 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 2. Contrôle qualité d’une solution d’éthanolamine\nQ12 : Définir l’équivalence d’un titrage."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 10,
+    "enonce": "Q13 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 2. Contrôle qualité d’une solution d’éthanolamine\nQ13 : Déterminer, à partir de la courbe de titrage, le volume VE de solution titrante versé à l’équivalence. Expliquer la méthode employée."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 10,
+    "enonce": "Q14 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 2. Contrôle qualité d’une solution d’éthanolamine\nQ14 : En déduire la valeur du titre massique en éthanolamine, en %, de la solution S."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 10,
+    "enonce": "Q15 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 2. Contrôle qualité d’une solution d’éthanolamine\nQ15 : Commenter le résultat en discutant la possibilité d’utiliser cette solution d’éthanolamine pour capter le dioxyde de carbone."
+   },
+   {
+    "pages": [
+     5,
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Q16 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 3. Production de méthanol à partir du dioxyde de carbone capté\nQ16 : Écrire l’équation de la réaction modélisant la formation du méthanol."
+   },
+   {
+    "pages": [
+     5,
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Q17 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 3. Production de méthanol à partir du dioxyde de carbone capté\nQ17 : Déterminer la durée nécessaire à la production des 37 500 tonnes de dihydrogène."
+   },
+   {
+    "pages": [
+     5,
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Q18 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Valorisation du dioxyde de carbone dans les cimenteries — 3. Production de méthanol à partir du dioxyde de carbone capté\nQ18 : En déduire si la puissance des électrolyseurs est suffisante pour la production attendue."
+   },
+   {
+    "pages": [
+     6
+    ],
+    "pages_total": 10,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’effet photoélectrique et ses applications — 1. Une approche historique de l’effet photoélectrique\nQ1 : Décrire l’effet photoélectrique."
+   },
+   {
+    "pages": [
+     6
+    ],
+    "pages_total": 10,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’effet photoélectrique et ses applications — 1. Une approche historique de l’effet photoélectrique\nQ2 : Calculer la fréquence seuil 𝜈𝑠 permettant une émission photoélectrique pour le zinc."
+   },
+   {
+    "pages": [
+     6
+    ],
+    "pages_total": 10,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’effet photoélectrique et ses applications — 1. Une approche historique de l’effet photoélectrique\nQ3 : En déduire la longueur d’onde correspondante et préciser le domaine des ondes électromagnétiques auquel elle appartient."
+   },
+   {
+    "pages": [
+     6
+    ],
+    "pages_total": 10,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’effet photoélectrique et ses applications — 1. Une approche historique de l’effet photoélectrique\nQ4 : Justifier que l’effet photoélectrique se produit."
+   },
+   {
+    "pages": [
+     6
+    ],
+    "pages_total": 10,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’effet photoélectrique et ses applications — 1. Une approche historique de l’effet photoélectrique\nQ5 : Montrer, en réalisant un bilan d’énergie, que l’expression de la vitesse d’éjection v des"
+   },
+   {
+    "pages": [
+     6
+    ],
+    "pages_total": 10,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’effet photoélectrique et ses applications — 1. Une approche historique de l’effet photoélectrique\nQ6 : Calculer la valeur de cette vitesse."
+   },
+   {
+    "pages": [
+     6
+    ],
+    "pages_total": 10,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’effet photoélectrique et ses applications — 1. Une approche historique de l’effet photoélectrique\nQ7 : Identifier le paramètre de la radiation qui a une influence sur la valeur de la vitesse. Préciser le sens dans lequel il faut le modifier pour augmenter la valeur de la vitesse."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 10,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’effet photoélectrique et ses applications — 2. Étude d’un panneau photovoltaïque\nQ8 : Calculer la valeur du rendement d’un panneau photovoltaïque dans les conditions optimales de fonctionnement, pour un éclairement moyen de 800 W⋅m−2."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 10,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’effet photoélectrique et ses applications — 2. Étude d’un panneau photovoltaïque\nQ9 : Déterminer le nombre de panneaux à installer, sachant que l’énergie surfacique moyenne reçue chaque jour est d’environ 4,1 kW⋅h⋅m−2 dans la région. Commenter le résultat."
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 10,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – La Wemba-mania\nQ1 : Donner, en justifiant, la nature du mouvement du ballon selon l’axe Ox."
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 10,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – La Wemba-mania\nQ2 : Déterminer, à l’aide de la figure 2, la valeur de la coordonnée vx du vecteur vitesse v⃗ ."
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 10,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – La Wemba-mania\nQ3 : Déterminer, à l’aide de la figure 3, la valeur de la coordonnée vy0 du vecteur vitesse initiale v⃗ 0."
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 10,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – La Wemba-mania\nQ4 : En déduire la valeur de la vitesse initiale v0 et de l’angle α que fait le vecteur vitesse initiale avec l’horizontale, défini sur la figure 1."
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 10,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – La Wemba-mania\nQ5 : Exprimer les coordonnées ax(t) et ay(t) du vecteur accélération a⃗  du point G du ballon en utilisant la loi de Newton."
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 10,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – La Wemba-mania\nQ6 : Montrer que les équations temporelles des coordonnées de la position du ballon s’expriment selon : x(t) = 4,0 × t"
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 10,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – La Wemba-mania\nQ7 : Montrer que la trajectoire du ballon peut être modélisée par : y = −0,31x² + 1,3x + 3,05"
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 10,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – La Wemba-mania\nQ8 : Déterminer si le lancer franc est réussi sans toucher le cercle métallique du panier. La réponse doit s’appuyer sur des calculs."
+   }
+  ]
+ },
+ {
+  "title": "Bac 2026 — Physique-chimie — Amérique du Nord, jour 2",
+  "exam": "Bac",
+  "year": 2026,
+  "classe": "Terminale",
+  "level": "lycee",
+  "duration": 210,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-bac-2026-amerique-du-nord-j2.pdf",
+  "content": "Bac 2026 — Physique-chimie — Amérique du Nord, jour 2 — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 1. Détermination de l’effusivité d’un matériau\nQ1 : Montrer que l’effusivité s’exprime en J·K−1·m−2·s−1/2."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 1. Détermination de l’effusivité d’un matériau\nQ2 : Indiquer le sens dans lequel s’opère le transfert thermique entre le corps chaud et le corps froid."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 1. Détermination de l’effusivité d’un matériau\nQ3 : Rappeler le premier principe de la thermodynamique et en définir tous les termes ainsi que leurs unités. Appliquer le premier principe de la thermodynamique au système dans le calorimètre."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 1. Détermination de l’effusivité d’un matériau\nQ4 : Montrer que la variation d’énergie interne de l’eau dans le calorimètre vaut 1,50×103 J."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 1. Détermination de l’effusivité d’un matériau\nQ5 : En déduire que la capacité thermique du morceau de carrelage vaut Ccarrelage = 109 J·K−1."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 1. Détermination de l’effusivité d’un matériau\nQ6 : Calculer la valeur de la capacité thermique volumique du carrelage cv carrelage."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 1. Détermination de l’effusivité d’un matériau\nQ7 : Montrer que l’effusivité du carrelage vaut Ecarrelage = 1,60.103 J·K−1·m−2·s−1/2."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 1. Détermination de l’effusivité d’un matériau\nQ8 : Justifier la cohérence des valeurs d’effusivité des matériaux par rapport au texte d’introduction."
+   },
+   {
+    "pages": [
+     4,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 2. Mesure et calcul de la température de contact\nQ9 : Exprimer la valeur de Tmesure.SB en kelvin."
+   },
+   {
+    "pages": [
+     4,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q10 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 2. Mesure et calcul de la température de contact\nQ10 : Calculer la valeur de la température de contact théorique notée Tcalcul.SB entre la poche de silicone et le bois."
+   },
+   {
+    "pages": [
+     4,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q11 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 2. Mesure et calcul de la température de contact\nQ11 : Comparer les valeurs des températures de contact mesurées Tmesure.SB et Tmesure.SC avec celles des températures de contact calculées Tcalcul.SB et Tcalcul.SC et conclure."
+   },
+   {
+    "pages": [
+     4,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q12 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 2. Mesure et calcul de la température de contact\nQ12 : Expliquer les raisons de la sensation décrite dans le titre de l’exercice."
+   },
+   {
+    "pages": [
+     5,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q13 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 3. Transfert conducto-convectif\nQ13 : Préciser quel transfert thermique supplémentaire, lié à la présence d’eau liquide, apparaît dans le thermostat eau liquide/glace par rapport aux matériaux solides utilisés précédemment."
+   },
+   {
+    "pages": [
+     5,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q14 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 3. Transfert conducto-convectif\nQ14 : Donner l’expression du transfert thermique Q en fonction du flux thermique ϕ pendant une durée très petite t."
+   },
+   {
+    "pages": [
+     5,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q15 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 3. Transfert conducto-convectif\nQ15 : Montrer, par application du premier principe de la thermodynamique appliqué au silicone, que les variations de la température du silicone à l’intérieur de la poche peuvent être décrites par l’équation différentielle suivante : dθ dt + 1 τ × θ = 1 τ × θT"
+   },
+   {
+    "pages": [
+     5,
+     11
+    ],
+    "pages_total": 12,
+    "enonce": "Q16 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 3. Transfert conducto-convectif\nQ16 : Comparer les deux courbes obtenues en annexe à rendre avec la copie et commenter."
+   },
+   {
+    "pages": [
+     5,
+     11
+    ],
+    "pages_total": 12,
+    "enonce": "Q17 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 3. Transfert conducto-convectif\nQ17 : Déterminer la valeur du temps caractéristique 𝜏 par construction graphique à réaliser sur l’annexe à rendre avec la copie."
+   },
+   {
+    "pages": [
+     5,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q18 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 3. Transfert conducto-convectif\nQ18 : Calculer la valeur de heau-silicone sachant que la poche utilisée a une capacité thermique Csilicone = 179 J·K−1 et une surface totale immergée S = 0,0172 m2."
+   },
+   {
+    "pages": [
+     5,
+     2
+    ],
+    "pages_total": 12,
+    "enonce": "Q19 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 3. Transfert conducto-convectif\nQ19 : Comparer les valeurs des deux coefficients conducto-convectifs et indiquer le fluide dans"
+   },
+   {
+    "pages": [
+     6,
+     7
+    ],
+    "pages_total": 12,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – HOPE, l’espoir du dihydrogène vert\nQ1 : Déterminer, en MW·h, l’énergie moyenne produite par l’éolienne chaque jour au mois de décembre 2023."
+   },
+   {
+    "pages": [
+     7,
+     11
+    ],
+    "pages_total": 12,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – HOPE, l’espoir du dihydrogène vert\nQ2 : Compléter le document 2 de l’annexe à rendre avec la copie (page 10) en y faisant figurer le sens de circulation du courant électrique I et celui des électrons dans le circuit électrique."
+   },
+   {
+    "pages": [
+     7,
+     11
+    ],
+    "pages_total": 12,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – HOPE, l’espoir du dihydrogène vert\nQ3 : Écrire les demi-équations électroniques des deux couples d’oxydoréduction mis en jeu dans la réaction. Dans les encadrés de l’annexe à rendre avec la copie (page 10), associer à chaque électrode de l’électrolyseur la demi-équation se produisant lors de l’électrolyse."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 12,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – HOPE, l’espoir du dihydrogène vert\nQ4 : En déduire l’équation de réaction modélisant la transformation qui a lieu au sein de l’électrolyseur."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 12,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – HOPE, l’espoir du dihydrogène vert\nQ5 : Exprimer en fonction de I, Δt et F la quantité de matière d’électrons échangés dans cet électrolyseur. Calculer sa valeur."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 12,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – HOPE, l’espoir du dihydrogène vert\nQ6 : Montrer que la masse de dihydrogène produite vaut 3,06×10−5 g dans l’électrolyseur du laboratoire."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 12,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – HOPE, l’espoir du dihydrogène vert\nQ7 : Calculer l’énergie nécessaire dans ces conditions pour récupérer 400 kg de dihydrogène, masse que l’industriel espère récupérer par jour."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 12,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – HOPE, l’espoir du dihydrogène vert\nQ8 : Vérifier si ce résultat est cohérent avec le résultat trouvé dans la question Q.1. Commenter."
+   },
+   {
+    "pages": [
+     8
+    ],
+    "pages_total": 12,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – La lessive de cendre — 1. Étude de l’ion carbonate\nQ1 : Définir une espèce chimique basique selon Brönsted."
+   },
+   {
+    "pages": [
+     8
+    ],
+    "pages_total": 12,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – La lessive de cendre — 1. Étude de l’ion carbonate\nQ2 : Calculer la concentration en quantité de matière des ions carbonate dans la solution S."
+   },
+   {
+    "pages": [
+     8
+    ],
+    "pages_total": 12,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – La lessive de cendre — 1. Étude de l’ion carbonate\nQ3 : Écrire et ajuster l’équation de la réaction acido-basique se produisant entre CO32− et H2O."
+   },
+   {
+    "pages": [
+     8
+    ],
+    "pages_total": 12,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – La lessive de cendre — 1. Étude de l’ion carbonate\nQ4 : En déduire la concentration en ions hydroxyde HO− dans la solution S."
+   },
+   {
+    "pages": [
+     8
+    ],
+    "pages_total": 12,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – La lessive de cendre — 1. Étude de l’ion carbonate\nQ5 : Comparer la concentration en ions hydroxyde à la concentration apportée en ions carbonate. En déduire que l’ion carbonate est une base faible, permettant d’assimiler la lessive de cendre à une solution d’ions carbonate."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 12,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – La lessive de cendre — 2. Titrage des espèces basiques contenues dans la lessive de cendre\nQ6 : Écrire les demi-équations des deux couples acide-base mettant en jeu les ions carbonate et du couple H2O(aq) / HO−(aq), et justifier que l’équation support de la réaction de titrage s’écrit : CO3 2- (aq) + 2H3O+(aq) → H2CO3 (aq) + 2H2O (l)"
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 12,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – La lessive de cendre — 2. Titrage des espèces basiques contenues dans la lessive de cendre\nQ7 : Déterminer la valeur de la concentration en quantité de matière en ions carbonate de la lessive de cendre S0."
+   },
+   {
+    "pages": [
+     9,
+     11
+    ],
+    "pages_total": 12,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – La lessive de cendre — 2. Titrage des espèces basiques contenues dans la lessive de cendre\nQ8 : Déterminer un encadrement du volume de lessive de cendre à introduire dans la machine à laver pour répondre aux préconisations de l’étiquette. Commenter le résultat obtenu."
+   }
+  ]
+ },
+ {
+  "title": "Bac 2026 — Physique-chimie — Centres étrangers, jour 1",
+  "exam": "Bac",
+  "year": 2026,
+  "classe": "Terminale",
+  "level": "lycee",
+  "duration": 210,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-bac-2026-centres-etrangers-j1.pdf",
+  "content": "Bac 2026 — Physique-chimie — Centres étrangers, jour 1 — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 13,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 1. Taille du fil en inox présent sur la harpe\nQ1 : Nommer le phénomène physique observé sur l’écran."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 13,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 1. Taille du fil en inox présent sur la harpe\nQ2 : Exprimer l’angle caractéristique θ en fonction de la largeur L de la tache centrale et de la distance D, à l’aide de la figure 2 et en utilisant l’approximation des petits angles."
+   },
+   {
+    "pages": [
+     3,
+     4
+    ],
+    "pages_total": 13,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 1. Taille du fil en inox présent sur la harpe\nQ3 : En déduire la relation qui donne la largeur L de la tache centrale en fonction de la longueur d’onde λ, du diamètre a du fil et de la distance D entre le fil et l’écran. Montrer qu’il y a proportionnalité entre L et 1 a ."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 13,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 1. Taille du fil en inox présent sur la harpe\nQ4 : Justifier que les résultats expérimentaux de la figure 3 sont compatibles avec la modélisation L = k × a  où k est une constante. 1"
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 13,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 1. Taille du fil en inox présent sur la harpe\nQ5 : Déterminer la valeur de k en précisant la méthode utilisée."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 13,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 1. Taille du fil en inox présent sur la harpe\nQ6 : Calculer la valeur du diamètre a de ce fil à partir de la modélisation."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 13,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 1. Taille du fil en inox présent sur la harpe\nQ7 : Calculer la valeur de l’incertitude-type u(a) associée à la valeur expérimentale de a."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 13,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 1. Taille du fil en inox présent sur la harpe\nQ8 : Vérifier que le résultat de la mesure est compatible avec la valeur de référence affichée sur la bobine (aref = 0,45 mm). Conclure quant à l’usage ou non de ce fil pour construire une harpe électrique."
+   },
+   {
+    "pages": [
+     5,
+     2
+    ],
+    "pages_total": 13,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 2. Alimentation électrique de la harpe : le panneau solaire\nQ9 : Nommer le phénomène qui intervient dans la conversion d’énergie lumineuse en énergie électrique lors du fonctionnement du panneau photovoltaïque et le décrire en une ou deux phrases."
+   },
+   {
+    "pages": [
+     5,
+     6
+    ],
+    "pages_total": 13,
+    "enonce": "Q10 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 2. Alimentation électrique de la harpe : le panneau solaire\nQ10 : Calculer la valeur du rendement η du panneau photovoltaïque. Commenter."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 13,
+    "enonce": "Q11 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 2. Alimentation électrique de la harpe : le panneau solaire\nQ11 : Estimer la valeur de la durée de charge Δtcharge de la batterie si toute l’intensité du courant électrique provenant du panneau photovoltaïque est intégralement fournie à la batterie. Commenter la valeur obtenue."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 13,
+    "enonce": "Q12 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 3. Module électronique\nQ12 : Montrer que l’équation différentielle modélisant l’évolution de la tension uc(t) aux bornes du condensateur lors de sa charge peut s’écrire : duc dt + uc= 1 E  où  est le temps caractéristique, avec  = R·C"
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 13,
+    "enonce": "Q13 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 3. Module électronique\nQ13 : Déterminer la valeur de A."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 13,
+    "enonce": "Q14 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 3. Module électronique\nQ14 : Déterminer la valeur de la constante de temps  en expliquant la méthode graphique employée."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 13,
+    "enonce": "Q15 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 3. Module électronique\nQ15 : En déduire la valeur expérimentale de la capacité C du condensateur."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 13,
+    "enonce": "Q16 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 3. Module électronique\nQ16 : Calculer une valeur de l’énergie libérée par le condensateur lorsqu’un frelon touche la harpe électrique."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 13,
+    "enonce": "Q17 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 3. Module électronique\nQ17 : Calculer l’énergie consommée par le module électronique sur une journée. Comparer cette énergie avec celle délivrée par le condensateur pour électrocuter un frelon."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 13,
+    "enonce": "Q18 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’une harpe électrique au service des abeilles domestiques — 3. Module électronique\nQ18 : Indiquer, en justifiant la réponse, si le nombre de frelons électrocutés influence beaucoup l’autonomie de la batterie."
+   },
+   {
+    "pages": [
+     8
+    ],
+    "pages_total": 13,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La dépollution par les plantes pour extraire du nickel — 1. Photosynthèse dans la plante\nQ1 : Écrire les demi-équations électroniques associées aux couples oxydant-réducteur mis en jeu lors de la photosynthèse."
+   },
+   {
+    "pages": [
+     8
+    ],
+    "pages_total": 13,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La dépollution par les plantes pour extraire du nickel — 1. Photosynthèse dans la plante\nQ2 : En déduire l’équation de la réaction modélisant la transformation ayant lieu lors de la photosynthèse."
+   },
+   {
+    "pages": [
+     8
+    ],
+    "pages_total": 13,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La dépollution par les plantes pour extraire du nickel — 1. Photosynthèse dans la plante\nQ3 : Nommer la forme d’énergie produite lors de la photosynthèse."
+   },
+   {
+    "pages": [
+     8,
+     9
+    ],
+    "pages_total": 13,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La dépollution par les plantes pour extraire du nickel — 2. Extraction et purification du nickel Ni par électrolyse\nQ4 : Déterminer la masse maximale de nickel récupérée sur un terrain de 100 m2."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 13,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La dépollution par les plantes pour extraire du nickel — 2. Extraction et purification du nickel Ni par électrolyse\nQ5 : Indiquer s’il s’agit d’une réaction d’oxydation ou de réduction."
+   },
+   {
+    "pages": [
+     9,
+     10
+    ],
+    "pages_total": 13,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La dépollution par les plantes pour extraire du nickel — 2. Extraction et purification du nickel Ni par électrolyse\nQ6 : Reproduire un schéma simplifié du montage de la figure 1 et indiquer sur ce schéma :"
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 13,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La dépollution par les plantes pour extraire du nickel — 2. Extraction et purification du nickel Ni par électrolyse\nQ7 : Déterminer la durée de l’électrolyse permettant de purifier 1,3 ×102 g de nickel."
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 13,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La dépollution par les plantes pour extraire du nickel — 2. Extraction et purification du nickel Ni par électrolyse\nQ8 : Commenter la durée de l’électrolyse. Proposer une solution pour réduire cette durée."
+   },
+   {
+    "pages": [
+     10,
+     8
+    ],
+    "pages_total": 13,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La dépollution par les plantes pour extraire du nickel — 3. Utilisation dans les batteries de trottinettes électriques\nQ9 : Calculer, en s’appuyant sur le résultat obtenu à la question Q4, le nombre de batteries qu’il serait possible de produire avec le nickel extrait à partir des plantes séchées, en supposant de pouvoir effectuer une récolte sur 1 millier d’hectares. Commenter."
+   },
+   {
+    "pages": [
+     11,
+     12
+    ],
+    "pages_total": 13,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Analyse d’un comprimé — 1. Identification du principe actif\nQ1 : Recopier la formule topologique de la molécule sur la copie. Entourer les groupes caractéristiques de la molécule puis nommer la famille fonctionnelle associée à chaque groupe."
+   },
+   {
+    "pages": [
+     12,
+     11
+    ],
+    "pages_total": 13,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Analyse d’un comprimé — 1. Identification du principe actif\nQ2 : Justifier que le spectre de l’échantillon analysé peut correspondre à celui de l’aspirine."
+   },
+   {
+    "pages": [
+     12,
+     11
+    ],
+    "pages_total": 13,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Analyse d’un comprimé — 2. Titrage avec suivi pH-métrique du principe actif contenu dans le comprimé saisi\nQ3 : Sélectionner, parmi la verrerie disponible, celle qui est utilisée pour effectuer la dilution de la solution titrante d’hydroxyde de sodium de concentration Cb = 1,00 x 10−2 mol·L−1. Justifier la réponse."
+   },
+   {
+    "pages": [
+     12,
+     11
+    ],
+    "pages_total": 13,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Analyse d’un comprimé — 2. Titrage avec suivi pH-métrique du principe actif contenu dans le comprimé saisi\nQ4 : Écrire l’équation de la réaction support du titrage entre l’ion hydroxyde et l’aspirine. On utilisera la notation AH pour désigner l’aspirine."
+   },
+   {
+    "pages": [
+     12,
+     13
+    ],
+    "pages_total": 13,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Analyse d’un comprimé — 2. Titrage avec suivi pH-métrique du principe actif contenu dans le comprimé saisi\nQ5 : Définir l’équivalence d’un titrage."
+   },
+   {
+    "pages": [
+     13,
+     12
+    ],
+    "pages_total": 13,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Analyse d’un comprimé — 2. Titrage avec suivi pH-métrique du principe actif contenu dans le comprimé saisi\nQ6 : Déterminer la valeur du volume à l’équivalence en précisant la méthode utilisée."
+   },
+   {
+    "pages": [
+     13,
+     12
+    ],
+    "pages_total": 13,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Analyse d’un comprimé — 2. Titrage avec suivi pH-métrique du principe actif contenu dans le comprimé saisi\nQ7 : Vérifier, à l’aide du résultat du dosage pH-métrique, si les comprimés d’aspirine interceptés par les douanes sont commercialisables."
+   }
+  ]
+ },
+ {
+  "title": "Bac 2026 — Physique-chimie — Centres étrangers, jour 2",
+  "exam": "Bac",
+  "year": 2026,
+  "classe": "Terminale",
+  "level": "lycee",
+  "duration": 210,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-bac-2026-centres-etrangers-j2.pdf",
+  "content": "Bac 2026 — Physique-chimie — Centres étrangers, jour 2 — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 11,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le cyclotron Arronax — 1. Le fonctionnement d’un cyclotron\nQ1 : Montrer que la valeur de la norme du poids de l’ion H− est négligeable devant la valeur de la norme de la force électrique Fe⃗⃗⃗⃗  qui s’applique sur l’ion."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 11,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le cyclotron Arronax — 1. Le fonctionnement d’un cyclotron\nQ2 : Reproduire, sur la copie, la figure 2. Compléter ce schéma en faisant apparaitre, sans soucis d’échelle, la force électrique Fe⃗⃗⃗⃗  qui s’applique sur l’ion H− et le champ électrique E⃗⃗  présent dans tout l’espace entre les plaques."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 11,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le cyclotron Arronax — 1. Le fonctionnement d’un cyclotron\nQ3 : Exprimer l’accélération ax de l’ion H− dans la zone accélératrice en fonction de e, U, d et m, en utilisant la deuxième loi de Newton."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 11,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le cyclotron Arronax — 1. Le fonctionnement d’un cyclotron\nQ4 : Montrer alors que la vitesse et la position de l’ion H− lors du passage dans la zone accélératrice, sur l’axe x, peuvent s’écrire : vx(t) = e.U m.d × t x(t) =  1 2 × e.U m.d × t²"
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 11,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le cyclotron Arronax — 1. Le fonctionnement d’un cyclotron\nQ5 : Calculer la valeur de la vitesse vsortie de l’ion H− après le premier passage dans la zone accélératrice lorsque x(t) = d."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 11,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le cyclotron Arronax — 1. Le fonctionnement d’un cyclotron\nQ6 : Vérifier que l’énergie cinétique de l’ion H− à la sortie de la zone accélératrice vaut EC = 1,0 × 10−14 J."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 11,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le cyclotron Arronax — 1. Le fonctionnement d’un cyclotron\nQ7 : Calculer le nombre de tours complets que les particules ont effectués avant la sortie du cyclotron."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 11,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le cyclotron Arronax — 2. La production de radioisotope et la scintigraphie\nQ8 : Écrire l’équation de la réaction nucléaire conduisant à la formation du fluor 18."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 11,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le cyclotron Arronax — 2. La production de radioisotope et la scintigraphie\nQ9 : Donner le nom et le symbole de la particule émise lors d’une désintégration radioactive β+. Écrire l’équation de la transformation nucléaire qui correspond à cette désintégration."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 11,
+    "enonce": "Q10 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le cyclotron Arronax — 2. La production de radioisotope et la scintigraphie\nQ10 : Calculer la longueur d’onde correspondant à l’énergie moyenne transportée par le photon. Justifier alors l’utilisation d’une gamma-caméra pour analyser ce rayonnement."
+   },
+   {
+    "pages": [
+     5,
+     6
+    ],
+    "pages_total": 11,
+    "enonce": "Q11 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le cyclotron Arronax — 2. La production de radioisotope et la scintigraphie\nQ11 : Montrer que l’expression N(t) = N0 × e−λ×t est bien solution de l’équation différentielle précédente."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 11,
+    "enonce": "Q12 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le cyclotron Arronax — 2. La production de radioisotope et la scintigraphie\nQ12 : Définir puis déterminer graphiquement la valeur du temps de demi-vie t1/2 du fluor 18."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 11,
+    "enonce": "Q13 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le cyclotron Arronax — 2. La production de radioisotope et la scintigraphie\nQ13 : Calculer la valeur de la constante radioactive λ correspondant au fluor 18."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 11,
+    "enonce": "Q14 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le cyclotron Arronax — 2. La production de radioisotope et la scintigraphie\nQ14 : Déterminer le pourcentage de traceur radioactif restant dans le corps du patient après l’analyse des clichés."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 11,
+    "enonce": "Q15 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le cyclotron Arronax — 2. La production de radioisotope et la scintigraphie\nQ15 : Calculer la valeur de la durée nécessaire pour qu’il reste moins de 1 % de traceur radioactif dans le corps du patient. Commenter cette valeur."
+   },
+   {
+    "pages": [
+     7
+    ],
+    "pages_total": 11,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’acide azélaïque dans les cosmétiques — 1. Propriétés de l’acide azélaïque\nQ1 : Écrire la formule topologique de cette molécule."
+   },
+   {
+    "pages": [
+     7
+    ],
+    "pages_total": 11,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’acide azélaïque dans les cosmétiques — 1. Propriétés de l’acide azélaïque\nQ2 : Entourer le(s) groupe(s) caractéristique(s) et nommer les fonctions chimiques associées."
+   },
+   {
+    "pages": [
+     7
+    ],
+    "pages_total": 11,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’acide azélaïque dans les cosmétiques — 1. Propriétés de l’acide azélaïque\nQ3 : Exploiter les règles de nomenclature fournies pour nommer la molécule d’acide azélaïque en nomenclature officielle."
+   },
+   {
+    "pages": [
+     7
+    ],
+    "pages_total": 11,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’acide azélaïque dans les cosmétiques — 1. Propriétés de l’acide azélaïque\nQ4 : Établir le diagramme de prédominance de l’acide azélaïque."
+   },
+   {
+    "pages": [
+     7
+    ],
+    "pages_total": 11,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’acide azélaïque dans les cosmétiques — 1. Propriétés de l’acide azélaïque\nQ5 : Déterminer la forme prédominante de l’acide azélaïque dans un milieu dont le pH vaut 4,7 (pH moyen de la peau du visage)."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 11,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’acide azélaïque dans les cosmétiques — 2. Dosage de l’acide azélaïque dans une solution commerciale\nQ6 : Schématiser et légender le montage permettant de réaliser ce titrage, en indiquant le nom et la position des espèces chimiques titrante et titrée."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 11,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’acide azélaïque dans les cosmétiques — 2. Dosage de l’acide azélaïque dans une solution commerciale\nQ7 : Montrer, en exploitant les résultats du titrage, que la masse d’acide azélaïque dans un flacon de sérum vaut 3,3 g."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 11,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’acide azélaïque dans les cosmétiques — 2. Dosage de l’acide azélaïque dans une solution commerciale\nQ8 : En déduire si le pourcentage massique déterminé expérimentalement est cohérent avec l’indication donnée par le site de vente."
+   },
+   {
+    "pages": [
+     11,
+     10
+    ],
+    "pages_total": 11,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Une synthèse non totale, l’estérification — 1. Mode opératoire de l’estérification\nQ1 : Choisir parmi les montages ci-dessus un montage adapté à la synthèse de l’ester. Indiquer l’intérêt de l’élément 1 et celui de l’élément 2 sur le montage choisi."
+   },
+   {
+    "pages": [
+     11,
+     10
+    ],
+    "pages_total": 11,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Une synthèse non totale, l’estérification — 1. Mode opératoire de l’estérification\nQ2 : Indiquer le rôle de l’acide sulfurique H2SO4(aq) et l’intérêt de son ajout."
+   },
+   {
+    "pages": [
+     11,
+     10
+    ],
+    "pages_total": 11,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Une synthèse non totale, l’estérification — 1. Mode opératoire de l’estérification\nQ3 : Calculer la valeur de la masse d’ester si la réaction était totale."
+   },
+   {
+    "pages": [
+     11,
+     10
+    ],
+    "pages_total": 11,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Une synthèse non totale, l’estérification — 2. L’estérification : une réaction non totale\nQ4 : Rappeler la définition du taux d’avancement 𝜏. Montrer ensuite que la constante d’équilibre K 𝜏2 de l’estérification étudiée peut s’écrire : K = (1 - 𝜏)2"
+   },
+   {
+    "pages": [
+     11,
+     10
+    ],
+    "pages_total": 11,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Une synthèse non totale, l’estérification — 2. L’estérification : une réaction non totale\nQ5 : Choisir, en justifiant, parmi les deux solutions 𝜏1 et 𝜏2, le taux d’avancement final réel de cette réaction."
+   },
+   {
+    "pages": [
+     11,
+     10
+    ],
+    "pages_total": 11,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Une synthèse non totale, l’estérification — 2. L’estérification : une réaction non totale\nQ6 : Déterminer la valeur de la masse d’ester produit lors de cette synthèse."
+   },
+   {
+    "pages": [
+     11,
+     10
+    ],
+    "pages_total": 11,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Une synthèse non totale, l’estérification — 2. L’estérification : une réaction non totale\nQ7 : Proposer deux modifications permettant d’atteindre cet objectif."
+   }
+  ]
+ },
+ {
+  "title": "Bac 2026 — Physique-chimie — Métropole, jour 1",
+  "exam": "Bac",
+  "year": 2026,
+  "classe": "Terminale",
+  "level": "lycee",
+  "duration": 210,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-bac-2026-metropole-j1.pdf",
+  "content": "Bac 2026 — Physique-chimie — Métropole, jour 1 — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     2,
+     3
+    ],
+    "pages_total": 14,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 1. Remplissage de la cuve\nQ1 : Exprimer la durée Δt1 permettant de remplir à moitié la cuve en fonction du débit volumique de l’eau Dv et de la longueur a du côté du cube. Calculer numériquement Δt1, exprimé en minutes."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 14,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 1. Remplissage de la cuve\nQ2 : Justifier que la pression augmente dans la chambre de compression lors du remplissage."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 14,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 1. Remplissage de la cuve\nQ3 : Exprimer le volume V2 occupé par l’air dans la chambre de compression à l’arrêt du remplissage, en fonction de V0, r et h."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 14,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 1. Remplissage de la cuve\nQ4 : Exprimer P2 en fonction des données, puis montrer que la surpression ΔP = P2 – P0 entre la pression On rappelle que, dans les conditions du test, la hauteur d’eau dans la chambre de compression est qui a provoqué l’arrêt du remplissage et la pression initiale, peut s’écrire : ΔP = P0 × V0 – π·r2·h π·r2·h h = 5,0 mm."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 14,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 1. Remplissage de la cuve\nQ5 : Calculer la valeur de la surpression ΔP lors du test dans lequel le remplissage s’arrête lorsque la machine est à moitié remplie. Commenter la valeur obtenue par rapport à celle d’un cycle normal hors test, pour lequel ΔP = 150 Pa."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 14,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 1. Remplissage de la cuve\nQ6 : Retrouver la valeur de la surpression ΔP lors du test à l’aide de la loi fondamentale de la statique des fluides appliquée entre les points A et B de la figure 1."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 14,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 1. Remplissage de la cuve\nQ7 : Déterminer le volume d’eau contenu dans la cuve en fonctionnement normal et sans linge."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 14,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 2. Durée de temporisation\nQ8 : Montrer que l’équation différentielle donnant les variations de la tension uC(t) aux bornes du Les solutions de l’équation différentielle précédente sont des fonctions du temps de la forme condensateur en fonction du temps est de la forme : uC(t) + R·C· duC dt (t) = E uC(t) = A (1 – e–t/τ), avec τ = R·C."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 14,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 2. Durée de temporisation\nQ9 : Déterminer l’expression de la constante A dans la situation étudiée."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 14,
+    "enonce": "Q10 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 2. Durée de temporisation\nQ10 : En déduire que l’expression de la tension aux bornes du conducteur ohmique au cours du temps est uR(t) = E·e–t/τ."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 14,
+    "enonce": "Q11 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 2. Durée de temporisation\nQ11 : Montrer que la date de fin de temporisation tseuil, date à laquelle le comparateur envoie un signal, s’exprime comme tseuil = τ·ln3."
+   },
+   {
+    "pages": [
+     4,
+     5
+    ],
+    "pages_total": 14,
+    "enonce": "Q12 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 2. Durée de temporisation\nQ12 : Parmi les valeurs proposées, déterminer la valeur de la résistance du conducteur ohmique à utiliser pour obtenir une durée de temporisation voisine de celle souhaitée."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 14,
+    "enonce": "Q13 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 2. Durée de temporisation\nQ13 : Déterminer graphiquement la valeur initiale uR(t = 0) de la tension aux bornes du conducteur ohmique après avoir basculé l’interrupteur en position 2 et vérifier qu’elle est en accord avec la valeur de uR(t = 0) obtenue en appliquant la loi des mailles."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 14,
+    "enonce": "Q14 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 2. Durée de temporisation\nQ14 : Déterminer, à l’aide du graphique de la figure 3, la valeur expérimentale τexp de la constante de temps du circuit RC. Commenter."
+   },
+   {
+    "pages": [
+     5,
+     2
+    ],
+    "pages_total": 14,
+    "enonce": "Q15 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 3. Chauffage de l’eau\nQ15 : Nommer les trois modes possibles de transferts thermiques et indiquer celui qui peut être négligé lors du chauffage de l’eau."
+   },
+   {
+    "pages": [
+     5,
+     2
+    ],
+    "pages_total": 14,
+    "enonce": "Q16 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 3. Chauffage de l’eau\nQ16 : Montrer que la valeur du transfert thermique Q nécessaire pour chauffer l’eau de θ0 à θ f est d’environ 0,24 MJ."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 14,
+    "enonce": "Q17 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 3. Chauffage de l’eau\nQ17 : Calculer la durée nécessaire de fonctionnement du thermoplongeur Δt3, en minutes, pour que l’eau contenue dans la cuve passe de la température θ0 = 20 °C à la température θf = 30 °C."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 14,
+    "enonce": "Q18 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 3. Chauffage de l’eau\nQ18 : Déterminer les températures du thermoplongeur avec et sans brassage de l’eau quand l’eau a atteint la température θf."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 14,
+    "enonce": "Q19 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 3. Chauffage de l’eau\nQ19 : En utilisant les figures 4 et 5, déterminer la durée nécessaire au chauffage de l’eau dans le cas où il n’y a pas de tartre sur le thermoplongeur et en déduire la température atteinte par le thermoplongeur à la fin du chauffage. Comparer à la valeur obtenue à la question Q18."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 14,
+    "enonce": "Q20 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 3. Chauffage de l’eau\nQ20 : En utilisant la figure 4, montrer que la présence de tartre sur le thermoplongeur augmente la consommation énergétique d’environ 15 % lors du cycle de chauffage de l’eau, par rapport à une situation où le tartre est absent."
+   },
+   {
+    "pages": [
+     7,
+     8
+    ],
+    "pages_total": 14,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’odeur de Jasmin\nQ1 : Recopier la formule semi-développée de l’éthanoate de benzyle, entourer son groupe caractéristique transformation peut être modélisée par une réaction dont l’équation est donnée ci-dessous : C2H4O2(ℓ) + C7H8O(ℓ) ⇄ C9H10O2(ℓ) + H2O(ℓ) et indiquer la famille fonctionnelle associée."
+   },
+   {
+    "pages": [
+     8,
+     7
+    ],
+    "pages_total": 14,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’odeur de Jasmin\nQ2 : Identifier le rôle de l’étape C du protocole."
+   },
+   {
+    "pages": [
+     8,
+     7
+    ],
+    "pages_total": 14,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’odeur de Jasmin\nQ3 : Établir que la relation entre la quantité de matière initiale de l’acide éthanoïque n0,ac et les quantités de matière nEB(t) d’éthanoate de benzyle et nac(t) d’acide éthanoïque prises à la date t, s’écrit :"
+   },
+   {
+    "pages": [
+     8,
+     7
+    ],
+    "pages_total": 14,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’odeur de Jasmin\nQ4 : Retrouver par un calcul la valeur n_0ac donnée à la ligne 7 du programme."
+   },
+   {
+    "pages": [
+     8,
+     7
+    ],
+    "pages_total": 14,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’odeur de Jasmin\nQ5 : Recopier et compléter la ligne 18 du programme sur la copie."
+   },
+   {
+    "pages": [
+     8,
+     13
+    ],
+    "pages_total": 14,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’odeur de Jasmin\nQ6 : Définir le temps de demi-réaction t1/2. Estimer sa valeur à l’aide de la courbe donnée en ANNEXE A1 À RENDRE AVEC LA COPIE, en expliquant la méthode utilisée."
+   },
+   {
+    "pages": [
+     8,
+     7
+    ],
+    "pages_total": 14,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’odeur de Jasmin\nQ7 : Exprimer la vitesse volumique vEB d’apparition de l’éthanoate de benzyle en fonction du volume V et de dnEB dt ."
+   },
+   {
+    "pages": [
+     8,
+     13
+    ],
+    "pages_total": 14,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’odeur de Jasmin\nQ8 : À l’aide d’un tracé sur la courbe donnée en ANNEXE A1 À RENDRE AVEC LA COPIE, estimer la valeur de la vitesse volumique d’apparition de l’éthanoate de benzyle à l’instant initial (t = 0)."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 14,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’odeur de Jasmin\nQ9 : Identifier un facteur cinétique responsable de l’évolution de la vitesse volumique d’apparition de l’éthanoate de benzyle."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 14,
+    "enonce": "Q10 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – L’odeur de Jasmin\nQ10 : Proposer une modification du protocole expérimental permettant d’optimiser ce rendement."
+   },
+   {
+    "pages": [
+     10
+    ],
+    "pages_total": 14,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Coloration de la laine — 1. Synthèse d’un « colorant acide »\nQ1 : Définir un intermédiaire réactionnel."
+   },
+   {
+    "pages": [
+     10,
+     13
+    ],
+    "pages_total": 14,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Coloration de la laine — 1. Synthèse d’un « colorant acide »\nQ2 : Souligner les deux intermédiaires réactionnels présents dans les étapes du mécanisme réactionnel de la synthèse, fournies en ANNEXE A2 À RENDRE AVEC LA COPIE."
+   },
+   {
+    "pages": [
+     10
+    ],
+    "pages_total": 14,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Coloration de la laine — 1. Synthèse d’un « colorant acide »\nQ3 : Identifier les sites donneur et accepteur d’électrons dans l’étape 1 en justifiant votre réponse sur la copie."
+   },
+   {
+    "pages": [
+     10,
+     13
+    ],
+    "pages_total": 14,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Coloration de la laine — 1. Synthèse d’un « colorant acide »\nQ4 : Dessiner les flèches courbes schématisant les transferts électroniques pour chacune des étapes du mécanisme sur l’ANNEXE A2 À RENDRE AVEC LA COPIE."
+   },
+   {
+    "pages": [
+     11,
+     10
+    ],
+    "pages_total": 14,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Coloration de la laine — 1. Synthèse d’un « colorant acide »\nQ5 : Déterminer, en justifiant, la masse maximale de colorant qui aurait pu être obtenue."
+   },
+   {
+    "pages": [
+     11,
+     10
+    ],
+    "pages_total": 14,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Coloration de la laine — 1. Synthèse d’un « colorant acide »\nQ6 : Déterminer le rendement de cette synthèse."
+   },
+   {
+    "pages": [
+     11,
+     10
+    ],
+    "pages_total": 14,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Coloration de la laine — 1. Synthèse d’un « colorant acide »\nQ7 : En utilisant le spectre ci-dessus, déterminer la couleur de ce colorant."
+   },
+   {
+    "pages": [
+     12,
+     10
+    ],
+    "pages_total": 14,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Coloration de la laine — 2. Étude du bain de teinture\nQ8 : Démontrer comment obtenir la valeur de la concentration C en acide éthanoïque pour le titrage N°1 à partir de la mesure de VE1."
+   },
+   {
+    "pages": [
+     12,
+     10
+    ],
+    "pages_total": 14,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Coloration de la laine — 2. Étude du bain de teinture\nQ9 : Parmi les valeurs suivantes, choisir et recopier sur la copie la valeur moyenne Cmoy et l’écart-type σ de la série de mesures : Moyenne Cmoy  (mol·L–1) Écart-type σ (mol·L–1) 1,9155 0,009 1,3750 0,237 1,3621 1,370"
+   },
+   {
+    "pages": [
+     12,
+     10
+    ],
+    "pages_total": 14,
+    "enonce": "Q10 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Coloration de la laine — 2. Étude du bain de teinture\nQ10 : Montrer que l’incertitude-type associée à Cmoy, exprimée avec un chiffre significatif, vaut suivante : u(Cmoy) = σ √n u(Cmoy) = 0,003 mol/L. Écrire la valeur expérimentale de la concentration avec le nombre de chiffres significatifs adapté. quotient Pour discuter de l’accord du résultat d’une mesure avec une valeur de référence, on peut utiliser le valeur mesurée x. |x- xref| u(x) avec x la valeur mesurée, xref la valeur de référence et u(x) l’incertitude-type associée à la"
+   },
+   {
+    "pages": [
+     12,
+     10
+    ],
+    "pages_total": 14,
+    "enonce": "Q11 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Coloration de la laine — 2. Étude du bain de teinture\nQ11 : Conclure sur l’accord entre la concentration en acide éthanoïque figurant sur l’étiquette et celle trouvée expérimentalement."
+   }
+  ]
+ },
+ {
+  "title": "Bac 2026 — Physique-chimie — Métropole, jour 2",
+  "exam": "Bac",
+  "year": 2026,
+  "classe": "Terminale",
+  "level": "lycee",
+  "duration": 210,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-bac-2026-metropole-j2.pdf",
+  "content": "Bac 2026 — Physique-chimie — Métropole, jour 2 — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     2,
+     3
+    ],
+    "pages_total": 16,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 1. Détermination de la concentration des ions chlorure présents dans l’eau du robinet\nQ1 : Schématiser le dispositif du titrage et légender le matériel et la verrerie, en identifiant clairement où se situent la solution titrante et la solution titrée."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 16,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 1. Détermination de la concentration des ions chlorure présents dans l’eau du robinet\nQ2 : Recopier sur la copie les lignes de code 4 et 5 et les compléter par une valeur numérique."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 16,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 1. Détermination de la concentration des ions chlorure présents dans l’eau du robinet\nQ3 : Recopier sur la copie la ligne de code 7 et la compléter par l’expression du volume à l’équivalence en fonction des données définies dans le programme Python."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 16,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 1. Détermination de la concentration des ions chlorure présents dans l’eau du robinet\nQ4 : Recopier puis compléter la ligne 15 du programme sur la copie, en utilisant les paramètres C et VE, sur le même modèle que les lignes 11 et 13."
+   },
+   {
+    "pages": [
+     3,
+     15
+    ],
+    "pages_total": 16,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 1. Détermination de la concentration des ions chlorure présents dans l’eau du robinet\nQ5 : Tracer sur la figure de l’ANNEXE 1 À RENDRE AVEC LA COPIE l’évolution de la quantité de matière des ions nitrate en fonction du volume V de solution titrante ajouté."
+   },
+   {
+    "pages": [
+     3,
+     15
+    ],
+    "pages_total": 16,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 1. Détermination de la concentration des ions chlorure présents dans l’eau du robinet\nQ6 : À l’aide des courbes fournies par le programme de simulation et présentées sur l’ANNEXE 1 À RENDRE AVEC LA COPIE, interpréter qualitativement l’évolution de la conductivité au cours du titrage."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 16,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 1. Détermination de la concentration des ions chlorure présents dans l’eau du robinet\nQ7 : Déterminer la concentration en masse en ions chlorure de cette eau du robinet et conclure sur son utilisation pour réaliser du kéfir."
+   },
+   {
+    "pages": [
+     4,
+     2
+    ],
+    "pages_total": 16,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 2. Évolution de la cinétique de la réaction de fermentation\nQ8 : Citer une autre méthode envisageable pour suivre la cinétique de cette réaction de fermentation."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 16,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 2. Évolution de la cinétique de la réaction de fermentation\nQ9 : Montrer que l’évolution de la quantité de matière de glucose au cours du temps peut être définie à partir de la quantité de matière d’éthanol selon l’expression littérale :"
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 16,
+    "enonce": "Q10 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 2. Évolution de la cinétique de la réaction de fermentation\nQ10 : À partir de la définition de la vitesse de disparition du glucose et en supposant que cette vitesse suit une loi d’ordre 1, montrer que : dCgluሺtሻ dt + k · Cgluሺtሻ = 0"
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 16,
+    "enonce": "Q11 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 2. Évolution de la cinétique de la réaction de fermentation\nQ11 : Justifier que cette équation différentielle admet pour solution une fonction d’expression : Cgluሺtሻ = Cgluሺ0ሻ·e–k·t"
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 16,
+    "enonce": "Q12 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 2. Évolution de la cinétique de la réaction de fermentation\nQ12 : Justifier que ce tracé permet de confirmer que la vitesse de disparition du glucose lors de la fermentation suit bien une loi de vitesse d’ordre 1."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 16,
+    "enonce": "Q13 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 2. Évolution de la cinétique de la réaction de fermentation\nQ13 : À partir de l’équation de la modélisation, calculer la masse de glucose initialement introduite pour réaliser cette expérience de fermentation. Commenter."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 16,
+    "enonce": "Q14 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 2. Évolution de la cinétique de la réaction de fermentation\nQ14 : Déterminer la valeur du temps de demi-réaction à l’aide des résultats expérimentaux. Conclure quant à la recette fournie en début d’énoncé, sachant que la boisson doit encore contenir du sucre pour être agréable au goût."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 16,
+    "enonce": "Q15 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 3. Arôme de la boisson végétale de kéfir\nQ15 : Attribuer chacun des deux spectres présentés au citral et à l’acide citrique. Justifier."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 16,
+    "enonce": "Q16 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 3. Arôme de la boisson végétale de kéfir\nQ16 : Choisir, en justifiant, parmi l’eau, l’acétate d’éthyle et le cyclohexane, le solvant le plus approprié pour extraire simultanément le citral, l’acide citrique et le limonène présents dans le kéfir."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 16,
+    "enonce": "Q17 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 3. Arôme de la boisson végétale de kéfir\nQ17 : En analysant le chromatogramme obtenu, déterminer l’espèce issue du citron que l’on retrouve dans la boisson et qui pourrait être responsable du goût acidulé du kéfir."
+   },
+   {
+    "pages": [
+     8
+    ],
+    "pages_total": 16,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La yaourtière — 1. Fabrication des yaourts dans la yaourtière\nQ1 : Montrer que la valeur de l’énergie thermique Qchauffage qui doit être transférée au système {S} lors de l’étape A est voisine de 9,2×104 J."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 16,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La yaourtière — 1. Fabrication des yaourts dans la yaourtière\nQ2 : Calculer la durée ΔtA de l’étape A, en supposant que, pendant cette étape, 85 % de l’énergie électrique consommée par la yaourtière est fournie par transfert thermique au système {S}. En déduire que la durée ΔtB de l’étape B est de l’ordre de 7 heures et 50 minutes."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 16,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La yaourtière — 1. Fabrication des yaourts dans la yaourtière\nQ3 : Estimer le prix de fabrication d’un yaourt fait maison. Discuter si l’argument lié au coût des yaourts maison est vérifié."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 16,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La yaourtière — 2. Refroidissement des yaourts dans le réfrigérateur\nQ4 : Nommer les trois modes de transfert thermique permettant le refroidissement du système {P}."
+   },
+   {
+    "pages": [
+     9,
+     8
+    ],
+    "pages_total": 16,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La yaourtière — 2. Refroidissement des yaourts dans le réfrigérateur\nQ5 : Calculer la valeur du flux thermique initial Φ0 cédé par le système {P} à l’instant initial t = 0 et indiquer, en justifiant, comment varie le flux thermique au cours du temps."
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 16,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La yaourtière — 2. Refroidissement des yaourts dans le réfrigérateur\nQ6 : Indiquer la température du système {P} après un temps très long. Montrer que la valeur de l’énergie thermique perdue par le système {P} durant la phase de refroidissement est voisine de 12 kJ."
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 16,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La yaourtière — 2. Refroidissement des yaourts dans le réfrigérateur\nQ7 : Calculer la durée Δt0 qui serait nécessaire pour effectuer un transfert thermique de 12 kJ à la puissance Φ0."
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 16,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La yaourtière — 2. Refroidissement des yaourts dans le réfrigérateur\nQ8 : Tracer l’allure de l’évolution de la température θ en fonction du temps en indiquant les températures initiale et finale ; faire apparaître une méthode graphique de détermination du temps caractéristique 𝜏."
+   },
+   {
+    "pages": [
+     10,
+     9
+    ],
+    "pages_total": 16,
+    "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 2 – La yaourtière — 2. Refroidissement des yaourts dans le réfrigérateur\nQ9 : Comparer la valeur de 𝜏  à celle de Δt0 obtenue en Q7. Commenter."
+   },
+   {
+    "pages": [
+     12,
+     11
+    ],
+    "pages_total": 16,
+    "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Le satellite TESS — 1. Étude du système « TOI 270 »\nQ1 : Exprimer la force d’attraction gravitationnelle, notée Fሬ⃗, exercée par l’étoile E sur l’exoplanète 2, en fonction de M2, ME, G, R2 et uN ሬሬሬሬ⃗."
+   },
+   {
+    "pages": [
+     12,
+     11
+    ],
+    "pages_total": 16,
+    "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Le satellite TESS — 1. Étude du système « TOI 270 »\nQ2 : En utilisant la deuxième loi de Newton, établir l’expression de la vitesse v2 de l’exoplanète 2 en fonction de G, ME et R2."
+   },
+   {
+    "pages": [
+     12,
+     11
+    ],
+    "pages_total": 16,
+    "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Le satellite TESS — 1. Étude du système « TOI 270 »\nQ3 : Établir que la masse ME de l’étoile est donnée par la relation ME = 4π 2·R2 G·T2 2 . 3"
+   },
+   {
+    "pages": [
+     12,
+     11
+    ],
+    "pages_total": 16,
+    "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Le satellite TESS — 1. Étude du système « TOI 270 »\nQ4 : Vérifier que la valeur de la masse ME déduite de cette relation est voisine de celle indiquée dans le tableau de données."
+   },
+   {
+    "pages": [
+     12,
+     11
+    ],
+    "pages_total": 16,
+    "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Le satellite TESS — 1. Étude du système « TOI 270 »\nQ5 : En utilisant la troisième loi de Kepler et les données R1, R2 et T2 relatives aux exoplanètes, déterminer la valeur de la période T1 exprimée en jours terrestres."
+   },
+   {
+    "pages": [
+     13,
+     12
+    ],
+    "pages_total": 16,
+    "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Le satellite TESS — 2. Mesure expérimentale de la période de révolution T1 de l’exoplanète 1\nQ6 : Indiquer qualitativement l’influence de la taille de l’exoplanète sur la diminution ΔPlum de la puissance lumineuse relative reçue par la caméra au cours d’un transit."
+   },
+   {
+    "pages": [
+     13,
+     12
+    ],
+    "pages_total": 16,
+    "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Le satellite TESS — 2. Mesure expérimentale de la période de révolution T1 de l’exoplanète 1\nQ7 : Vérifier que le rayon r1 de l’exoplanète 1 vaut environ 1,7×104 km."
+   },
+   {
+    "pages": [
+     13,
+     14
+    ],
+    "pages_total": 16,
+    "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Exercice 3 – Le satellite TESS — 2. Mesure expérimentale de la période de révolution T1 de l’exoplanète 1\nQ8 : En utilisant les figures 2 et 3, et sachant que l’angle α est très petit devant 1 rad, estimer la valeur de la période T1 de révolution de l’exoplanète 1 que l’on peut déduire des observations. Commenter."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2026 — Sciences (physique-chimie) — Amérique du Nord",
+  "exam": "Brevet",
+  "year": 2026,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-brevet-2026-amerique-du-nord.pdf",
+  "content": "Brevet 2026 — Sciences (physique-chimie) — Amérique du Nord — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 1 (1 point) : décrire le mouvement d'une voiture entre les points A et B, au départ de la course, en utilisant le vocabulaire proposé dans la liste suivante : rectiligne, uniforme, accéléré, circulaire, ralenti Aucune justification n’est attendue."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 2 (1 point) : donner le nom et le nombre d’atomes présents dans la molécule d’octane."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 3 (1 point) : donner le nom et la formule chimique du gaz produit lors de la combustion, qui contribue au réchauffement climatique et à l'acidification des océans."
+   },
+   {
+    "pages": [
+     2,
+     3
+    ],
+    "pages_total": 8,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 4 (2 points) : déterminer, en expliquant la démarche, la masse d'eau rejetée dans l'atmosphère lors de la course par la voiture."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 5 (1,5 points) : déterminer la masse et le volume de dihydrogène nécessaires pour produire la même quantité d’énergie que celle fournie par la combustion de l’essence lors de la course à l'aide des deux graphiques ci-dessus."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 6 (1 point) : en déduire un avantage et un inconvénient de remplacer l'essence par du dihydrogène."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 7 (2,5 points) : identifier en précisant le raisonnement quels types de centrales électriques permettent la fabrication du dihydrogène pour la course en émettant moins de dioxyde de carbone que celui produit par la combustion des 100 kg d’essence. Une réponse rédigée en deux à quatre lignes est attendue. La qualité de la rédaction sera évaluée."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2026 — Sciences (physique-chimie) — Centres étrangers",
+  "exam": "Brevet",
+  "year": 2026,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-brevet-2026-centres-etrangers.pdf",
+  "content": "Brevet 2026 — Sciences (physique-chimie) — Centres étrangers — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 5,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie A – Étude du grêlon\nQuestion 1 (1 point) : Citer deux conséquences possibles que peut présenter un orage de grêle."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 5,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie A – Étude du grêlon\nQuestion 2 (0,5 point) : Choisir, parmi les modélisations A, B et C du document 1 ci-dessus, celle qui représente un grêlon à l’échelle microscopique en recopiant la lettre correspondante sur la copie."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 5,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie A – Étude du grêlon\nQuestion 3 (1 point) : Donner le nom et le nombre des atomes qui constituent la molécule d’eau."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 5,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie A – Étude du grêlon\nQuestion 4 (1 point) : Indiquer, en justifiant la réponse, si la formation de grêlons au sein du nuage à partir des gouttes d’eau est une transformation physique ou une transformation chimique."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 5,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B - Étude de la chute d’un grêlon\nQuestion 5 (2 points) : Décrire, en justifiant, le mouvement du grêlon durant les 5 premières secondes de sa chute. La réponse, rédigée en 3 à 4 lignes, devra contenir deux termes de la liste ci-dessous. Liste des termes proposés : rectiligne / circulaire / accéléré / ralenti / uniforme. Chaque terme choisi sera expliqué à l’aide d’un vocabulaire rigoureux et précis. La qualité de la rédaction sera valorisée."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 5,
+    "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B - Étude de la chute d’un grêlon\nQuestion 6 (1 point) : Nommer la forme d’énergie qui est convertie en énergie cinétique au cours de la chute du grêlon."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 5,
+    "enonce": "Question 7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B - Étude de la chute d’un grêlon\nQuestion 7 (1 point) : Recopier, parmi les 3 relations proposées ci-dessous, celle qui permet de calculer l’énergie cinétique 𝐸c d’un objet à partir de sa masse m et de sa vitesse v."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 5,
+    "enonce": "Question 8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B - Étude de la chute d’un grêlon\nQuestion 8 (2,5 points) : Déterminer, à l’aide des documents 2 et 3, ainsi que d’un calcul, deux conséquences de l’impact à vitesse maximale de ce grêlon lors de sa chute. Toute démarche même partielle sera prise en compte."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2026 — Sciences (physique-chimie) — Métropole",
+  "exam": "Brevet",
+  "year": 2026,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-brevet-2026-metropole.pdf",
+  "content": "Brevet 2026 — Sciences (physique-chimie) — Métropole — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 1 (1 point) : Citer deux grandeurs que les capteurs équipant les flotteurs peuvent mesurer."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — MESURE DE LA SALINITÉ D’UNE EAU DE MER\nQuestion 2 (2 points) : Parmi les compositions indiquées dans le tableau ci-dessous, choisir et noter sur la copie le numéro de la composition correcte de l’ion chlorure. Justifier ce choix."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — SOLUTIONS CONDUCTRICES\nQuestion 3 (2 points) : À partir des observations des expériences, expliquer si ce sont les ions ou les molécules qui permettent le passage du courant dans les solutions. La qualité de la rédaction est prise en compte et valorisée dans cette question. Un minimum de 2 lignes est attendu."
+   },
+   {
+    "pages": [
+     3,
+     4
+    ],
+    "pages_total": 8,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — SOLUTIONS CONDUCTRICES\nQuestion 4 (1 point) : Donner le nom de l’appareil qui permet de mesurer l’intensité du courant électrique en ampère."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 8,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — SOLUTIONS CONDUCTRICES\nQuestion 5 (1 point) : Déterminer la valeur de la masse de sel dissous dans un litre d’eau pour une intensité du courant électrique mesurée de 0,5 A."
+   },
+   {
+    "pages": [
+     4,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — TRANSFERT DES DONNÉES VIA SATELLITE\nQuestion 6 (2 points) : Montrer par un calcul que le flotteur ne peut réaliser qu’un seul transfert de données de mesures toutes les 6 000 s. Toute démarche, même partielle, sera prise en compte."
+   },
+   {
+    "pages": [
+     4,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — TRANSFERT DES DONNÉES VIA SATELLITE\nQuestion 7 (1 point) : Expliquer alors l’avantage d’utiliser plusieurs satellites."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2023 — Sciences (physique-chimie) — Amérique du Nord",
+  "exam": "Brevet",
+  "year": 2023,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-brevet-2023-amerique-du-nord.pdf",
+  "content": "Brevet 2023 — Sciences (physique-chimie) — Amérique du Nord — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 9,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 1 (1 point) : indiquer le nom de l’appareil permettant de mesurer la durée de la course d’un athlète."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 9,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 2 (3 points) : parmi les relations suivantes, recopier celle qui permet de calculer la vitesse. Préciser ce que représentent t et d. v = d t v = t d v = d × t"
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 9,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 3 (4 points) : calculer la vitesse moyenne de cette championne lors de sa course."
+   },
+   {
+    "pages": [
+     3,
+     4
+    ],
+    "pages_total": 9,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 4 (4 points) : qualifier, à l’aide de deux adjectifs, le mouvement des athlètes lors des cent derniers mètres. La réponse devra être justifiée à partir du graphique et des informations figurant au début de l’énoncé."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 9,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 5 (2 points) : identifier les deux athlètes qui ont les temps de course les plus proches. Calculer l’écart de temps entre ces deux athlètes."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 9,
+    "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 6 (11 points) : en exploitant le résultat de la question 5, expliquer pourquoi il est nécessaire de placer des haut-parleurs derrière chaque coureur. Un raisonnement s’appuyant sur des calculs est attendu."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2023 — Sciences (physique-chimie) — Asie",
+  "exam": "Brevet",
+  "year": 2023,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-brevet-2023-asie.pdf",
+  "content": "Brevet 2023 — Sciences (physique-chimie) — Asie — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 11,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 1 (2 points) : parmi les propositions suivantes, identifier celles qui sont exactes. (Ne pas recopier les propositions choisies mais indiquer uniquement les lettres correspondantes sur la copie)."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 11,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 2 (3 points) : indiquer si un signal de fréquence 50 kHz émis par un grand dauphin peut être entendu par un plongeur évoluant à proximité. Justifier."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 11,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 3 (3 points) : recopier le schéma suivant et compléter les pointillés afin de représenter cette conversion d’énergie dans l’oreille interne du grand dauphin."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 11,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 4 (4 points) : indiquer si pour une fréquence inférieure à 20 kHz, un grand dauphin perçoit plus facilement les signaux de faible fréquence ou les signaux de haute fréquence. Justifier."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 11,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 5 (4 points) : en exploitant le graphique précédent, montrer que ce signal peut perturber le groupe de dauphins."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 11,
+    "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 6 (3 points) : parmi les relations suivantes, recopier celle qui permet de cal- culer la vitesse d’une onde sonore. Préciser ce que représentent t et d. v = d t v = t d v = d × t"
+   },
+   {
+    "pages": [
+     4,
+     2
+    ],
+    "pages_total": 11,
+    "enonce": "Question 7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 7 (6 points) : déterminer la distance séparant le grand dauphin du banc de poissons."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2023 — Sciences (physique-chimie) — Centres étrangers",
+  "exam": "Brevet",
+  "year": 2023,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-brevet-2023-centres-etrangers.pdf",
+  "content": "Brevet 2023 — Sciences (physique-chimie) — Centres étrangers — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie A – L’incendie\nQuestion 1 : Indiquer le nombre de chacun des atomes de carbone (C), hydrogène (H) et oxygène (O) présents dans la formule chimique C6H10O5."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie A – L’incendie\nQuestion 2 : Indiquer si la combustion de la cellulose est une transformation chimique ou une transformation physique. Justifier."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie A – L’incendie\nQuestion 3 : À partir de l’équation de réaction, justifier que les incendies produisent des gaz à effet de serre."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie A – L’incendie\nQuestion 4 : Recopier et compléter la phrase ci-dessous en choisissant les termes adaptés parmi la liste suivante : chimique, nucléaire, lumineuse, cinétique, potentielle, mécanique, thermique."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B - L’équipement\nQuestion 5 : Nommer les deux gaz majoritaires de l’air correspondants aux zones A et B. A"
+   },
+   {
+    "pages": [
+     2,
+     3
+    ],
+    "pages_total": 7,
+    "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B - L’équipement\nQuestion 6 : Citer un gaz minoritaire de la zone C. Figure 1 - Composition de l'air."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B - L’équipement\nQuestion 7 : À l’aide de la figure 2, indiquer combien 50 Organisme + multicouche de temps l’organisme d’un pompier vêtu d’un matériau multicouche peut être 45 40 Seuil de brûlure au 1er degré 35 exposé au feu sans risquer une brûlure au 1er degré. 30 25"
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B - L’équipement\nQuestion 8 : Comparer ce temps avec celui d’un 20 Temps d'exposition (min) pompier vêtu d’un matériau monocouche 0 10 20 30 40 50 60"
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie C - Les véhicules\nQuestion 9 : À l’aide de la figure 3 ci-dessous, justifier que les deux sons de la sirène des pompiers sont audibles par l’oreille humaine."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 10 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie C - Les véhicules\nQuestion 10 : Déterminer la masse maximale d’eau, notée me, que peut embarquer l’avion bombardier d’eau."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2023 — Sciences (physique-chimie) — Métropole",
+  "exam": "Brevet",
+  "year": 2023,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-brevet-2023-metropole.pdf",
+  "content": "Brevet 2023 — Sciences (physique-chimie) — Métropole — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 9,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 1 (2 points) : Citer deux conséquences de l’augmentation du niveau marin moyen."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 9,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 2 (7 points) : 2a- Donner le symbole de l’élément sodium. 2b- Donner le nombre de protons contenus dans le noyau d’un atome de sodium. 2c- Indiquer le nombre de neutrons contenus dans le noyau d’un atome de sodium. Expliquer la démarche."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 9,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 3 (8 points) : 3a- Indiquer à l’aide du graphique, la valeur de la masse volumique de l’eau à la température initiale de 5°C. 3b- À partir du graphique, expliquer sans calcul pourquoi le niveau de l’eau dans le tube de l’expérience monte lorsque la température de l’eau augmente."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 9,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 4 (8 points) : Déterminer la valeur de la distance altimétrique mesurée par le satellite Sentinel-6A lorsque le signal met 8,9 ms (soit 0,0089 s) pour effectuer l’aller-retour entre le satellite et la surface de la mer. Expliquer la démarche. Préciser la relation utilisée et commenter le résultat obtenu. Toute démarche, même partielle, sera prise en compte."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2023 — Sciences (physique-chimie) — Polynésie",
+  "exam": "Brevet",
+  "year": 2023,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-brevet-2023-polynesie.pdf",
+  "content": "Brevet 2023 — Sciences (physique-chimie) — Polynésie — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie A - Le pH de l’eau\nQuestion 1 : En choisissant le mot correspondant parmi les trois suivants : acide, basique, neutre, caractériser l’eau de piscine dont la valeur du pH est de 8. Justifier la réponse."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie A - Le pH de l’eau\nQuestion 2 : Décrire une méthode de mesure du pH de l’eau de cette piscine en choisissant le matériel nécessaire parmi ceux présentés ci-dessous. La réponse pourra s’appuyer sur un (des) schéma(s) légendé(s)."
+   },
+   {
+    "pages": [
+     2,
+     3
+    ],
+    "pages_total": 7,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie A - Le pH de l’eau\nQuestion 3 : Donner le nom, ou la formule, de l’ion responsable du caractère basique d’une solution."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie A - Le pH de l’eau\nQuestion 4 : Déterminer la masse de solution correctrice à verser dans une piscine de 600 m3 d’eau afin de diminuer le pH de l’eau de la valeur 8 à la valeur 7,2. Faire apparaître la démarche ainsi que les calculs. Toute démarche sera valorisée."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie A - Le pH de l’eau\nQuestion 5 : Proposer une hypothèse sur l’ion ajouté pour diminuer le pH de l’eau de la piscine, en choisissant parmi les ions suivants : Cl- , Cu2+, H+, HO-."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B - Les équipements de sécurité\nQuestion 6 : Associer à chaque flèche l'action mécanique qu’elle modélise."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 7,
+    "enonce": "Question 7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B - Les équipements de sécurité\nQuestion 7 : Pour chacune des deux actions mécaniques, exercées par la Terre et par l’eau, préciser s’il s’agit d’une action mécanique de contact ou à distance."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 7,
+    "enonce": "Question 8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B - Les équipements de sécurité\nQuestion 8 : Préciser la direction et le sens de la force modélisant l’action mécanique 1."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 7,
+    "enonce": "Question 9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B - Les équipements de sécurité\nQuestion 9 : Déterminer graphiquement la valeur de la force modélisant l’action mécanique 1."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 7,
+    "enonce": "Question 10 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B - Les équipements de sécurité\nQuestion 10 : Indiquer quel équipement de sécurité il est possible de choisir pour un bébé de 8 kg avec un budget maximal de 25 €. Faire apparaître la démarche ainsi que les calculs."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2024 — Sciences (physique-chimie) — Amérique du Nord",
+  "exam": "Brevet",
+  "year": 2024,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-brevet-2024-amerique-du-nord.pdf",
+  "content": "Brevet 2024 — Sciences (physique-chimie) — Amérique du Nord — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 10,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 1 (6 points) : (6 points) La fabrication d’un smartphone produit du dioxyde de carbone qui a un impact climatique, dont l’acidification des océans. Le dioxyde de carbone se dissout dans l’eau lors d’une transformation chimique. 1a- Indiquer laquelle des équations de réaction ajustées modélise la dissolution du dioxyde de carbone dans l’eau. Justifier. Proposition A : CO2 + H2O → 2 H+ + CO32- Proposition B : 2 H+ + CO32- → CO2 + H2O Proposition C : CO2 + H2O → H+ + CO32- 1b- Nommer le matériel utilisé pour mesurer une valeur du pH de l’eau de mer par deux méthodes expérimentales différentes. 1c- Expliquer pourquoi la dissolution du dioxyde de carbone dans l’eau provoque une acidification des océans."
+   },
+   {
+    "pages": [
+     4,
+     5
+    ],
+    "pages_total": 10,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 2 (2 points) : (2 points) Proposer deux solutions qu’un utilisateur pourrait mettre en œuvre pour réduire l’impact carbone de son smartphone. Représentation d’un atome :"
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 10,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 3 (7 points) : (7 points) 3a- Donner le symbole de l’élément lithium. 3b- Donner le nombre de protons contenus dans le noyau d’un atome de lithium. 3c- En déduire le nombre d’électrons contenus dans un atome de lithium. Justifier. Chaque ion lithium provient d’un atome de lithium qui a perdu un électron. 3d- En déduire la formule chimique de l’ion lithium."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 10,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 4 (3 points) : (3 points) Sans recopier le diagramme énergétique du vélo, affecter à chaque numéro une forme d’énergie. Couramment, un chargeur « rapide » permet, avec une puissance d’environ 50 W, de recharger une batterie complètement déchargée en 30 minutes."
+   },
+   {
+    "pages": [
+     5,
+     3
+    ],
+    "pages_total": 10,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 5 (4 points) : (4 points) Déterminer, en wattheure (Wh), l’énergie nécessaire pour recharger la batterie en 30 minutes. L’énergie électrique peut être produite par un panneau solaire. Une surface courante de panneau solaire est 2 m2. Un tel panneau est capable de produire en moyenne 400 kWh/an."
+   },
+   {
+    "pages": [
+     5,
+     3
+    ],
+    "pages_total": 10,
+    "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 6 (3 points) : (3 points) Déterminer la surface d’un panneau solaire nécessaire pour une famille de quatre personnes qui rechargent chacun une fois par jour leur téléphone totalement déchargé. Commenter."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2024 — Sciences (physique-chimie) — Asie",
+  "exam": "Brevet",
+  "year": 2024,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-brevet-2024-asie.pdf",
+  "content": "Brevet 2024 — Sciences (physique-chimie) — Asie — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 1 (1 point) : donner le symbole de l’atome de carbone."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 2 (1 point) : donner le nombre de protons contenus dans l'atome de carbone."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 3 (3 points) : indiquer le nombre de neutrons contenus dans le noyau d’un atome de carbone. Justifier votre réponse."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 4 (2 points) : identifier les actions mécaniques subies par le taxi posé sur un sol horizontal et nommer les forces modélisant ces actions."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 5 (3 points) : parmi les relations suivantes, indiquer celle qui permet de calculer la valeur du poids P d’un objet. Nommer et donner les unités de m et g. P = m g P =  m 2  × g P = m × g"
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 6 (4 points) : calculer la valeur du poids du taxi volant avec le pilote mais sans passager."
+   },
+   {
+    "pages": [
+     3,
+     4
+    ],
+    "pages_total": 8,
+    "enonce": "Question 7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 7 (3 points) : schématiser simplement le taxi volant et représenter son poids par un segment fléché en prenant pour échelle 1 cm pour 1000 N."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 8,
+    "enonce": "Question 8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 8 (3 points) : le diagramme de conversion d’énergie ci-contre concerne un des moteurs du taxi volant. Sans recopier le diagramme sur la copie, attribuer aux numéros 1, 2 et 3 les différentes formes d’énergie en choisissant parmi les suivantes : lumineuse, électrique, thermique, cinétique et potentielle, nucléaire."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 8,
+    "enonce": "Question 9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 9 (5 points) : montrer qu’il est nécessaire de changer les batteries du taxi volant après chaque trajet aller effectué entre le vertiport de Saint-Cyr-l’École et celui d’Issy-les-Moulineaux. Un raisonnement avec des calculs est attendu."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2024 — Sciences (physique-chimie) — Centres étrangers",
+  "exam": "Brevet",
+  "year": 2024,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-brevet-2024-centres-etrangers.pdf",
+  "content": "Brevet 2024 — Sciences (physique-chimie) — Centres étrangers — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie A - Les coraux\nQuestion 1 : Préciser si les eaux de mers favorables aux coraux sont des solutions acides ou des solutions basiques. Justifier."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie A - Les coraux\nQuestion 2 : Indiquer le nombre d’atomes de carbone (C) et le nombre d’atomes d’oxygène (O) figurant dans la formule chimique du carbonate de calcium."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B – L’environnement marin des coraux\nQuestion 3 : À l’aide des documents 1 et 2, proposer un protocole expérimental permettant de vérifier la présence de l’ion calcium Ca2+ dans l’eau de mer testée. Les aspects liés à la sécurité ne sont pas attendus. Remarque : il est possible de faire des schémas légendés."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B – L’environnement marin des coraux\nQuestion 4 : Dans l’expérience de la question 3, indiquer l’observation attendue à l’issue du test si l’eau de mer contient des ions Ca2+."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B – L’environnement marin des coraux\nQuestion 5 : À l’aide des résultats des mesures, déterminer la masse volumique de l’échantillon de l’eau de mer."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie C – Descente d’un plongeur\nQuestion 6 : Indiquer lequel des deux segments fléchés A et B correspond au poids P exercées sur le du plongeur. Justifier. plongeur"
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie C – Descente d’un plongeur\nQuestion 7 : Calculer la valeur du poids P de ce plongeur."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie C – Descente d’un plongeur\nQuestion 8 : En déduire si le plongeur va pouvoir descendre. Justifier."
+   },
+   {
+    "pages": [
+     4,
+     2
+    ],
+    "pages_total": 7,
+    "enonce": "Question 9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie D - Profondeur de plongée\nQuestion 9 : Déterminer la profondeur d à laquelle se trouve le fond marin. Expliquer la démarche."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2024 — Sciences (physique-chimie) — Métropole",
+  "exam": "Brevet",
+  "year": 2024,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-brevet-2024-metropole.pdf",
+  "content": "Brevet 2024 — Sciences (physique-chimie) — Métropole — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     3
+    ],
+    "pages_total": 10,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 1 (2 points) : 1- Donner les deux inconvénients d’une eau de piscine dont le pH est inférieur à 7."
+   },
+   {
+    "pages": [
+     3,
+     4
+    ],
+    "pages_total": 10,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 2 (6 points) : 2a- Indiquer si l’eau de la piscine, testée par l’agent de maintenance, a un caractère acide, basique ou neutre. Justifier. 2b- Sachant que dans la formule de la molécule de rouge de phénol, le symbole S correspond à l’atome de soufre, donner le nom des autres atomes qui la constituent."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 10,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 3 (3 points) : 3- Citer parmi les formules chimiques des espèces présentes dans l’équation de réaction ci-dessus, la formule d’une molécule, celle d’un atome et celle d’un ion."
+   },
+   {
+    "pages": [
+     4,
+     5
+    ],
+    "pages_total": 10,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 4 (2 points) : 4- On a fait réagir du fer (Fe) avec les ions H+ dans un tube à essai. En utilisant la banque de données ci-dessus et l’équation de réaction vue plus haut, écrire sur la copie les numéros des propositions correctes parmi les suivantes :"
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 10,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 5 (12 points) : 5a- Décrire l’évolution de l’énergie cinétique du plongeur au cours du temps. 5b- Nommer la forme d’énergie qui est convertie en énergie cinétique au cours du plongeon. 5c- Indiquer la durée du plongeon en seconde, notée ti. 5d- À l’aide des graphiques ci-dessus, déterminer si la vitesse au moment de l’impact, notée vi, permet de respecter la norme de sécurité sur la vitesse atteinte lors du contact avec l’eau. Toute démarche même partielle sera prise en compte."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2024 — Sciences (physique-chimie) — Polynésie",
+  "exam": "Brevet",
+  "year": 2024,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-brevet-2024-polynesie.pdf",
+  "content": "Brevet 2024 — Sciences (physique-chimie) — Polynésie — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     1
+    ],
+    "pages_total": 2,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie A - Son émis par une bouée\nQuestion 1 : Une bouée émet un signal sonore de fréquence 85 Hz. En utilisant le document 1, indiquer à quel domaine de perception ce signal appartient."
+   },
+   {
+    "pages": [
+     1
+    ],
+    "pages_total": 2,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie A - Son émis par une bouée\nQuestion 2 : En utilisant le document 1, préciser la raison pour laquelle un signal de fréquence 25 000 Hz ne peut pas convenir pour avertir les marins."
+   },
+   {
+    "pages": [
+     1
+    ],
+    "pages_total": 2,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B - Obstacle signalé par une bouée\nQuestion 3 : Parmi les 4 schémas ci-dessous, indiquer celui pour lequel la propagation de la lumière depuis la bouée jusqu’à l’œil du marin est correctement représentée avec le modèle du rayon lumineux."
+   },
+   {
+    "pages": [
+     1
+    ],
+    "pages_total": 2,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie B - Obstacle signalé par une bouée\nQuestion 4 : En considérant que la lumière parvient quasi-instantanément à l’œil, déterminer la distance d (en mètre) séparant la bouée du marin."
+   },
+   {
+    "pages": [
+     2,
+     1
+    ],
+    "pages_total": 2,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie C - Remplacement d’une bouée flottante\nQuestion 5 : Sur la copie, schématiser la bouée par un triangle et représenter le poids de la bouée par un segment fléché en prenant pour échelle : 1 cm représente 2 000 N."
+   },
+   {
+    "pages": [
+     2,
+     1
+    ],
+    "pages_total": 2,
+    "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie C - Remplacement d’une bouée flottante\nQuestion 6 : Montrer que cette bouée peut être sortie par un bateau-grue ayant une capacité de levage de 1 500 kg. Donnée : g = 10 N/kg"
+   },
+   {
+    "pages": [
+     2,
+     1
+    ],
+    "pages_total": 2,
+    "enonce": "Question 7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie D – Caractéristiques des eaux de mer et choix d’une bouée flottante adaptée\nQuestion 7 : Donner le nom et le nombre de chacun des atomes présents dans la formule chimique H2O."
+   },
+   {
+    "pages": [
+     2,
+     1
+    ],
+    "pages_total": 2,
+    "enonce": "Question 8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie D – Caractéristiques des eaux de mer et choix d’une bouée flottante adaptée\nQuestion 8 : À l’aide du document 2, préciser si l’eau de mer est une solution acide ou une solution basique. Justifier."
+   },
+   {
+    "pages": [
+     2,
+     1
+    ],
+    "pages_total": 2,
+    "enonce": "Question 9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie D – Caractéristiques des eaux de mer et choix d’une bouée flottante adaptée\nQuestion 9 : Donner la composition complète d’un ion sodium Na+ en précisant le nombres de protons, le nombre de neutrons et le nombre d’électrons."
+   },
+   {
+    "pages": [
+     2,
+     1
+    ],
+    "pages_total": 2,
+    "enonce": "Question 10 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie D – Caractéristiques des eaux de mer et choix d’une bouée flottante adaptée\nQuestion 10 : Déterminer le(s) lieu(x) parmi ceux du document 2 où cette bouée peut être employée en tenant compte de la marge de sécurité. Rappel : masse volumique 𝜌= 𝑚 𝑉 Toute démarche même non aboutie sera prise en compte."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2025 — Sciences (physique-chimie) — Amérique du Nord",
+  "exam": "Brevet",
+  "year": 2025,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-brevet-2025-amerique-du-nord.pdf",
+  "content": "Brevet 2025 — Sciences (physique-chimie) — Amérique du Nord — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 1 (1 point) : . Indiquer quel pictogramme est associé aux balles en celluloïd."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 2 (3 points) : . Indiquer s’il s’agit d’une transformation physique ou chimique. Justifier la réponse."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 3 (3 points) : . Indiquer le nom et le nombre des atomes présents dans la molécule d'acrylonitrile de formule chimique C3H3N."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 4.1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 4.1 (2 points) : .1 (2 points). Donner le nombre de protons que possède l'atome d’azote. Justifier la réponse."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 4.2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 4.2 (3 points) : .2 (3 points). Donner le nombre d’électrons que possède l'atome d’azote. Justifier la réponse."
+   },
+   {
+    "pages": [
+     3,
+     4
+    ],
+    "pages_total": 8,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 5 (2 points) : . Caractériser le mouvement de la balle lors de la phase de descente avec deux mots choisis dans la liste suivante : rectiligne, curviligne, uniforme, circulaire, accéléré, décéléré."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 8,
+    "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 6 (3 points) : . Calculer l’énergie potentielle de position Epp1 de la balle au début de la descente, pour une altitude h de valeur égale à 0,50 m par rapport au point d'impact de la balle avec la raquette (position 5 sur la chronophotographie)."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 8,
+    "enonce": "Question 7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 7 (3 points) : . Indiquer la relation qui permet de calculer la valeur de l’énergie cinétique Ec d’un objet parmi les trois relations proposées dans le tableau ci-dessous. Nommer ensuite les grandeurs m et v et donner leur unité pour déterminer cette énergie en joule."
+   },
+   {
+    "pages": [
+     4,
+     2
+    ],
+    "pages_total": 8,
+    "enonce": "Question 8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 8 (5 points) : . Déterminer la valeur de la vitesse maximale vmax de la balle au moment de l’impact avec la raquette (position 5 sur la chronophotographie). Détailler le raisonnement. Toute démarche, même partielle, sera prise en compte."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2025 — Sciences (physique-chimie) — Asie",
+  "exam": "Brevet",
+  "year": 2025,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-brevet-2025-asie.pdf",
+  "content": "Brevet 2025 — Sciences (physique-chimie) — Asie — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 4,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 1 (2 points) : . Préciser si les appareils récepteurs dans le voilier sont branchés en série ou en dérivation et justifier la réponse."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 4,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 2 (2 points) : . Proposer un moyen de protéger efficacement les connexions électriques de l'oxydation à bord des voiliers."
+   },
+   {
+    "pages": [
+     2,
+     3
+    ],
+    "pages_total": 4,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 3 (3 points) : . Recopier l'équation de réaction qui modélise une oxydation du cuivre, choisie parmi les quatre équations proposées ci-dessous. Donner ensuite deux éléments de justification."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 4,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 4 (2 points) : . Écrire la formule de l'ion cuivre (Il)."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 4,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 5 (3 points) : . Montrer par un calcul que la valeur de l'intensité du courant dans le fil d'alimentation de la lampe tricolore est égale à 0,5 À quand cette lampe fonctionne normalement."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 4,
+    "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 6 (4 points) : . Recopier le schéma du circuit ci-dessus sur votre copie en ajoutant les schémas normalisés des appareils permettant la mesure de la tension aux bornes de la résistance et de l'intensité du courant qui la traverse."
+   },
+   {
+    "pages": [
+     3,
+     4
+    ],
+    "pages_total": 4,
+    "enonce": "Question 7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 7 (2 points) : . Rappeler quel est l'effet de l'ajout d’une résistance électrique sur la valeur de l'intensité du courant dans un circuit en série."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 4,
+    "enonce": "Question 8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 8 (2 points) : . À l’aide du graphique ci-dessus, déterminer la valeur de la tension aux bornes de la résistance quand elle est traversée par un courant d'intensité de valeur égale à 0,19 A."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 4,
+    "enonce": "Question 9 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 9 (5 points) : . Déterminer la valeur de la tension aux bornes de la lampe du circuit en sur un calcul. Commenter ensuite le résultat."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2025 — Sciences (physique-chimie) — Centres étrangers",
+  "exam": "Brevet",
+  "year": 2025,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-brevet-2025-centres-etrangers.pdf",
+  "content": "Brevet 2025 — Sciences (physique-chimie) — Centres étrangers — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie 1 : Fabrication de l’ammoniac\nQuestion 1 : Choisir, parmi les modélisations A, B et C du document 1 ci-dessous, celle qui représente l’ammoniac dans les conditions normales de pression et de température en recopiant la lettre correspondante sur la copie."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie 1 : Fabrication de l’ammoniac\nQuestion 2 : Donner le nom et le nombre des atomes qui composent la molécule d’ammoniac."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie 1 : Fabrication de l’ammoniac\nQuestion 3 : Indiquer, en justifiant, si la synthèse de l’ammoniac est une transformation physique ou une transformation chimique."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie 1 : Fabrication de l’ammoniac\nQuestion 4 : Donner la valeur du pourcentage en volume de diazote présent dans l’air."
+   },
+   {
+    "pages": [
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie 1 : Fabrication de l’ammoniac\nQuestion 5 : Calculer la valeur de la masse de dihydrogène m(H2) nécessaire pour fabriquer 1 tonne d’ammoniac en utilisant la loi de conservation de la masse. Rappel de conversion : 1 t = 1 000 kg"
+   },
+   {
+    "pages": [
+     3,
+     4
+    ],
+    "pages_total": 10,
+    "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie 2 : Épandage d’un engrais\nQuestion 6 : Choisir, parmi les propositions A, B, C et D du document 2 ci-dessus, celle qui modélise correctement l’action mécanique 1 d’une part et l’action mécanique 2 d’autre part, en recopiant la lettre correspondante sur la copie. Les modélisations ont été réalisées sans souci d’échelle."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 10,
+    "enonce": "Question 7 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie 2 : Épandage d’un engrais\nQuestion 7 : Calculer la valeur de la durée t nécessaire pour répandre l’engrais sur la totalité du champ. Dans cette question, les manœuvres en bout de champ (demi-tours) ne sont pas prises en compte. Toute démarche, même non aboutie, sera prise en compte."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 10,
+    "enonce": "Question 8 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie — Partie 2 : Épandage d’un engrais\nQuestion 8 : Déterminer, en justifiant la réponse, le forfait que doit choisir l’agriculteur pour traiter la totalité des dix champs."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2025 — Sciences (physique-chimie) — Métropole",
+  "exam": "Brevet",
+  "year": 2025,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Physique-chimie",
+  "matiere": "physique-chimie",
+  "image_url": "annales-pdf/pc-brevet-2025-metropole.pdf",
+  "content": "Brevet 2025 — Sciences (physique-chimie) — Métropole — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     6
+    ],
+    "pages_total": 8,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 1 (2 points) : Citer deux avantages des matériaux innovants présentés. Le recyclage de l’eau dans l’ISS À bord de l’ISS, un système récupère les eaux usées (transpiration, respiration et urines des astronautes) et les purifie. Une partie de l’eau purifiée est électrolysée : le passage d’un courant électrique dans l’eau aboutit à la formation de dihydrogène gazeux et de dioxygène gazeux. Le dioxygène est alors injecté dans la station pour en renouveler l’air."
+   },
+   {
+    "pages": [
+     6,
+     7
+    ],
+    "pages_total": 8,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 2 (6 points) : 2a- Indiquer, en donnant un argument, si le dioxygène est un atome ou une molécule. 2b- L’équation de la réaction chimique qui modélise l’électrolyse de l’eau est 2 H2O  2 H2 + O2. Choisir parmi les propositions ci-dessous celle qui est correcte. Justifier ce choix. P1 :    2 kg d’eau forment 2 kg de dihydrogène et 1 kg de dioxygène. P2 :    2 kg d’eau forment 0,22 kg de dihydrogène et 1,78 kg de dioxygène. P3 :    2 kg de dihydrogène et 1 kg de dioxygène forment 2 kg d’eau."
+   },
+   {
+    "pages": [
+     7,
+     8
+    ],
+    "pages_total": 8,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 3 (9 points) : 3a- Classer dans l’ordre les cinq étapes de la démarche expérimentale à suivre pour vérifier la valeur de la masse volumique du cylindre d’aluminium. A. Plonger délicatement le cylindre d’aluminium dans les 50 mL d’eau contenus dans l’éprouvette graduée. B. Mesurer la masse m du cylindre d’aluminium à l’aide d’une balance. C. Mesurer le volume V2 de l’ensemble cylindre et eau. D. Calculer le volume du solide en soustrayant V1 à V2. E. Remplir l’éprouvette graduée avec un volume d’eau V1 = 50 mL. 3b- En utilisant les mesures de l’expérience précédente, vérifier que la masse volumique ρ du cylindre est bien celle de l’aluminium. Détailler les calculs effectués. 3c- En comparant les données du tableau intitulé masse volumique de différents matériaux, expliquer le choix de l’aluminium pour la fabrication des parois des différents modules de l’ISS."
+   },
+   {
+    "pages": [
+     8,
+     7
+    ],
+    "pages_total": 8,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Physique-chimie\nQuestion 4 (8 points) : 4a- Dans la liste ci-dessous, choisir deux adjectifs et rédiger une phrase pour caractériser le mouvement de l’ISS autour de la Terre. Justifier l’emploi de ces deux adjectifs. Rectiligne - Circulaire - Accéléré - Uniforme - Ralenti. 4b- Expliquer, grâce à un raisonnement et des calculs, la signification du titre du documentaire avec Thomas Pesquet : « 16 levers de Soleil ». Détailler les calculs réalisés. Toute démarche, même partielle, sera prise en compte."
+   }
+  ]
+ }
+]
