@@ -49,7 +49,7 @@
    {
     "pages": [
      3,
-     2
+     15
     ],
     "pages_total": 18,
     "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
@@ -207,7 +207,7 @@
    {
     "pages": [
      8,
-     9
+     15
     ],
     "pages_total": 18,
     "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
@@ -414,7 +414,7 @@
     ],
     "pages_total": 16,
     "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 1 – Sécurité incendie — 2. Le sprinkler, un dispositif d’extinction automatique\nQ5 : En appliquant le premier principe de la thermodynamique à l’ampoule pendant une durée 𝑡, montrer que : Δ𝜃 Δ𝑡= 𝜖∙𝑆∙√𝑣 𝐶 ∙(𝜃ext −𝜃(𝑡)) La relation précédente conduit à l’équation différentielle suivante :"
+    "enonce_correction": "Exercice 1 – Sécurité incendie — 2. Le sprinkler, un dispositif d’extinction automatique\nQ5 : En appliquant le premier principe de la thermodynamique à l’ampoule pendant une durée 𝑡, montrer que : Δ𝜃 Δ𝑡= 𝜖∙𝑆∙√𝑣 𝐶 ∙(𝜃ext −𝜃(𝑡)) La relation précédente conduit à l’équation différentielle suivante : d𝜃(𝑡) d𝑡 = −1 𝜃(𝑡) + 𝜃ext  , avec 𝜏= 𝜖∙𝑆∙√𝑣 . 𝐶"
    },
    {
     "pages": [
@@ -508,7 +508,8 @@
    },
    {
     "pages": [
-     9
+     9,
+     15
     ],
     "pages_total": 16,
     "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
@@ -929,7 +930,7 @@
     ],
     "pages_total": 12,
     "enonce": "Q2 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 1 – Cible à atteindre\nQ2 : Montrer que les équations horaires de son mouvement sont :"
+    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 1 – Cible à atteindre\nQ2 : Montrer que les équations horaires de son mouvement sont : x(t) = v0∙cos()∙t OM⃗⃗⃗⃗⃗⃗⃗ (t) ( z(t)= −1 2 ∙g∙t2+v0∙sin()∙t +H)"
    },
    {
     "pages": [
@@ -938,7 +939,7 @@
     ],
     "pages_total": 12,
     "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 1 – Cible à atteindre\nQ3 : En déduire que l’équation de la trajectoire du centre de masse M peut s’écrire :"
+    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 1 – Cible à atteindre\nQ3 : En déduire que l’équation de la trajectoire du centre de masse M peut s’écrire : g z(x)= − 2∙v0 2∙cos2() ∙x2+tan()∙x +H"
    },
    {
     "pages": [
@@ -956,7 +957,7 @@
     ],
     "pages_total": 12,
     "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 2 – Résistance à régler\nQ5 : Montrer que l’équation différentielle modélisant l’évolution de la tension uC aux bornes du condensateur lors de sa décharge s’écrit :"
+    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 2 – Résistance à régler\nQ5 : Montrer que l’équation différentielle modélisant l’évolution de la tension uC aux bornes du condensateur lors de sa décharge s’écrit : duC d𝑡+ 1 τ uC = 0 où 𝜏 est une constante de temps dont on donnera l’expression en fonction de 𝑅 et de 𝐶."
    },
    {
     "pages": [
@@ -965,12 +966,12 @@
     ],
     "pages_total": 12,
     "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 2 – Résistance à régler\nQ6 : Vérifier que cette équation différentielle admet une solution de la forme :"
+    "enonce_correction": "Exercice 1 – Jeu d’évasion — Partie 2 – Résistance à régler\nQ6 : Vérifier que cette équation différentielle admet une solution de la forme : uC(t) = A⋅ exp (- t τ) où A est une constante dont on donnera l’expression en fonction des paramètres du circuit électrique."
    },
    {
     "pages": [
      5,
-     4
+     11
     ],
     "pages_total": 12,
     "enonce": "Q7 — reporte-toi au sujet PDF ci-dessus.",
@@ -979,7 +980,7 @@
    {
     "pages": [
      5,
-     4
+     11
     ],
     "pages_total": 12,
     "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
@@ -1093,7 +1094,7 @@
     ],
     "pages_total": 12,
     "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 3 – Phytoremédiation\nQ3 : Donner, à l’équivalence, la relation entre la quantité de matière de diiode n1(I2) et la"
+    "enonce_correction": "Exercice 3 – Phytoremédiation\nQ3 : Donner, à l’équivalence, la relation entre la quantité de matière de diiode n1(I2) et la quantité de matière des ions thiosulfate nE (S2O3 2−)."
    },
    {
     "pages": [
@@ -1119,7 +1120,7 @@
     ],
     "pages_total": 12,
     "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 3 – Phytoremédiation\nQ6 : Calculer la valeur de la masse m(Cu2+) de cuivre présent dans 1 kg de terre viticole"
+    "enonce_correction": "Exercice 3 – Phytoremédiation\nQ6 : Calculer la valeur de la masse m(Cu2+) de cuivre présent dans 1 kg de terre viticole analysée."
    },
    {
     "pages": [
@@ -1344,7 +1345,7 @@
     ],
     "pages_total": 10,
     "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 2 – L’effet photoélectrique et ses applications — 1. Une approche historique de l’effet photoélectrique\nQ5 : Montrer, en réalisant un bilan d’énergie, que l’expression de la vitesse d’éjection v des"
+    "enonce_correction": "Exercice 2 – L’effet photoélectrique et ses applications — 1. Une approche historique de l’effet photoélectrique\nQ5 : Montrer, en réalisant un bilan d’énergie, que l’expression de la vitesse d’éjection v des électrons en fonction de la fréquence 𝜈, 𝜈𝑠, h et me, est égale à v = √ 2h (ν - 𝜈𝑠) me ."
    },
    {
     "pages": [
@@ -1432,7 +1433,7 @@
     ],
     "pages_total": 10,
     "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 3 – La Wemba-mania\nQ6 : Montrer que les équations temporelles des coordonnées de la position du ballon s’expriment selon : x(t) = 4,0 × t"
+    "enonce_correction": "Exercice 3 – La Wemba-mania\nQ6 : Montrer que les équations temporelles des coordonnées de la position du ballon s’expriment selon : x(t) = 4,0 × t y(t) = −4,9 × t² + 5,0 × t + 3,05"
    },
    {
     "pages": [
@@ -1599,7 +1600,7 @@
     ],
     "pages_total": 12,
     "enonce": "Q15 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 3. Transfert conducto-convectif\nQ15 : Montrer, par application du premier principe de la thermodynamique appliqué au silicone, que les variations de la température du silicone à l’intérieur de la poche peuvent être décrites par l’équation différentielle suivante : dθ dt + 1 τ × θ = 1 τ × θT"
+    "enonce_correction": "Exercice 1 – « J’ai froid aux pieds sur le carrelage, je préfère le parquet ! » — 3. Transfert conducto-convectif\nQ15 : Montrer, par application du premier principe de la thermodynamique appliqué au silicone, que les variations de la température du silicone à l’intérieur de la poche peuvent être décrites par l’équation différentielle suivante : dθ dt + 1 τ × θ = 1 τ × θT avec τ le temps caractéristique de transfert tel que : τ = Csilicone heau-silicone × S"
    },
    {
     "pages": [
@@ -1770,7 +1771,7 @@
    {
     "pages": [
      9,
-     11
+     8
     ],
     "pages_total": 12,
     "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
@@ -2001,7 +2002,7 @@
     ],
     "pages_total": 13,
     "enonce": "Q6 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 2 – La dépollution par les plantes pour extraire du nickel — 2. Extraction et purification du nickel Ni par électrolyse\nQ6 : Reproduire un schéma simplifié du montage de la figure 1 et indiquer sur ce schéma :"
+    "enonce_correction": "Exercice 2 – La dépollution par les plantes pour extraire du nickel — 2. Extraction et purification du nickel Ni par électrolyse\nQ6 : Reproduire un schéma simplifié du montage de la figure 1 et indiquer sur ce schéma : - le sens de déplacement des électrons ; - le sens conventionnel du courant électrique ;"
    },
    {
     "pages": [
@@ -2420,7 +2421,7 @@
     ],
     "pages_total": 14,
     "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 1. Remplissage de la cuve\nQ4 : Exprimer P2 en fonction des données, puis montrer que la surpression ΔP = P2 – P0 entre la pression On rappelle que, dans les conditions du test, la hauteur d’eau dans la chambre de compression est qui a provoqué l’arrêt du remplissage et la pression initiale, peut s’écrire : ΔP = P0 × V0 – π·r2·h π·r2·h h = 5,0 mm."
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 1. Remplissage de la cuve\nQ4 : Exprimer P2 en fonction des données, puis montrer que la surpression ΔP = P2 – P0 entre la pression qui a provoqué l’arrêt du remplissage et la pression initiale, peut s’écrire : π·r2·h ΔP = P0 × V0 – π·r2·h"
    },
    {
     "pages": [
@@ -2456,7 +2457,7 @@
     ],
     "pages_total": 14,
     "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 2. Durée de temporisation\nQ8 : Montrer que l’équation différentielle donnant les variations de la tension uC(t) aux bornes du Les solutions de l’équation différentielle précédente sont des fonctions du temps de la forme condensateur en fonction du temps est de la forme : uC(t) + R·C· duC dt (t) = E uC(t) = A (1 – e–t/τ), avec τ = R·C."
+    "enonce_correction": "Exercice 1 – Étude d’un lave-linge — 2. Durée de temporisation\nQ8 : Montrer que l’équation différentielle donnant les variations de la tension uC(t) aux bornes du condensateur en fonction du temps est de la forme : uC(t) + R·C· duC dt (t) = E"
    },
    {
     "pages": [
@@ -2573,7 +2574,7 @@
     ],
     "pages_total": 14,
     "enonce": "Q1 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 2 – L’odeur de Jasmin\nQ1 : Recopier la formule semi-développée de l’éthanoate de benzyle, entourer son groupe caractéristique transformation peut être modélisée par une réaction dont l’équation est donnée ci-dessous : C2H4O2(ℓ) + C7H8O(ℓ) ⇄ C9H10O2(ℓ) + H2O(ℓ) et indiquer la famille fonctionnelle associée."
+    "enonce_correction": "Exercice 2 – L’odeur de Jasmin\nQ1 : Recopier la formule semi-développée de l’éthanoate de benzyle, entourer son groupe caractéristique et indiquer la famille fonctionnelle associée."
    },
    {
     "pages": [
@@ -2587,11 +2588,11 @@
    {
     "pages": [
      8,
-     7
+     13
     ],
     "pages_total": 14,
     "enonce": "Q3 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 2 – L’odeur de Jasmin\nQ3 : Établir que la relation entre la quantité de matière initiale de l’acide éthanoïque n0,ac et les quantités de matière nEB(t) d’éthanoate de benzyle et nac(t) d’acide éthanoïque prises à la date t, s’écrit :"
+    "enonce_correction": "Exercice 2 – L’odeur de Jasmin\nQ3 : Établir que la relation entre la quantité de matière initiale de l’acide éthanoïque n0,ac et les quantités de matière nEB(t) d’éthanoate de benzyle et nac(t) d’acide éthanoïque prises à la date t, s’écrit : nac(t) = n0,ac – nEB(t)"
    },
    {
     "pages": [
@@ -2605,7 +2606,7 @@
    {
     "pages": [
      8,
-     7
+     13
     ],
     "pages_total": 14,
     "enonce": "Q5 — reporte-toi au sujet PDF ci-dessus.",
@@ -2733,7 +2734,7 @@
     ],
     "pages_total": 14,
     "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 3 – Coloration de la laine — 2. Étude du bain de teinture\nQ9 : Parmi les valeurs suivantes, choisir et recopier sur la copie la valeur moyenne Cmoy et l’écart-type σ de la série de mesures : Moyenne Cmoy  (mol·L–1) Écart-type σ (mol·L–1) 1,9155 0,009 1,3750 0,237 1,3621 1,370"
+    "enonce_correction": "Exercice 3 – Coloration de la laine — 2. Étude du bain de teinture\nQ9 : Parmi les valeurs suivantes, choisir et recopier sur la copie la valeur moyenne Cmoy et l’écart-type σ de la série de mesures : Moyenne Cmoy  (mol·L–1) 1,9155 1,3750 1,3621"
    },
    {
     "pages": [
@@ -2742,7 +2743,7 @@
     ],
     "pages_total": 14,
     "enonce": "Q10 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 3 – Coloration de la laine — 2. Étude du bain de teinture\nQ10 : Montrer que l’incertitude-type associée à Cmoy, exprimée avec un chiffre significatif, vaut suivante : u(Cmoy) = σ √n u(Cmoy) = 0,003 mol/L. Écrire la valeur expérimentale de la concentration avec le nombre de chiffres significatifs adapté. quotient Pour discuter de l’accord du résultat d’une mesure avec une valeur de référence, on peut utiliser le valeur mesurée x. |x- xref| u(x) avec x la valeur mesurée, xref la valeur de référence et u(x) l’incertitude-type associée à la"
+    "enonce_correction": "Exercice 3 – Coloration de la laine — 2. Étude du bain de teinture\nQ10 : Montrer que l’incertitude-type associée à Cmoy, exprimée avec un chiffre significatif, vaut u(Cmoy) = 0,003 mol/L. Écrire la valeur expérimentale de la concentration avec le nombre de chiffres significatifs adapté."
    },
    {
     "pages": [
@@ -2797,7 +2798,7 @@
    {
     "pages": [
      3,
-     2
+     15
     ],
     "pages_total": 16,
     "enonce": "Q4 — reporte-toi au sujet PDF ci-dessus.",
@@ -2846,7 +2847,7 @@
     ],
     "pages_total": 16,
     "enonce": "Q9 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 2. Évolution de la cinétique de la réaction de fermentation\nQ9 : Montrer que l’évolution de la quantité de matière de glucose au cours du temps peut être définie à partir de la quantité de matière d’éthanol selon l’expression littérale :"
+    "enonce_correction": "Exercice 1 – Le kéfir de fruit — 2. Évolution de la cinétique de la réaction de fermentation\nQ9 : Montrer que l’évolution de la quantité de matière de glucose au cours du temps peut être définie à partir de la quantité de matière d’éthanol selon l’expression littérale : ngluሺtሻ = ngluሺt0ሻ – Céthሺtሻ · VBoisson 2 où nglu(t) et nglu(t0) sont les quantités de matière de glucose respectivement à la date t et à l’instant initial t0 = 0 et Céth(t) est la concentration en quantité de matière d’éthanol à la date t. On pourra s’aider d’un tableau d’avancement."
    },
    {
     "pages": [
@@ -3066,7 +3067,7 @@
    {
     "pages": [
      13,
-     14
+     12
     ],
     "pages_total": 16,
     "enonce": "Q8 — reporte-toi au sujet PDF ci-dessus.",
@@ -3719,7 +3720,7 @@
     ],
     "pages_total": 10,
     "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 1 (6 points) : (6 points) La fabrication d’un smartphone produit du dioxyde de carbone qui a un impact climatique, dont l’acidification des océans. Le dioxyde de carbone se dissout dans l’eau lors d’une transformation chimique. 1a- Indiquer laquelle des équations de réaction ajustées modélise la dissolution du dioxyde de carbone dans l’eau. Justifier. Proposition A : CO2 + H2O → 2 H+ + CO32- Proposition B : 2 H+ + CO32- → CO2 + H2O Proposition C : CO2 + H2O → H+ + CO32- 1b- Nommer le matériel utilisé pour mesurer une valeur du pH de l’eau de mer par deux méthodes expérimentales différentes. 1c- Expliquer pourquoi la dissolution du dioxyde de carbone dans l’eau provoque une acidification des océans."
+    "enonce_correction": "Physique-chimie\nQuestion 1 (6 points) : La fabrication d’un smartphone produit du dioxyde de carbone qui a un impact climatique, dont l’acidification des océans. Le dioxyde de carbone se dissout dans l’eau lors d’une transformation chimique. 1a- Indiquer laquelle des équations de réaction ajustées modélise la dissolution du dioxyde de carbone dans l’eau. Justifier. Proposition A : CO2 + H2O → 2 H+ + CO32- Proposition B : 2 H+ + CO32- → CO2 + H2O Proposition C : CO2 + H2O → H+ + CO32- 1b- Nommer le matériel utilisé pour mesurer une valeur du pH de l’eau de mer par deux méthodes expérimentales différentes. 1c- Expliquer pourquoi la dissolution du dioxyde de carbone dans l’eau provoque une acidification des océans."
    },
    {
     "pages": [
@@ -3728,7 +3729,7 @@
     ],
     "pages_total": 10,
     "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 2 (2 points) : (2 points) Proposer deux solutions qu’un utilisateur pourrait mettre en œuvre pour réduire l’impact carbone de son smartphone. Représentation d’un atome :"
+    "enonce_correction": "Physique-chimie\nQuestion 2 (2 points) : Proposer deux solutions qu’un utilisateur pourrait mettre en œuvre pour réduire l’impact carbone de son smartphone."
    },
    {
     "pages": [
@@ -3737,7 +3738,7 @@
     ],
     "pages_total": 10,
     "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 3 (7 points) : (7 points) 3a- Donner le symbole de l’élément lithium. 3b- Donner le nombre de protons contenus dans le noyau d’un atome de lithium. 3c- En déduire le nombre d’électrons contenus dans un atome de lithium. Justifier. Chaque ion lithium provient d’un atome de lithium qui a perdu un électron. 3d- En déduire la formule chimique de l’ion lithium."
+    "enonce_correction": "Physique-chimie\nQuestion 3 (7 points) : 3a- Donner le symbole de l’élément lithium. 3b- Donner le nombre de protons contenus dans le noyau d’un atome de lithium. 3c- En déduire le nombre d’électrons contenus dans un atome de lithium. Justifier. Chaque ion lithium provient d’un atome de lithium qui a perdu un électron. 3d- En déduire la formule chimique de l’ion lithium."
    },
    {
     "pages": [
@@ -3746,7 +3747,7 @@
     ],
     "pages_total": 10,
     "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 4 (3 points) : (3 points) Sans recopier le diagramme énergétique du vélo, affecter à chaque numéro une forme d’énergie. Couramment, un chargeur « rapide » permet, avec une puissance d’environ 50 W, de recharger une batterie complètement déchargée en 30 minutes."
+    "enonce_correction": "Physique-chimie\nQuestion 4 (3 points) : Sans recopier le diagramme énergétique du vélo, affecter à chaque numéro une forme d’énergie."
    },
    {
     "pages": [
@@ -3755,7 +3756,7 @@
     ],
     "pages_total": 10,
     "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 5 (4 points) : (4 points) Déterminer, en wattheure (Wh), l’énergie nécessaire pour recharger la batterie en 30 minutes. L’énergie électrique peut être produite par un panneau solaire. Une surface courante de panneau solaire est 2 m2. Un tel panneau est capable de produire en moyenne 400 kWh/an."
+    "enonce_correction": "Physique-chimie\nQuestion 5 (4 points) : Déterminer, en wattheure (Wh), l’énergie nécessaire pour recharger la batterie en 30 minutes. L’énergie électrique peut être produite par un panneau solaire. Une surface courante de panneau solaire est 2 m2. Un tel panneau est capable de produire en moyenne 400 kWh/an."
    },
    {
     "pages": [
@@ -3764,7 +3765,7 @@
     ],
     "pages_total": 10,
     "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 6 (3 points) : (3 points) Déterminer la surface d’un panneau solaire nécessaire pour une famille de quatre personnes qui rechargent chacun une fois par jour leur téléphone totalement déchargé. Commenter."
+    "enonce_correction": "Physique-chimie\nQuestion 6 (3 points) : Déterminer la surface d’un panneau solaire nécessaire pour une famille de quatre personnes qui rechargent chacun une fois par jour leur téléphone totalement déchargé. Commenter."
    }
   ]
  },
@@ -3823,7 +3824,7 @@
     ],
     "pages_total": 8,
     "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 5 (3 points) : parmi les relations suivantes, indiquer celle qui permet de calculer la valeur du poids P d’un objet. Nommer et donner les unités de m et g. P = m g P =  m 2  × g P = m × g"
+    "enonce_correction": "Physique-chimie\nQuestion 5 (3 points) : parmi les relations suivantes, indiquer celle qui permet de calculer la valeur du poids P d’un objet. Nommer et donner les unités de m et g."
    },
    {
     "pages": [
@@ -3915,7 +3916,7 @@
     ],
     "pages_total": 7,
     "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie — Partie B – L’environnement marin des coraux\nQuestion 5 : À l’aide des résultats des mesures, déterminer la masse volumique de l’échantillon de l’eau de mer."
+    "enonce_correction": "Physique-chimie — Partie B – L’environnement marin des coraux\nQuestion 5 : À l’aide des résultats des mesures, déterminer la masse volumique de l’échantillon de l’eau de mer. - Rappel : masse volumique : 𝜌= 𝑚 𝑉"
    },
    {
     "pages": [
@@ -4132,7 +4133,7 @@
     ],
     "pages_total": 8,
     "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 1 (1 point) : . Indiquer quel pictogramme est associé aux balles en celluloïd."
+    "enonce_correction": "Physique-chimie\nQuestion 1 (1 point) : Indiquer quel pictogramme est associé aux balles en celluloïd."
    },
    {
     "pages": [
@@ -4141,7 +4142,7 @@
     ],
     "pages_total": 8,
     "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 2 (3 points) : . Indiquer s’il s’agit d’une transformation physique ou chimique. Justifier la réponse."
+    "enonce_correction": "Physique-chimie\nQuestion 2 (3 points) : Indiquer s’il s’agit d’une transformation physique ou chimique. Justifier la réponse."
    },
    {
     "pages": [
@@ -4150,7 +4151,7 @@
     ],
     "pages_total": 8,
     "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 3 (3 points) : . Indiquer le nom et le nombre des atomes présents dans la molécule d'acrylonitrile de formule chimique C3H3N."
+    "enonce_correction": "Physique-chimie\nQuestion 3 (3 points) : Indiquer le nom et le nombre des atomes présents dans la molécule d'acrylonitrile de formule chimique C3H3N."
    },
    {
     "pages": [
@@ -4159,7 +4160,7 @@
     ],
     "pages_total": 8,
     "enonce": "Question 4.1 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 4.1 (2 points) : .1 (2 points). Donner le nombre de protons que possède l'atome d’azote. Justifier la réponse."
+    "enonce_correction": "Physique-chimie\nQuestion 4.1 (2 points) : Donner le nombre de protons que possède l'atome d’azote. Justifier la réponse."
    },
    {
     "pages": [
@@ -4168,7 +4169,7 @@
     ],
     "pages_total": 8,
     "enonce": "Question 4.2 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 4.2 (3 points) : .2 (3 points). Donner le nombre d’électrons que possède l'atome d’azote. Justifier la réponse."
+    "enonce_correction": "Physique-chimie\nQuestion 4.2 (3 points) : Donner le nombre d’électrons que possède l'atome d’azote. Justifier la réponse."
    },
    {
     "pages": [
@@ -4177,7 +4178,7 @@
     ],
     "pages_total": 8,
     "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 5 (2 points) : . Caractériser le mouvement de la balle lors de la phase de descente avec deux mots choisis dans la liste suivante : rectiligne, curviligne, uniforme, circulaire, accéléré, décéléré."
+    "enonce_correction": "Physique-chimie\nQuestion 5 (2 points) : Caractériser le mouvement de la balle lors de la phase de descente avec deux mots choisis dans la liste suivante : rectiligne, curviligne, uniforme, circulaire, accéléré, décéléré."
    },
    {
     "pages": [
@@ -4186,7 +4187,7 @@
     ],
     "pages_total": 8,
     "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 6 (3 points) : . Calculer l’énergie potentielle de position Epp1 de la balle au début de la descente, pour une altitude h de valeur égale à 0,50 m par rapport au point d'impact de la balle avec la raquette (position 5 sur la chronophotographie)."
+    "enonce_correction": "Physique-chimie\nQuestion 6 (3 points) : Calculer l’énergie potentielle de position Epp1 de la balle au début de la descente, pour une altitude h de valeur égale à 0,50 m par rapport au point d'impact de la balle avec la raquette (position 5 sur la chronophotographie)."
    },
    {
     "pages": [
@@ -4195,7 +4196,7 @@
     ],
     "pages_total": 8,
     "enonce": "Question 7 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 7 (3 points) : . Indiquer la relation qui permet de calculer la valeur de l’énergie cinétique Ec d’un objet parmi les trois relations proposées dans le tableau ci-dessous. Nommer ensuite les grandeurs m et v et donner leur unité pour déterminer cette énergie en joule."
+    "enonce_correction": "Physique-chimie\nQuestion 7 (3 points) : Indiquer la relation qui permet de calculer la valeur de l’énergie cinétique Ec d’un objet parmi les trois relations proposées dans le tableau ci-dessous. Nommer ensuite les grandeurs m et v et donner leur unité pour déterminer cette énergie en joule."
    },
    {
     "pages": [
@@ -4204,7 +4205,7 @@
     ],
     "pages_total": 8,
     "enonce": "Question 8 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 8 (5 points) : . Déterminer la valeur de la vitesse maximale vmax de la balle au moment de l’impact avec la raquette (position 5 sur la chronophotographie). Détailler le raisonnement. Toute démarche, même partielle, sera prise en compte."
+    "enonce_correction": "Physique-chimie\nQuestion 8 (5 points) : Déterminer la valeur de la vitesse maximale vmax de la balle au moment de l’impact avec la raquette (position 5 sur la chronophotographie). Détailler le raisonnement. Toute démarche, même partielle, sera prise en compte."
    }
   ]
  },
@@ -4226,7 +4227,7 @@
     ],
     "pages_total": 4,
     "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 1 (2 points) : . Préciser si les appareils récepteurs dans le voilier sont branchés en série ou en dérivation et justifier la réponse."
+    "enonce_correction": "Physique-chimie\nQuestion 1 (2 points) : Préciser si les appareils récepteurs dans le voilier sont branchés en série ou en dérivation et justifier la réponse."
    },
    {
     "pages": [
@@ -4234,7 +4235,7 @@
     ],
     "pages_total": 4,
     "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 2 (2 points) : . Proposer un moyen de protéger efficacement les connexions électriques de l'oxydation à bord des voiliers."
+    "enonce_correction": "Physique-chimie\nQuestion 2 (2 points) : Proposer un moyen de protéger efficacement les connexions électriques de l'oxydation à bord des voiliers."
    },
    {
     "pages": [
@@ -4243,7 +4244,7 @@
     ],
     "pages_total": 4,
     "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 3 (3 points) : . Recopier l'équation de réaction qui modélise une oxydation du cuivre, choisie parmi les quatre équations proposées ci-dessous. Donner ensuite deux éléments de justification."
+    "enonce_correction": "Physique-chimie\nQuestion 3 (3 points) : Recopier l'équation de réaction qui modélise une oxydation du cuivre, choisie parmi les quatre équations proposées ci-dessous. Donner ensuite deux éléments de justification."
    },
    {
     "pages": [
@@ -4252,7 +4253,7 @@
     ],
     "pages_total": 4,
     "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 4 (2 points) : . Écrire la formule de l'ion cuivre (Il)."
+    "enonce_correction": "Physique-chimie\nQuestion 4 (2 points) : Écrire la formule de l'ion cuivre (Il)."
    },
    {
     "pages": [
@@ -4261,7 +4262,7 @@
     ],
     "pages_total": 4,
     "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 5 (3 points) : . Montrer par un calcul que la valeur de l'intensité du courant dans le fil d'alimentation de la lampe tricolore est égale à 0,5 À quand cette lampe fonctionne normalement."
+    "enonce_correction": "Physique-chimie\nQuestion 5 (3 points) : Montrer par un calcul que la valeur de l'intensité du courant dans le fil d'alimentation de la lampe tricolore est égale à 0,5 À quand cette lampe fonctionne normalement."
    },
    {
     "pages": [
@@ -4270,7 +4271,7 @@
     ],
     "pages_total": 4,
     "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 6 (4 points) : . Recopier le schéma du circuit ci-dessus sur votre copie en ajoutant les schémas normalisés des appareils permettant la mesure de la tension aux bornes de la résistance et de l'intensité du courant qui la traverse."
+    "enonce_correction": "Physique-chimie\nQuestion 6 (4 points) : Recopier le schéma du circuit ci-dessus sur votre copie en ajoutant les schémas normalisés des appareils permettant la mesure de la tension aux bornes de la résistance et de l'intensité du courant qui la traverse."
    },
    {
     "pages": [
@@ -4279,7 +4280,7 @@
     ],
     "pages_total": 4,
     "enonce": "Question 7 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 7 (2 points) : . Rappeler quel est l'effet de l'ajout d’une résistance électrique sur la valeur de l'intensité du courant dans un circuit en série."
+    "enonce_correction": "Physique-chimie\nQuestion 7 (2 points) : Rappeler quel est l'effet de l'ajout d’une résistance électrique sur la valeur de l'intensité du courant dans un circuit en série."
    },
    {
     "pages": [
@@ -4288,7 +4289,7 @@
     ],
     "pages_total": 4,
     "enonce": "Question 8 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 8 (2 points) : . À l’aide du graphique ci-dessus, déterminer la valeur de la tension aux bornes de la résistance quand elle est traversée par un courant d'intensité de valeur égale à 0,19 A."
+    "enonce_correction": "Physique-chimie\nQuestion 8 (2 points) : À l’aide du graphique ci-dessus, déterminer la valeur de la tension aux bornes de la résistance quand elle est traversée par un courant d'intensité de valeur égale à 0,19 A."
    },
    {
     "pages": [
@@ -4297,7 +4298,7 @@
     ],
     "pages_total": 4,
     "enonce": "Question 9 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 9 (5 points) : . Déterminer la valeur de la tension aux bornes de la lampe du circuit en sur un calcul. Commenter ensuite le résultat."
+    "enonce_correction": "Physique-chimie\nQuestion 9 (5 points) : Déterminer la valeur de la tension aux bornes de la lampe du circuit en sur un calcul. Commenter ensuite le résultat."
    }
   ]
  },
@@ -4400,7 +4401,7 @@
     ],
     "pages_total": 8,
     "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 1 (2 points) : Citer deux avantages des matériaux innovants présentés. Le recyclage de l’eau dans l’ISS À bord de l’ISS, un système récupère les eaux usées (transpiration, respiration et urines des astronautes) et les purifie. Une partie de l’eau purifiée est électrolysée : le passage d’un courant électrique dans l’eau aboutit à la formation de dihydrogène gazeux et de dioxygène gazeux. Le dioxygène est alors injecté dans la station pour en renouveler l’air."
+    "enonce_correction": "Physique-chimie\nQuestion 1 (2 points) : Citer deux avantages des matériaux innovants présentés."
    },
    {
     "pages": [
