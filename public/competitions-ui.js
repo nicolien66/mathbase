@@ -20,18 +20,28 @@
   ];
   const CONCOURS = {
     kangourou: {
+      matiere: "mathematiques",
       nom: "Kangourou des mathématiques",
       court: "Kangourou",
       desc: "24 questions à choix multiples en 50 minutes, de plus en plus difficiles, et 2 questions subsidiaires.",
       bareme: "3, 4 ou 5 points par bonne réponse selon le tiers du questionnaire, un quart de la valeur retiré par réponse fausse, 0 sans réponse ; 24 points de départ, soit une note sur 120.",
     },
     ffjm: {
+      matiere: "mathematiques",
       nom: "Championnat des jeux mathématiques et logiques (FFJM)",
       court: "FFJM",
       desc: "Des énigmes à réponse précise, de difficulté croissante. Chaque catégorie s'arrête à un problème différent.",
       bareme: "Un problème complètement résolu rapporte 1 point plus son coefficient (son numéro) en millièmes : 1,001 pour le problème 1… 1,018 pour le 18. À partir du problème 9, il faut aussi donner le nombre de solutions, et deux solutions s'il y en a plusieurs.",
     },
+    ipho: {
+      matiere: "physique-chimie",
+      nom: "Présélection des Olympiades internationales de physique (IPhO)",
+      court: "IPhO",
+      desc: "Le test national de Terminale, en quatre parties indépendantes : un QCM (1 h), deux exercices (30 min chacun) et un problème (1 h).",
+      bareme: "QCM : 1 point par bonne réponse, aucune pénalité pour une réponse fausse (consigne du sujet). Exercices et problème : chaque question est comparée au corrigé officiel et vaut 1 point si elle est juste, ½ point si elle l'est en partie. Le sujet ne publie pas de barème : la note est ramenée sur 20.",
+    },
   };
+  const IPHO_ORDRE = { qcm: 0, ex1: 1, ex2: 2, pb: 3 };
 
   const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const stock = {
@@ -54,24 +64,32 @@
     if (ETAT.vue === "resultat" && EP) return dessinerResultat();
     ETAT = { vue: "accueil", concours: null };
     const n = c => SUJETS().filter(s => s.concours === c).length;
-    HOTE.innerHTML = `<div class="cpx-accueil">` + Object.keys(CONCOURS).map(c => `
+    /* les concours de la matière ouverte */
+    const mat = window.MB_MAT ? MB_MAT.id : "mathematiques";
+    const ids = Object.keys(CONCOURS).filter(c => (CONCOURS[c].matiere || "mathematiques") === mat && n(c));
+    if (!ids.length) {
+      HOTE.innerHTML = `<div class="chap-placeholder">Pas encore de sujets de compétition dans cette matière — pour l'instant !</div>`;
+      return;
+    }
+    HOTE.innerHTML = `<div class="cpx-accueil">` + ids.map(c => `
       <button type="button" class="cpx-concours" data-c="${c}">
         <span class="cpx-concours-nom">${esc(CONCOURS[c].nom)}</span>
         <span class="cpx-concours-desc">${esc(CONCOURS[c].desc)}</span>
-        <span class="cpx-concours-nb">${n(c)} sujets · ${c === "kangourou" ? "2022 à 2025" : "2022 à 2026"} →</span>
+        <span class="cpx-concours-nb">${n(c)} ${c === "ipho" ? "épreuves · 2021 à 2026" : "sujets · " + (c === "kangourou" ? "2022 à 2025" : "2022 à 2026")} →</span>
       </button>`).join("") + `</div>`;
     HOTE.querySelectorAll(".cpx-concours").forEach(b => b.onclick = () => { ETAT = { vue: "liste", concours: b.dataset.c }; dessinerListe(); haut(); });
   }
 
   /* ── ② les sujets d'un concours, par classe ── */
   function libellePlage(s, cl) {
-    if (s.concours === "kangourou") return s.sous;
+    if (s.concours === "kangourou" || s.concours === "ipho") return s.sous;
     const c = s.cats[cl];
     return `Catégorie ${c.cat} · problèmes 1 à ${c.fin}`;
   }
   function dessinerListe() {
     const c = ETAT.concours, C = CONCOURS[c];
-    const sujets = SUJETS().filter(s => s.concours === c).sort((a, b) => b.annee - a.annee || a.id.localeCompare(b.id));
+    const sujets = SUJETS().filter(s => s.concours === c).sort((a, b) => b.annee - a.annee ||
+      (c === "ipho" ? IPHO_ORDRE[a.partie] - IPHO_ORDRE[b.partie] : a.id.localeCompare(b.id)));
     HOTE.innerHTML = `
       <div class="cpx-barre"><button type="button" class="cpx-retour">← Toutes les compétitions</button></div>
       <h3 class="cpx-titre">${esc(C.nom)}</h3>
@@ -92,14 +110,14 @@
               ${etat}</button>`;
           }).join("") + `</div></section>`;
       }).join("") +
-      `<p class="cpx-note">Les réponses viennent des corrigés officiels (${c === "kangourou" ? "mathkang.org" : "archives de la fédération suisse, fsjm.ch"}).</p>`;
+      `<p class="cpx-note">Les réponses viennent des corrigés officiels (${c === "kangourou" ? "mathkang.org" : c === "ipho" ? "Sciences à l'École, sciencesalecole.org — seules les parties dont le corrigé est publié sont proposées" : "archives de la fédération suisse, fsjm.ch"}).</p>`;
     HOTE.querySelector(".cpx-retour").onclick = () => { ETAT = { vue: "accueil" }; afficher(); haut(); };
     HOTE.querySelectorAll(".cpx-sujet").forEach(b => b.onclick = () => ouvrir(b.dataset.id, b.dataset.cl));
   }
 
   /* ── ③ l'épreuve ── */
   const cle = (id, cl) => "mb_comp_" + id + "_" + cl;
-  function nbQuestions(s, cl) { return s.concours === "kangourou" ? 26 : s.cats[cl].fin; }
+  function nbQuestions(s, cl) { return s.concours === "kangourou" ? 26 : s.concours === "ipho" ? s.nq : s.cats[cl].fin; }
 
   function ouvrir(id, cl) {
     const s = SUJETS().find(x => x.id === id);
@@ -139,8 +157,17 @@
     const subsidiaire = kang && q > 24;
     const pastilles = EP.rep.map((r, k) =>
       `<button type="button" class="cpx-pastille${vide(r) ? "" : " faite"}${k === i ? " ici" : ""}${kang && k >= 24 ? " sub" : ""}" data-k="${k}" title="Question ${k + 1}">${k + 1}</button>`).join("");
+    const ipho = s.concours === "ipho", qcm = ipho && s.partie === "qcm";
     let saisie;
-    if (kang && !subsidiaire) {
+    if (qcm) {
+      saisie = `<div class="cpx-qcm">` + ["a", "b", "c", "d"].map(l =>
+        `<button type="button" class="cpx-lettre${EP.rep[i] === l ? " on" : ""}" data-l="${l}">(${l})</button>`).join("") +
+        `<button type="button" class="cpx-lettre aucune${!EP.rep[i] ? " on" : ""}" data-l="">Pas de réponse</button></div>
+        <p class="cpx-aide">Une seule réponse juste par question ; une réponse fausse ne fait pas perdre de point.</p>`;
+    } else if (ipho) {
+      saisie = `<label class="cpx-label">Ta réponse (rédige comme sur la copie : tu la compareras au corrigé à la fin)
+        <textarea class="cpx-champ cpx-zone" id="cpx-r" rows="6" autocomplete="off">${esc(EP.rep[i] || "")}</textarea></label>`;
+    } else if (kang && !subsidiaire) {
       saisie = `<div class="cpx-qcm">` + ["A", "B", "C", "D", "E"].map(l =>
         `<button type="button" class="cpx-lettre${EP.rep[i] === l ? " on" : ""}" data-l="${l}">${l}</button>`).join("") +
         `<button type="button" class="cpx-lettre aucune${!EP.rep[i] ? " on" : ""}" data-l="">Pas de réponse</button></div>
@@ -162,7 +189,10 @@
           <input type="text" class="cpx-champ" id="cpx-b" autocomplete="off" value="${esc(r.b || "")}"></label>
         </div><p class="cpx-aide">Comme sur le bulletin officiel : le nombre de solutions, puis la solution s'il n'y en a qu'une, ou deux solutions s'il y en a plusieurs.</p>`;
     }
-    const titre = s.titre + (kang ? "" : " — " + libellePlage(s, EP.cl));
+    const titre = s.titre + (kang || ipho ? "" : " — " + libellePlage(s, EP.cl));
+    const enonce = ipho && s.intro ? `<details class="cpx-intro"${i === 0 ? " open" : ""}><summary>Énoncé de l'${s.partie === "pb" ? "problème" : "exercice"} (introduction et documents)</summary>
+        <img class="cpx-img" src="competitions/${esc(s.id)}/intro.webp" alt="Énoncé commun"></details>` : "";
+    const aideIpho = ipho && !qcm && i > 0 ? `<p class="cpx-aide">En grisé : la question précédente, pour le contexte. La question à traiter est marquée en doré.</p>` : "";
     HOTE.innerHTML = `
       <div class="cpx-barre">
         <button type="button" class="cpx-retour">← Sujets ${esc(CONCOURS[s.concours].court)}</button>
@@ -172,7 +202,8 @@
       <h3 class="cpx-titre petit">${esc(titre)}</h3>
       <div class="cpx-pastilles">${pastilles}</div>
       <div class="cpx-question">
-        <div class="cpx-qnum">${subsidiaire ? "Question subsidiaire " : kang ? "Question " : "Problème "}${q}<span> / ${n}</span></div>
+        <div class="cpx-qnum">${subsidiaire ? "Question subsidiaire " : kang || ipho ? "Question " : "Problème "}${q}<span> / ${n}</span></div>
+        ${enonce}${aideIpho}
         <img class="cpx-img" src="competitions/${esc(s.id)}/${q}.webp" alt="Énoncé de la question ${q}">
         ${saisie}
       </div>
@@ -193,7 +224,7 @@
     document.getElementById("cpx-fin").onclick = terminer;
     HOTE.querySelectorAll(".cpx-champ").forEach(c => {
       c.addEventListener("input", () => { lire(); sauver(); });
-      c.addEventListener("keydown", e => { if (e.key === "Enter" && i < n - 1) aller(i + 1); });
+      c.addEventListener("keydown", e => { if (e.key === "Enter" && c.tagName !== "TEXTAREA" && i < n - 1) aller(i + 1); });
     });
     const premier = HOTE.querySelector(".cpx-champ");
     if (premier && !("ontouchstart" in window)) premier.focus({ preventScroll: true });
@@ -311,7 +342,9 @@
   function dessinerResultat() {
     const s = EP.s, kang = s.concours === "kangourou";
     let lignes = "", tete = "", resume = "";
-    if (kang) {
+    if (s.concours === "ipho") {
+      ({ lignes, tete, resume } = resultatIpho(s));
+    } else if (kang) {
       let points = 24, bonnes = 0, fausses = 0, prudent = 0, enCours = true;
       EP.rep.slice(0, 24).forEach((r, k) => {
         const val = k < 8 ? 3 : k < 16 ? 4 : 5, bon = s.k[k];
@@ -367,7 +400,7 @@
     stock.ecrire(cle(s.id, EP.cl), { fini: true, resume, rep: EP.rep, auto: EP.auto, temps: EP.temps });
     HOTE.innerHTML = `
       <div class="cpx-barre"><button type="button" class="cpx-retour">← Sujets ${esc(CONCOURS[s.concours].court)}</button></div>
-      <h3 class="cpx-titre petit">${esc(s.titre)}${kang ? "" : " — " + esc(libellePlage(s, EP.cl))}</h3>
+      <h3 class="cpx-titre petit">${esc(s.titre)}${kang || s.concours === "ipho" ? "" : " — " + esc(libellePlage(s, EP.cl))}</h3>
       <p class="cpx-temps">Temps passé : ${dureeTxt(EP.temps, true)}${s.duree ? " (durée officielle : " + dureeTxt(s.duree * 60) + ")" : ""}</p>
       ${tete}
       <div class="cpx-table-cadre"><table class="cpx-table">
@@ -388,16 +421,76 @@
     document.getElementById("cpx-revoir").onclick = () => {
       ETAT.vue = "epreuve"; EP.i = 0; EP.debut = Date.now() - EP.temps * 1000; demarrerChrono(); dessinerQuestion(); haut();
     };
+    HOTE.querySelectorAll(".cpx-voir").forEach(b => b.onclick = () => {
+      const l = HOTE.querySelector(`.cpx-corr-ligne[data-c="${b.dataset.c}"]`);
+      if (l) { l.hidden = !l.hidden; b.classList.toggle("on", !l.hidden); }
+    });
     HOTE.querySelectorAll("[data-auto]").forEach(b => b.onclick = () => {
-      EP.auto[+b.dataset.k] = b.dataset.auto === "1"; dessinerResultat();
+      const v = b.dataset.auto;
+      EP.auto[+b.dataset.k] = v === "1" ? true : v === "0" ? false : 0.5; dessinerResultat();
     });
   }
-  function ligne(num, rep, off, v, pts, autoK) {
-    const lib = { juste: "✓ Juste", faux: "✗ Faux", vide: "— Sans réponse", aeval: "À évaluer" }[v];
+  /* IPhO : QCM corrigé automatiquement ; questions rédigées comparées au corrigé officiel. */
+  function resultatIpho(s) {
+    let lignes = "", tete = "", resume = "";
+    const n = EP.rep.length;
+    if (s.partie === "qcm") {
+      let bonnes = 0, fausses = 0;
+      EP.rep.forEach((r, k) => {
+        const bon = s.k[k];
+        const v = !r ? "vide" : r === bon ? "juste" : "faux";
+        if (v === "juste") bonnes++; else if (v === "faux") fausses++;
+        lignes += ligne(k + 1, r ? "(" + r + ")" : "—", "(" + bon + ")", v, v === "juste" ? "+1" : "0", null,
+          `competitions/${s.id}/c${k + 1}.webp`);
+      });
+      const note = 20 * bonnes / n;
+      resume = `${bonnes}/${n} · ${virgule(Math.round(note * 10) / 10)}/20`;
+      tete = `
+        <div class="cpx-score"><span class="cpx-score-n">${bonnes}</span><span class="cpx-score-sur">/ ${n}</span></div>
+        <div class="cpx-chiffres">
+          <span>Note : <strong>${virgule(Math.round(note * 10) / 10)} / 20</strong></span>
+          <span><strong>${fausses}</strong> fausse${fausses > 1 ? "s" : ""}</span>
+          <span><strong>${n - bonnes - fausses}</strong> sans réponse</span>
+        </div>
+        <p class="cpx-bareme">${esc(CONCOURS.ipho.bareme)}</p>`;
+    } else {
+      let pts = 0, aEvaluer = 0;
+      EP.rep.forEach((r, k) => {
+        let v = EP.auto[k];
+        if (vide(r) && v == null) v = false;
+        if (v == null) aEvaluer++;
+        const p = v === true ? 1 : v === 0.5 ? 0.5 : 0;
+        pts += p;
+        const corr = s.corr === "scan" ? `competitions/${s.id}/corrige.webp` : `competitions/${s.id}/c${k + 1}.webp`;
+        lignes += ligne(k + 1, vide(r) ? "—" : r, "Voir le corrigé", v === true ? "juste" : v === 0.5 ? "partiel" : v === false ? (vide(r) ? "vide" : "faux") : "aeval",
+          v == null ? "?" : virgule(p), vide(r) ? null : k, corr, true);
+      });
+      const note = 20 * pts / n;
+      resume = `${virgule(pts)}/${n}` + (aEvaluer ? "" : ` · ${virgule(Math.round(note * 10) / 10)}/20`);
+      tete = `
+        <div class="cpx-score"><span class="cpx-score-n">${virgule(pts)}</span><span class="cpx-score-sur">/ ${n}</span></div>
+        <div class="cpx-chiffres">
+          ${aEvaluer ? `<span class="cpx-attention"><strong>${aEvaluer}</strong> réponse${aEvaluer > 1 ? "s" : ""} à comparer au corrigé ci-dessous</span>`
+            : `<span>Note : <strong>${virgule(Math.round(note * 10) / 10)} / 20</strong></span>`}
+        </div>
+        <p class="cpx-bareme">${esc(CONCOURS.ipho.bareme)}</p>
+        <p class="cpx-attention-bloc">Pour chaque question, ouvre le corrigé officiel, compare-le à ta rédaction et indique si ta réponse était juste, juste en partie ou fausse.</p>`;
+    }
+    return { lignes, tete, resume };
+  }
+
+  function ligne(num, rep, off, v, pts, autoK, corrige, partiel) {
+    const lib = { juste: "✓ Juste", faux: "✗ Faux", vide: "— Sans réponse", aeval: "À évaluer", partiel: "◐ En partie" }[v];
     const boutons = autoK != null ? `<div class="cpx-auto">
         <button type="button" data-auto="1" data-k="${autoK}" class="${EP.auto[autoK] === true ? "on" : ""}">J'avais juste</button>
+        ${partiel ? `<button type="button" data-auto="h" data-k="${autoK}" class="${EP.auto[autoK] === 0.5 ? "on" : ""}">En partie</button>` : ""}
         <button type="button" data-auto="0" data-k="${autoK}" class="${EP.auto[autoK] === false ? "on" : ""}">J'avais faux</button></div>` : "";
-    return `<tr class="cpx-${v}"><td>${num}</td><td>${esc(rep)}</td><td>${esc(off)}</td><td>${lib}${boutons}</td><td>${esc(pts)}</td></tr>`;
+    const repHtml = esc(rep).replace(/\n/g, "<br>");
+    if (!corrige) return `<tr class="cpx-${v}"><td>${num}</td><td class="cpx-rep">${repHtml}</td><td>${esc(off)}</td><td>${lib}${boutons}</td><td>${esc(pts)}</td></tr>`;
+    /* corrigé officiel en image : une ligne pleine largeur, repliée, sous la question */
+    return `<tr class="cpx-${v}"><td>${num}</td><td class="cpx-rep">${repHtml}</td>
+        <td><button type="button" class="cpx-voir" data-c="${num}">${esc(off)}</button></td><td>${lib}${boutons}</td><td>${esc(pts)}</td></tr>
+      <tr class="cpx-corr-ligne" data-c="${num}" hidden><td colspan="5"><img src="${esc(corrige)}" alt="Corrigé officiel de la question ${num}" loading="lazy"></td></tr>`;
   }
 
   function dureeTxt(sec, chronoFmt) {

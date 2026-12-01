@@ -528,14 +528,16 @@ function renderByChapter(data) {
     section.style.setProperty("--sc", couleur || "#c8b97a");
     const total = chapitres.reduce((n, c) => n + (byChap.get(c) || []).length, 0);
     /* rubrique COURS : on compte (et on rend cliquables) les chapitres qui ont des leçons */
-    const enCoursF = rubriqueActive() === "cours";
-    const nbLecons = c => indexCours().filter(l => l.chapter === c && !l.bilan && l.competence).length;
+    const enTutoF = rubriqueActive() === "tutoriel";
+    const enCoursF = rubriqueActive() === "cours" || enTutoF;
+    const nbLecons = c => enTutoF ? (tutoDuChapitre(c) ? 1 : 0)
+      : indexCours().filter(l => l.chapter === c && !l.bilan && l.competence).length;
     const totalL = enCoursF ? chapitres.reduce((n, c) => n + nbLecons(c), 0) : 0;
     section.innerHTML =
       `<div class="fx-tete"><span class="fx-titre">${escapeHtml(titre)}</span>` +
       (desc ? `<span class="fx-desc">${escapeHtml(desc)}</span>` : "") +
       `<span class="fx-total">${chapitres.length} chapitre${chapitres.length > 1 ? "s" : ""} · ${enCoursF
-        ? totalL + " cours" : total + " exercice" + (total > 1 ? "s" : "")}</span></div>`;
+        ? totalL + (enTutoF ? " tutoriel" + (totalL > 1 ? "s" : "") : " cours") : total + " exercice" + (total > 1 ? "s" : "")}</span></div>`;
     const ligne = document.createElement("div");
     ligne.className = "fx-ligne";
     const piste = document.createElement("div");
@@ -553,7 +555,7 @@ function renderByChapter(data) {
         `<span class="fx-num">${i + 1}</span>` +
         `<span class="fx-point"></span>` +
         `<span class="fx-nom">${escapeHtml(chap)}</span>` +
-        `<span class="fx-compte">${n ? n + (enCoursF ? " cours" : " exercice" + (n > 1 ? "s" : "")) : "à venir"}</span>`;
+        `<span class="fx-compte">${n ? n + (enTutoF ? " tutoriel" : enCoursF ? " cours" : " exercice" + (n > 1 ? "s" : "")) : "à venir"}</span>`;
       piste.appendChild(st);
     });
     section.appendChild(coulissante(ligne));
@@ -3681,12 +3683,14 @@ const RUBRIQUES = [
   { id: "competitions", titre: "COMPÉTITIONS",
     sous: "Les vrais sujets du Kangourou et du championnat FFJM, question par question, corrigés et notés à la fin." },
 ];
-/* Les index de cours et de tutoriels ne couvrent que les mathématiques :
-   ailleurs (physique-chimie), seules ENTRAÎNEMENT et ANNALES sont proposées. */
+/* Hors mathématiques, les cinq rubriques restent proposées seulement là où
+   elles ont un contenu prévu (physique-chimie : toutes ; une rubrique encore
+   vide y affiche « à venir »). Ailleurs : ENTRAÎNEMENT et ANNALES. */
+const RUBRIQUES_PAR_MATIERE = { "physique-chimie": ["cours", "tutoriel", "entrainement", "annales", "competitions"] };
 if (window.MB_MAT && !MB_MAT.estMaths()) {
+  const gardees = RUBRIQUES_PAR_MATIERE[MB_MAT.id] || ["entrainement", "annales"];
   for (let k = RUBRIQUES.length - 1; k >= 0; k--)
-    if (["tutoriel", "competitions"].includes(RUBRIQUES[k].id) ||
-        (RUBRIQUES[k].id === "cours" && !((window.COURS_INDEX_PAR_MATIERE || {})[MB_MAT.id] || []).length)) RUBRIQUES.splice(k, 1);
+    if (!gardees.includes(RUBRIQUES[k].id)) RUBRIQUES.splice(k, 1);
 }
 let rubrique = "entrainement";
 
@@ -3759,7 +3763,12 @@ function appliquerRubrique() {
   if (bc) { bc.hidden = !comp; if (comp) dessinerCompetitions(bc); }
   const sous = vue.querySelector(".browse-hero .hero-sub");
   const r = RUBRIQUES[rangRubrique(rubrique)];
-  if (sous) sous.textContent = bibliotheque ? t.sous : (r ? r.sous : "");
+  /* sous-titres propres à une matière (physique-chimie : compétitions IPhO, tutoriels à venir) */
+  const SOUS_MATIERE = { "physique-chimie": {
+    competitions: "Les vrais sujets de la présélection des Olympiades internationales de physique, question par question, corrigés à la fin.",
+    tutoriel: "Les tutoriels interactifs de physique-chimie arrivent bientôt." } };
+  const sousM = r && window.MB_MAT && (SOUS_MATIERE[MB_MAT.id] || {})[r.id];
+  if (sous) sous.textContent = bibliotheque ? t.sous : (sousM || (r ? r.sous : ""));
   if (ann) { rangerAnnales("browse"); loadAnnales(); choisirOngletAnnales(ongletAnnales); }
 }
 
@@ -3846,7 +3855,7 @@ function afficherCours(titre, classe, cours, chapitres) {
    Un tutoriel par chapitre (tutoriels.html), découpé en parties qui portent
    les mêmes noms que les cours. Pour une notion : les tutoriels de ses
    chapitres, avec en évidence les parties qui la concernent. */
-function indexTutos() { return window.TUTOS_INDEX || []; }
+function indexTutos() { return window.MB_MAT && !MB_MAT.estMaths() ? [] : (window.TUTOS_INDEX || []); }
 const TUTO_ALIAS = { "Aires et figures": "Aires" };   /* chapitre d'exercices → titre du tutoriel */
 function tutoDuChapitre(chap) {
   const t = TUTO_ALIAS[chap] || chap;
