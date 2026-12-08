@@ -70,9 +70,14 @@ h1 em{font-style:italic;color:var(--accent);}
 .sujet-nom{font-size:.95rem;line-height:1.35;}
 .sujet-meta{font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;color:var(--muted);}
 .sujet-go{flex:none;font-size:.78rem;color:var(--accent);white-space:nowrap;}
-/* historique */
-.histo{margin-bottom:2.6rem;}
-.histo-onglets{display:flex;gap:.4rem;margin-bottom:1rem;}
+/* onglets Banque / En cours / Terminés (même dessin que les annales) */
+.onglets{display:flex;gap:.4rem;margin:0 0 1.6rem;border-bottom:1px solid var(--border);}
+.onglets button{background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font:inherit;font-size:.92rem;
+  padding:.55rem .9rem;margin-bottom:-1px;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;transition:color .2s,border-color .2s;}
+.onglets button:hover{color:var(--text);}
+.onglets button.on{color:var(--text);border-bottom-color:var(--accent);}
+.onglets b{font-family:var(--mono);font-weight:400;font-size:.7rem;color:#0b0b09;background:var(--accent);border-radius:999px;padding:.05rem .45rem;}
+.onglets b:empty{display:none;}
 .histo-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.7rem;}
 .carte-h{display:flex;flex-direction:column;gap:.45rem;background:var(--surface);border:1px solid var(--border2);border-left:3px solid var(--hc,var(--accent));
   border-radius:12px;padding:.85rem 1rem;}
@@ -109,19 +114,23 @@ h1 em{font-style:italic;color:var(--accent);}
       compose question par question comme le jour de l'examen, et obtiens ta note à la fin.</p>
   </div>
 
-  <section class="histo" id="histo">
-    <h2 class="titre-bloc">Mes sujets</h2>
-    <div class="histo-onglets" id="histo-onglets"></div>
-    <div id="histo-liste"></div>
-  </section>
-
   <h2 class="titre-bloc">Les épreuves</h2>
   <div class="matieres" id="matieres"></div>
 
-  <h2 class="titre-bloc" id="titre-sujets">Les sujets</h2>
-  <p class="aide" id="aide"></p>
-  <div class="outils" id="outils"></div>
-  <div id="sujets"></div>
+  <!-- Banque de sujets / sujets commencés : comme dans les annales de maths -->
+  <div class="onglets" id="onglets" role="tablist">
+    <button type="button" data-o="banque" class="on">Banque de sujets</button>
+    <button type="button" data-o="encours">En cours <b id="n-encours"></b></button>
+    <button type="button" data-o="faits">Terminés <b id="n-faits"></b></button>
+  </div>
+
+  <div id="vue-banque">
+    <h2 class="titre-bloc" id="titre-sujets">Les sujets</h2>
+    <p class="aide" id="aide"></p>
+    <div class="outils" id="outils"></div>
+    <div id="sujets"></div>
+  </div>
+  <div id="histo-liste" hidden></div>
 </div>
 
 <script>
@@ -207,9 +216,10 @@ h1 em{font-style:italic;color:var(--accent);}
       const e = EPREUVES.find(x => x.id === b.dataset.e);
       if (!(SUJETS[e.id] || []).length) return;
       courante = e.id; anneeChoisie = "toutes";
+      if (ongletH !== "banque") choisirOnglet("banque");
       history.replaceState(null, "", "#" + e.id);
       dessinerMatieres(); dessinerSujets();
-      document.getElementById("titre-sujets").scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("onglets").scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
 
@@ -246,7 +256,15 @@ h1 em{font-style:italic;color:var(--accent);}
   }
 
   /* ── Historique : sujets commencés (en cours) et terminés (avec la note) ── */
-  let HISTO = null, ongletH = "encours";
+  let HISTO = null, ongletH = "banque";
+  function choisirOnglet(o) {
+    ongletH = o;
+    document.querySelectorAll("#onglets button").forEach(b => b.classList.toggle("on", b.dataset.o === o));
+    document.getElementById("vue-banque").hidden = o !== "banque";
+    document.getElementById("histo-liste").hidden = o === "banque";
+    dessinerHisto();
+  }
+  document.querySelectorAll("#onglets button").forEach(b => b.onclick = () => choisirOnglet(b.dataset.o));
   async function chargerHisto() {
     try {
       const r = await MB_AUTH.apiFetch("/examens/historique?exam=Brevet");
@@ -267,19 +285,19 @@ h1 em{font-style:italic;color:var(--accent);}
       (reprendre ? "&reprendre=1" : "") + "&depuis=brevet";
   }
   function dessinerHisto() {
-    const ong = document.getElementById("histo-onglets"), hote = document.getElementById("histo-liste");
-    if (HISTO === null) {
-      ong.innerHTML = ""; hote.innerHTML = `<p class="vide">Ton historique n'est pas disponible pour le moment.</p>`; return;
-    }
-    const enCours = HISTO.filter(s => s.etat === "en_cours"), faits = HISTO.filter(s => s.etat === "terminee");
-    ong.innerHTML = [["encours", "En cours", enCours.length], ["faits", "Terminés", faits.length]].map(([k, l, n]) =>
-      `<button type="button" class="puce${ongletH === k ? " on" : ""}" data-o="${k}">${l} · ${n}</button>`).join("");
-    ong.querySelectorAll(".puce").forEach(b => b.onclick = () => { ongletH = b.dataset.o; dessinerHisto(); });
+    const hote = document.getElementById("histo-liste");
+    const enCours = (HISTO || []).filter(s => s.etat === "en_cours"), faits = (HISTO || []).filter(s => s.etat === "terminee");
+    document.getElementById("n-encours").textContent = enCours.length || "";
+    document.getElementById("n-faits").textContent = faits.length || "";
+    if (ongletH === "banque") return;
+    if (HISTO === null) { hote.innerHTML = `<p class="vide">Ton historique n'est pas disponible pour le moment.</p>`; return; }
     const liste = ongletH === "encours" ? enCours : faits;
     if (!liste.length) {
       hote.innerHTML = `<p class="vide">${ongletH === "encours"
         ? "Aucun sujet en cours. Quand tu t'arrêtes avant la fin d'un sujet, il t'attend ici : tu reprends à la question où tu t'étais arrêté, avec tes réponses et ton chronomètre."
-        : "Aucun sujet terminé pour l'instant. Tes sujets finis et leurs notes s'afficheront ici."}</p>`;
+        : "Aucun sujet terminé pour l'instant. Tes sujets finis et leurs notes s'afficheront ici."}</p>
+        <p style="text-align:center;margin-top:1rem"><button type="button" class="puce on" id="vers-banque">Choisir un sujet →</button></p>`;
+      document.getElementById("vers-banque").onclick = () => choisirOnglet("banque");
       return;
     }
     hote.innerHTML = `<div class="histo-liste">${liste.map(s => {
