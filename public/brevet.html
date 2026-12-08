@@ -70,6 +70,28 @@ h1 em{font-style:italic;color:var(--accent);}
 .sujet-nom{font-size:.95rem;line-height:1.35;}
 .sujet-meta{font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;color:var(--muted);}
 .sujet-go{flex:none;font-size:.78rem;color:var(--accent);white-space:nowrap;}
+/* historique */
+.histo{margin-bottom:2.6rem;}
+.histo-onglets{display:flex;gap:.4rem;margin-bottom:1rem;}
+.histo-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.7rem;}
+.carte-h{display:flex;flex-direction:column;gap:.45rem;background:var(--surface);border:1px solid var(--border2);border-left:3px solid var(--hc,var(--accent));
+  border-radius:12px;padding:.85rem 1rem;}
+.carte-h-tete{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;}
+.carte-h-mat{font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--hc,var(--accent));}
+.carte-h-quand{font-family:var(--mono);font-size:.56rem;color:var(--muted);}
+.carte-h-nom{font-size:.95rem;line-height:1.35;}
+.carte-h-meta{font-size:.76rem;color:var(--muted);}
+.barre{height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;}
+.barre i{display:block;height:100%;background:var(--hc,var(--accent));}
+.carte-h-pied{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.15rem;}
+.note{font-family:var(--serif);font-size:1.35rem;color:var(--text);}
+.note span{font-size:.8rem;color:var(--muted);font-family:var(--sans);}
+.lien{font-size:.8rem;color:var(--accent);text-decoration:none;white-space:nowrap;}
+.lien:hover{text-decoration:underline;}
+.etat{font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:.15rem .5rem;
+  border:1px solid var(--border2);color:var(--muted);margin-left:.4rem;vertical-align:middle;}
+.etat.encours{color:#e6c26e;border-color:rgba(230,194,110,.45);}
+.etat.fait{color:#7ac8a0;border-color:rgba(122,200,160,.45);}
 .vide{color:var(--muted);font-size:.9rem;text-align:center;padding:2.5rem 1rem;border:1px dashed var(--border2);border-radius:14px;}
 .aide{font-size:.82rem;color:var(--muted);line-height:1.6;margin:-.3rem 0 1.3rem;}
 @media(max-width:600px){.wrap{padding:4.5rem 1.1rem 4rem;}.sujets{grid-template-columns:1fr;}}
@@ -86,6 +108,12 @@ h1 em{font-style:italic;color:var(--accent);}
     <p class="sub">Les vrais sujets du diplôme national du brevet, rangés par matière. Choisis un sujet,
       compose question par question comme le jour de l'examen, et obtiens ta note à la fin.</p>
   </div>
+
+  <section class="histo" id="histo">
+    <h2 class="titre-bloc">Mes sujets</h2>
+    <div class="histo-onglets" id="histo-onglets"></div>
+    <div id="histo-liste"></div>
+  </section>
 
   <h2 class="titre-bloc">Les épreuves</h2>
   <div class="matieres" id="matieres"></div>
@@ -211,14 +239,82 @@ h1 em{font-style:italic;color:var(--accent);}
           const n = nomSujet(a);
           const meta = [n.date, a.duration ? a.duration + " min" : "", a.classe || ""].filter(Boolean).join(" · ");
           const href = "app.html?matiere=" + encodeURIComponent(e.matiere) + "&annale=" + encodeURIComponent(a.id) + "&depuis=brevet";
-          return `<a class="sujet" href="${href}"><span class="sujet-txt"><span class="sujet-nom">${esc(n.nom)}</span>
-            <span class="sujet-meta">${esc(meta)}</span></span><span class="sujet-go">Commencer →</span></a>`;
+          const st = (HISTO || []).find(x => Number(x.annale_id) === Number(a.id) && x.etat === "en_cours");
+          return `<a class="sujet" href="${st ? href + "&reprendre=1" : href}"><span class="sujet-txt"><span class="sujet-nom">${esc(n.nom)}${etatSujet(a.id)}</span>
+            <span class="sujet-meta">${esc(meta)}</span></span><span class="sujet-go">${st ? "Reprendre →" : "Commencer →"}</span></a>`;
         }).join("")}</div></section>`).join("") || `<p class="vide">Aucun sujet pour cette année.</p>`;
+  }
+
+  /* ── Historique : sujets commencés (en cours) et terminés (avec la note) ── */
+  let HISTO = null, ongletH = "encours";
+  async function chargerHisto() {
+    try {
+      const r = await MB_AUTH.apiFetch("/examens/historique?exam=Brevet");
+      if (!r.ok) throw new Error();
+      HISTO = await r.json();
+    } catch (_) { HISTO = null; }
+  }
+  const epreuveDe = s => EPREUVES.find(e => e.matiere === s.matiere) || { nom: s.matiere, couleur: "#c8b97a", matiere: s.matiere };
+  function quand(d) {
+    const t = new Date(d); if (isNaN(t)) return "";
+    const j = Math.floor((Date.now() - t) / 86400000);
+    return j <= 0 ? "aujourd'hui" : j === 1 ? "hier" : j < 7 ? "il y a " + j + " jours" : "le " + t.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  }
+  const duree = s => { const m = Math.round((Number(s) || 0) / 60); return m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0"); };
+  const virgule = x => String(Math.round(x * 10) / 10).replace(".", ",");
+  function lienSujet(s, reprendre) {
+    return "app.html?matiere=" + encodeURIComponent(s.matiere) + "&annale=" + encodeURIComponent(s.annale_id || s.id) +
+      (reprendre ? "&reprendre=1" : "") + "&depuis=brevet";
+  }
+  function dessinerHisto() {
+    const ong = document.getElementById("histo-onglets"), hote = document.getElementById("histo-liste");
+    if (HISTO === null) {
+      ong.innerHTML = ""; hote.innerHTML = `<p class="vide">Ton historique n'est pas disponible pour le moment.</p>`; return;
+    }
+    const enCours = HISTO.filter(s => s.etat === "en_cours"), faits = HISTO.filter(s => s.etat === "terminee");
+    ong.innerHTML = [["encours", "En cours", enCours.length], ["faits", "Terminés", faits.length]].map(([k, l, n]) =>
+      `<button type="button" class="puce${ongletH === k ? " on" : ""}" data-o="${k}">${l} · ${n}</button>`).join("");
+    ong.querySelectorAll(".puce").forEach(b => b.onclick = () => { ongletH = b.dataset.o; dessinerHisto(); });
+    const liste = ongletH === "encours" ? enCours : faits;
+    if (!liste.length) {
+      hote.innerHTML = `<p class="vide">${ongletH === "encours"
+        ? "Aucun sujet en cours. Quand tu t'arrêtes avant la fin d'un sujet, il t'attend ici : tu reprends à la question où tu t'étais arrêté, avec tes réponses et ton chronomètre."
+        : "Aucun sujet terminé pour l'instant. Tes sujets finis et leurs notes s'afficheront ici."}</p>`;
+      return;
+    }
+    hote.innerHTML = `<div class="histo-liste">${liste.map(s => {
+      const e = epreuveDe(s), n = nomSujet(s);
+      const nb = Number(s.nb_questions) || (s.reponses || []).length || 1;
+      const faites = (s.reponses || []).filter(r => r && !r.skipped).length;
+      const titre = esc(n.nom) + ((n.date || s.year) ? ` <span class="carte-h-meta">· ${esc(n.date || s.year)}</span>` : "");
+      if (s.etat === "en_cours") {
+        return `<div class="carte-h" style="--hc:${e.couleur}">
+          <div class="carte-h-tete"><span class="carte-h-mat">${esc(e.nom)}</span><span class="carte-h-quand">${esc(quand(s.updated_at))}</span></div>
+          <div class="carte-h-nom">${titre}</div>
+          <div class="barre"><i style="width:${Math.round(100 * faites / nb)}%"></i></div>
+          <div class="carte-h-meta">${faites} / ${nb} questions traitées · arrêté à la question ${Math.min(nb, (Number(s.question_index) || 0) + 1)} · ⏱ ${duree(s.temps_sec)}${s.duration ? " / " + s.duration + " min" : ""}</div>
+          <div class="carte-h-pied"><span></span><a class="lien" href="${lienSujet(s, true)}">Reprendre →</a></div></div>`;
+      }
+      const note = s.note != null ? `<span class="note">${virgule(Number(s.note))}<span> / 20</span></span>` : `<span class="carte-h-meta">Note non calculée</span>`;
+      return `<div class="carte-h" style="--hc:${e.couleur}">
+        <div class="carte-h-tete"><span class="carte-h-mat">${esc(e.nom)}</span><span class="carte-h-quand">terminé ${esc(quand(s.updated_at))}</span></div>
+        <div class="carte-h-nom">${titre}</div>
+        <div class="carte-h-meta">${s.points != null && s.total ? virgule(Number(s.points)) + " / " + virgule(Number(s.total)) + " points · " : ""}⏱ ${duree(s.temps_sec)}</div>
+        <div class="carte-h-pied">${note}<a class="lien" href="${lienSujet(s, false)}">Refaire le sujet →</a></div></div>`;
+    }).join("")}</div>`;
+  }
+  function etatSujet(id) {
+    const s = (HISTO || []).find(x => Number(x.annale_id) === Number(id));
+    if (!s) return "";
+    return s.etat === "en_cours" ? `<span class="etat encours">en cours</span>`
+      : `<span class="etat fait">${s.note != null ? virgule(Number(s.note)) + "/20" : "fait"}</span>`;
   }
 
   async function demarrer() {
     dessinerMatieres(); dessinerSujets();
-    await Promise.all(EPREUVES.map(async e => { SUJETS[e.id] = await charger(e); }));
+    dessinerHisto();
+    await Promise.all([chargerHisto(), ...EPREUVES.map(async e => { SUJETS[e.id] = await charger(e); })]);
+    dessinerHisto();
     const demande = location.hash.slice(1);
     const ok = EPREUVES.filter(e => (SUJETS[e.id] || []).length);
     if (ok.some(e => e.id === demande)) courante = demande;

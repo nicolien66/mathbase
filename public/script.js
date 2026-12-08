@@ -262,7 +262,12 @@ function retourChapitres() {
   showView("browse");
 }
 
+/* Fin de l'ouverture directe d'un sujet : la page redevient visible. */
+function finOuvertureDirecte() { document.documentElement.classList.remove("ouverture-directe"); }
+setTimeout(finOuvertureDirecte, 10000);   /* filet de sécurité */
 function showView(name, tabName) {
+  /* (en reprise, on attend d'être revenu à la bonne question) */
+  if (name === "examen" && !new URLSearchParams(location.search).get("reprendre")) setTimeout(finOuvertureDirecte, 0);
   /* L'ancien accueil n'est plus une vue : c'est un tiroir posé sur la page
      principale. Toute navigation le referme ; « home » l'ouvre. */
   if (name === "home") { name = "browse"; setTimeout(ouvrirAccueil, 0); }
@@ -1310,10 +1315,16 @@ function expanserQuestions(qs, decoupage) {
 async function ouvrirAnnaleDirecte(id) {
   if (!LOADED_ANNALES.length) await loadAnnales();
   const a = LOADED_ANNALES.find(x => Number(x.id) === Number(id));
-  if (!a) { showToast("Ce sujet n'est plus disponible.", "error"); showView("annales"); return; }
+  if (!a) { finOuvertureDirecte(); showToast("Ce sujet n'est plus disponible.", "error"); showView("annales"); return; }
   await lancerExamen(a);
+  finOuvertureDirecte();
 }
 /* Venu de la page Brevet : les boutons « Retour aux annales » y ramènent. */
+/* « Choisir un autre sujet » : retour à la page Brevet quand on en vient. */
+function choisirAutreSujet() {
+  if (new URLSearchParams(location.search).get("depuis") === "brevet") { location.href = "brevet.html"; return; }
+  examPhase("choice");
+}
 function retourAnnales() {
   if (new URLSearchParams(location.search).get("depuis") === "brevet") { location.href = "brevet.html"; return; }
   showView("annales");
@@ -1661,7 +1672,12 @@ function nextExamQuestion() {
 function finishExam() {
   clearInterval(examTimer);
   /* Arrivé au bilan : le sujet n'est plus « en cours ». */
-  if (EXAM && EXAM.annale && !EXAM.annale.test) oublierExamen(EXAM.annale.id, true);
+  /* La note est calculée plus bas : on enregistre la fin de l'épreuve juste après. */
+  if (EXAM && EXAM.annale && !EXAM.annale.test) {
+    EXAM.bilan = null;
+    const ex = EXAM;
+    setTimeout(() => oublierExamen(ex.annale.id, true, ex.bilan), 0);
+  }
   examPhase("done");
   /* Bilan « copie unique » : réservé aux sujets PDF dont les questions n'ont
      PAS été découpées. Dès qu'il y a des questions, on passe au bilan noté —
@@ -1747,6 +1763,8 @@ function finishExam() {
 
   const elapsed = EXAM.start ? Math.round((Date.now() - EXAM.start) / 60000) : 0;
   const sur20 = total ? Math.round(obtenu / total * 20 * 2) / 2 : null;
+  EXAM.bilan = { note: sur20, points: Math.round(obtenu * 100) / 100, total: Math.round(total * 100) / 100,
+    temps_sec: EXAM.start ? Math.round((Date.now() - EXAM.start) / 1000) : null };
   const nonTraitees = EXAM.answers.filter(a => !a || a.skipped).length;
 
   document.getElementById("examen-done-body").innerHTML = `
@@ -2442,7 +2460,10 @@ function ouvrirDepuisUrl() {
   const p = new URLSearchParams(location.search);
   /* app.html?matiere=…&annale=<id> : ouvre directement ce sujet (page Brevet) */
   const annale = Number(p.get("annale"));
-  if (annale) { setTimeout(() => ouvrirAnnaleDirecte(annale), 0); return; }
+  if (annale) {
+    setTimeout(() => p.get("reprendre") ? reprendreExamen(annale) : ouvrirAnnaleDirecte(annale), 0);
+    return;
+  }
   const vue = p.get("vue");
   if (!vue) return;
   const chapitre = p.get("chapitre");
@@ -4246,11 +4267,12 @@ document.addEventListener("visibilitychange", () => {
     envoyerMemo(true);
 });
 
-async function oublierExamen(annaleId, terminee) {
+async function oublierExamen(annaleId, terminee, bilan) {
   clearTimeout(MEMO.minuteur);
   if (memoLocale()) { const m = lireMemoLocale(); delete m[annaleId]; ecrireMemoLocale(m); return; }
   try {
-    await MB_AUTH.apiFetch("/examens/" + annaleId + (terminee ? "/terminer" : ""), { method: terminee ? "POST" : "DELETE" });
+    await MB_AUTH.apiFetch("/examens/" + annaleId + (terminee ? "/terminer" : ""),
+      { method: terminee ? "POST" : "DELETE", body: terminee ? JSON.stringify(bilan || {}) : undefined });
   } catch (_) {}
 }
 
@@ -4259,8 +4281,8 @@ async function reprendreExamen(annaleId) {
   if (!LOADED_ANNALES.length) await loadAnnales();
   const a = LOADED_ANNALES.find(x => Number(x.id) === Number(annaleId));
   const s = (await listerEnCours()).find(x => Number(x.annale_id) === Number(annaleId));
-  if (!a) { showToast("Ce sujet n'est plus disponible.", "error"); return; }
-  if (!s) { startExamen(a.id); return; }
+  if (!a) { finOuvertureDirecte(); showToast("Ce sujet n'est plus disponible.", "error"); return; }
+  if (!s) { await lancerExamen(a); finOuvertureDirecte(); return; }
   await lancerExamen(a);
   const n = EXAM.qs.length;
   const rep = Array.isArray(s.reponses) ? s.reponses : [];
@@ -4270,6 +4292,7 @@ async function reprendreExamen(annaleId) {
     EXAM.answers = Array(n).fill(null);
     EXAM.index = 0;
     beginEpreuve({ temps_sec: 0 });
+    finOuvertureDirecte();
     showToast("Les questions de ce sujet ont été corrigées depuis ta dernière séance : l'épreuve repart du début.", "info");
     return;
   }
@@ -4277,6 +4300,7 @@ async function reprendreExamen(annaleId) {
   /* Le sujet a pu être modifié depuis : on reste dans les bornes. */
   EXAM.index = Math.min(Math.max(0, Number(s.question_index) || 0), Math.max(0, n - 1));
   beginEpreuve({ temps_sec: Number(s.temps_sec) || 0 });
+  finOuvertureDirecte();
   showToast("Reprise de l'épreuve : " + (EXAM.index + 1) + " / " + n, "info");
 }
 
