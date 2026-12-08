@@ -1,0 +1,640 @@
+[
+ {
+  "title": "Brevet 2026 — Sciences (SVT) — Amérique du Nord",
+  "exam": "Brevet",
+  "year": 2026,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "SVT",
+  "matiere": "svt",
+  "image_url": "annales-pdf/svt-brevet-2026-amerique-du-nord.pdf",
+  "content": "Brevet 2026 — Sciences (SVT) — Amérique du Nord — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     4,
+     5
+    ],
+    "pages_total": 8,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 1 (2 points) : à l’aide du document 1, compléter le QCM sur l’annexe."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 8,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 2 (2 points) : à l’aide du graphique du document 2, compléter le tableau sur l’annexe."
+   },
+   {
+    "pages": [
+     5,
+     6
+    ],
+    "pages_total": 8,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 3 (2 points) : comparer les informations des documents 2 et 3 afin d’indiquer les effets du champignon P. destructans sur l’organisme des chauves-souris qui hibernent et s’épuisent par manque d’énergie ce qui entraine leur mort. Des valeurs chiffrées sont attendues."
+   },
+   {
+    "pages": [
+     6,
+     8
+    ],
+    "pages_total": 8,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 4 (4 points) : à partir de l’ensemble des documents, expliquer comment ce traitement expérimental pourrait permettre de limiter la disparition massive des chauves- souris atteintes du SMB en Amérique du Nord. La réponse sera rédigée en 20 lignes maximum."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2026 — Sciences (SVT) — Asie",
+  "exam": "Brevet",
+  "year": 2026,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "SVT",
+  "matiere": "svt",
+  "image_url": "annales-pdf/svt-brevet-2026-asie.pdf",
+  "content": "Brevet 2026 — Sciences (SVT) — Asie — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     2,
+     3
+    ],
+    "pages_total": 10,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 1 (2 points) : à partir du document 1, comparer l’effet îlot de chaleur urbain (ICU) en hypercentre dense et dans un parc urbain. Des valeurs chiffrées sont attendues."
+   },
+   {
+    "pages": [
+     3,
+     2
+    ],
+    "pages_total": 10,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 2 (2 points) : à l’aide du document 2, expliquer en quoi la présence d'arbres permet de réduire l'effet îlot de chaleur urbain."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 10,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 3 (2 points) : à l’aide du document 3, indiquer quel est l'avantage de la mycorhization pour les arbres urbains. Des données chiffrées sont attendues."
+   },
+   {
+    "pages": [
+     4,
+     3
+    ],
+    "pages_total": 10,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 4 (4 points) : en argumentant votre réponse et à l’aide de l’ensemble des documents, proposer des solutions d'aménagement des zones urbaines pour lutter efficacement, contre l'effet ICU. La réponse sera rédigée en 20 lignes maximum."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2026 — Sciences (SVT) — Centres étrangers",
+  "exam": "Brevet",
+  "year": 2026,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "SVT",
+  "matiere": "svt",
+  "image_url": "annales-pdf/svt-brevet-2026-centres-etrangers.pdf",
+  "content": "Brevet 2026 — Sciences (SVT) — Centres étrangers — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     4
+    ],
+    "pages_total": 5,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 1 (3 points) : À l’aide du document 1, expliquer pourquoi les homards de couleur jaune ne sont pas fréquents dans leur milieu de vie en Bretagne."
+   },
+   {
+    "pages": [
+     4,
+     5
+    ],
+    "pages_total": 5,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 2 (3 points) : À partir du document 2, choisir la courbe à laquelle correspond la croissance du homard en justifiant votre réponse."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 5,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 3 (1 point) : À partir du document 3, indiquer la température qui permet la croissance la plus importante des homards."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 5,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 4 (3 points) : En utilisant les documents 3 et 4, expliquer en quoi le réchauffement climatique pourrait être à la fois bénéfique et néfaste aux pêcheurs de homards."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2026 — Sciences (SVT) — Métropole",
+  "exam": "Brevet",
+  "year": 2026,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "SVT",
+  "matiere": "svt",
+  "image_url": "annales-pdf/svt-brevet-2026-metropole.pdf",
+  "content": "Brevet 2026 — Sciences (SVT) — Métropole — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     5,
+     7
+    ],
+    "pages_total": 8,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 1 (2 points) : À l’aide de l’introduction et du document 1, indiquer si l’épisode du 21 septembre 2025 relève de la météo ou du climat. Justifier la réponse."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 8,
+    "enonce": "Question 2a — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 2a (2 points) : a (2 points)"
+   },
+   {
+    "pages": [
+     8,
+     7
+    ],
+    "pages_total": 8,
+    "enonce": "Question 2b — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 2b (2 points) : b (2 points)"
+   },
+   {
+    "pages": [
+     8,
+     7
+    ],
+    "pages_total": 8,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 3 (4 points) : En utilisant les documents 2A, 2B et 3, montrer que le réchauffement climatique peut augmenter l’importance des pluies des épisodes méditerranéens et favoriser la survenue des inondations."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2023 — Sciences (SVT) — Amérique du Nord",
+  "exam": "Brevet",
+  "year": 2023,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "SVT",
+  "matiere": "svt",
+  "image_url": "annales-pdf/svt-brevet-2023-amerique-du-nord.pdf",
+  "content": "Brevet 2023 — Sciences (SVT) — Amérique du Nord — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     5,
+     6
+    ],
+    "pages_total": 8,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 1 (5 points) : voir annexe 1 page 7, à rendre avec la copie."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 8,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 2 (3 points) : à partir du document 2, indiquer la relation entre le passage des engins agricoles et la compaction du sol, en justifiant à l’aide de données chiffrées."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 8,
+    "enonce": "Question 3a — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 3a (3 points) : a (3 points) : comparer la surface totale des racines dans les deux sols au 9ème jour."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 8,
+    "enonce": "Question 3b — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 3b (6 points) : b (6 points) : à l’aide des documents 1 et 3, expliquer comment un sol compacté gêne l’absorption d’eau par la plante."
+   },
+   {
+    "pages": [
+     6,
+     7
+    ],
+    "pages_total": 8,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 4 (8 points) : à l’aide de l’ensemble des documents, expliquer les différences observées au niveau de la récolte de maïs dans les zones 1 et 2 du champ étudié."
+   },
+   {
+    "pages": [
+     7,
+     8
+    ],
+    "pages_total": 8,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 5 : Les grains de maïs contiennent de la matière organique  produite par les feuilles,  transportée par la sève brute,  provenant des  racines,  sous forme de dioxyde de carbone."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2023 — Sciences (SVT) — Asie",
+  "exam": "Brevet",
+  "year": 2023,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "SVT",
+  "matiere": "svt",
+  "image_url": "annales-pdf/svt-brevet-2023-asie.pdf",
+  "content": "Brevet 2023 — Sciences (SVT) — Asie — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     5,
+     7
+    ],
+    "pages_total": 10,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 1 (6 points) : à partir du document 2 et des connaissances, expliquer pourquoi il existe de nombreux séismes dans la région de Coquimbo."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 10,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 2 (9 points) : répondre à la question sur l’annexe page 4 (à rendre avec la copie)."
+   },
+   {
+    "pages": [
+     7,
+     10
+    ],
+    "pages_total": 10,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 3 (10 points) : à l’aide de l’ensemble des documents, expliquer l’enchaînement des évènements à l’origine des séismes dans la région de Coquimbo."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2023 — Sciences (SVT) — Centres étrangers",
+  "exam": "Brevet",
+  "year": 2023,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "SVT",
+  "matiere": "svt",
+  "image_url": "annales-pdf/svt-brevet-2023-centres-etrangers.pdf",
+  "content": "Brevet 2023 — Sciences (SVT) — Centres étrangers — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     4
+    ],
+    "pages_total": 6,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 1 (4 points) : À partir du document 1, comparer les précipitations au Pérou et en Australie avec et sans le phénomène El Niño."
+   },
+   {
+    "pages": [
+     4,
+     5
+    ],
+    "pages_total": 6,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 2 (6 points) : À l’aide des documents 1 et 2, expliquer quelle image satellite, 2a ou 2b, correspond au phénomène El Niño."
+   },
+   {
+    "pages": [
+     5,
+     6
+    ],
+    "pages_total": 6,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 3 (6 points) : D’après les graphiques du document 3, reporter sur la copie la bonne proposition."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 6,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 4 (9 points) : À partir des documents 4 et 5, expliquer comment le phénomène El Niño entraîne une diminution des captures d’anchois."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2023 — Sciences (SVT) — Métropole",
+  "exam": "Brevet",
+  "year": 2023,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "SVT",
+  "matiere": "svt",
+  "image_url": "annales-pdf/svt-brevet-2023-metropole.pdf",
+  "content": "Brevet 2023 — Sciences (SVT) — Métropole — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     5,
+     6
+    ],
+    "pages_total": 8,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 1 (3 points) : A partir des informations du document 1, indiquer, sur votre copie, quel schéma (A ou B) correspond à la rencontre des cellules sexuelles chez l’algue rouge."
+   },
+   {
+    "pages": [
+     6,
+     7
+    ],
+    "pages_total": 8,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 2 (7 points) : Parmi les 3 propositions ci-dessous, recopier sur votre copie, l’hypothèse choisie par les chercheurs. Justifier votre choix en prélevant deux informations des documents 1 et 2."
+   },
+   {
+    "pages": [
+     7,
+     8
+    ],
+    "pages_total": 8,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 3 (9 points) : Parmi les 3 propositions ci-dessous, choisir la conclusion des chercheurs puis recopier celle- ci sur votre copie. Justifier votre réponse, à partir du document 3, en citant des valeurs chiffrées."
+   },
+   {
+    "pages": [
+     8,
+     7
+    ],
+    "pages_total": 8,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 4 (6 points) : En vous appuyant sur l’ensemble des documents, expliquer pourquoi les chercheurs qualifient l’idotée d’« abeille des mers »."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2023 — Sciences (SVT) — Polynésie",
+  "exam": "Brevet",
+  "year": 2023,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "SVT",
+  "matiere": "svt",
+  "image_url": "annales-pdf/svt-brevet-2023-polynesie.pdf",
+  "content": "Brevet 2023 — Sciences (SVT) — Polynésie — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     5
+    ],
+    "pages_total": 6,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT — DES INSECTES DESTRUCTEURS DE FORÊTS\nQuestion 1 (3 points) : D’après les documents 1 et 2, les parties qui ont été enlevées lors de l’expérience sont :  Proposition 1 : Seulement l’écorce  Proposition 2 : L’écorce, le phloème et le cambium  Proposition 3 : L’écorce, le phloème, le cambium et le xylème"
+   },
+   {
+    "pages": [
+     5,
+     6
+    ],
+    "pages_total": 6,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT — DES INSECTES DESTRUCTEURS DE FORÊTS\nQuestion 2 (6 points) : À partir du document 2, expliquer comment les deux chercheurs ont pu montrer qu’il existe un"
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 6,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT — DES INSECTES DESTRUCTEURS DE FORÊTS\nQuestion 3 (6 points) : À partir des documents 2 et 3, expliquer la mort des arbres sous l’action des scolytes."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2024 — Sciences (SVT) — Amérique du Nord",
+  "exam": "Brevet",
+  "year": 2024,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "SVT",
+  "matiere": "svt",
+  "image_url": "annales-pdf/svt-brevet-2024-amerique-du-nord.pdf",
+  "content": "Brevet 2024 — Sciences (SVT) — Amérique du Nord — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     6,
+     7
+    ],
+    "pages_total": 10,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 1 (6 points) : grâce aux informations fournies par le document 1, répondre aux questions sur l’annexe (à rendre avec la copie)."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 10,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 2 (4 points) : en utilisant les documents 1 et 2, indiquer, en justifiant la réponse, à quelle époque et à quelle période géologique a eu lieu la divergence entre les genres Æpyornis et Mullerornis."
+   },
+   {
+    "pages": [
+     7,
+     8
+    ],
+    "pages_total": 10,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 3 (6 points) : grâce au document 3, expliquer l’origine de la modification des courants océaniques dans l’hémisphère Sud, entre -41 Ma et -32 Ma."
+   },
+   {
+    "pages": [
+     8,
+     10
+    ],
+    "pages_total": 10,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 4 (9 points) : à l’aide du document 4, expliquer en quoi l’ouverture du passage du Drake peut être à l’origine de la divergence entre les genres Æpyornis et Mullerornis."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2024 — Sciences (SVT) — Centres étrangers",
+  "exam": "Brevet",
+  "year": 2024,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "SVT",
+  "matiere": "svt",
+  "image_url": "annales-pdf/svt-brevet-2024-centres-etrangers.pdf",
+  "content": "Brevet 2024 — Sciences (SVT) — Centres étrangers — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     5,
+     6
+    ],
+    "pages_total": 7,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 1 (3 points) : À partir du document 1, indiquer le nom de l’organisme vivant responsable de la maladie et de l’organisme vivant qui en assure la transmission d’un individu à l’autre."
+   },
+   {
+    "pages": [
+     6,
+     7
+    ],
+    "pages_total": 7,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 2 (6 points) : À partir du document 2, identifier et recopier sur votre copie les deux réponses correctes parmi les propositions ci-dessous : a. Le nombre de cas de paludisme était plus élevé en 2005 qu’en 1980 au Panama"
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 7,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 3 (7 points) : À partir des documents 1 et 3, expliquer comment la disparition des amphibiens peut entrainer une augmentation des cas de paludisme."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 7,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 4 (9 points) : En vous appuyant sur l’ensemble des documents, montrer à partir de l’exemple de l’augmentation des cas de paludisme au Costa Rica et au Panama, qu’une bonne santé humaine est liée à la préservation des écosystèmes."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2025 — Sciences (SVT) — Amérique du Nord",
+  "exam": "Brevet",
+  "year": 2025,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "SVT",
+  "matiere": "svt",
+  "image_url": "annales-pdf/svt-brevet-2025-amerique-du-nord.pdf",
+  "content": "Brevet 2025 — Sciences (SVT) — Amérique du Nord — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 8,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 1 (6 points) : à l'aide de l'ensemble des informations du document 1A, expliquer les différences observées entre les deux photographies."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 8,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 2 (4 points) : à l’aide des documents 1A et 1B, répondre au questionnaire directement sur l’annexe 1."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 8,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 3 (8 points) : à l’aide du document 2, identifier l'impact positif ou négatif des trois pratiques agricoles suivantes sur le nombre de vers de terre : le labour, le type de fertilisant et l’usage de pesticides. Une justification chiffrée pour chacune des pratiques est attendue."
+   },
+   {
+    "pages": [
+     6,
+     8
+    ],
+    "pages_total": 8,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 4 (7 points) : à l’aide de l’ensemble des documents et de vos connaissances, expliquer en quoi la préservation des vers de terre est un enjeu important pour nourrir l'humanité. Préciser les pratiques agricoles à encourager ou à limiter pour y parvenir."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2025 — Sciences (SVT) — Métropole",
+  "exam": "Brevet",
+  "year": 2025,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "SVT",
+  "matiere": "svt",
+  "image_url": "annales-pdf/svt-brevet-2025-metropole.pdf",
+  "content": "Brevet 2025 — Sciences (SVT) — Métropole — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     3,
+     4
+    ],
+    "pages_total": 8,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 1 (4 points) : À l’aide du document 1, recopier le numéro de la proposition exacte sur votre copie."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 8,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 2 (12 points) : 2a- Parmi les 3 expériences A, B ou C proposées dans le tableau, indiquer l’expérience qui permet de tester l’hypothèse : « plus la surface totale des feuilles est petite, plus la masse moyenne des tubercules est faible ». Expliquer votre choix. 2b- Chaque expérience a été réalisée avec des lots de 10 plants de pommes de terre. Expliquer l’intérêt d’avoir utilisé plusieurs plants."
+   },
+   {
+    "pages": [
+     5,
+     4
+    ],
+    "pages_total": 8,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "SVT\nQuestion 3 (9 points) : À l’aide des documents 1, 2 et 3, expliquer pourquoi la présence d’un grand nombre de doryphores sur les plants de pommes de terre cultivés modifie la masse moyenne des tubercules récoltés par des agriculteurs."
+   }
+  ]
+ }
+]

@@ -23,7 +23,7 @@
     if (id in ZONES) return ZONES[id];
     let z = null;
     try {
-      const m = String(a.image_url || "").match(/annales-pdf\/(pc-[\w-]+)\.pdf$/i);
+      const m = String(a.image_url || "").match(/annales-pdf\/((?:pc|svt|techno|fr|hg)-[\w-]+)\.pdf$/i);
       const r = await fetch("/annales-zones/" + (m ? m[1] : id) + ".json");
       if (r.ok) z = await r.json();
     } catch (e) { z = null; }

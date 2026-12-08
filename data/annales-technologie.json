@@ -1,0 +1,245 @@
+[
+ {
+  "title": "Brevet 2026 — Sciences (technologie) — Asie",
+  "exam": "Brevet",
+  "year": 2026,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Technologie",
+  "matiere": "technologie",
+  "image_url": "annales-pdf/techno-brevet-2026-asie.pdf",
+  "content": "Brevet 2026 — Sciences (technologie) — Asie — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     5
+    ],
+    "pages_total": 10,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie\nQuestion 1 (2 points) : sur le document réponses N°1, à l’aide du document 2, pour le vélo hydrofoil à assistance électrique, compléter le tableau en associant fonction et solution."
+   },
+   {
+    "pages": [
+     5,
+     6
+    ],
+    "pages_total": 10,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie\nQuestion 2 (2 points) : sur le document réponses N°1, à l’aide du document 2, compléter : • l’énergie de sortie, pendant la phase d’utilisation ; • la chaîne d’énergie (de l’assistance électrique) ;"
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 10,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie\nQuestion 3 (1,5 points) : L’aluminium ou la fibre de carbone sont des matériaux qui peuvent être choisis pour fabriquer les foils. Sur la copie, à l'aide du document 2, présenter et expliquer trois caractéristiques qui permettent de choisir la fibre de carbone pour fabriquer les deux foils du vélo. Justifier ce choix."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 10,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie\nQuestion 4 (2 points) : sur le document réponses N°2, à l’aide du document 3, compléter les cases vides du programme."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 10,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie\nQuestion 5 (1,5 points) : La capacité de la batterie est de 23,8 A·h. Le constructeur annonce un temps de charge de 4 heures lorsque le chargeur délivre un courant de charge de 6 A sous une tension de 42 V. Sur la copie, calculer le temps de charge théorique de la batterie et comparer au temps annoncé par le constructeur. Détailler le calcul en précisant les unités."
+   },
+   {
+    "pages": [
+     6,
+     7
+    ],
+    "pages_total": 10,
+    "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie\nQuestion 6 (1 point) : à partir du document 1 et d’une analyse de ce système, indiquer au moins un type d’utilisateur susceptible d'être intéressé par le vélo hydrofoil. Préciser un besoin auquel le vélo hydrofoil pourrait répondre. Rédiger les réponses sur la copie en 3 ou 4 lignes."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2024 — Sciences (technologie) — Asie",
+  "exam": "Brevet",
+  "year": 2024,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Technologie",
+  "matiere": "technologie",
+  "image_url": "annales-pdf/techno-brevet-2024-asie.pdf",
+  "content": "Brevet 2024 — Sciences (technologie) — Asie — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 8,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie — DOMESPACE\nQuestion 1 (8 points) : Sur l’annexe page 7 (à rendre avec la copie). À l’aide du document 1, compléter le schéma de la chaîne d’énergie du Domespace."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 8,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie — DOMESPACE\nQuestion 2 (7 points) : Calculer la durée du déplacement de la maison lors de la rotation de nuit, puis sur l’annexe page 7 (à rendre avec la copie), compléter le programme « mode automatique » et le sous-programme « rotation de nuit »."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 8,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie — DOMESPACE\nQuestion 3 (4 points) : Sur l’annexe page 7 (à rendre avec la copie), une erreur s’est glissée dans le sous-programme « rotation de jour ». Avec ce sous-programme, la maison tourne continuellement pendant 12 heures. Repérer et corriger cette erreur."
+   },
+   {
+    "pages": [
+     6,
+     8
+    ],
+    "pages_total": 8,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie — DOMESPACE\nQuestion 4 (6 points) : Sur la copie, parmi les six matériels proposés dans le document 3, en choisir trois qui sont nécessaires pour un pilotage à distance par l’utilisateur. Justifier ces choix."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2024 — Sciences (technologie) — Métropole",
+  "exam": "Brevet",
+  "year": 2024,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Technologie",
+  "matiere": "technologie",
+  "image_url": "annales-pdf/techno-brevet-2024-metropole.pdf",
+  "content": "Brevet 2024 — Sciences (technologie) — Métropole — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     6,
+     7
+    ],
+    "pages_total": 10,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie\nQuestion 1 (5 points) : Sur le document annexe réponse 1, identifier le besoin auquel répond la vigie. Sur le document annexe réponse 1, à l’aide du document 1, associer les solutions techniques aux fonctions techniques en replaçant les numéros dans les cases (six réponses attendues)."
+   },
+   {
+    "pages": [
+     7,
+     6
+    ],
+    "pages_total": 10,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie\nQuestion 2 (4 points) : - (4 points) Sur le document annexe réponse 1, à l’aide du document 2 : - indiquer la nature du mouvement de l’appareil photo 1 ; - déterminer pour la position 6 (60°) le temps écoulé entre deux prises de vue."
+   },
+   {
+    "pages": [
+     7,
+     8
+    ],
+    "pages_total": 10,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie\nQuestion 3 (6 points) : Sur le document annexe réponse 1, à l’aide du document 3, calculer la capacité de la batterie en respectant l’exigence suivante : « assurer une autonomie énergétique du système pendant 12 heures, sans apport solaire »"
+   },
+   {
+    "pages": [
+     8,
+     7
+    ],
+    "pages_total": 10,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie\nQuestion 4 (5 points) : Sur le document annexe réponse 2, à l’aide des documents 4 et 5 : - exprimer la valeur en écriture binaire du pixel P pour le cycle 2 ; - rechercher la valeur en écriture décimale du pixel P pour le cycle 1 et pour le cycle 2 ; - déduire si une alerte est donnée suite à la comparaison des images A et B en argumentant."
+   },
+   {
+    "pages": [
+     8,
+     9
+    ],
+    "pages_total": 10,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie\nQuestion 5 (5 points) : Sur le document annexe réponse 2, à l’aide du document 2, compléter le programme (cinq éléments attendus)."
+   }
+  ]
+ },
+ {
+  "title": "Brevet 2025 — Sciences (technologie) — Centres étrangers",
+  "exam": "Brevet",
+  "year": 2025,
+  "classe": "3ème",
+  "level": "college",
+  "duration": 30,
+  "subject": "Technologie",
+  "matiere": "technologie",
+  "image_url": "annales-pdf/techno-brevet-2025-centres-etrangers.pdf",
+  "content": "Brevet 2025 — Sciences (technologie) — Centres étrangers — sujet officiel (PDF).",
+  "questions": [
+   {
+    "pages": [
+     5
+    ],
+    "pages_total": 10,
+    "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie\nQuestion 1 (4 points) : À l’aide du document 1, indiquer à quel besoin répond le robot Oz. Répondre sur le document annexe 1."
+   },
+   {
+    "pages": [
+     5,
+     6
+    ],
+    "pages_total": 10,
+    "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie\nQuestion 2 (4 points) : À l’aide du document 2, indiquer l'autonomie de fonctionnement du robot Oz puis les mesures de sécurité qui sont intégrées au robot Oz en cas de problème. Répondre sur le document annexe 1."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 10,
+    "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie\nQuestion 3 (4 points) : À l’aide du document 3, compléter le diagramme des blocs internes. Répondre sur le document annexe 1."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 10,
+    "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie\nQuestion 4 (4 points) : À l'aide du document 4, après avoir calculé le coût à l’hectare des 2 solutions, justifier que l’utilisation d’un robot de maraîchage Oz répond aux enjeux économique et écologique. Répondre sur le document annexe 1."
+   },
+   {
+    "pages": [
+     6,
+     5
+    ],
+    "pages_total": 10,
+    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie\nQuestion 5 (4 points) : À l'aide du document 5, sachant que le robot est alimenté par une batterie et qu’il reçoit une puissance de 500 W en fonctionnement, quelle batterie permet d'atteindre au moins 8 heures d'autonomie ? Justifier votre choix par un calcul. Répondre sur le document annexe 1."
+   },
+   {
+    "pages": [
+     6,
+     10
+    ],
+    "pages_total": 10,
+    "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
+    "enonce_correction": "Technologie\nQuestion 6 (5 points) : À l'aide du document 6, compléter le programme sur l’annexe. Répondre sur le document"
+   }
+  ]
+ }
+]

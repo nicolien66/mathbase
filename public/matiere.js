@@ -52,6 +52,11 @@
     { id:"svt",             nom:"SVT",                 icone:"🧬", couleur:"#c87a9a", ouverte:true,
       accueil:"medecine.html",
       desc:"Tout le programme du collège, de la 6e à la 3e : cours, méthodes du brevet et QCM." },
+    /* Technologie : sert aux sujets du brevet (épreuve de sciences) ; pas de
+       carte dans la page des matières tant qu'elle n'a pas d'autre contenu. */
+    { id:"technologie",     nom:"Technologie",         icone:"⚙️", couleur:"#8a9aae", ouverte:true,
+      accueil:"app.html", cachee:true,
+      desc:"Sujets de technologie du brevet." },
     { id:"sciences-industrielles", nom:"Sciences industrielles", icone:"⚙️", couleur:"#c8a07a", ouverte:false,
       accueil:"app.html",
       desc:"Analyser, modéliser et concevoir des systèmes techniques : mécanique, énergie, information." },
@@ -134,7 +139,7 @@
     couleur: courante.couleur, accueil: courante.accueil || "app.html", defaut: DEFAUT,
     est(id) { return courante.id === id; },
     estMaths() { return courante.id === DEFAUT; },
-    liste() { return MATIERES.slice(); },
+    liste() { return MATIERES.filter(m => !m.cachee); },
     info(id) { return MATIERES.find(m => m.id === id) || null; },
     lien, contenu, etatVide,
     /* Réécrit tous les liens internes d'une page pour conserver la matière. */
