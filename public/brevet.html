@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polymates — Brevet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b09; --surface:#111110; --surface2:#181815;
+  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.13);
+  --accent:#c8b97a; --text:#f0ece0; --muted:rgba(240,236,224,0.5);
+  --serif:'Playfair Display',Georgia,serif; --sans:'DM Sans',sans-serif; --mono:'DM Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 70% 45% at 50% -10%, rgba(200,185,122,.08), transparent);}
+.wrap{max-width:1100px;margin:0 auto;padding:4.5rem 2rem 5rem;position:relative;z-index:1;}
+
+.head{text-align:center;margin-bottom:2.8rem;}
+.eyebrow{font-family:var(--mono);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:1.1rem;display:flex;align-items:center;justify-content:center;gap:.8rem;}
+.eyebrow::before,.eyebrow::after{content:'';display:block;width:2.5rem;height:1px;background:rgba(200,185,122,.4);}
+.eyebrow em{font-style:italic;}
+h1{font-family:var(--serif);font-size:clamp(2rem,4.6vw,3rem);font-weight:700;line-height:1.15;margin-bottom:.9rem;}
+h1 em{font-style:italic;color:var(--accent);}
+.sub{color:var(--muted);font-size:.96rem;line-height:1.7;max-width:560px;margin:0 auto;}
+.retour{position:fixed;top:14px;left:16px;z-index:90;font-size:.8rem;color:var(--accent);text-decoration:none;
+  background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:.5rem 1rem;}
+.retour:hover{border-color:var(--accent);}
+
+/* matières de l'examen */
+.titre-bloc{display:flex;align-items:center;gap:.9rem;margin:0 0 1.1rem;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);}
+.titre-bloc::after{content:'';flex:1;height:1px;background:var(--border2);}
+.matieres{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem;margin-bottom:2.6rem;}
+.mat{--sc:var(--accent);display:flex;flex-direction:column;gap:.55rem;text-align:left;font:inherit;color:inherit;
+  background:var(--surface);border:1px solid var(--border2);border-top:2px solid var(--sc);border-radius:16px;
+  padding:1.3rem 1.3rem 1.1rem;cursor:pointer;min-height:150px;transition:transform .2s,border-color .2s,background .2s,box-shadow .25s;}
+.mat:hover{transform:translateY(-4px);border-color:var(--sc);background:var(--surface2);box-shadow:0 22px 45px -28px var(--sc);}
+.mat.on{border-color:var(--sc);background:var(--surface2);box-shadow:0 0 0 1px var(--sc) inset;}
+.mat:focus-visible{outline:2px solid var(--sc);outline-offset:3px;}
+.mat.soon{opacity:.5;cursor:default;}
+.mat.soon:hover{transform:none;box-shadow:none;border-color:var(--border2);background:var(--surface);}
+.mat-icone{font-size:1.6rem;}
+.mat-nom{font-family:var(--serif);font-size:1.22rem;line-height:1.25;}
+.mat-desc{font-size:.8rem;line-height:1.5;color:var(--muted);}
+.mat-n{margin-top:auto;align-self:flex-start;font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;
+  border-radius:999px;padding:.2rem .6rem;border:1px solid var(--border2);color:var(--sc);}
+.mat.soon .mat-n{color:var(--muted);}
+
+/* sujets */
+.outils{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:-.2rem 0 1.4rem;}
+.outils-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:.3rem;}
+.puce{font:inherit;font-size:.78rem;color:var(--muted);background:var(--surface);border:1px solid var(--border2);
+  border-radius:999px;padding:.32rem .8rem;cursor:pointer;transition:color .2s,border-color .2s;}
+.puce:hover{color:var(--text);}
+.puce.on{color:var(--bg);background:var(--accent);border-color:var(--accent);}
+.annee{margin-bottom:1.8rem;}
+.annee-titre{font-family:var(--serif);font-size:1.45rem;margin-bottom:.7rem;display:flex;align-items:baseline;gap:.7rem;}
+.annee-titre span{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;}
+.sujets{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.7rem;}
+.sujet{display:flex;align-items:center;gap:.9rem;text-decoration:none;color:inherit;background:var(--surface);
+  border:1px solid var(--border2);border-radius:12px;padding:.85rem 1rem;transition:border-color .2s,background .2s,transform .15s;}
+.sujet:hover{border-color:var(--accent);background:var(--surface2);transform:translateY(-2px);}
+.sujet:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.sujet-txt{flex:1;display:flex;flex-direction:column;gap:.2rem;min-width:0;}
+.sujet-nom{font-size:.95rem;line-height:1.35;}
+.sujet-meta{font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;color:var(--muted);}
+.sujet-go{flex:none;font-size:.78rem;color:var(--accent);white-space:nowrap;}
+.vide{color:var(--muted);font-size:.9rem;text-align:center;padding:2.5rem 1rem;border:1px dashed var(--border2);border-radius:14px;}
+.aide{font-size:.82rem;color:var(--muted);line-height:1.6;margin:-.3rem 0 1.3rem;}
+@media(max-width:600px){.wrap{padding:4.5rem 1.1rem 4rem;}.sujets{grid-template-columns:1fr;}}
+</style>
+<script src="matiere.js"></script>
+<script src="auth.js" data-protect></script>
+</head>
+<body>
+<a class="retour" href="matieres.html">← Matières</a>
+<div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Poly<em>mates</em></p>
+    <h1>Le <em>brevet</em></h1>
+    <p class="sub">Les vrais sujets du diplôme national du brevet, rangés par matière. Choisis un sujet,
+      compose question par question comme le jour de l'examen, et obtiens ta note à la fin.</p>
+  </div>
+
+  <h2 class="titre-bloc">Les épreuves</h2>
+  <div class="matieres" id="matieres"></div>
+
+  <h2 class="titre-bloc" id="titre-sujets">Les sujets</h2>
+  <p class="aide" id="aide"></p>
+  <div class="outils" id="outils"></div>
+  <div id="sujets"></div>
+</div>
+
+<script>
+(function () {
+  /* Les épreuves écrites du brevet. « matiere » renvoie à l'identifiant de
+     matiere.js dont les annales (exam = Brevet) alimentent l'épreuve ; une
+     épreuve sans sujets en ligne reste « à venir ». */
+  const EPREUVES = [
+    { id: "mathematiques", nom: "Mathématiques", icone: "∑", couleur: "#c8b97a", matiere: "mathematiques",
+      desc: "Épreuve de 2 h sur 100 points : automatismes, exercices et problèmes." },
+    { id: "sciences-pc", nom: "Sciences — physique-chimie", icone: "⚛", couleur: "#7ab4c8", matiere: "physique-chimie",
+      desc: "La partie physique-chimie de l'épreuve de sciences (30 min)." },
+    { id: "francais", nom: "Français", icone: "✒️", couleur: "#c87a9a", matiere: null,
+      desc: "Compréhension, grammaire, dictée et rédaction." },
+    { id: "histoire-geo", nom: "Histoire-géographie et EMC", icone: "🗺️", couleur: "#a07ac8", matiere: null,
+      desc: "Analyse de documents, développement construit et enseignement moral et civique." },
+    { id: "sciences-svt", nom: "Sciences — SVT", icone: "🌿", couleur: "#7ac8a0", matiere: null,
+      desc: "La partie sciences de la vie et de la Terre de l'épreuve de sciences." },
+    { id: "sciences-techno", nom: "Sciences — technologie", icone: "⚙️", couleur: "#8a9aae", matiere: null,
+      desc: "La partie technologie de l'épreuve de sciences." },
+  ];
+  const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const SUJETS = {};          /* id d'épreuve → liste des annales */
+  let courante = null, anneeChoisie = "toutes";
+
+  /* « Brevet — 2026 06 18 Centres étrangers » → « Centres étrangers », « 18 juin 2026 »
+     « Brevet 2026 — Sciences (physique-chimie) — Métropole » → « Métropole » */
+  /* Titres hétérogènes (« Brevet — Amérique du Nord 4 juin 2019 »,
+     « Brevet — 2026 06 18 Centres étrangers », « Brevet 2026 — Sciences
+     (physique-chimie) — Métropole »…) → lieu de l'épreuve et date lisible. */
+  const RE_MOIS = "(janv\\w*|f[ée]vr\\w*|mars|avril|mai|juin|juil\\w*|ao[uû]t|sept\\w*|oct\\w*|nov\\w*|d[ée]c\\w*)";
+  function nomSujet(a) {
+    let t = String(a.title || "").replace(/^Brevet\s*(\d{4})?\s*[—–-]\s*/i, "").replace(/^Sciences\s*\([^)]*\)\s*[—–-]\s*/i, "")
+      .replace(/^Brevet des coll[eè]ges\s*/i, "");
+    let date = "", m;
+    if ((m = t.match(/^(\d{4})\s+(\d{2})\s+(\d{1,2})\s*(.*)$/))) {          /* 2026 06 18 Lieu */
+      date = Number(m[3]) + " " + MOIS[Number(m[2]) - 1] + " " + m[1]; t = m[4];
+    } else if ((m = t.match(new RegExp("\\s*[—–-]?\\s*(?:(\\d{1,2})(?:er)?\\s+)?" + RE_MOIS + "\\s+(\\d{4})(.*)$", "i")))) {
+      date = (m[1] ? Number(m[1]) + " " : "") + m[2].toLowerCase().replace(/^sept$/, "septembre").replace(/^nov$/, "novembre")
+        .replace(/^dec$/, "décembre") + " " + m[3];
+      const reste = m[4].trim();
+      const avant = t.slice(0, m.index).trim();
+      t = /^\d{1,2}$/.test(reste) ? (avant ? avant + " (sujet " + reste + ")" : "Sujet " + reste) : avant + (reste ? " " + reste : "");
+    } else if ((m = t.match(/\s*[—–-]?\s*(\d{1,2})\s+(\d{2})\s+(\d{4})\s*$/))) {   /* Lieu 3 06 2026 */
+      date = Number(m[1]) + " " + MOIS[Number(m[2]) - 1] + " " + m[3]; t = t.slice(0, m.index);
+    }
+    t = t.replace(/\s+\d{4}\s*$/, "").replace(/\s*[—–-]\s*$/, "").replace(/^Brevet des coll[eè]ges\s*/i, "")
+      .replace(/^(\d+)(?=[A-Za-zÀ-ÿ])/, "").replace(/\s+/g, " ").trim();
+    /* orthographe des lieux (titres tirés des noms de fichiers) */
+    [[/Me\s?tropole/g, "Métropole"], [/Métropole(?=[A-ZÀ-Ý])/g, "Métropole – "], [/Nouvelle-?\s?Cal[ée]donie/g, "Nouvelle-Calédonie"],
+     [/^Cal[ée]donie/, "Nouvelle-Calédonie"], [/AntillesGuyane|Antilles Guyane/g, "Antilles-Guyane"], [/^Am(érique)? du Nord|^Amérique Nord/, "Amérique du Nord"], [/^Am du Sud/, "Amérique du Sud"], [/^D a mars$/, "Sujet"],
+     [/AsieMadagascar/, "Asie – Madagascar"], [/BordeauxNantes/, "Bordeaux – Nantes"], [/lOuest/, "l'Ouest"],
+     [/Ocean/g, "Océan"], [/Orleans tours/i, "Orléans-Tours"], [/Nancy metz/i, "Nancy-Metz"], [/Lille paris/i, "Lille – Paris"],
+     [/Besancon/, "Besançon"], [/Asie sud est/i, "Asie du Sud-Est"], [/Asie du Sud Est/, "Asie du Sud-Est"]].forEach(([r, v]) => { t = t.replace(r, v); });
+    return { nom: t ? t.charAt(0).toUpperCase() + t.slice(1) : "Sujet", date };
+  }
+
+  async function charger(e) {
+    if (!e.matiere) return [];
+    try {
+      const r = await MB_AUTH.apiFetch("/annales?exam=Brevet&matiere=" + encodeURIComponent(e.matiere));
+      if (!r.ok) throw new Error();
+      return (await r.json()).filter(a => !a.exam || /brevet/i.test(a.exam));
+    } catch (_) { return null; }
+  }
+
+  function dessinerMatieres() {
+    const hote = document.getElementById("matieres");
+    hote.innerHTML = EPREUVES.map(e => {
+      const l = SUJETS[e.id];
+      const n = Array.isArray(l) ? l.length : 0;
+      const pret = n > 0;
+      const etiquette = l === undefined ? "…" : l === null ? "hors ligne" : pret ? n + " sujet" + (n > 1 ? "s" : "") : "à venir";
+      return `<button type="button" class="mat${pret ? "" : " soon"}${courante === e.id ? " on" : ""}" data-e="${e.id}"
+          style="--sc:${e.couleur}" ${pret ? "" : 'aria-disabled="true"'}>
+        <span class="mat-icone">${e.icone}</span>
+        <span class="mat-nom">${esc(e.nom)}</span>
+        <span class="mat-desc">${esc(e.desc)}</span>
+        <span class="mat-n">${etiquette}</span></button>`;
+    }).join("");
+    hote.querySelectorAll(".mat").forEach(b => b.onclick = () => {
+      const e = EPREUVES.find(x => x.id === b.dataset.e);
+      if (!(SUJETS[e.id] || []).length) return;
+      courante = e.id; anneeChoisie = "toutes";
+      history.replaceState(null, "", "#" + e.id);
+      dessinerMatieres(); dessinerSujets();
+      document.getElementById("titre-sujets").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  function dessinerSujets() {
+    const e = EPREUVES.find(x => x.id === courante);
+    const hote = document.getElementById("sujets"), outils = document.getElementById("outils");
+    const aide = document.getElementById("aide");
+    if (!e) {
+      document.getElementById("titre-sujets").textContent = "Les sujets";
+      aide.textContent = ""; outils.innerHTML = "";
+      hote.innerHTML = `<p class="vide">Choisis une épreuve ci-dessus pour voir ses sujets.</p>`;
+      return;
+    }
+    const tous = SUJETS[e.id] || [];
+    document.getElementById("titre-sujets").textContent = e.nom + " · " + tous.length + " sujet" + (tous.length > 1 ? "s" : "");
+    aide.textContent = "Le sujet s'ouvre question par question, avec le chronomètre de l'épreuve. Tu réponds à tout, puis la correction et la note arrivent à la fin.";
+    const annees = [...new Set(tous.map(a => a.year).filter(Boolean))].sort((a, b) => b - a);
+    outils.innerHTML = annees.length > 1 ? `<span class="outils-label">Année</span>` +
+      ["toutes", ...annees].map(y => `<button type="button" class="puce${String(anneeChoisie) === String(y) ? " on" : ""}" data-y="${y}">${y === "toutes" ? "Toutes" : y}</button>`).join("") : "";
+    outils.querySelectorAll(".puce").forEach(b => b.onclick = () => { anneeChoisie = b.dataset.y; dessinerSujets(); });
+    const liste = tous.filter(a => anneeChoisie === "toutes" || String(a.year) === String(anneeChoisie));
+    const parAnnee = new Map();
+    liste.forEach(a => { const y = a.year || "Sans date"; if (!parAnnee.has(y)) parAnnee.set(y, []); parAnnee.get(y).push(a); });
+    hote.innerHTML = [...parAnnee.entries()].sort((a, b) => (Number(b[0]) || 0) - (Number(a[0]) || 0)).map(([y, l]) => `
+      <section class="annee"><h3 class="annee-titre">${esc(y)}<span>${l.length} sujet${l.length > 1 ? "s" : ""}</span></h3>
+        <div class="sujets">${l.sort((a, b) => nomSujet(a).nom.localeCompare(nomSujet(b).nom, "fr")).map(a => {
+          const n = nomSujet(a);
+          const meta = [n.date, a.duration ? a.duration + " min" : "", a.classe || ""].filter(Boolean).join(" · ");
+          const href = "app.html?matiere=" + encodeURIComponent(e.matiere) + "&annale=" + encodeURIComponent(a.id) + "&depuis=brevet";
+          return `<a class="sujet" href="${href}"><span class="sujet-txt"><span class="sujet-nom">${esc(n.nom)}</span>
+            <span class="sujet-meta">${esc(meta)}</span></span><span class="sujet-go">Commencer →</span></a>`;
+        }).join("")}</div></section>`).join("") || `<p class="vide">Aucun sujet pour cette année.</p>`;
+  }
+
+  async function demarrer() {
+    dessinerMatieres(); dessinerSujets();
+    await Promise.all(EPREUVES.map(async e => { SUJETS[e.id] = await charger(e); }));
+    const demande = location.hash.slice(1);
+    const ok = EPREUVES.filter(e => (SUJETS[e.id] || []).length);
+    if (ok.some(e => e.id === demande)) courante = demande;
+    else if (ok.length) courante = ok[0].id;
+    dessinerMatieres(); dessinerSujets();
+    if (EPREUVES.every(e => SUJETS[e.id] === null || !e.matiere))
+      document.getElementById("sujets").innerHTML = `<p class="vide">Les sujets ne sont pas joignables pour le moment. Réessaie dans un instant.</p>`;
+  }
+  demarrer();
+})();
+</script>
+</body>
+</html>

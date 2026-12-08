@@ -1305,6 +1305,19 @@ function expanserQuestions(qs, decoupage) {
 }
 
 /* ── EXAMEN : ② le sujet en entier d'abord ── */
+/* Sujet demandé dans l'adresse : on le cherche parmi les annales de la
+   matière, puis on lance l'épreuve comme depuis la liste. */
+async function ouvrirAnnaleDirecte(id) {
+  if (!LOADED_ANNALES.length) await loadAnnales();
+  const a = LOADED_ANNALES.find(x => Number(x.id) === Number(id));
+  if (!a) { showToast("Ce sujet n'est plus disponible.", "error"); showView("annales"); return; }
+  await lancerExamen(a);
+}
+/* Venu de la page Brevet : les boutons « Retour aux annales » y ramènent. */
+function retourAnnales() {
+  if (new URLSearchParams(location.search).get("depuis") === "brevet") { location.href = "brevet.html"; return; }
+  showView("annales");
+}
 function startExamen(id) {
   const a = LOADED_ANNALES.find(x => x.id === id);
   if (!a) return;
@@ -1666,7 +1679,7 @@ function finishExam() {
       <div class="exam-start-row">
         <a class="annale-btn" href="${escapeHtml(EXAM.annale.image_url)}" target="_blank" rel="noopener">\ud83d\udcc4 Revoir le sujet (PDF)</a>
         <button class="annale-btn" onclick="relancerExamen()">\u21bb Recommencer ce sujet</button>
-        <button class="annale-btn primary" onclick="showView('annales')">Retour aux annales \u2192</button>
+        <button class="annale-btn primary" onclick="retourAnnales()">Retour aux annales \u2192</button>
       </div>`;
     return;
   }
@@ -1753,7 +1766,7 @@ function finishExam() {
     <div class="exam-bilan-liste">${lignes}</div>
     <div class="exam-start-row">
       <button class="annale-btn" onclick="relancerExamen()">↻ Recommencer ce sujet</button>
-      <button class="annale-btn primary" onclick="showView('annales')">Retour aux annales →</button>
+      <button class="annale-btn primary" onclick="retourAnnales()">Retour aux annales →</button>
     </div>
     ${blocSignalement()}`;
   brancherSignalement();
@@ -2427,6 +2440,9 @@ document.addEventListener("DOMContentLoaded", () => {
    Exemples : app.html?vue=annales, app.html?vue=exercices&chapitre=Thalès */
 function ouvrirDepuisUrl() {
   const p = new URLSearchParams(location.search);
+  /* app.html?matiere=…&annale=<id> : ouvre directement ce sujet (page Brevet) */
+  const annale = Number(p.get("annale"));
+  if (annale) { setTimeout(() => ouvrirAnnaleDirecte(annale), 0); return; }
   const vue = p.get("vue");
   if (!vue) return;
   const chapitre = p.get("chapitre");

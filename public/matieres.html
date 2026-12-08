@@ -230,6 +230,9 @@ h1 em{font-style:italic;color:var(--accent);}
     nom: m.nom, icone: m.icone, couleur: m.couleur, desc: m.desc,
     href: m.ouverte ? (m.accueil + '?matiere=' + encodeURIComponent(m.id)) : null,
   }));
+  /* Le brevet : les sujets officiels de toutes les matières, rangés par épreuve. */
+  scolaires.push({ nom: "Brevet", icone: "🎓", couleur: "#e8c86a", href: "brevet.html",
+    desc: "Les vrais sujets du brevet, par matière : compose le sujet et obtiens ta note à la fin." });
 
   /* Licences : les mentions de licence générale (nomenclature nationale, arrêté du 22 janvier 2014 modifié).
      Chaque mention est un bouton « à venir ». La couleur indique le domaine :
