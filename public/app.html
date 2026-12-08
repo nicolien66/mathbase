@@ -7,6 +7,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <!-- Sujet ouvert directement (page Brevet : app.html?…&annale=<id>) : on
+       masque la page tant que l'épreuve n'est pas prête, pour ne pas voir
+       passer le menu de la matière. -->
+  <script>if (/[?&]annale=\d/.test(location.search)) document.documentElement.classList.add("ouverture-directe");</script>
+  <style>
+    html.ouverture-directe{background:#0b0b09;}
+    html.ouverture-directe body{visibility:hidden;}
+    html.ouverture-directe::after{content:"Ouverture du sujet…";position:fixed;inset:0;display:grid;place-items:center;
+      visibility:visible;color:#c8b97a;font:400 .8rem 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;
+      animation:od-pulse 1.4s ease-in-out infinite;}
+    @keyframes od-pulse{50%{opacity:.35;}}
+  </style>
 <script src="matiere.js"></script>
 <!-- Index des cours animés et des tutoriels (rubriques COURS et TUTORIEL) -->
 <script src="cours-index.js"></script>
@@ -285,7 +297,7 @@
 
       <!-- phase ② : découverte du sujet entier -->
       <div id="examen-sujet" style="display:none">
-        <button class="chapter-back" onclick="examPhase('choice')">← Choisir un autre sujet</button>
+        <button class="chapter-back" onclick="choisirAutreSujet()">← Choisir un autre sujet</button>
         <div class="annale-paper" id="examen-sujet-body"></div>
         <div class="exam-start-row">
           <button class="annale-btn primary big" onclick="beginEpreuve()">J'ai pris connaissance du sujet — commencer l'épreuve →</button>

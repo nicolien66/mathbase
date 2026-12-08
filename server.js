@@ -1197,7 +1197,29 @@ async function initExamens() {
       updated_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
       UNIQUE (user_id, annale_id)
     )`);
+  /* note du dernier passage terminé (bilan) : historique des sujets */
+  await pool.query(`ALTER TABLE examen_sessions ADD COLUMN IF NOT EXISTS note REAL`);
+  await pool.query(`ALTER TABLE examen_sessions ADD COLUMN IF NOT EXISTS points REAL`);
+  await pool.query(`ALTER TABLE examen_sessions ADD COLUMN IF NOT EXISTS total REAL`);
 }
+
+/* Historique des sujets commencés (en cours et terminés), toutes matières,
+   éventuellement limité à un examen (?exam=Brevet). */
+app.get("/examens/historique", auth, async (req, res) => {
+  try {
+    const params = [req.user.id];
+    let filtre = "";
+    if (req.query.exam) { params.push(String(req.query.exam)); filtre = ` AND a.exam ILIKE $2`; }
+    const { rows } = await pool.query(
+      `SELECT s.annale_id, s.etat, s.question_index, s.nb_questions, s.reponses, s.temps_sec, s.note, s.points, s.total,
+              s.created_at, s.updated_at, a.title, a.exam, a.year, a.classe, a.duration,
+              COALESCE(a.matiere, 'mathematiques') AS matiere
+         FROM examen_sessions s JOIN annales a ON a.id = s.annale_id
+        WHERE s.user_id = $1${filtre}
+        ORDER BY s.updated_at DESC LIMIT 200`, params);
+    res.json(rows);
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
 
 app.get("/examens/en-cours", auth, async (req, res) => {
   try {
@@ -1237,8 +1259,15 @@ app.put("/examens/:annaleId", auth, async (req, res) => {
 
 app.post("/examens/:annaleId/terminer", auth, async (req, res) => {
   try {
-    await pool.query("UPDATE examen_sessions SET etat = 'terminee', updated_at = NOW() WHERE user_id = $1 AND annale_id = $2",
-      [req.user.id, Number(req.params.annaleId)]);
+    const b = req.body || {};
+    const nombre = v => (v === null || v === undefined || v === "" || !isFinite(Number(v))) ? null : Number(v);
+    await pool.query(
+      `UPDATE examen_sessions SET etat = 'terminee', updated_at = NOW(),
+         note = COALESCE($3, note), points = COALESCE($4, points), total = COALESCE($5, total),
+         temps_sec = COALESCE($6, temps_sec)
+       WHERE user_id = $1 AND annale_id = $2`,
+      [req.user.id, Number(req.params.annaleId), nombre(b.note), nombre(b.points), nombre(b.total),
+       nombre(b.temps_sec) === null ? null : Math.round(nombre(b.temps_sec))]);
     res.json({ ok: true });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
