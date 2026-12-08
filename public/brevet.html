@@ -93,6 +93,10 @@ h1 em{font-style:italic;color:var(--accent);}
 .note span{font-size:.8rem;color:var(--muted);font-family:var(--sans);}
 .lien{font-size:.8rem;color:var(--accent);text-decoration:none;white-space:nowrap;}
 .lien:hover{text-decoration:underline;}
+.carte-h-actions{display:flex;align-items:center;gap:.9rem;}
+.suppr{background:none;border:none;font:inherit;font-size:.76rem;color:var(--muted);cursor:pointer;padding:0;}
+.suppr:hover{color:#e08a7a;text-decoration:underline;}
+.note.estimee{color:var(--muted);}
 .etat{font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:.15rem .5rem;
   border:1px solid var(--border2);color:var(--muted);margin-left:.4rem;vertical-align:middle;}
 .etat.encours{color:#e6c26e;border-color:rgba(230,194,110,.45);}
@@ -311,21 +315,52 @@ h1 em{font-style:italic;color:var(--accent);}
           <div class="carte-h-nom">${titre}</div>
           <div class="barre"><i style="width:${Math.round(100 * faites / nb)}%"></i></div>
           <div class="carte-h-meta">${faites} / ${nb} questions traitées · arrêté à la question ${Math.min(nb, (Number(s.question_index) || 0) + 1)} · ⏱ ${duree(s.temps_sec)}${s.duration ? " / " + s.duration + " min" : ""}</div>
-          <div class="carte-h-pied"><span></span><a class="lien" href="${lienSujet(s, true)}">Reprendre →</a></div></div>`;
+          <div class="carte-h-pied"><button type="button" class="suppr" data-id="${Number(s.annale_id)}">Supprimer</button><a class="lien" href="${lienSujet(s, true)}">Reprendre →</a></div></div>`;
       }
-      const note = s.note != null ? `<span class="note">${virgule(Number(s.note))}<span> / 20</span></span>` : `<span class="carte-h-meta">Note non calculée</span>`;
+      const nd = noteDe(s);
+      const note = nd ? `<span class="note${nd.estimee ? " estimee" : ""}" title="${nd.estimee ? "Recalculée à partir de tes réponses corrigées" : "Note du bilan"}">${nd.estimee ? "≈ " : ""}${virgule(nd.note)}<span> / 20</span></span>`
+        : `<span class="carte-h-meta">Aucune réponse corrigée</span>`;
       return `<div class="carte-h" style="--hc:${e.couleur}">
         <div class="carte-h-tete"><span class="carte-h-mat">${esc(e.nom)}</span><span class="carte-h-quand">terminé ${esc(quand(s.updated_at))}</span></div>
         <div class="carte-h-nom">${titre}</div>
-        <div class="carte-h-meta">${s.points != null && s.total ? virgule(Number(s.points)) + " / " + virgule(Number(s.total)) + " points · " : ""}⏱ ${duree(s.temps_sec)}</div>
-        <div class="carte-h-pied">${note}<a class="lien" href="${lienSujet(s, false)}">Refaire le sujet →</a></div></div>`;
+        <div class="carte-h-meta">${nd && nd.total ? virgule(Number(nd.points)) + " / " + virgule(Number(nd.total)) + " points · " : ""}⏱ ${duree(s.temps_sec)}</div>
+        <div class="carte-h-pied">${note}<span class="carte-h-actions"><button type="button" class="suppr" data-id="${Number(s.annale_id)}">Supprimer</button>
+          <a class="lien" href="${lienSujet(s, false)}">Refaire le sujet →</a></span></div></div>`;
     }).join("")}</div>`;
+    hote.querySelectorAll(".suppr").forEach(b => b.onclick = () => supprimer(HISTO.find(x => Number(x.annale_id) === Number(b.dataset.id))));
+  }
+  /* Note d'un sujet terminé : celle du bilan si elle a été enregistrée ;
+     sinon (sujet fini avant l'enregistrement des notes) on la recalcule à
+     partir des réponses corrigées : chaque question pèse son barème, une
+     question non corrigée pèse la moyenne des barèmes et rapporte 0. */
+  function noteDe(s) {
+    if (s.note != null) return { note: Number(s.note), points: s.points, total: s.total, estimee: false };
+    const rep = Array.isArray(s.reponses) ? s.reponses : [];
+    const res = rep.filter(r => r && r.result && typeof r.result.note === "number");
+    if (!res.length) return null;
+    const bars = res.map(r => Number(r.result.bareme) || 4);
+    const moy = bars.reduce((x, y) => x + y, 0) / bars.length;
+    const n = Math.max(Number(s.nb_questions) || 0, rep.length);
+    const points = res.reduce((x, r) => x + Math.max(0, Number(r.result.note)), 0);
+    const total = bars.reduce((x, y) => x + y, 0) + (n - res.length) * moy;
+    return total ? { note: Math.round(points / total * 20 * 2) / 2, points, total, estimee: true } : null;
+  }
+  async function supprimer(s) {
+    const n = nomSujet(s);
+    if (!confirm(`Retirer « ${n.nom}${n.date ? " (" + n.date + ")" : ""} » de ton historique ?` +
+      (s.etat === "en_cours" ? " Tes réponses enregistrées seront effacées." : " Sa note sera effacée."))) return;
+    try {
+      const r = await MB_AUTH.apiFetch("/examens/" + encodeURIComponent(s.annale_id), { method: "DELETE" });
+      if (!r.ok) throw new Error();
+      HISTO = HISTO.filter(x => Number(x.annale_id) !== Number(s.annale_id));
+      dessinerHisto(); dessinerSujets();
+    } catch (_) { alert("La suppression n'a pas pu se faire. Réessaie dans un instant."); }
   }
   function etatSujet(id) {
     const s = (HISTO || []).find(x => Number(x.annale_id) === Number(id));
     if (!s) return "";
     return s.etat === "en_cours" ? `<span class="etat encours">en cours</span>`
-      : `<span class="etat fait">${s.note != null ? virgule(Number(s.note)) + "/20" : "fait"}</span>`;
+      : `<span class="etat fait">${noteDe(s) ? virgule(noteDe(s).note) + "/20" : "fait"}</span>`;
   }
 
   async function demarrer() {
