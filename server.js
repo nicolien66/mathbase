@@ -2475,7 +2475,25 @@ Lis-y l'énoncé exact, les figures, les codages (angles droits, égalités de l
 INTERDICTION : aucun texte d'énoncé ne t'est fourni à côté. Ne suppose donc RIEN qui ne se lise sur l'image — pas de point supplémentaire, pas de parallélisme deviné, pas de mesure reconstituée. Si un élément nécessaire est illisible ou hors cadre, dis-le franchement à l'élève et mets le verdict à "partial" plutôt que de deviner.
 La page peut contenir d'autres exercices : ne corrige que celui indiqué par le titre.`;
 
-  const discipline = ({ "physique-chimie": "physique-chimie", svt: "SVT" })[String(exercise.matiere || "")] || "mathématiques";
+  const discipline = ({ "physique-chimie": "physique-chimie", svt: "SVT", technologie: "technologie",
+    francais: "français", histoire: "histoire-géographie et EMC", geographie: "histoire-géographie et EMC" })[String(exercise.matiere || "")] || "mathématiques";
+  /* Lettres et histoire : la grille « démarche / théorème / unités » ne s'applique pas. */
+  const consignesDisc = ({
+    "français": `
+CONSIGNES PROPRES AU FRANÇAIS (brevet) — elles priment sur les remarques de démarche, de théorème et d'unités ci-dessous, qui ne concernent pas cette épreuve.
+· Compréhension : juge la justesse de l'interprétation et son appui sur le texte (citations, lignes, procédés nommés). Une réponse juste mais non justifiée quand la consigne demande de justifier ne vaut pas tous les points.
+· Grammaire : la terminologie doit être exacte (classe, fonction, temps, mode, propositions).
+· Réécriture : compte les transformations attendues ; chaque mot mal transformé ou mal orthographié retire une part des points.
+· Rédaction (sujet d'imagination ou de réflexion, 40 points) : évalue le respect du sujet et de sa forme, la cohérence et l'organisation, la richesse des idées ou du récit, puis la langue (syntaxe, orthographe, vocabulaire, ponctuation). Une copie très courte ne peut pas obtenir la moyenne. Dans "demarche", propose un plan ou des pistes plutôt qu'un texte complet.
+· Les champs valeur_eleve, valeur_attendue et comparaison restent vides (chaînes vides).`,
+    "histoire-géographie et EMC": `
+CONSIGNES PROPRES À L'HISTOIRE-GÉOGRAPHIE ET À L'EMC (brevet) — elles priment sur les remarques de démarche, de théorème et d'unités ci-dessous, qui ne concernent pas cette épreuve.
+· Questions sur documents : la réponse doit prélever les bonnes informations et, quand la consigne le demande, les expliquer avec des connaissances.
+· Développement construit : attends une introduction, un développement organisé appuyé sur des connaissances précises (dates, acteurs, lieux, notions) et des exemples, une conclusion ; un texte trop court ou sans connaissances ne peut pas avoir la moyenne.
+· Repères (carte, frise) : vérifie l'exactitude de chaque repère cité ; l'élève ne peut que le décrire par écrit, ne le pénalise pas pour l'absence de dessin.
+· EMC : juge la justesse des notions (valeurs, institutions, droits) et l'argumentation de la tâche finale.
+· Les champs valeur_eleve, valeur_attendue et comparaison restent vides (chaînes vides).`,
+  })[discipline] || "";
   const prompt = `Tu es un professeur de ${discipline} qui corrige la copie d'un élève, comme dans la marge d'un cahier. Tu es précis, bienveillant et tu tutoies l'élève.
 
 EXERCICE : ${exercise.title}${sourceCtx}
@@ -2495,6 +2513,7 @@ Ta mission : réagir DIRECTEMENT à ce que l'élève a écrit, pas à une répon
 4. Ensuite seulement, donne la bonne démarche puis la solution finale.
 
 ${baremeCtx}
+${consignesDisc}
 
 NOTATION — tu attribues une note, pas seulement un verdict.
 · La note va de 0 au barème indiqué, par demi-points.

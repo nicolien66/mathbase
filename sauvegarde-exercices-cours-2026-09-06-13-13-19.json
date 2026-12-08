@@ -1,0 +1,2297 @@
+[
+  {
+    "id": 16321,
+    "title": "Cours 1",
+    "content": "Qu'appelle-t-on une expérience aléatoire ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16322,
+    "title": "Cours 2",
+    "content": "Qu'appelle-t-on une issue d'une expérience aléatoire ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16323,
+    "title": "Cours 3",
+    "content": "Qu'appelle-t-on l'univers d'une expérience aléatoire ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16324,
+    "title": "Cours 4",
+    "content": "Qu'appelle-t-on un événement ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16325,
+    "title": "Cours 5",
+    "content": "Entre quelles valeurs une probabilité est-elle toujours comprise ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16326,
+    "title": "Cours 6",
+    "content": "Que signifie une probabilité égale à 0 ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16327,
+    "title": "Cours 7",
+    "content": "Que signifie une probabilité égale à 1 ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16328,
+    "title": "Cours 8",
+    "content": "Que vaut la somme des probabilités de toutes les issues d'une expérience ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16329,
+    "title": "Cours 9",
+    "content": "Qu'appelle-t-on l'événement contraire d'un événement A ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16330,
+    "title": "Cours 10",
+    "content": "Que signifie « des issues équiprobables » ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16331,
+    "title": "Cours 11",
+    "content": "Comment calcule-t-on une probabilité dans une situation d'équiprobabilité ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16332,
+    "title": "Cours 12",
+    "content": "Une probabilité peut-elle valoir 1,5 ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16333,
+    "title": "Cours 13",
+    "content": "Quelle est la condition indispensable pour utiliser la formule favorables ÷ total ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16334,
+    "title": "Cours 14",
+    "content": "Un dé truqué : peut-on utiliser la formule favorables ÷ total ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16335,
+    "title": "Cours 15",
+    "content": "Qu'appelle-t-on la fréquence d'un événement lors d'une série d'essais ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16336,
+    "title": "Cours 16",
+    "content": "Quel lien y a-t-il entre fréquence et probabilité ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16337,
+    "title": "Cours 17",
+    "content": "Peut-on déterminer une probabilité exacte à partir d'une fréquence ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16338,
+    "title": "Cours 18",
+    "content": "Deux événements peuvent-ils avoir la même probabilité ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16339,
+    "title": "Cours 19",
+    "content": "Que peut-on dire d'un événement dont la probabilité est proche de 0 ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16340,
+    "title": "Cours 20",
+    "content": "Comment calculer la probabilité d'un événement à partir de son contraire ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16341,
+    "title": "Cours 21",
+    "content": "Qu'est-ce qu'un événement élémentaire ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16342,
+    "title": "Cours 22",
+    "content": "Deux expériences successives sont-elles toujours indépendantes ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16343,
+    "title": "Cours 23",
+    "content": "Pourquoi la somme des probabilités de toutes les issues vaut-elle toujours 1 ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16344,
+    "title": "Cours 24",
+    "content": "Un événement de probabilité très faible peut-il se produire ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16345,
+    "title": "Cours 25",
+    "content": "Après cinq « pile » consécutifs, la probabilité d'obtenir « face » augmente-t-elle ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16346,
+    "title": "Cours 26",
+    "content": "Comment calcule-t-on la probabilité d'obtenir deux résultats successifs, comme « 6 puis pile » ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16347,
+    "title": "Cours 27",
+    "content": "Quelle différence y a-t-il entre un tirage avec remise et un tirage sans remise ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16348,
+    "title": "Cours 28",
+    "content": "Pourquoi les trois résultats « deux piles », « deux faces », « un de chaque » ne sont-ils pas équiprobables ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16349,
+    "title": "Cours 29",
+    "content": "Combien d'essais faut-il pour estimer correctement une probabilité par la fréquence ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16350,
+    "title": "Cours 30",
+    "content": "Que signifie l'expression « la fréquence se stabilise » ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16351,
+    "title": "Cours 31",
+    "content": "Une roue dont les secteurs ne sont pas de même taille : comment calculer les probabilités ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16352,
+    "title": "Cours 32",
+    "content": "P(A) = 0,3 et P(B) = 0,8 pour deux événements d'une même expérience. Est-ce possible ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16353,
+    "title": "Cours 33",
+    "content": "Pourquoi dit-on qu'une probabilité mesure une chance et non une certitude ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 16354,
+    "title": "Cours 34",
+    "content": "Comment vérifier qu'un ensemble de probabilités proposé pour une expérience est cohérent ?",
+    "chapitre": "Bases des probabilités",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5870,
+    "title": "Cours 1",
+    "content": "Qu'est-ce qu'une fonction affine ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5871,
+    "title": "Cours 2",
+    "content": "Dans f(x) = ax + b, comment appelle-t-on a et b ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5872,
+    "title": "Cours 3",
+    "content": "Comment calcule-t-on l'image d'un nombre par une fonction affine ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5873,
+    "title": "Cours 4",
+    "content": "Que vaut f(0) pour une fonction affine f(x) = ax + b ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5874,
+    "title": "Cours 5",
+    "content": "Quelle est la représentation graphique d'une fonction affine ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5875,
+    "title": "Cours 6",
+    "content": "Où la droite d'une fonction affine coupe-t-elle l'axe des ordonnées ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5876,
+    "title": "Cours 7",
+    "content": "Combien de points faut-il pour tracer la droite d'une fonction affine ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5877,
+    "title": "Cours 8",
+    "content": "Toute fonction linéaire est-elle affine ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5878,
+    "title": "Cours 9",
+    "content": "La fonction définie par f(x) = 5 est-elle affine ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5879,
+    "title": "Cours 10",
+    "content": "Comment écrit-on une fonction affine avec la notation « flèche » ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5880,
+    "title": "Cours 11",
+    "content": "Comment détermine-t-on un antécédent par une fonction affine ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5881,
+    "title": "Cours 12",
+    "content": "Que représente le coefficient directeur a sur la droite ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5882,
+    "title": "Cours 13",
+    "content": "Comment détermine-t-on a et b à partir de deux images connues ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5883,
+    "title": "Cours 14",
+    "content": "f est affine, f(1) = 5 et f(3) = 11. Comment trouve-t-on son coefficient directeur ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5884,
+    "title": "Cours 15",
+    "content": "Comment lit-on graphiquement le coefficient directeur d'une droite ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5885,
+    "title": "Cours 16",
+    "content": "Comment lit-on graphiquement l'ordonnée à l'origine ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5886,
+    "title": "Cours 17",
+    "content": "Comment reconnaît-on qu'une fonction affine est croissante ou décroissante ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5887,
+    "title": "Cours 18",
+    "content": "Deux fonctions affines ont le même coefficient directeur mais des ordonnées à l'origine différentes. Que dire de leurs droites ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5888,
+    "title": "Cours 19",
+    "content": "Comment vérifie-t-on qu'un point appartient à la droite de f(x) = ax + b ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5889,
+    "title": "Cours 20",
+    "content": "Comment reconnaît-on dans un tableau qu'une fonction peut être affine ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5890,
+    "title": "Cours 21",
+    "content": "Une fonction affine traduit-elle une situation de proportionnalité ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5891,
+    "title": "Cours 22",
+    "content": "Que représente l'abscisse du point où la droite coupe l'axe des abscisses ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5892,
+    "title": "Cours 23",
+    "content": "Comment traduit-on un abonnement à prix fixe plus tarif horaire par une fonction affine ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5893,
+    "title": "Cours 24",
+    "content": "Pourquoi l'ordonnée à l'origine porte-t-elle ce nom ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5894,
+    "title": "Cours 25",
+    "content": "Deux points d'une droite suffisent-ils toujours à déterminer la fonction affine ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5895,
+    "title": "Cours 26",
+    "content": "Un nombre peut-il avoir plusieurs antécédents par une fonction affine ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5896,
+    "title": "Cours 27",
+    "content": "Si f est affine, a-t-on f(x + y) = f(x) + f(y) ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5897,
+    "title": "Cours 28",
+    "content": "Que devient l'image par une fonction affine si l'on double le nombre de départ ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5898,
+    "title": "Cours 29",
+    "content": "Comment retrouve-t-on b lorsque l'on connaît a et une seule image ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5899,
+    "title": "Cours 30",
+    "content": "Deux droites de coefficients directeurs différents peuvent-elles ne jamais se couper ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5900,
+    "title": "Cours 31",
+    "content": "Comment détermine-t-on graphiquement le point d'intersection de deux droites, et que représente-t-il ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5901,
+    "title": "Cours 32",
+    "content": "Une fonction affine peut-elle avoir une représentation verticale ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5902,
+    "title": "Cours 33",
+    "content": "Quelle différence y a-t-il entre f(x) = ax + b et l'équation y = ax + b ?",
+    "chapitre": "Fonction affine",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 322,
+    "title": "Fonction linéaire et proportionnalité",
+    "content": "Quel lien y a-t-il entre fonction linéaire et proportionnalité ? Que peut-on dire de sa représentation graphique ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5443,
+    "title": "Cours 1",
+    "content": "Qu'est-ce qu'une fonction linéaire ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5444,
+    "title": "Cours 2",
+    "content": "Comment appelle-t-on le nombre a dans f(x) = ax ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5445,
+    "title": "Cours 3",
+    "content": "Comment calcule-t-on l'image d'un nombre par une fonction linéaire ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5446,
+    "title": "Cours 4",
+    "content": "Que vaut f(0) pour n'importe quelle fonction linéaire ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5447,
+    "title": "Cours 5",
+    "content": "Comment écrit-on une fonction linéaire avec la notation « flèche » ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5448,
+    "title": "Cours 6",
+    "content": "Quelle est la représentation graphique d'une fonction linéaire ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5449,
+    "title": "Cours 7",
+    "content": "Pourquoi la droite d'une fonction linéaire passe-t-elle par l'origine ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5450,
+    "title": "Cours 8",
+    "content": "Combien de points suffit-il pour tracer la représentation graphique d'une fonction linéaire ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5451,
+    "title": "Cours 9",
+    "content": "La fonction définie par f(x) = 3x + 1 est-elle linéaire ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5452,
+    "title": "Cours 10",
+    "content": "Comment détermine-t-on le coefficient a si l'on sait que f(4) = 12 ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5453,
+    "title": "Cours 11",
+    "content": "Que devient l'image d'un nombre par une fonction linéaire si l'on double ce nombre ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5454,
+    "title": "Cours 12",
+    "content": "Comment reconnaît-on dans un tableau que la situation relève d'une fonction linéaire ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5455,
+    "title": "Cours 13",
+    "content": "Un tableau donne f(2) = 6 et f(5) = 15. Ces valeurs sont-elles compatibles avec une fonction linéaire ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5456,
+    "title": "Cours 14",
+    "content": "Comment détermine-t-on un antécédent par une fonction linéaire ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5457,
+    "title": "Cours 15",
+    "content": "Quelle fonction traduit une augmentation de 15 % ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5458,
+    "title": "Cours 16",
+    "content": "Quelle fonction traduit une diminution de 20 % ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5459,
+    "title": "Cours 17",
+    "content": "Comment passe-t-on d'un pourcentage à un coefficient multiplicateur ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5460,
+    "title": "Cours 18",
+    "content": "Que peut-on dire de la droite selon le signe du coefficient a ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5461,
+    "title": "Cours 19",
+    "content": "Comment lit-on graphiquement le coefficient d'une fonction linéaire ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5462,
+    "title": "Cours 20",
+    "content": "Comment vérifie-t-on qu'un point appartient à la droite de la fonction linéaire f(x) = ax ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5463,
+    "title": "Cours 21",
+    "content": "Quelle différence fait-on entre une fonction linéaire et une fonction affine ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5464,
+    "title": "Cours 22",
+    "content": "Deux fonctions linéaires différentes peuvent-elles avoir la même représentation graphique ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5465,
+    "title": "Cours 23",
+    "content": "Une situation de proportionnalité peut-elle être décrite autrement que par une fonction linéaire ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5466,
+    "title": "Cours 24",
+    "content": "Si f est linéaire, a-t-on f(x + y) = f(x) + f(y) ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5467,
+    "title": "Cours 25",
+    "content": "Une augmentation de 10 % suivie d'une diminution de 10 % ramène-t-elle au prix de départ ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5468,
+    "title": "Cours 26",
+    "content": "Comment retrouve-t-on le coefficient à partir de deux points de la droite ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5469,
+    "title": "Cours 27",
+    "content": "Applique une fonction linéaire, puis une autre. Le résultat est-il encore linéaire ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5470,
+    "title": "Cours 28",
+    "content": "Un tableau où l'image de 0 vaut 0 traduit-il forcément une fonction linéaire ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5471,
+    "title": "Cours 29",
+    "content": "Tout nombre a-t-il un antécédent par une fonction linéaire ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5472,
+    "title": "Cours 30",
+    "content": "Une fonction linéaire peut-elle avoir un coefficient négatif ? Que devient alors la proportionnalité ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 5473,
+    "title": "Cours 31",
+    "content": "Pourquoi la représentation d'une fonction affine avec b ≠ 0 ne passe-t-elle pas par l'origine ?",
+    "chapitre": "Fonction linéaire",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11006,
+    "title": "Cours 1",
+    "content": "Qu'appelle-t-on une homothétie ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11007,
+    "title": "Cours 2",
+    "content": "Que faut-il connaître pour définir une homothétie ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11008,
+    "title": "Cours 3",
+    "content": "Comment construit-on l'image d'un point M par l'homothétie de centre O et de rapport 3 ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11009,
+    "title": "Cours 4",
+    "content": "Que devient le centre O par une homothétie de centre O ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11010,
+    "title": "Cours 5",
+    "content": "Que se passe-t-il si le rapport est supérieur à 1 ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11011,
+    "title": "Cours 6",
+    "content": "Que se passe-t-il si le rapport est compris entre 0 et 1 ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11012,
+    "title": "Cours 7",
+    "content": "Que se passe-t-il si le rapport est négatif ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11013,
+    "title": "Cours 8",
+    "content": "À quoi correspond une homothétie de rapport −1 ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11014,
+    "title": "Cours 9",
+    "content": "À quoi correspond une homothétie de rapport 1 ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11015,
+    "title": "Cours 10",
+    "content": "L'homothétie conserve-t-elle les longueurs ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11016,
+    "title": "Cours 11",
+    "content": "L'homothétie conserve-t-elle les angles ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11017,
+    "title": "Cours 12",
+    "content": "Que devient une droite par une homothétie ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11018,
+    "title": "Cours 13",
+    "content": "Par une homothétie de rapport 3, par combien l'aire est-elle multipliée ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11019,
+    "title": "Cours 14",
+    "content": "Par une homothétie de rapport 1/2, que deviennent les longueurs et les aires ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11020,
+    "title": "Cours 15",
+    "content": "Sur un quadrillage, que devient une case par une homothétie de rapport 2 ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11021,
+    "title": "Cours 16",
+    "content": "Comment reconnaît-on le rapport d'une homothétie à partir d'une figure et de son image ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11022,
+    "title": "Cours 17",
+    "content": "Comment retrouver le centre d'une homothétie quand on connaît une figure et son image ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11023,
+    "title": "Cours 18",
+    "content": "Une homothétie de rapport 2 puis une autre de rapport 3, de même centre, qu'obtient-on ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11024,
+    "title": "Cours 19",
+    "content": "L'image d'un cercle par une homothétie est-elle un cercle ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11025,
+    "title": "Cours 20",
+    "content": "Deux figures homothétiques ont-elles la même forme ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11026,
+    "title": "Cours 21",
+    "content": "Le milieu d'un segment a-t-il pour image le milieu du segment image ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11027,
+    "title": "Cours 22",
+    "content": "Une homothétie de rapport négatif conserve-t-elle la forme de la figure ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11028,
+    "title": "Cours 23",
+    "content": "Pourquoi les aires sont-elles multipliées par le carré du rapport, et non par le rapport ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11029,
+    "title": "Cours 24",
+    "content": "Une homothétie de rapport 2 double-t-elle le périmètre ? Et l'aire ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11030,
+    "title": "Cours 25",
+    "content": "Peut-on toujours passer d'une figure à une figure semblable par une seule homothétie ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11031,
+    "title": "Cours 26",
+    "content": "Quelle est la différence entre une homothétie de rapport −2 et une homothétie de rapport 2 ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11032,
+    "title": "Cours 27",
+    "content": "Une homothétie a-t-elle toujours un point invariant ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11033,
+    "title": "Cours 28",
+    "content": "Comment enchaîner une homothétie de rapport 1/2 pour revenir à la figure de départ ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11034,
+    "title": "Cours 29",
+    "content": "Sur un quadrillage, pourquoi un rapport de 1/2 n'est-il pas toujours constructible ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11035,
+    "title": "Cours 30",
+    "content": "Une homothétie peut-elle transformer un carré en rectangle non carré ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11036,
+    "title": "Cours 31",
+    "content": "Que peut-on dire de deux segments homothétiques l'un de l'autre ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 11037,
+    "title": "Cours 32",
+    "content": "Comment l'homothétie explique-t-elle les agrandissements de photographies ?",
+    "chapitre": "Homothéties",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4817,
+    "title": "Cours 1",
+    "content": "Qu'appelle-t-on une fonction ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4818,
+    "title": "Cours 2",
+    "content": "Comment lit-on l'écriture f(x) ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4819,
+    "title": "Cours 3",
+    "content": "Dans l'écriture f(x) = 3x − 2, comment appelle-t-on x ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4820,
+    "title": "Cours 4",
+    "content": "Qu'appelle-t-on l'image d'un nombre par une fonction ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4821,
+    "title": "Cours 5",
+    "content": "Qu'appelle-t-on un antécédent d'un nombre par une fonction ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4822,
+    "title": "Cours 6",
+    "content": "Que signifie l'égalité f(5) = 12 ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4823,
+    "title": "Cours 7",
+    "content": "Comment note-t-on « la fonction f associe à x le nombre 4x + 1 » ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4824,
+    "title": "Cours 8",
+    "content": "Combien d'images un nombre peut-il avoir par une fonction ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4825,
+    "title": "Cours 9",
+    "content": "Un nombre peut-il avoir plusieurs antécédents par une fonction ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4826,
+    "title": "Cours 10",
+    "content": "Comment calcule-t-on l'image d'un nombre quand on connaît l'expression de la fonction ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4827,
+    "title": "Cours 11",
+    "content": "Qu'est-ce qu'un tableau de valeurs d'une fonction ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4828,
+    "title": "Cours 12",
+    "content": "Qu'est-ce que la courbe représentative d'une fonction f ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4829,
+    "title": "Cours 13",
+    "content": "Sur la courbe d'une fonction, que représentent l'abscisse et l'ordonnée d'un point ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4830,
+    "title": "Cours 14",
+    "content": "Quelles sont les trois façons de décrire une fonction ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4831,
+    "title": "Cours 15",
+    "content": "Comment lit-on graphiquement l'image de 3 par une fonction ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4832,
+    "title": "Cours 16",
+    "content": "Comment lit-on graphiquement les antécédents de 5 par une fonction ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4833,
+    "title": "Cours 17",
+    "content": "Quelle est la différence entre une image et un antécédent ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4834,
+    "title": "Cours 18",
+    "content": "Comment détermine-t-on un antécédent de 10 par la fonction f(x) = 3x − 2 ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4835,
+    "title": "Cours 19",
+    "content": "Que représente f(0) et comment le lit-on sur la courbe ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4836,
+    "title": "Cours 20",
+    "content": "Comment trouve-t-on les antécédents de 0 par une fonction ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4837,
+    "title": "Cours 21",
+    "content": "Comment traduit-on un programme de calcul par une fonction ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4838,
+    "title": "Cours 22",
+    "content": "Comment vérifie-t-on qu'un point appartient à la courbe représentative de f ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4839,
+    "title": "Cours 23",
+    "content": "Pourquoi f(x) ne se lit-il pas comme un produit ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4840,
+    "title": "Cours 24",
+    "content": "Que peut-on lire dans un tableau de valeurs, et que ne peut-on pas en déduire ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4841,
+    "title": "Cours 25",
+    "content": "Une courbe quelconque tracée dans un repère représente-t-elle toujours une fonction ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4842,
+    "title": "Cours 26",
+    "content": "Que signifie « f est définie sur l'intervalle [0 ; 10] » ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4843,
+    "title": "Cours 27",
+    "content": "Pourquoi dit-on « UN antécédent » mais « L'image » ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4844,
+    "title": "Cours 28",
+    "content": "Une courbe peut-elle couper deux fois l'axe des abscisses ? Deux fois l'axe des ordonnées ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4845,
+    "title": "Cours 29",
+    "content": "Comment reconnaît-on graphiquement qu'un nombre n'a aucun antécédent ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4846,
+    "title": "Cours 30",
+    "content": "Quelle différence fait-on entre les écritures f(x) = 2x et y = 2x ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4847,
+    "title": "Cours 31",
+    "content": "Un tableau donne l'image 4 pour le nombre 2, puis l'image 9 pour ce même nombre 2. Peut-il provenir d'une fonction ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 4848,
+    "title": "Cours 32",
+    "content": "Peut-on toujours retrouver l'expression d'une fonction à partir de sa courbe ?",
+    "chapitre": "Notions de fonctions",
+    "famille": "Cours",
+    "classe": "3ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9700,
+    "title": "Cours 1",
+    "content": "Qu'appelle-t-on la médiatrice d'un segment ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9701,
+    "title": "Cours 2",
+    "content": "Quelle est la propriété caractéristique des points de la médiatrice d'un segment ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9702,
+    "title": "Cours 3",
+    "content": "Que signifie « deux figures sont symétriques par rapport à une droite (d) » ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9703,
+    "title": "Cours 4",
+    "content": "Comment construit-on le symétrique d'un point M par rapport à une droite (d) ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9704,
+    "title": "Cours 5",
+    "content": "Quel lien y a-t-il entre l'axe de symétrie et le segment joignant un point à son symétrique ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9705,
+    "title": "Cours 6",
+    "content": "Que devient un point situé sur l'axe de symétrie ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9706,
+    "title": "Cours 7",
+    "content": "Le symétrique d'un segment est-il un segment ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9707,
+    "title": "Cours 8",
+    "content": "Le symétrique d'une droite est-il une droite ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9708,
+    "title": "Cours 9",
+    "content": "Le symétrique d'un cercle est-il un cercle ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9709,
+    "title": "Cours 10",
+    "content": "Que conserve la symétrie axiale ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9710,
+    "title": "Cours 11",
+    "content": "Combien d'axes de symétrie possède un carré ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9711,
+    "title": "Cours 12",
+    "content": "Combien d'axes de symétrie possède un rectangle non carré ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9712,
+    "title": "Cours 13",
+    "content": "Combien d'axes de symétrie possède un triangle équilatéral ? un triangle isocèle non équilatéral ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9713,
+    "title": "Cours 14",
+    "content": "Un triangle quelconque a-t-il un axe de symétrie ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9714,
+    "title": "Cours 15",
+    "content": "Combien d'axes de symétrie possède un losange non carré ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9715,
+    "title": "Cours 16",
+    "content": "Un parallélogramme quelconque a-t-il un axe de symétrie ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9716,
+    "title": "Cours 17",
+    "content": "Combien d'axes de symétrie possède un cercle ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9717,
+    "title": "Cours 18",
+    "content": "Comment construire la médiatrice d'un segment à la règle et au compas ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9718,
+    "title": "Cours 19",
+    "content": "Comment construire la médiatrice d'un segment à la règle graduée et à l'équerre ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9719,
+    "title": "Cours 20",
+    "content": "Comment reconnaître qu'une droite est un axe de symétrie d'une figure ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9720,
+    "title": "Cours 21",
+    "content": "Le symétrique d'un angle de 40° mesure-t-il aussi 40° ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9721,
+    "title": "Cours 22",
+    "content": "Si M' est le symétrique de M par rapport à (d), quel est le symétrique de M' ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9722,
+    "title": "Cours 23",
+    "content": "Deux points symétriques par rapport à une droite sont-ils toujours à la même distance de cette droite ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9723,
+    "title": "Cours 24",
+    "content": "Pourquoi dit-on que la symétrie axiale « renverse » la figure ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9724,
+    "title": "Cours 25",
+    "content": "Les diagonales d'un rectangle non carré sont-elles des axes de symétrie ? Justifie.",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9725,
+    "title": "Cours 26",
+    "content": "Une figure peut-elle avoir exactement deux axes de symétrie perpendiculaires ? Donne un exemple.",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9726,
+    "title": "Cours 27",
+    "content": "Comment retrouver l'axe de symétrie quand on connaît une figure et son image ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9727,
+    "title": "Cours 28",
+    "content": "Le symétrique du milieu d'un segment est-il le milieu du segment image ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9728,
+    "title": "Cours 29",
+    "content": "Un polygone à cinq côtés peut-il avoir cinq axes de symétrie ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9729,
+    "title": "Cours 30",
+    "content": "Si une figure a deux axes de symétrie sécants, que peut-on dire du point d'intersection ?",
+    "chapitre": "Symétrie axiale",
+    "famille": "Cours",
+    "classe": "6ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9930,
+    "title": "Cours 1",
+    "content": "Qu'appelle-t-on le symétrique d'un point M par rapport à un point O ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9931,
+    "title": "Cours 2",
+    "content": "Comment construit-on le symétrique d'un point M par rapport à un point O ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9932,
+    "title": "Cours 3",
+    "content": "Que signifie « deux figures sont symétriques par rapport à un point O » ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9933,
+    "title": "Cours 4",
+    "content": "À quelle transformation la symétrie centrale correspond-elle ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9934,
+    "title": "Cours 5",
+    "content": "Que devient le centre O par la symétrie de centre O ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9935,
+    "title": "Cours 6",
+    "content": "Le symétrique d'un segment par rapport à un point est-il un segment ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9936,
+    "title": "Cours 7",
+    "content": "Le symétrique d'une droite par rapport à un point est-il une droite ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9937,
+    "title": "Cours 8",
+    "content": "Le symétrique d'un cercle par rapport à un point est-il un cercle ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9938,
+    "title": "Cours 9",
+    "content": "Que conserve la symétrie centrale ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9939,
+    "title": "Cours 10",
+    "content": "Qu'appelle-t-on un centre de symétrie d'une figure ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9940,
+    "title": "Cours 11",
+    "content": "Le parallélogramme a-t-il un centre de symétrie ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9941,
+    "title": "Cours 12",
+    "content": "Combien de centres de symétrie une figure peut-elle avoir ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9942,
+    "title": "Cours 13",
+    "content": "Quelle est la différence entre symétrie axiale et symétrie centrale ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9943,
+    "title": "Cours 14",
+    "content": "Comment retrouver le centre de symétrie quand on connaît une figure et son image ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9944,
+    "title": "Cours 15",
+    "content": "Si M' est le symétrique de M par rapport à O, quel est le symétrique de M' ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9945,
+    "title": "Cours 16",
+    "content": "Le rectangle a-t-il un centre de symétrie ? Et des axes ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9946,
+    "title": "Cours 17",
+    "content": "Le triangle équilatéral a-t-il un centre de symétrie ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9947,
+    "title": "Cours 18",
+    "content": "Quelles figures usuelles possèdent à la fois un centre et des axes de symétrie ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9948,
+    "title": "Cours 19",
+    "content": "Comment construire le symétrique d'un segment [AB] par rapport à O ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9949,
+    "title": "Cours 20",
+    "content": "Pourquoi une droite et son image par une symétrie centrale sont-elles parallèles ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9950,
+    "title": "Cours 21",
+    "content": "Le symétrique d'un angle de 55° par rapport à un point mesure-t-il aussi 55° ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9951,
+    "title": "Cours 22",
+    "content": "Comment reconnaître qu'un point est le centre de symétrie d'une figure ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9952,
+    "title": "Cours 23",
+    "content": "Pourquoi dit-on que la symétrie centrale conserve l'orientation, contrairement à la symétrie axiale ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9953,
+    "title": "Cours 24",
+    "content": "Deux symétries axiales d'axes perpendiculaires enchaînées, à quoi cela équivaut-il ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9954,
+    "title": "Cours 25",
+    "content": "Une figure ayant deux axes de symétrie perpendiculaires possède-t-elle un centre de symétrie ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9955,
+    "title": "Cours 26",
+    "content": "Le losange non carré possède-t-il un centre de symétrie ? Où se trouve-t-il ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9956,
+    "title": "Cours 27",
+    "content": "Un triangle peut-il avoir un centre de symétrie ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9957,
+    "title": "Cours 28",
+    "content": "Le symétrique du milieu d'un segment par une symétrie centrale est-il le milieu du segment image ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9958,
+    "title": "Cours 29",
+    "content": "Si O est le milieu de [AB], que peut-on dire de A et B ?",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 9959,
+    "title": "Cours 30",
+    "content": "Une figure peut-elle avoir un centre de symétrie sans avoir d'axe de symétrie ? Donne un exemple.",
+    "chapitre": "Symétrie centrale",
+    "famille": "Cours",
+    "classe": "5ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10724,
+    "title": "Cours 1",
+    "content": "Qu'appelle-t-on une translation ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10725,
+    "title": "Cours 2",
+    "content": "Par quoi une translation est-elle entièrement définie ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10726,
+    "title": "Cours 3",
+    "content": "Qu'appelle-t-on une rotation ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10727,
+    "title": "Cours 4",
+    "content": "Que faut-il préciser pour définir une rotation ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10728,
+    "title": "Cours 5",
+    "content": "Que devient le centre par une rotation ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10729,
+    "title": "Cours 6",
+    "content": "Une translation possède-t-elle des points invariants ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10730,
+    "title": "Cours 7",
+    "content": "La translation conserve-t-elle les longueurs ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10731,
+    "title": "Cours 8",
+    "content": "La rotation conserve-t-elle les longueurs ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10732,
+    "title": "Cours 9",
+    "content": "Que devient une droite par une translation ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10733,
+    "title": "Cours 10",
+    "content": "Comment note-t-on le vecteur d'une translation qui déplace A en B ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10734,
+    "title": "Cours 11",
+    "content": "Une rotation d'un demi-tour, à quoi correspond-elle ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10735,
+    "title": "Cours 12",
+    "content": "Après une rotation d'un quart de tour, un segment horizontal devient-il horizontal ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10736,
+    "title": "Cours 13",
+    "content": "Quelle différence y a-t-il entre une translation et une symétrie centrale ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10737,
+    "title": "Cours 14",
+    "content": "Comment construire l'image d'un point par une translation, sur un quadrillage ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10738,
+    "title": "Cours 15",
+    "content": "Comment vérifier qu'une figure est bien l'image d'une autre par une translation ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10739,
+    "title": "Cours 16",
+    "content": "Comment construire l'image d'un point par une rotation d'un quart de tour, sur un quadrillage ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10740,
+    "title": "Cours 17",
+    "content": "Deux translations enchaînées, qu'obtient-on ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10741,
+    "title": "Cours 18",
+    "content": "Une rotation de 90° puis une autre de 90° dans le même sens et de même centre, qu'obtient-on ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10742,
+    "title": "Cours 19",
+    "content": "La translation conserve-t-elle l'orientation de la figure ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10743,
+    "title": "Cours 20",
+    "content": "Quatre rotations successives d'un quart de tour autour du même centre, qu'obtient-on ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10744,
+    "title": "Cours 21",
+    "content": "Que peut-on dire de la distance d'un point au centre après une rotation ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10745,
+    "title": "Cours 22",
+    "content": "Un quart de tour dans le sens des aiguilles d'une montre et un quart de tour dans l'autre sens donnent-ils le même résultat ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10746,
+    "title": "Cours 23",
+    "content": "Pourquoi dit-on que translation et rotation sont des « déplacements » ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10747,
+    "title": "Cours 24",
+    "content": "Comment retrouver le vecteur d'une translation à partir d'une figure et de son image ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10748,
+    "title": "Cours 25",
+    "content": "Comment retrouver le centre d'une rotation d'un demi-tour à partir d'une figure et de son image ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10749,
+    "title": "Cours 26",
+    "content": "Une translation de vecteur nul, qu'est-ce que cela donne ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10750,
+    "title": "Cours 27",
+    "content": "Peut-on toujours passer d'une figure à son image par translation en une seule rotation ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10751,
+    "title": "Cours 28",
+    "content": "Après une rotation d'un quart de tour, l'aire de la figure change-t-elle ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10752,
+    "title": "Cours 29",
+    "content": "Une figure et son image par une rotation de 90° peuvent-elles se superposer sans bouger la feuille ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10753,
+    "title": "Cours 30",
+    "content": "Quel lien y a-t-il entre le sens de rotation et le résultat obtenu ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10754,
+    "title": "Cours 31",
+    "content": "Enchaîner une translation puis une rotation donne-t-il le même résultat que la rotation puis la translation ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  },
+  {
+    "id": 10755,
+    "title": "Cours 32",
+    "content": "Comment reconnaître, sur un quadrillage, si deux figures se déduisent par translation ou par rotation ?",
+    "chapitre": "Translation et rotation",
+    "famille": "Cours",
+    "classe": "4ème",
+    "matiere": "mathematiques"
+  }
+]

@@ -1226,7 +1226,7 @@ function empreinteTexte(s) {
    mathématiques, par nom de PDF pour les sujets fournis avec le site
    (physique-chimie), dont l'identifiant dépend de la base. */
 function cleFichierAnnale(a) {
-  const m = String(a.image_url || "").match(/annales-pdf\/(pc-[\w-]+)\.pdf$/i);
+  const m = String(a.image_url || "").match(/annales-pdf\/((?:pc|svt|techno|fr|hg)-[\w-]+)\.pdf$/i);
   return m ? m[1] : String(Number(a.id));
 }
 async function chargerDecoupage(a) {
@@ -1438,7 +1438,8 @@ function baremeQuestion(q) {
   const m = txt.match(/\((\s*\d+(?:[.,]\d+)?)\s*points?\s*\)/i);
   if (!m) return null;
   const n = parseFloat(m[1].replace(",", "."));
-  return Number.isFinite(n) && n > 0 && n <= 20 ? n : null;
+  /* jusqu'à 40 : la rédaction du brevet de français vaut 40 points */
+  return Number.isFinite(n) && n > 0 && n <= 40 ? n : null;
 }
 
 /* ── Les deux parties d'un sujet ──
@@ -1510,8 +1511,12 @@ function paintExamQuestion() {
   /* L'énoncé découpé dans le PDF : la question seule, ou l'exercice entier
      avec la question surlignée quand les questions s'enchaînent. Le sujet
      complet reste accessible, replié. */
-  const zone = EXAM.pdf && EXAM.zones && q._zi != null && window.MB_ZONES && MB_ZONES.utilisable(EXAM.zones, q._zi);
-  const pdfBar = zone
+  if (window.MB_DICTEE) MB_DICTEE.arreter();
+  /* Dictée du brevet : pas d'énoncé dans le PDF, le texte est lu à voix haute. */
+  const dictee = !!(q.dictee && q.dictee.texte && window.MB_DICTEE);
+  const zone = !dictee && EXAM.pdf && EXAM.zones && q._zi != null && window.MB_ZONES && MB_ZONES.utilisable(EXAM.zones, q._zi);
+  const pdfBar = dictee ? MB_DICTEE.html(q)
+    : zone
     ? `<div class="az-hote" id="az-hote"></div>`
       + `<details class="exam-pdf-bar"><summary>\ud83d\udcc4 Voir le sujet complet (PDF)</summary>`
       + `<iframe class="annale-pdf" style="height:52vh;margin-top:0.6rem" src="${escapeHtml(EXAM.annale.image_url)}#view=FitH" title="Sujet PDF"></iframe></details>`
@@ -1524,7 +1529,9 @@ function paintExamQuestion() {
   // reste en base pour le correcteur (enonce_correction) mais n'est pas affiché.
   const titreQ = `<div class="exam-q-title" style="font-family:'Playfair Display',Georgia,serif;`
     + `font-size:1.35rem;margin:.9rem 0 .3rem">${escapeHtml(label)}</div>`
-    + `<div class="exam-notice" style="margin-top:0">Traite <strong>uniquement</strong> cette question${zone ? "" : " dans le sujet ci-dessus"}, puis r\u00e9dige ta r\u00e9ponse.</div>`;
+    + (dictee
+      ? `<div class="exam-notice" style="margin-top:0">\u00c9cris le texte dict\u00e9 dans la zone ci-dessous, puis valide : ta copie sera compar\u00e9e au texte officiel.</div>`
+      : `<div class="exam-notice" style="margin-top:0">Traite <strong>uniquement</strong> cette question${zone ? "" : " dans le sujet ci-dessus"}, puis r\u00e9dige ta r\u00e9ponse.</div>`);
   const bar = baremeQuestion(q);
   const baremeHTML = bar
     ? `<div class="exam-bareme">Cette question vaut <strong>${String(bar).replace(".", ",")} point${bar > 1 ? "s" : ""}</strong> au barème du sujet.</div>`
@@ -1536,6 +1543,7 @@ function paintExamQuestion() {
     b.onclick = () => allerQuestion(Number(b.dataset.go));
   });
   if (zone) MB_ZONES.dessiner(document.getElementById("az-hote"), EXAM.zones, q._zi);
+  if (dictee) MB_DICTEE.monter(q);
   const ta = document.getElementById("exam-answer");
   /* Une question PASSÉE reste ouverte : c'est tout l'intérêt d'y revenir.
      Une question déjà validée, elle, est figée — on ne se corrige pas après
@@ -1543,7 +1551,11 @@ function paintExamQuestion() {
   const figee = !!(saved && !saved.skipped);
   ta.value = saved ? saved.answer : "";
   ta.readOnly = figee;
-  ta.placeholder = "R\u00e9ponse \u00e0 la question " + (q._label || "").replace(/^.*\u00b7 question /, "") + " \u2026";
+  ta.placeholder = dictee ? "\u00c9cris ici le texte dict\u00e9\u2026"
+    : "R\u00e9ponse \u00e0 la question " + (q._label || "").replace(/^.*\u00b7 question /, "") + " \u2026";
+  ta.spellcheck = !dictee;   /* pas de correcteur orthographique pendant la dictée */
+  ta.setAttribute("autocorrect", dictee ? "off" : "on");
+  ta.setAttribute("autocapitalize", dictee ? "off" : "sentences");
   /* Widget de la question, s'il y en a un : tableau à compléter, axe gradué,
      diagramme… En son absence, la page reste en réponse rédigée. */
   if (window.MB_EXAM_WIDGET) {
@@ -1571,6 +1583,15 @@ async function submitExamAnswer() {
   const answer = ta.value.trim();
   if (!answer && !plateau) { showToast("Rédige ta réponse avant de valider.", "error"); return; }
   const q = EXAM.qs[EXAM.index];
+  /* Dictée : notée ici, par comparaison avec le texte officiel. */
+  if (q.dictee && q.dictee.texte && window.MB_DICTEE) {
+    if (!answer) { showToast("\u00c9cris le texte dict\u00e9 avant de valider.", "error"); return; }
+    MB_DICTEE.arreter();
+    EXAM.answers[EXAM.index] = { answer, result: MB_DICTEE.noter(q.dictee, answer), skipped: false };
+    memoriserExamen(true);
+    paintExamQuestion();
+    return;
+  }
   /* Le correcteur ne voit que du texte : on lui joint un résumé de la
      construction, sans quoi il jugerait une réponse vide. */
   const resumePlateau = plateau && window.MB_EXAM_WIDGET ? MB_EXAM_WIDGET.resume() : "";
@@ -4442,7 +4463,8 @@ document.querySelectorAll(".modal-overlay, .annale-modal").forEach(m => m.classL
      leur propre page, sur papier : si on arrive ici par un lien direct, on
      les y renvoie plutôt que de leur servir une interface qui n'est pas la
      leur. */
-  if (MB_MAT.accueil && MB_MAT.accueil !== "app.html") {
+  /* … sauf pour composer un sujet ouvert depuis la page Brevet (&annale=…) */
+  if (MB_MAT.accueil && MB_MAT.accueil !== "app.html" && !/[?&]annale=\d/.test(location.search)) {
     location.replace(MB_MAT.lien(MB_MAT.accueil));
     return;
   }

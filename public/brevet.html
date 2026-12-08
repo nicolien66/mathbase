@@ -147,13 +147,13 @@ h1 em{font-style:italic;color:var(--accent);}
       desc: "Épreuve de 2 h sur 100 points : automatismes, exercices et problèmes." },
     { id: "sciences-pc", nom: "Sciences — physique-chimie", icone: "⚛", couleur: "#7ab4c8", matiere: "physique-chimie",
       desc: "La partie physique-chimie de l'épreuve de sciences (30 min)." },
-    { id: "francais", nom: "Français", icone: "✒️", couleur: "#c87a9a", matiere: null,
+    { id: "francais", nom: "Français", icone: "✒️", couleur: "#c87a9a", matiere: "francais",
       desc: "Compréhension, grammaire, dictée et rédaction." },
-    { id: "histoire-geo", nom: "Histoire-géographie et EMC", icone: "🗺️", couleur: "#a07ac8", matiere: null,
+    { id: "histoire-geo", nom: "Histoire-géographie et EMC", icone: "🗺️", couleur: "#a07ac8", matiere: "histoire",
       desc: "Analyse de documents, développement construit et enseignement moral et civique." },
-    { id: "sciences-svt", nom: "Sciences — SVT", icone: "🌿", couleur: "#7ac8a0", matiere: null,
+    { id: "sciences-svt", nom: "Sciences — SVT", icone: "🌿", couleur: "#7ac8a0", matiere: "svt",
       desc: "La partie sciences de la vie et de la Terre de l'épreuve de sciences." },
-    { id: "sciences-techno", nom: "Sciences — technologie", icone: "⚙️", couleur: "#8a9aae", matiere: null,
+    { id: "sciences-techno", nom: "Sciences — technologie", icone: "⚙️", couleur: "#8a9aae", matiere: "technologie",
       desc: "La partie technologie de l'épreuve de sciences." },
   ];
   const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
@@ -169,6 +169,7 @@ h1 em{font-style:italic;color:var(--accent);}
   const RE_MOIS = "(janv\\w*|f[ée]vr\\w*|mars|avril|mai|juin|juil\\w*|ao[uû]t|sept\\w*|oct\\w*|nov\\w*|d[ée]c\\w*)";
   function nomSujet(a) {
     let t = String(a.title || "").replace(/^Brevet\s*(\d{4})?\s*[—–-]\s*/i, "").replace(/^Sciences\s*\([^)]*\)\s*[—–-]\s*/i, "")
+      .replace(/^(Fran[çc]ais|Histoire-g[ée]ographie(?: et EMC)?)\s*[—–-]\s*/i, "")
       .replace(/^Brevet des coll[eè]ges\s*/i, "");
     let date = "", m;
     if ((m = t.match(/^(\d{4})\s+(\d{2})\s+(\d{1,2})\s*(.*)$/))) {          /* 2026 06 18 Lieu */

@@ -62,6 +62,13 @@ const melange = t => { const r = t.slice();
 const L = 460, H = 300;
 const fr = x => (Number.isInteger(x) ? String(x)
   : String(Math.round(x * 100) / 100).replace(".", ","));
+/* Quand l'énoncé donne un angle ARRONDI, le corrigé doit calculer AVEC cet
+   angle arrondi — c'est ce que fera l'élève à la calculatrice. Annoncer une
+   valeur exacte tirée du triplet donnerait un résultat que personne ne
+   retrouve : 168 ÷ sin(59°) vaut 196, pas 195. On arrondit donc au dixième
+   et l'on écrit « ≈ ». */
+const arr1 = x => Math.round(x * 10) / 10;
+
 function optionsNum(bon, ecarts, suffixe) {
   const vus = new Set([bon]); const out = [bon];
   for (const e of melange(ecarts)) {
@@ -82,8 +89,12 @@ const TRIPLETS = [
   [9, 40, 41], [12, 35, 37], [28, 45, 53], [11, 60, 61], [33, 56, 65],
 ];
 function triplet(d) {
-  const base = d === "F" ? pick(TRIPLETS.slice(0, 4)) : pick(TRIPLETS);
-  const k = d === "F" ? pick([1, 2, 3]) : d === "M" ? pick([1, 2, 3, 4]) : pick([1, 2, 3, 4, 5]);
+  /* Le niveau facile n'utilisait que 4 triplets × 3 multiples, soit 12 figures
+     distinctes — insuffisant pour 20 exercices. On élargit sans alourdir les
+     nombres : les triplets faciles restent les plus simples à manipuler. */
+  const base = d === "F" ? pick(TRIPLETS.slice(0, 5)) : pick(TRIPLETS);
+  const k = d === "F" ? pick([1, 2, 3, 4, 5, 6]) : d === "M" ? pick([1, 2, 3, 4])
+          : pick([1, 2, 3, 4, 5]);
   return base.map(x => x * k);
 }
 
@@ -139,226 +150,246 @@ const RAPPORTS = [
     formule: "tan = opposé / adjacent" },
 ];
 
-/* ═══════════════ CHOISIR LA BONNE FORMULE ═══════════════ */
-const M_CHOISIR = [
+/* ═══════════════ FABRIQUES DE MODÈLES ═══════════════
+   Les familles de ce chapitre sont propres à CHAQUE rapport : « Calculer un
+   angle avec le cosinus » ne doit pas produire d'exercice de tangente. Les
+   modèles sont donc fabriqués à partir du rapport voulu, plutôt que de le
+   tirer au hasard. */
+const PAR_NOM = {};
+RAPPORTS.forEach(r => { PAR_NOM[r.court] = r; });
+
+/* Étiquettes et corrigé pour un calcul de LONGUEUR avec le rapport donné. */
+function longueurAvec(court) {
+  const r = PAR_NOM[court];
+  return [
+    function (d) {
+      const [adj, opp, hyp] = triplet(d);
+      const angle = Math.round(Math.atan2(opp, adj) * 180 / Math.PI);
+      const rad = angle * Math.PI / 180;
+      let etiq, detail, connu, cherche, valeur;
+      if (court === "cos") {
+        valeur = arr1(hyp * Math.cos(rad));
+        etiq = { AB: "?", BC: hyp + " cm", AC: "" };
+        connu = "BC = " + hyp + " cm"; cherche = "AB";
+        detail = "cos(B) = AB / BC, donc AB = BC × cos(B) = " + hyp + " × cos(" +
+          angle + "°) ≈ " + fr(valeur) + " cm.";
+      } else if (court === "sin") {
+        valeur = arr1(hyp * Math.sin(rad));
+        etiq = { AC: "?", BC: hyp + " cm", AB: "" };
+        connu = "BC = " + hyp + " cm"; cherche = "AC";
+        detail = "sin(B) = AC / BC, donc AC = BC × sin(B) = " + hyp + " × sin(" +
+          angle + "°) ≈ " + fr(valeur) + " cm.";
+      } else {
+        valeur = arr1(adj * Math.tan(rad));
+        etiq = { AC: "?", AB: adj + " cm", BC: "" };
+        connu = "AB = " + adj + " cm"; cherche = "AC";
+        detail = "tan(B) = AC / AB, donc AC = AB × tan(B) = " + adj + " × tan(" +
+          angle + "°) ≈ " + fr(valeur) + " cm.";
+      }
+      const el = figureTriangle({ adj, opp, hyp, etiq, marqueAngle: "B",
+        mesureAngle: angle + "°" });
+      return {
+        content: "Le triangle ABC est rectangle en A. L'angle en B mesure environ " +
+          angle + "°, et " + connu + ".\nCalcule " + cherche + " en utilisant le " +
+          r.nom + ". Arrondis au dixième.",
+        solution: "Par rapport à l'angle en B : [AB] est l'adjacent, [AC] l'opposé, " +
+          "[BC] l'hypoténuse.\n" + r.formule + "\n" + detail + "\n" +
+          "L'angle donné étant lui-même arrondi au degré, le résultat l'est aussi : " +
+          "on écrit ≈ et non =.",
+        interactif: {
+          widget: "figure",
+          figure: { largeur: L, hauteur: H, elements: el },
+          description: "un triangle rectangle en A, angle et une longueur donnés",
+        },
+      };
+    },
+    /* En situation concrète (moyen et difficile). */
+    function (d) {
+      if (d === "F") return null;
+      const [adj, opp, hyp] = triplet(d);
+      const angle = Math.round(Math.atan2(opp, adj) * 180 / Math.PI);
+      const rd = angle * Math.PI / 180;
+      const scenes = {
+        cos: { t: "Une échelle appuyée contre un mur forme un angle de " + angle +
+                 "° avec le sol, et mesure " + hyp + " m.",
+               q: "À quelle distance du mur son pied est-il posé ? (arrondis au dixième)",
+               d: "cos(" + angle + "°) = distance / longueur, donc distance = " + hyp +
+                  " × cos(" + angle + "°) ≈ " + fr(arr1(hyp * Math.cos(rd))) + " m.",
+               etiq: { AB: "?", BC: hyp + " m", AC: "" } },
+        sin: { t: "Un câble tendu depuis le sol fait un angle de " + angle +
+                 "° avec l'horizontale et mesure " + hyp + " m.",
+               q: "À quelle hauteur est-il accroché ? (arrondis au dixième)",
+               d: "sin(" + angle + "°) = hauteur / câble, donc hauteur = " + hyp +
+                  " × sin(" + angle + "°) ≈ " + fr(arr1(hyp * Math.sin(rd))) + " m.",
+               etiq: { AC: "?", BC: hyp + " m", AB: "" } },
+        tan: { t: "Un toit forme un angle de " + angle + "° avec l'horizontale, " +
+                 "et sa base horizontale mesure " + adj + " m.",
+               q: "Quelle est la hauteur du toit ? (arrondis au dixième)",
+               d: "tan(" + angle + "°) = hauteur / base, donc hauteur = " + adj +
+                  " × tan(" + angle + "°) ≈ " + fr(arr1(adj * Math.tan(rd))) + " m.",
+               etiq: { AC: "?", AB: adj + " m", BC: "" } },
+      };
+      const sc = scenes[court];
+      const el = figureTriangle({ adj, opp, hyp, etiq: sc.etiq, marqueAngle: "B",
+        mesureAngle: angle + "°" });
+      return {
+        content: sc.t + "\n" + sc.q,
+        solution: "La situation forme un triangle rectangle dont l'angle connu vaut " +
+          angle + "°.\nOn connaît " + (court === "tan" ? "l'adjacent" : "l'hypoténuse") +
+          " et l'on cherche " + (court === "cos" ? "l'adjacent" : "l'opposé") +
+          " : c'est le " + r.nom + ".\n" + sc.d + "\n" +
+          "L'angle donné est arrondi au degré : le résultat l'est aussi.",
+        interactif: {
+          widget: "figure",
+          figure: { largeur: L, hauteur: H, elements: el },
+          description: "un triangle rectangle représentant la situation",
+        },
+      };
+    },
+  ];
+}
+
+/* Calcul d'un ANGLE avec le rapport donné. */
+function angleAvec(court) {
+  const r = PAR_NOM[court];
+  return [
+    function (d) {
+      const [adj, opp, hyp] = triplet(d);
+      const angle = Math.round(Math.atan2(opp, adj) * 180 / Math.PI);
+      const rapport = court === "cos" ? adj + "/" + hyp
+                    : court === "sin" ? opp + "/" + hyp : opp + "/" + adj;
+      const etiq = court === "cos" ? { AB: adj + " cm", BC: hyp + " cm", AC: "" }
+                 : court === "sin" ? { AC: opp + " cm", BC: hyp + " cm", AB: "" }
+                 : { AC: opp + " cm", AB: adj + " cm", BC: "" };
+      const donnees = court === "cos" ? "AB = " + adj + " cm et BC = " + hyp + " cm"
+                    : court === "sin" ? "AC = " + opp + " cm et BC = " + hyp + " cm"
+                    : "AC = " + opp + " cm et AB = " + adj + " cm";
+      const el = figureTriangle({ adj, opp, hyp, etiq, marqueAngle: "B" });
+      return {
+        content: "Le triangle ABC est rectangle en A, avec " + donnees + ".\n" +
+          "Calcule la mesure de l'angle en B avec le " + r.nom + ", arrondie au degré.",
+        solution: "Par rapport à l'angle en B, on connaît " +
+          (court === "cos" ? "l'adjacent et l'hypoténuse"
+           : court === "sin" ? "l'opposé et l'hypoténuse" : "l'opposé et l'adjacent") +
+          " : c'est bien le " + r.nom + ".\n" +
+          court + "(B) = " + rapport + "\n" +
+          "On emploie la touche " + court + "⁻¹ de la calculatrice (parfois notée « arc" +
+          court + " ») :\nB = " + court + "⁻¹(" + rapport + ") ≈ " + angle + "°.\n" +
+          "L'arrondi est nécessaire : la mesure exacte n'est pas un nombre entier de degrés.",
+        interactif: {
+          widget: "figure",
+          figure: { largeur: L, hauteur: H, elements: el },
+          description: "un triangle rectangle en A, deux longueurs données",
+        },
+      };
+    },
+    /* Le second angle aigu, par complémentarité (moyen et difficile). */
+    function (d) {
+      if (d === "F") return null;
+      const [adj, opp, hyp] = triplet(d);
+      const B = Math.round(Math.atan2(opp, adj) * 180 / Math.PI);
+      const C = 90 - B;
+      const rapport = court === "cos" ? adj + "/" + hyp
+                    : court === "sin" ? opp + "/" + hyp : opp + "/" + adj;
+      const el = figureTriangle({ adj, opp, hyp, marqueAngle: "B",
+        etiq: { AB: adj + " cm", AC: opp + " cm", BC: hyp + " cm" } });
+      return {
+        content: "Le triangle ABC est rectangle en A, avec AB = " + adj + " cm, AC = " +
+          opp + " cm et BC = " + hyp + " cm.\nCalcule l'angle en B avec le " + r.nom +
+          ", puis déduis-en l'angle en C. Arrondis au degré.",
+        solution: court + "(B) = " + rapport + ", donc B = " + court + "⁻¹(" + rapport +
+          ") ≈ " + B + "°.\n" +
+          "Les deux angles aigus d'un triangle rectangle sont COMPLÉMENTAIRES :\n" +
+          "C = 90° − " + B + "° = " + C + "°.\n" +
+          "Vérification : 90° + " + B + "° + " + C + "° = 180°.",
+        interactif: {
+          widget: "figure",
+          figure: { largeur: L, hauteur: H, elements: el },
+          description: "un triangle rectangle en A, les trois longueurs données",
+        },
+      };
+    },
+  ];
+}
+
+/* ═══════════════ L'ANGLE DE LA RAMPE ═══════════════ */
+const M_RAMPE = [
   function (d) {
-    const [adj, opp, hyp] = triplet(d);
-    const r = pick(RAPPORTS);
-    /* On donne les deux côtés qu'exige le rapport, on cache le troisième. */
-    const etiq = { AB: "", AC: "", BC: "" };
-    if (r.court === "cos") { etiq.AB = adj + " cm"; etiq.BC = hyp + " cm"; etiq.AC = "?"; }
-    else if (r.court === "sin") { etiq.AC = opp + " cm"; etiq.BC = hyp + " cm"; etiq.AB = "?"; }
-    else { etiq.AC = opp + " cm"; etiq.AB = adj + " cm"; etiq.BC = "?"; }
-    const el = figureTriangle({ adj, opp, hyp, etiq, marqueAngle: "B" });
-    return {
-      content: "Le triangle ABC est rectangle en A. On veut calculer l'angle marqué en B, " +
-        "à partir des deux longueurs données.\nQuel rapport trigonométrique faut-il utiliser ?",
-      solution: "Par rapport à l'angle en B :\n" +
-        "  · le côté [AB] lui est ADJACENT,\n" +
-        "  · le côté [AC] lui est OPPOSÉ,\n" +
-        "  · le côté [BC] est l'HYPOTÉNUSE.\n" +
-        "Ici on connaît " + (r.court === "cos" ? "l'adjacent et l'hypoténuse"
-          : r.court === "sin" ? "l'opposé et l'hypoténuse" : "l'opposé et l'adjacent") +
-        " : c'est donc le " + r.nom.toUpperCase() + " qu'il faut employer.\n" +
-        r.formule,
-      interactif: {
-        widget: "figure",
-        figure: { largeur: L, hauteur: H, elements: el },
-        description: "un triangle rectangle en A, deux longueurs données, angle marqué en B",
-      },
-    };
-  },
-  /* Nommer les côtés par rapport à l'angle (facile et moyen). */
-  function (d) {
-    if (d === "D") return null;
-    const [adj, opp, hyp] = triplet(d);
-    const cherche = pick(["adjacent", "opposé", "hypoténuse"]);
-    const bon = cherche === "adjacent" ? "[AB]" : cherche === "opposé" ? "[AC]" : "[BC]";
+    /* Une rampe est peu pentue : la hauteur est le PETIT côté et l'avancée
+       horizontale le grand. Avec l'ordre naturel du triplet, on obtenait des
+       pentes de 240 %, ce qu'aucune rampe ne présente. */
+    const [petit, grand, hyp] = triplet(d);
+    const opp = petit, adj = grand;
+    const angle = Math.round(Math.atan2(opp, adj) * 180 / Math.PI);
     const el = figureTriangle({ adj, opp, hyp, marqueAngle: "B",
-      etiq: { AB: "", AC: "", BC: "" } });
+      etiq: { AB: adj + " m", AC: opp + " m", BC: "" } });
     return {
-      content: "Le triangle ABC est rectangle en A, et l'angle marqué est celui en B.\n" +
-        "Quel côté est " + (cherche === "hypoténuse" ? "l'" : "le côté ") + cherche +
-        (cherche === "hypoténuse" ? "" : " à cet angle") + " ?",
-      solution: "Par rapport à l'angle en B :\n" +
-        "  · [AB] est le côté ADJACENT (il touche l'angle sans être l'hypoténuse),\n" +
-        "  · [AC] est le côté OPPOSÉ (il est en face de l'angle),\n" +
-        "  · [BC] est l'HYPOTÉNUSE (elle est en face de l'angle droit).\n" +
-        "Réponse : " + bon + ".",
+      content: "Une rampe d'accès s'élève de " + opp + " m sur une longueur horizontale de " +
+        adj + " m.\nQuel angle fait-elle avec le sol ? (arrondi au degré)",
+      solution: "La rampe forme un triangle rectangle : la hauteur est le côté opposé " +
+        "à l'angle cherché, la longueur horizontale son côté adjacent.\n" +
+        "On connaît l'opposé et l'adjacent : c'est la TANGENTE.\n" +
+        "tan(angle) = " + opp + "/" + adj + "\n" +
+        "angle = tan⁻¹(" + opp + "/" + adj + ") ≈ " + angle + "°.",
       interactif: {
         widget: "figure",
         figure: { largeur: L, hauteur: H, elements: el },
-        description: "un triangle rectangle en A, angle marqué en B",
+        description: "une rampe vue de profil, triangle rectangle",
       },
     };
   },
-];
-
-/* ═══════════════ CALCULER UNE LONGUEUR ═══════════════ */
-const M_LONGUEUR = [
-  function (d) {
-    const [adj, opp, hyp] = triplet(d);
-    const r = pick(RAPPORTS);
-    /* L'angle en B est connu par sa mesure arrondie, mais la longueur se
-       calcule à partir du rapport EXACT, donc le résultat est entier. */
-    const angle = Math.round(Math.atan2(opp, adj) * 180 / Math.PI);
-    let etiq, cherchee, valeur, detail;
-    if (r.court === "cos") {
-      etiq = { AB: "?", BC: hyp + " cm", AC: "" }; cherchee = "AB"; valeur = adj;
-      detail = "cos(B) = AB / BC, donc AB = BC × cos(B) = " + hyp + " × " +
-        adj + "/" + hyp + " = " + adj + " cm.";
-    } else if (r.court === "sin") {
-      etiq = { AC: "?", BC: hyp + " cm", AB: "" }; cherchee = "AC"; valeur = opp;
-      detail = "sin(B) = AC / BC, donc AC = BC × sin(B) = " + hyp + " × " +
-        opp + "/" + hyp + " = " + opp + " cm.";
-    } else {
-      etiq = { AC: "?", AB: adj + " cm", BC: "" }; cherchee = "AC"; valeur = opp;
-      detail = "tan(B) = AC / AB, donc AC = AB × tan(B) = " + adj + " × " +
-        opp + "/" + adj + " = " + opp + " cm.";
-    }
-    const el = figureTriangle({ adj, opp, hyp, etiq, marqueAngle: "B",
-      mesureAngle: angle + "°" });
-    return {
-      content: "Le triangle ABC est rectangle en A. L'angle en B mesure environ " + angle + "°.\n" +
-        (r.court === "cos" ? "On donne BC = " + hyp + " cm. Calcule AB."
-         : r.court === "sin" ? "On donne BC = " + hyp + " cm. Calcule AC."
-         : "On donne AB = " + adj + " cm. Calcule AC."),
-      solution: "Par rapport à l'angle en B, on connaît " +
-        (r.court === "tan" ? "l'adjacent" : "l'hypoténuse") + " et l'on cherche " +
-        (r.court === "cos" ? "l'adjacent" : "l'opposé") + " : on emploie le " + r.nom + ".\n" +
-        r.formule + "\n" + detail + "\n" +
-        "Les trois côtés étant " + adj + ", " + opp + " et " + hyp + " cm, le rapport " +
-        "tombe juste : le résultat est exact.",
-      interactif: {
-        widget: "figure",
-        figure: { largeur: L, hauteur: H, elements: el },
-        description: "un triangle rectangle en A, angle et une longueur donnés",
-      },
-    };
-  },
-  /* Longueur en situation concrète (difficile). */
-  function (d) {
-    if (d !== "D") return null;
-    const [adj, opp, hyp] = triplet(d);
-    const angle = Math.round(Math.atan2(opp, adj) * 180 / Math.PI);
-    const scene = pick([
-      { t: "Une échelle appuyée contre un mur forme un angle de " + angle +
-           "° avec le sol. Son pied est à " + adj + " m du mur.",
-        q: "Quelle est la longueur de l'échelle ?", r: hyp, u: " m",
-        d: "cos(" + angle + "°) = distance au mur / longueur, donc longueur = " +
-           adj + " ÷ cos(" + angle + "°) = " + hyp + " m." },
-      { t: "Un toit forme un angle de " + angle + "° avec l'horizontale. " +
-           "Sa base horizontale mesure " + adj + " m.",
-        q: "Quelle est la hauteur du toit ?", r: opp, u: " m",
-        d: "tan(" + angle + "°) = hauteur / base, donc hauteur = " + adj + " × tan(" +
-           angle + "°) = " + opp + " m." },
-      { t: "Un câble tendu depuis le sol fait un angle de " + angle +
-           "° avec l'horizontale et mesure " + hyp + " m.",
-        q: "À quelle hauteur est-il accroché ?", r: opp, u: " m",
-        d: "sin(" + angle + "°) = hauteur / câble, donc hauteur = " + hyp + " × sin(" +
-           angle + "°) = " + opp + " m." },
-    ]);
-    const el = figureTriangle({ adj, opp, hyp, marqueAngle: "B", mesureAngle: angle + "°",
-      etiq: { AB: adj + " m", AC: "?", BC: "" } });
-    return {
-      content: scene.t + "\n" + scene.q,
-      solution: "La situation forme un triangle rectangle dont l'angle connu vaut " +
-        angle + "°.\n" + scene.d + "\n" +
-        "(Les trois côtés valent " + adj + ", " + opp + " et " + hyp + " m : " +
-        "les rapports tombent juste.)",
-      interactif: {
-        widget: "figure",
-        figure: { largeur: L, hauteur: H, elements: el },
-        description: "un triangle rectangle représentant la situation",
-      },
-    };
-  },
-];
-
-/* ═══════════════ CALCULER UN ANGLE ═══════════════ */
-const M_ANGLE = [
-  function (d) {
-    const [adj, opp, hyp] = triplet(d);
-    const r = pick(RAPPORTS);
-    const angle = Math.round(Math.atan2(opp, adj) * 180 / Math.PI);
-    const rapport = r.court === "cos" ? adj + "/" + hyp
-                  : r.court === "sin" ? opp + "/" + hyp : opp + "/" + adj;
-    const etiq = r.court === "cos" ? { AB: adj + " cm", BC: hyp + " cm", AC: "" }
-               : r.court === "sin" ? { AC: opp + " cm", BC: hyp + " cm", AB: "" }
-               : { AC: opp + " cm", AB: adj + " cm", BC: "" };
-    const el = figureTriangle({ adj, opp, hyp, etiq, marqueAngle: "B" });
-    return {
-      content: "Le triangle ABC est rectangle en A.\n" +
-        (r.court === "cos" ? "On donne AB = " + adj + " cm et BC = " + hyp + " cm."
-         : r.court === "sin" ? "On donne AC = " + opp + " cm et BC = " + hyp + " cm."
-         : "On donne AC = " + opp + " cm et AB = " + adj + " cm.") +
-        "\nCalcule la mesure de l'angle en B, arrondie au degré.",
-      solution: "On connaît " +
-        (r.court === "cos" ? "l'adjacent et l'hypoténuse"
-         : r.court === "sin" ? "l'opposé et l'hypoténuse" : "l'opposé et l'adjacent") +
-        " : on emploie le " + r.nom + ".\n" +
-        r.court + "(B) = " + rapport + "\n" +
-        "On utilise la touche " + r.court + "⁻¹ de la calculatrice " +
-        "(parfois notée « arc" + r.court + " ») :\n" +
-        "B = " + r.court + "⁻¹(" + rapport + ") ≈ " + angle + "°.\n" +
-        "L'arrondi est nécessaire : la mesure exacte n'est pas un nombre entier de degrés.",
-      interactif: {
-        widget: "figure",
-        figure: { largeur: L, hauteur: H, elements: el },
-        description: "un triangle rectangle en A, deux longueurs données",
-      },
-    };
-  },
-  /* Les deux angles aigus (moyen et difficile). */
+  /* La réglementation : une rampe accessible ne doit pas dépasser 5 %. */
   function (d) {
     if (d === "F") return null;
-    const [adj, opp, hyp] = triplet(d);
-    const B = Math.round(Math.atan2(opp, adj) * 180 / Math.PI);
-    const C = 90 - B;
+    /* Une rampe est peu pentue : la hauteur est le PETIT côté et l'avancée
+       horizontale le grand. Avec l'ordre naturel du triplet, on obtenait des
+       pentes de 240 %, ce qu'aucune rampe ne présente. */
+    const [petit, grand, hyp] = triplet(d);
+    const opp = petit, adj = grand;
+    const angle = Math.round(Math.atan2(opp, adj) * 180 / Math.PI);
+    const pente = Math.round(opp / adj * 1000) / 10;
     const el = figureTriangle({ adj, opp, hyp, marqueAngle: "B",
-      etiq: { AB: adj + " cm", AC: opp + " cm", BC: hyp + " cm" } });
+      etiq: { AB: adj + " m", AC: opp + " m", BC: "" } });
     return {
-      content: "Le triangle ABC est rectangle en A, avec AB = " + adj + " cm, AC = " + opp +
-        " cm et BC = " + hyp + " cm.\nCalcule les mesures des angles en B et en C, " +
-        "arrondies au degré près.",
-      solution: "Pour l'angle en B : tan(B) = AC / AB = " + opp + "/" + adj + ", " +
-        "donc B = tan⁻¹(" + opp + "/" + adj + ") ≈ " + B + "°.\n" +
-        "Les deux angles aigus d'un triangle rectangle sont COMPLÉMENTAIRES :\n" +
-        "C = 90° − " + B + "° = " + C + "°.\n" +
-        "(On peut vérifier : 90° + " + B + "° + " + C + "° = 180°.)",
+      content: "Une rampe monte de " + opp + " m sur " + adj + " m d'avancée horizontale.\n" +
+        "Calcule son pourcentage de pente, puis l'angle qu'elle fait avec le sol " +
+        "(arrondi au degré).",
+      solution: "Pourcentage de pente : hauteur ÷ longueur horizontale × 100\n" +
+        opp + " ÷ " + adj + " × 100 = " + String(pente).replace(".", ",") + " %\n" +
+        "Angle : tan(angle) = " + opp + "/" + adj + ", donc angle = tan⁻¹(" + opp + "/" +
+        adj + ") ≈ " + angle + "°.\n" +
+        "À retenir : le pourcentage de pente n'est PAS la mesure de l'angle.",
       interactif: {
         widget: "figure",
         figure: { largeur: L, hauteur: H, elements: el },
-        description: "un triangle rectangle en A, les trois longueurs données",
+        description: "une rampe vue de profil, hauteur et avancée données",
       },
     };
   },
-  /* Angle en situation concrète (difficile). */
+  /* La longueur de la rampe elle-même (difficile). */
   function (d) {
     if (d !== "D") return null;
-    const [adj, opp, hyp] = triplet(d);
+    /* Une rampe est peu pentue : la hauteur est le PETIT côté et l'avancée
+       horizontale le grand. Avec l'ordre naturel du triplet, on obtenait des
+       pentes de 240 %, ce qu'aucune rampe ne présente. */
+    const [petit, grand, hyp] = triplet(d);
+    const opp = petit, adj = grand;
     const angle = Math.round(Math.atan2(opp, adj) * 180 / Math.PI);
-    const scene = pick([
-      { t: "Une rampe d'accès s'élève de " + opp + " m sur une longueur horizontale de " +
-           adj + " m.", q: "Quel angle fait-elle avec le sol ?",
-        d: "tan(angle) = " + opp + "/" + adj + ", donc angle = tan⁻¹(" + opp + "/" + adj + ")" },
-      { t: "Une échelle de " + hyp + " m a son pied posé à " + adj + " m du mur.",
-        q: "Quel angle fait-elle avec le sol ?",
-        d: "cos(angle) = " + adj + "/" + hyp + ", donc angle = cos⁻¹(" + adj + "/" + hyp + ")" },
-      { t: "Un câble de " + hyp + " m est accroché à " + opp + " m de hauteur.",
-        q: "Quel angle fait-il avec le sol ?",
-        d: "sin(angle) = " + opp + "/" + hyp + ", donc angle = sin⁻¹(" + opp + "/" + hyp + ")" },
-    ]);
-    const el = figureTriangle({ adj, opp, hyp, marqueAngle: "B",
-      etiq: { AB: adj + " m", AC: opp + " m", BC: hyp + " m" } });
+    const el = figureTriangle({ adj, opp, hyp, marqueAngle: "B", mesureAngle: angle + "°",
+      etiq: { AC: opp + " m", BC: "?", AB: "" } });
     return {
-      content: scene.t + "\n" + scene.q + " (arrondi au degré)",
-      solution: "La situation forme un triangle rectangle.\n" + scene.d + " ≈ " + angle + "°.\n" +
-        "On lit la valeur à la calculatrice, en mode degré, et on arrondit à l'unité.",
+      content: "Une rampe doit franchir une hauteur de " + opp + " m en faisant un angle de " +
+        angle + "° avec le sol.\nQuelle sera la longueur de la rampe elle-même ? " +
+        "(arrondis au dixième)",
+      solution: "La rampe est l'HYPOTÉNUSE du triangle rectangle, la hauteur son côté opposé " +
+        "à l'angle.\nOn emploie donc le sinus : sin(" + angle + "°) = hauteur / rampe.\n" +
+        "rampe = " + opp + " ÷ sin(" + angle + "°) ≈ " +
+        fr(arr1(opp / Math.sin(angle * Math.PI / 180))) + " m.\n" +
+        "L'angle étant arrondi au degré, la longueur obtenue l'est aussi.",
       interactif: {
         widget: "figure",
         figure: { largeur: L, hauteur: H, elements: el },
-        description: "un triangle rectangle représentant la situation",
+        description: "une rampe vue de profil, hauteur et angle donnés",
       },
     };
   },
@@ -366,9 +397,13 @@ const M_ANGLE = [
 
 /* ═══════════════ TABLE DES FAMILLES ═══════════════ */
 const FAMILLES = {
-  "Choisir la bonne formule": M_CHOISIR,
-  "Calculer une longueur":    M_LONGUEUR,
-  "Calculer un angle":        M_ANGLE,
+  "Calculer un angle avec le cosinus":      angleAvec("cos"),
+  "Calculer un côté avec le cosinus":       longueurAvec("cos"),
+  "Calculer un angle avec le sinus":        angleAvec("sin"),
+  "Calculer une longueur avec le sinus":    longueurAvec("sin"),
+  "Calculer un angle avec la tangente":     angleAvec("tan"),
+  "Calculer une longueur avec la tangente": longueurAvec("tan"),
+  "L'angle de la rampe":                    M_RAMPE,
 };
 
 const cle = t => String(t || "")
@@ -385,15 +420,10 @@ function memeEnsemble(a, b) {
 }
 const ALIAS = {};
 Object.keys(FAMILLES).forEach(f => { ALIAS[cle(f)] = f; });
-[["Quelle formule choisir", "Choisir la bonne formule"],
- ["Choisir la formule", "Choisir la bonne formule"],
- ["Reconnaître les côtés", "Choisir la bonne formule"],
- ["Calculer un côté", "Calculer une longueur"],
- ["Calculer une distance", "Calculer une longueur"],
- ["Cosinus et longueur", "Calculer une longueur"],
- ["Calculer un cosinus", "Calculer un angle"],
- ["Trouver un angle", "Calculer un angle"],
- ["Calculer une mesure d'angle", "Calculer un angle"],
+[["Calculer une longueur avec le cosinus", "Calculer un côté avec le cosinus"],
+ ["Calculer un côté avec le sinus", "Calculer une longueur avec le sinus"],
+ ["Calculer un côté avec la tangente", "Calculer une longueur avec la tangente"],
+ ["La rampe", "L'angle de la rampe"],
 ].forEach(([a, c]) => { ALIAS[cle(a)] = c; });
 function canonique(f) {
   const k = cle(f);

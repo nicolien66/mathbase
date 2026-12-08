@@ -1753,7 +1753,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.6; }
 
 /* Barème annoncé sous l'énoncé. */
 .exam-bareme { font-size: .86rem; color: #6b5d40; margin: .6rem 0 0; }
-.exam-bareme strong { color: #17120c; }
+.exam-bareme strong { color: var(--text); }
 
 /* La note d'une question, à côté du verdict. */
 .exam-verdict-ligne { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
@@ -2449,3 +2449,19 @@ tr.cpx-partiel td:nth-child(4){color:#e6c26e;}
 .cpx-voir.on,.cpx-voir:hover{border-color:var(--accent);}
 .cpx-corr-ligne td{padding:.4rem .6rem .9rem;}
 .cpx-corr-ligne img{display:block;width:100%;max-width:900px;margin:0 auto;background:#fff;border-radius:6px;padding:.4rem;}
+
+/* ── Dictée du brevet ── */
+.dic-boite { border: 1px solid rgba(200,185,122,0.35); background: var(--surface2); border-radius: 12px; padding: 1rem 1.1rem; margin: .4rem 0 .2rem; }
+.dic-titre { font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; color: var(--text); }
+.dic-titre span { font-size: .85rem; color: var(--muted); }
+.dic-aide { font-size: .9rem; color: var(--text); opacity: .85; margin: .4rem 0 .6rem; line-height: 1.5; }
+.dic-tableau { font-size: .95rem; margin: .4rem 0; padding: .5rem .8rem; background: #1f2b24; border: 1px solid #34483c; color: #eef0e6; border-radius: 6px; }
+.dic-tableau span { color: var(--muted); margin-right: .3rem; }
+.dic-tableau strong { font-weight: 600; }
+.dic-source { font-size: .82rem; color: var(--muted); font-style: italic; margin: .2rem 0 .4rem; }
+.dic-boutons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; align-items: center; }
+.dic-secondaires .annale-btn { font-size: .85rem; padding: .35rem .75rem; }
+.dic-secondaires .annale-btn:disabled { opacity: .35; cursor: default; }
+.dic-rythme { font-size: .85rem; color: var(--muted); display: inline-flex; gap: .4rem; align-items: center; margin-left: auto; text-transform: none; letter-spacing: 0; }
+.dic-rythme select { padding: .3rem .5rem; border-radius: 6px; border: 1px solid var(--border2); background: var(--surface3); color: var(--text); }
+.dic-etat { margin-top: .7rem; font-size: .88rem; color: var(--accent); min-height: 1.2em; }
