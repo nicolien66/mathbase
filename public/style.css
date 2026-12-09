@@ -2496,3 +2496,30 @@ tr.cpx-partiel td:nth-child(4){color:#e6c26e;}
 .exam-compteur-barre { flex: 1 1 120px; max-width: 260px; height: 6px; border-radius: 3px; background: var(--surface3); overflow: hidden; }
 .exam-compteur-barre span { display: block; height: 100%; background: var(--accent); }
 .exam-compteur[hidden] { display: none; }
+
+/* ── Widget « compléter sur le document » ── */
+.ann-boite { margin: .2rem 0 .6rem; }
+.ann-consigne { font-size: .88rem; color: var(--muted); margin-bottom: .45rem; }
+.ann-outils { display: flex; align-items: center; gap: .7rem; margin-bottom: .5rem; flex-wrap: wrap; }
+.ann-aide { font-size: .85rem; color: var(--accent); }
+.ann-feuilles { display: flex; flex-direction: column; gap: .6rem; }
+.ann-feuille { position: relative; width: 100%; background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid var(--border2); }
+.ann-feuille canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ann-calque { position: absolute; inset: 0; }
+.ann-feuille.ann-vise { cursor: crosshair; outline: 2px dashed var(--accent); }
+.ann-feuille .ann-champ { position: absolute; box-sizing: border-box; margin: 0; padding: 0 .2em !important; border: 0; border-bottom: 1.5px solid rgba(30, 90, 200, .55) !important;
+  background: rgba(225, 236, 255, .88) !important; color: #0b3d91 !important; min-height: 0 !important; width: auto; box-shadow: none !important; text-align: center; font-family: 'Caveat', 'Comic Sans MS', 'Segoe Print', cursive; line-height: 1.05; resize: none; border-radius: 3px; }
+.ann-feuille .ann-champ:focus { outline: 2px solid rgba(30, 90, 200, .75); background: #fff !important; }
+.ann-feuille textarea.ann-champ { border: 1.5px solid rgba(30, 90, 200, .4) !important; overflow: auto; text-align: left; }
+.ann-feuille .ann-champ[readonly] { background: rgba(240, 240, 240, .85) !important; }
+.ann-case { position: absolute; box-sizing: border-box; padding: 0; border: 1.5px solid rgba(30, 90, 200, .55); background: rgba(225, 236, 255, .55);
+  color: #0b3d91; font-weight: 700; line-height: 1; cursor: pointer; border-radius: 2px; display: flex; align-items: center; justify-content: center; }
+.ann-case.coche { background: rgba(200, 220, 255, .95); }
+.ann-pin { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 2px solid #fff;
+  background: #c0392b; color: #fff; font: 700 11px/18px sans-serif; text-align: center; cursor: grab; box-shadow: 0 1px 4px rgba(0,0,0,.5); touch-action: none; box-sizing: border-box; }
+.ann-liste { margin-top: .5rem; display: flex; flex-direction: column; gap: .35rem; }
+.ann-ligne { display: flex; gap: .45rem; align-items: center; }
+.ann-num { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #c0392b; color: #fff; font: 700 .8rem/1.6rem sans-serif; text-align: center; }
+.ann-ligne input { flex: 1; padding: .35rem .55rem; border-radius: 6px; border: 1px solid var(--border2); background: var(--surface3); color: var(--text); }
+.ann-suppr { flex: none; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 1rem; }
+.ann-vide { font-size: .85rem; color: var(--muted); }

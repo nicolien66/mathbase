@@ -17,7 +17,95 @@
     ],
     "pages_total": 10,
     "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Technologie\nQuestion 1 (2 points) : sur le document réponses N°1, à l’aide du document 2, pour le vélo hydrofoil à assistance électrique, compléter le tableau en associant fonction et solution."
+    "enonce_correction": "Technologie\nQuestion 1 (2 points) : sur le document réponses N°1, à l’aide du document 2, pour le vélo hydrofoil à assistance électrique, compléter le tableau en associant fonction et solution.",
+    "widgets": [
+     {
+      "question": "Question 1",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/techno-brevet-2026-asie.pdf",
+       "morceaux": [
+        [
+         6,
+         73.7,
+         431.0,
+         30,
+         565.3200073242188
+        ]
+       ],
+       "champs": [
+        {
+         "p": 6,
+         "b": [
+          48.2,
+          134.7,
+          224.3,
+          150.4
+         ],
+         "t": "texte",
+         "c": ""
+        },
+        {
+         "p": 6,
+         "b": [
+          316.4,
+          165.5,
+          508.4,
+          181.9
+         ],
+         "t": "texte",
+         "c": ""
+        },
+        {
+         "p": 6,
+         "b": [
+          316.4,
+          196.8,
+          508.4,
+          213.2
+         ],
+         "t": "texte",
+         "c": ""
+        },
+        {
+         "p": 6,
+         "b": [
+          48.2,
+          259.8,
+          224.3,
+          275.6
+         ],
+         "t": "texte",
+         "c": ""
+        },
+        {
+         "p": 6,
+         "b": [
+          324.4,
+          304.0,
+          500.5,
+          319.8
+         ],
+         "t": "texte",
+         "c": ""
+        },
+        {
+         "p": 6,
+         "b": [
+          324.4,
+          386.8,
+          500.5,
+          402.6
+         ],
+         "t": "texte",
+         "c": ""
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+      }
+     }
+    ]
    },
    {
     "pages": [
@@ -26,7 +114,95 @@
     ],
     "pages_total": 10,
     "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Technologie\nQuestion 2 (2 points) : sur le document réponses N°1, à l’aide du document 2, compléter : • l’énergie de sortie, pendant la phase d’utilisation ; • la chaîne d’énergie (de l’assistance électrique) ;"
+    "enonce_correction": "Technologie\nQuestion 2 (2 points) : sur le document réponses N°1, à l’aide du document 2, compléter : • l’énergie de sortie, pendant la phase d’utilisation ; • la chaîne d’énergie (de l’assistance électrique) ;",
+    "widgets": [
+     {
+      "question": "Question 2",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/techno-brevet-2026-asie.pdf",
+       "morceaux": [
+        [
+         6,
+         440,
+         752,
+         30,
+         565
+        ]
+       ],
+       "champs": [
+        {
+         "p": 6,
+         "b": [
+          144,
+          512,
+          218,
+          535
+         ],
+         "t": "texte",
+         "c": "Acquérir"
+        },
+        {
+         "p": 6,
+         "b": [
+          350,
+          512,
+          432,
+          560
+         ],
+         "t": "texte",
+         "c": "Communiquer"
+        },
+        {
+         "p": 6,
+         "b": [
+          144,
+          645,
+          218,
+          693
+         ],
+         "t": "texte",
+         "c": "Alimenter et stocker"
+        },
+        {
+         "p": 6,
+         "b": [
+          300,
+          645,
+          374,
+          693
+         ],
+         "t": "texte",
+         "c": "Convertir"
+        },
+        {
+         "p": 6,
+         "b": [
+          388,
+          645,
+          462,
+          693
+         ],
+         "t": "texte",
+         "c": "Transmettre"
+        },
+        {
+         "p": 6,
+         "b": [
+          483,
+          664,
+          556,
+          691
+         ],
+         "t": "texte",
+         "c": "Énergie de sortie"
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+      }
+     }
+    ]
    },
    {
     "pages": [
@@ -44,7 +220,73 @@
     ],
     "pages_total": 10,
     "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Technologie\nQuestion 4 (2 points) : sur le document réponses N°2, à l’aide du document 3, compléter les cases vides du programme."
+    "enonce_correction": "Technologie\nQuestion 4 (2 points) : sur le document réponses N°2, à l’aide du document 3, compléter les cases vides du programme.",
+    "widgets": [
+     {
+      "question": "Question 4",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/techno-brevet-2026-asie.pdf",
+       "morceaux": [
+        [
+         8,
+         72.2,
+         825.1,
+         30,
+         565.3200073242188
+        ]
+       ],
+       "champs": [
+        {
+         "p": 8,
+         "b": [
+          115.0,
+          261.1,
+          252.7,
+          278.1
+         ],
+         "t": "texte",
+         "c": "case du programme"
+        },
+        {
+         "p": 8,
+         "b": [
+          423.7,
+          313.5,
+          456.0,
+          329.5
+         ],
+         "t": "texte",
+         "c": "case du programme"
+        },
+        {
+         "p": 8,
+         "b": [
+          115.0,
+          475.5,
+          241.7,
+          492.8
+         ],
+         "t": "texte",
+         "c": "case du programme"
+        },
+        {
+         "p": 8,
+         "b": [
+          425.3,
+          527.5,
+          457.3,
+          543.8
+         ],
+         "t": "texte",
+         "c": "case du programme"
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+      }
+     }
+    ]
    },
    {
     "pages": [
@@ -85,7 +327,73 @@
     ],
     "pages_total": 8,
     "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Technologie — DOMESPACE\nQuestion 1 (8 points) : Sur l’annexe page 7 (à rendre avec la copie). À l’aide du document 1, compléter le schéma de la chaîne d’énergie du Domespace."
+    "enonce_correction": "Technologie — DOMESPACE\nQuestion 1 (8 points) : Sur l’annexe page 7 (à rendre avec la copie). À l’aide du document 1, compléter le schéma de la chaîne d’énergie du Domespace.",
+    "widgets": [
+     {
+      "question": "Question 1",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/techno-brevet-2024-asie.pdf",
+       "morceaux": [
+        [
+         6,
+         100,
+         372,
+         30,
+         565
+        ]
+       ],
+       "champs": [
+        {
+         "p": 6,
+         "b": [
+          107,
+          280,
+          162,
+          302
+         ],
+         "t": "texte",
+         "c": "chaîne d'énergie : 1re case (alimenter)"
+        },
+        {
+         "p": 6,
+         "b": [
+          250,
+          280,
+          310,
+          302
+         ],
+         "t": "texte",
+         "c": "chaîne d'énergie : convertir"
+        },
+        {
+         "p": 6,
+         "b": [
+          323,
+          322,
+          392,
+          342
+         ],
+         "t": "texte",
+         "c": "chaîne d'énergie : composant d'Adapter"
+        },
+        {
+         "p": 6,
+         "b": [
+          400,
+          318,
+          468,
+          340
+         ],
+         "t": "texte",
+         "c": "chaîne d'énergie : composant de Transmettre"
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+      }
+     }
+    ]
    },
    {
     "pages": [
@@ -94,7 +402,106 @@
     ],
     "pages_total": 8,
     "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Technologie — DOMESPACE\nQuestion 2 (7 points) : Calculer la durée du déplacement de la maison lors de la rotation de nuit, puis sur l’annexe page 7 (à rendre avec la copie), compléter le programme « mode automatique » et le sous-programme « rotation de nuit »."
+    "enonce_correction": "Technologie — DOMESPACE\nQuestion 2 (7 points) : Calculer la durée du déplacement de la maison lors de la rotation de nuit, puis sur l’annexe page 7 (à rendre avec la copie), compléter le programme « mode automatique » et le sous-programme « rotation de nuit ».",
+    "widgets": [
+     {
+      "question": "Question 2",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/techno-brevet-2024-asie.pdf",
+       "morceaux": [
+        [
+         6,
+         405,
+         585,
+         30,
+         565
+        ]
+       ],
+       "champs": [
+        {
+         "p": 6,
+         "b": [
+          132,
+          488,
+          157,
+          498
+         ],
+         "t": "texte",
+         "c": "heure > …"
+        },
+        {
+         "p": 6,
+         "b": [
+          200,
+          488,
+          227,
+          498
+         ],
+         "t": "texte",
+         "c": "heure < …"
+        },
+        {
+         "p": 6,
+         "b": [
+          158,
+          512,
+          254,
+          523
+         ],
+         "t": "texte",
+         "c": "Appel sous-programme (si)"
+        },
+        {
+         "p": 6,
+         "b": [
+          158,
+          543,
+          254,
+          553
+         ],
+         "t": "texte",
+         "c": "Appel sous-programme (sinon)"
+        },
+        {
+         "p": 6,
+         "b": [
+          331,
+          485,
+          356,
+          495
+         ],
+         "t": "texte",
+         "c": "répéter … fois"
+        },
+        {
+         "p": 6,
+         "b": [
+          490,
+          503,
+          557,
+          520
+         ],
+         "t": "texte",
+         "c": "moteur gauche = … (dans la boucle)"
+        },
+        {
+         "p": 6,
+         "b": [
+          482,
+          562,
+          548,
+          577
+         ],
+         "t": "texte",
+         "c": "moteur gauche = … (après la boucle)"
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+      }
+     }
+    ]
    },
    {
     "pages": [
@@ -135,7 +542,106 @@
     ],
     "pages_total": 10,
     "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Technologie\nQuestion 1 (5 points) : Sur le document annexe réponse 1, identifier le besoin auquel répond la vigie. Sur le document annexe réponse 1, à l’aide du document 1, associer les solutions techniques aux fonctions techniques en replaçant les numéros dans les cases (six réponses attendues)."
+    "enonce_correction": "Technologie\nQuestion 1 (5 points) : Sur le document annexe réponse 1, identifier le besoin auquel répond la vigie. Sur le document annexe réponse 1, à l’aide du document 1, associer les solutions techniques aux fonctions techniques en replaçant les numéros dans les cases (six réponses attendues).",
+    "widgets": [
+     {
+      "question": "Question 1",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/techno-brevet-2024-metropole.pdf",
+       "morceaux": [
+        [
+         8,
+         70,
+         465,
+         40,
+         560
+        ]
+       ],
+       "champs": [
+        {
+         "p": 8,
+         "b": [
+          62,
+          98,
+          532,
+          138
+         ],
+         "t": "texte",
+         "c": "besoin"
+        },
+        {
+         "p": 8,
+         "b": [
+          73,
+          279,
+          123,
+          308
+         ],
+         "t": "texte",
+         "c": "solution E1"
+        },
+        {
+         "p": 8,
+         "b": [
+          188,
+          279,
+          238,
+          308
+         ],
+         "t": "texte",
+         "c": "solution E3 (gauche)"
+        },
+        {
+         "p": 8,
+         "b": [
+          248,
+          279,
+          298,
+          308
+         ],
+         "t": "texte",
+         "c": "solution E3 (droite)"
+        },
+        {
+         "p": 8,
+         "b": [
+          310,
+          279,
+          360,
+          308
+         ],
+         "t": "texte",
+         "c": "solution E4"
+        },
+        {
+         "p": 8,
+         "b": [
+          372,
+          279,
+          422,
+          308
+         ],
+         "t": "texte",
+         "c": "solution E6"
+        },
+        {
+         "p": 8,
+         "b": [
+          448,
+          279,
+          498,
+          308
+         ],
+         "t": "texte",
+         "c": "solution E5"
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones à remplir."
+      }
+     }
+    ]
    },
    {
     "pages": [
@@ -144,7 +650,51 @@
     ],
     "pages_total": 10,
     "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Technologie\nQuestion 2 (4 points) : - (4 points) Sur le document annexe réponse 1, à l’aide du document 2 : - indiquer la nature du mouvement de l’appareil photo 1 ; - déterminer pour la position 6 (60°) le temps écoulé entre deux prises de vue."
+    "enonce_correction": "Technologie\nQuestion 2 (4 points) : - (4 points) Sur le document annexe réponse 1, à l’aide du document 2 : - indiquer la nature du mouvement de l’appareil photo 1 ; - déterminer pour la position 6 (60°) le temps écoulé entre deux prises de vue.",
+    "widgets": [
+     {
+      "question": "Question 2",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/techno-brevet-2024-metropole.pdf",
+       "morceaux": [
+        [
+         8,
+         495,
+         628,
+         40,
+         345
+        ]
+       ],
+       "champs": [
+        {
+         "p": 8,
+         "b": [
+          60,
+          522,
+          338,
+          550
+         ],
+         "t": "texte",
+         "c": "nature du mouvement de l'appareil photo 1"
+        },
+        {
+         "p": 8,
+         "b": [
+          60,
+          566,
+          338,
+          620
+         ],
+         "t": "texte",
+         "c": "temps écoulé"
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+      }
+     }
+    ]
    },
    {
     "pages": [
@@ -153,7 +703,40 @@
     ],
     "pages_total": 10,
     "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Technologie\nQuestion 3 (6 points) : Sur le document annexe réponse 1, à l’aide du document 3, calculer la capacité de la batterie en respectant l’exigence suivante : « assurer une autonomie énergétique du système pendant 12 heures, sans apport solaire »"
+    "enonce_correction": "Technologie\nQuestion 3 (6 points) : Sur le document annexe réponse 1, à l’aide du document 3, calculer la capacité de la batterie en respectant l’exigence suivante : « assurer une autonomie énergétique du système pendant 12 heures, sans apport solaire »",
+    "widgets": [
+     {
+      "question": "Question 3",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/techno-brevet-2024-metropole.pdf",
+       "morceaux": [
+        [
+         8,
+         640,
+         770,
+         40,
+         345
+        ]
+       ],
+       "champs": [
+        {
+         "p": 8,
+         "b": [
+          60,
+          668,
+          338,
+          764
+         ],
+         "t": "texte",
+         "c": "capacité de la batterie"
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones à remplir."
+      }
+     }
+    ]
    },
    {
     "pages": [
@@ -162,7 +745,150 @@
     ],
     "pages_total": 10,
     "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Technologie\nQuestion 4 (5 points) : Sur le document annexe réponse 2, à l’aide des documents 4 et 5 : - exprimer la valeur en écriture binaire du pixel P pour le cycle 2 ; - rechercher la valeur en écriture décimale du pixel P pour le cycle 1 et pour le cycle 2 ; - déduire si une alerte est donnée suite à la comparaison des images A et B en argumentant."
+    "enonce_correction": "Technologie\nQuestion 4 (5 points) : Sur le document annexe réponse 2, à l’aide des documents 4 et 5 : - exprimer la valeur en écriture binaire du pixel P pour le cycle 2 ; - rechercher la valeur en écriture décimale du pixel P pour le cycle 1 et pour le cycle 2 ; - déduire si une alerte est donnée suite à la comparaison des images A et B en argumentant.",
+    "widgets": [
+     {
+      "question": "Question 4",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/techno-brevet-2024-metropole.pdf",
+       "morceaux": [
+        [
+         9,
+         85,
+         290,
+         40,
+         545
+        ]
+       ],
+       "champs": [
+        {
+         "p": 9,
+         "b": [
+          328,
+          113,
+          535,
+          150
+         ],
+         "t": "texte",
+         "c": "pixel P cycle 1 — valeur décimale"
+        },
+        {
+         "p": 9,
+         "b": [
+          328,
+          163,
+          535,
+          202
+         ],
+         "t": "texte",
+         "c": "pixel P cycle 2 — valeur décimale"
+        },
+        {
+         "p": 9,
+         "b": [
+          128.0,
+          169,
+          146.9,
+          190
+         ],
+         "t": "texte",
+         "c": "pixel P cycle 2 — bit b8"
+        },
+        {
+         "p": 9,
+         "b": [
+          150.9,
+          169,
+          169.8,
+          190
+         ],
+         "t": "texte",
+         "c": "pixel P cycle 2 — bit b7"
+        },
+        {
+         "p": 9,
+         "b": [
+          173.8,
+          169,
+          192.6,
+          190
+         ],
+         "t": "texte",
+         "c": "pixel P cycle 2 — bit b6"
+        },
+        {
+         "p": 9,
+         "b": [
+          196.6,
+          169,
+          215.5,
+          190
+         ],
+         "t": "texte",
+         "c": "pixel P cycle 2 — bit b5"
+        },
+        {
+         "p": 9,
+         "b": [
+          219.5,
+          169,
+          238.4,
+          190
+         ],
+         "t": "texte",
+         "c": "pixel P cycle 2 — bit b4"
+        },
+        {
+         "p": 9,
+         "b": [
+          242.4,
+          169,
+          261.2,
+          190
+         ],
+         "t": "texte",
+         "c": "pixel P cycle 2 — bit b3"
+        },
+        {
+         "p": 9,
+         "b": [
+          265.2,
+          169,
+          284.1,
+          190
+         ],
+         "t": "texte",
+         "c": "pixel P cycle 2 — bit b2"
+        },
+        {
+         "p": 9,
+         "b": [
+          288.1,
+          169,
+          307.0,
+          190
+         ],
+         "t": "texte",
+         "c": "pixel P cycle 2 — bit b1"
+        },
+        {
+         "p": 9,
+         "b": [
+          60,
+          234,
+          535,
+          284
+         ],
+         "t": "texte",
+         "c": "alerte (oui / non) et argumentation"
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones à remplir."
+      }
+     }
+    ]
    },
    {
     "pages": [
@@ -171,7 +897,84 @@
     ],
     "pages_total": 10,
     "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Technologie\nQuestion 5 (5 points) : Sur le document annexe réponse 2, à l’aide du document 2, compléter le programme (cinq éléments attendus)."
+    "enonce_correction": "Technologie\nQuestion 5 (5 points) : Sur le document annexe réponse 2, à l’aide du document 2, compléter le programme (cinq éléments attendus).",
+    "widgets": [
+     {
+      "question": "Question 5",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/techno-brevet-2024-metropole.pdf",
+       "morceaux": [
+        [
+         9,
+         300,
+         745,
+         55,
+         450
+        ]
+       ],
+       "champs": [
+        {
+         "p": 9,
+         "b": [
+          286,
+          414,
+          336,
+          439
+         ],
+         "t": "texte",
+         "c": "angle app. photo à …"
+        },
+        {
+         "p": 9,
+         "b": [
+          286,
+          450,
+          336,
+          475
+         ],
+         "t": "texte",
+         "c": "détection anomalie à …"
+        },
+        {
+         "p": 9,
+         "b": [
+          368,
+          488,
+          418,
+          512
+         ],
+         "t": "texte",
+         "c": "répéter jusqu'à ce que angle = …"
+        },
+        {
+         "p": 9,
+         "b": [
+          153,
+          523,
+          202,
+          548
+         ],
+         "t": "texte",
+         "c": "ajouter … à angle"
+        },
+        {
+         "p": 9,
+         "b": [
+          303,
+          600,
+          352,
+          625
+         ],
+         "t": "texte",
+         "c": "si détection anomalie = …"
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+      }
+     }
+    ]
    }
   ]
  },
@@ -211,7 +1014,73 @@
     ],
     "pages_total": 10,
     "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Technologie\nQuestion 3 (4 points) : À l’aide du document 3, compléter le diagramme des blocs internes. Répondre sur le document annexe 1."
+    "enonce_correction": "Technologie\nQuestion 3 (4 points) : À l’aide du document 3, compléter le diagramme des blocs internes. Répondre sur le document annexe 1.",
+    "widgets": [
+     {
+      "question": "Question 3",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/techno-brevet-2025-centres-etrangers.pdf",
+       "morceaux": [
+        [
+         6,
+         256.9,
+         542.0,
+         30,
+         565.3200073242188
+        ]
+       ],
+       "champs": [
+        {
+         "p": 6,
+         "b": [
+          147,
+          318,
+          238,
+          346
+         ],
+         "t": "texte",
+         "c": "bloc en haut à gauche"
+        },
+        {
+         "p": 6,
+         "b": [
+          377,
+          332,
+          469,
+          371
+         ],
+         "t": "texte",
+         "c": "bloc en haut à droite"
+        },
+        {
+         "p": 6,
+         "b": [
+          147,
+          452,
+          237,
+          483
+         ],
+         "t": "texte",
+         "c": "bloc en bas à gauche"
+        },
+        {
+         "p": 6,
+         "b": [
+          377,
+          451,
+          469,
+          483
+         ],
+         "t": "texte",
+         "c": "bloc en bas à droite"
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+      }
+     }
+    ]
    },
    {
     "pages": [
@@ -238,7 +1107,84 @@
     ],
     "pages_total": 10,
     "enonce": "Question 6 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Technologie\nQuestion 6 (5 points) : À l'aide du document 6, compléter le programme sur l’annexe. Répondre sur le document"
+    "enonce_correction": "Technologie\nQuestion 6 (5 points) : À l'aide du document 6, compléter le programme sur l’annexe. Répondre sur le document",
+    "widgets": [
+     {
+      "question": "Question 6",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/techno-brevet-2025-centres-etrangers.pdf",
+       "morceaux": [
+        [
+         8,
+         56.3,
+         844.7,
+         30,
+         565.3200073242188
+        ]
+       ],
+       "champs": [
+        {
+         "p": 8,
+         "b": [
+          249.1,
+          388.2,
+          281.0,
+          410.0
+         ],
+         "t": "texte",
+         "c": "cadre vide"
+        },
+        {
+         "p": 8,
+         "b": [
+          200.1,
+          424.8,
+          240.2,
+          446.5
+         ],
+         "t": "texte",
+         "c": "cadre vide"
+        },
+        {
+         "p": 8,
+         "b": [
+          117.8,
+          555.5,
+          299.9,
+          576.5
+         ],
+         "t": "texte",
+         "c": "cadre vide"
+        },
+        {
+         "p": 8,
+         "b": [
+          178.9,
+          589.9,
+          249.1,
+          611.8
+         ],
+         "t": "texte",
+         "c": "cadre vide"
+        },
+        {
+         "p": 8,
+         "b": [
+          200.1,
+          624.8,
+          240.2,
+          646.6
+         ],
+         "t": "texte",
+         "c": "cadre vide"
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+      }
+     }
+    ]
    }
   ]
  }

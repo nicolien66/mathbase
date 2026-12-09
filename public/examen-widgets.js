@@ -34,6 +34,8 @@
                    label: "Observe le solide, puis rédige ta réponse" },
     figure:      { mod: "MB_FIGURE",      brouillon: true,
                    label: "Observe la figure, puis rédige ta réponse" },
+    annoter:     { mod: "MB_ANNOTER",     brouillon: true,
+                   label: "Complète sur le document ci-dessus ; justifie ici si la question le demande" },
   };
 
   const BOITE = "mb-exam-widget";
@@ -81,6 +83,12 @@
     const v = boite.querySelector('[data-a="valider"]');
     if (v) v.style.display = "none";
 
+    /* Réponse déjà donnée sur le plateau : on la remet en place. */
+    if (opts && opts.etat && plateau && plateau.instance) {
+      const ins = plateau.instance();
+      if (typeof ins.restaurer === "function") { try { ins.restaurer(opts.etat.etat || opts.etat); } catch (e) {} }
+      if (opts.corrige && typeof ins.figer === "function") { try { ins.figer(); } catch (e) {} }
+    }
     /* Question déjà corrigée : on rejoue la correction et on fige. */
     if (opts && opts.corrige && params.reponse && plateau && plateau.instance) {
       try { plateau.instance().corriger(params.reponse); } catch (e) {}
@@ -99,7 +107,11 @@
   /* État du plateau, à joindre à la réponse envoyée au correcteur. */
   function lire() {
     if (!courant || !courant.plateau || !courant.plateau.instance) return null;
-    try { return { widget: courant.nom, etat: courant.plateau.instance().lire() }; }
+    try {
+      const ins = courant.plateau.instance();
+      if (typeof ins.vide === "function" && ins.vide()) return null;   /* rien de rempli */
+      return { widget: courant.nom, etat: ins.lire() };
+    }
     catch (e) { return null; }
   }
 
@@ -121,7 +133,17 @@
   function resume() {
     const l = lire();
     if (!l) return "";
-    try { return "[" + l.widget + "] " + JSON.stringify(l.etat); }
+    try {
+      if (l.widget === "annoter") {
+        const e = l.etat, out = ["[Ce que l'élève a complété directement sur le document du sujet]"];
+        (e.zones_remplies || []).forEach(x => out.push("- " + x));
+        (e.cases_cochees || []).forEach(x => out.push("- case cochée : " + x));
+        (e.reperes || []).forEach(r => out.push("- repère " + r.n + " « " + (r.nom || "sans nom") + " » placé à " + r.position + " de la carte"));
+        if (out.length === 1) out.push("(rien)");
+        return out.join("\n");
+      }
+      return "[" + l.widget + "] " + JSON.stringify(l.etat);
+    }
     catch (e) { return ""; }
   }
 

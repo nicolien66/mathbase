@@ -175,11 +175,15 @@
     const jeton = (hote._jeton = (hote._jeton || 0) + 1);
     hote.innerHTML = `<div class="az-charge">${message || "Chargement…"}</div>`;
     try {
-      const largeur = m => { const x = z.x[String(m[0])] || [20, 575]; return x[1] - x[0]; };
+      /* un morceau peut préciser sa largeur ([page, haut, bas, gauche, droite]) :
+         mise en page sur deux colonnes */
+      const bornesX = m => m.length >= 5 ? [m[3], m[4]] : (z.x[String(m[0])] || [20, 575]);
+      const largeur = m => { const x = bornesX(m); return x[1] - x[0]; };
       const W = Math.max.apply(null, morceaux.map(largeur));
       const toiles = [];
-      for (const [p, y0, y1] of morceaux) {
-        const [x0, x1] = z.x[String(p)] || [20, 575];
+      for (const m of morceaux) {
+        const [p, y0, y1] = m;
+        const [x0, x1] = bornesX(m);
         const src = await page(url, p);
         const cv = document.createElement("canvas");
         cv.width = Math.round(W * ECHELLE);
@@ -205,5 +209,8 @@
     }
   }
 
-  window.MB_ZONES = { charger, utilisable, dessiner, aDocs, peindre };
+  /* page rendue, pour les widgets qui dessinent eux-mêmes (annoter.js) */
+  function toile(url, n) { return page(url, n).then(c => ({ canvas: c, echelle: ECHELLE })); }
+
+  window.MB_ZONES = { charger, utilisable, dessiner, aDocs, peindre, toile };
 })();

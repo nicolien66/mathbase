@@ -18,7 +18,173 @@
     ],
     "pages_total": 8,
     "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "SVT\nQuestion 1 (2 points) : à l’aide du document 1, compléter le QCM sur l’annexe."
+    "enonce_correction": "SVT\nQuestion 1 (2 points) : à l’aide du document 1, compléter le QCM sur l’annexe.",
+    "widgets": [
+     {
+      "question": "Question 1",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/svt-brevet-2026-amerique-du-nord.pdf",
+       "morceaux": [
+        [
+         6,
+         89.8,
+         574.0,
+         30,
+         565.3200073242188
+        ]
+       ],
+       "champs": [
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          156.0,
+          106.4,
+          176.5
+         ],
+         "t": "case",
+         "c": "",
+         "g": 1
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          180.4,
+          106.4,
+          201.0
+         ],
+         "t": "case",
+         "c": "",
+         "g": 1
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          204.9,
+          106.4,
+          225.5
+         ],
+         "t": "case",
+         "c": "",
+         "g": 1
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          261.1,
+          106.4,
+          281.7
+         ],
+         "t": "case",
+         "c": "",
+         "g": 2
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          285.6,
+          106.4,
+          306.2
+         ],
+         "t": "case",
+         "c": "",
+         "g": 2
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          310.1,
+          106.4,
+          330.6
+         ],
+         "t": "case",
+         "c": "",
+         "g": 2
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          366.3,
+          106.4,
+          386.9
+         ],
+         "t": "case",
+         "c": "",
+         "g": 3
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          390.8,
+          106.4,
+          411.4
+         ],
+         "t": "case",
+         "c": "",
+         "g": 3
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          415.3,
+          106.4,
+          435.9
+         ],
+         "t": "case",
+         "c": "",
+         "g": 3
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          471.5,
+          106.4,
+          492.1
+         ],
+         "t": "case",
+         "c": "",
+         "g": 4
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          496.0,
+          106.4,
+          516.5
+         ],
+         "t": "case",
+         "c": "",
+         "g": 4
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          520.4,
+          106.4,
+          541.0
+         ],
+         "t": "case",
+         "c": "",
+         "g": 4
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+      }
+     }
+    ]
    },
    {
     "pages": [
@@ -27,7 +193,62 @@
     ],
     "pages_total": 8,
     "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "SVT\nQuestion 2 (2 points) : à l’aide du graphique du document 2, compléter le tableau sur l’annexe."
+    "enonce_correction": "SVT\nQuestion 2 (2 points) : à l’aide du graphique du document 2, compléter le tableau sur l’annexe.",
+    "widgets": [
+     {
+      "question": "Question 2",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/svt-brevet-2026-amerique-du-nord.pdf",
+       "morceaux": [
+        [
+         6,
+         574.0,
+         809.5,
+         30,
+         565.3200073242188
+        ]
+       ],
+       "champs": [
+        {
+         "p": 6,
+         "b": [
+          406.0,
+          612.0,
+          493.4,
+          628.4
+         ],
+         "t": "texte",
+         "c": ""
+        },
+        {
+         "p": 6,
+         "b": [
+          406.0,
+          660.2,
+          493.4,
+          676.6
+         ],
+         "t": "texte",
+         "c": ""
+        },
+        {
+         "p": 6,
+         "b": [
+          406.0,
+          708.3,
+          493.4,
+          724.7
+         ],
+         "t": "texte",
+         "c": ""
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+      }
+     }
+    ]
    },
    {
     "pages": [
@@ -217,7 +438,257 @@
     ],
     "pages_total": 8,
     "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "SVT\nQuestion 1 (5 points) : voir annexe 1 page 7, à rendre avec la copie."
+    "enonce_correction": "SVT\nQuestion 1 (5 points) : voir annexe 1 page 7, à rendre avec la copie.",
+    "widgets": [
+     {
+      "question": "Question 1",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/svt-brevet-2023-amerique-du-nord.pdf",
+       "morceaux": [
+        [
+         6,
+         93.4,
+         817.3,
+         30,
+         565.3200073242188
+        ]
+       ],
+       "champs": [
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          224.5,
+          103.4,
+          237.8
+         ],
+         "t": "case",
+         "c": "",
+         "g": 1
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          240.4,
+          103.4,
+          253.7
+         ],
+         "t": "case",
+         "c": "",
+         "g": 1
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          256.2,
+          103.4,
+          269.5
+         ],
+         "t": "case",
+         "c": "",
+         "g": 1
+        },
+        {
+         "p": 6,
+         "b": [
+          92.2,
+          320.7,
+          102.9,
+          334.0
+         ],
+         "t": "case",
+         "c": "",
+         "g": 2
+        },
+        {
+         "p": 6,
+         "b": [
+          92.2,
+          336.6,
+          102.9,
+          349.9
+         ],
+         "t": "case",
+         "c": "",
+         "g": 2
+        },
+        {
+         "p": 6,
+         "b": [
+          92.2,
+          352.4,
+          102.9,
+          365.7
+         ],
+         "t": "case",
+         "c": "",
+         "g": 2
+        },
+        {
+         "p": 6,
+         "b": [
+          92.2,
+          368.3,
+          102.9,
+          381.6
+         ],
+         "t": "case",
+         "c": "",
+         "g": 2
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          431.8,
+          103.4,
+          445.1
+         ],
+         "t": "case",
+         "c": "de la lumière et de la matière minérale (eau, sels minéraux, dioxyde de carbone)",
+         "g": 3
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          447.6,
+          103.4,
+          460.9
+         ],
+         "t": "case",
+         "c": "de la lumière et de la matière organique,",
+         "g": 3
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          463.5,
+          103.4,
+          476.8
+         ],
+         "t": "case",
+         "c": "de la matière apportée par la sève élaborée,",
+         "g": 3
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          479.4,
+          103.4,
+          492.7
+         ],
+         "t": "case",
+         "c": "de la lumière et du dioxyde de carbone seulement.",
+         "g": 3
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          542.9,
+          103.4,
+          556.2
+         ],
+         "t": "case",
+         "c": "",
+         "g": 4
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          558.7,
+          103.4,
+          572.0
+         ],
+         "t": "case",
+         "c": "",
+         "g": 4
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          574.6,
+          103.4,
+          587.9
+         ],
+         "t": "case",
+         "c": "",
+         "g": 4
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          590.5,
+          103.4,
+          603.8
+         ],
+         "t": "case",
+         "c": "",
+         "g": 4
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          653.9,
+          103.4,
+          667.2
+         ],
+         "t": "case",
+         "c": "",
+         "g": 5
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          669.8,
+          103.4,
+          683.1
+         ],
+         "t": "case",
+         "c": "",
+         "g": 5
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          685.7,
+          103.4,
+          699.0
+         ],
+         "t": "case",
+         "c": "",
+         "g": 5
+        },
+        {
+         "p": 6,
+         "b": [
+          92.7,
+          701.6,
+          103.4,
+          714.9
+         ],
+         "t": "case",
+         "c": "",
+         "g": 5
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+      }
+     }
+    ]
    },
    {
     "pages": [
@@ -254,15 +725,6 @@
     "pages_total": 8,
     "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
     "enonce_correction": "SVT\nQuestion 4 (8 points) : à l’aide de l’ensemble des documents, expliquer les différences observées au niveau de la récolte de maïs dans les zones 1 et 2 du champ étudié."
-   },
-   {
-    "pages": [
-     7,
-     8
-    ],
-    "pages_total": 8,
-    "enonce": "Question 5 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "SVT\nQuestion 5 : Les grains de maïs contiennent de la matière organique  produite par les feuilles,  transportée par la sève brute,  provenant des  racines,  sous forme de dioxyde de carbone."
    }
   ]
  },
@@ -294,7 +756,125 @@
     ],
     "pages_total": 10,
     "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "SVT\nQuestion 2 (9 points) : répondre à la question sur l’annexe page 4 (à rendre avec la copie)."
+    "enonce_correction": "SVT\nQuestion 2 (9 points) : répondre à la question sur l’annexe page 4 (à rendre avec la copie).",
+    "widgets": [
+     {
+      "question": "Question 2",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/svt-brevet-2023-asie.pdf",
+       "morceaux": [
+        [
+         8,
+         139.1,
+         819.5,
+         30,
+         565.3200073242188
+        ]
+       ],
+       "champs": [
+        {
+         "p": 8,
+         "b": [
+          79.4,
+          209.1,
+          89.8,
+          224.6
+         ],
+         "t": "case",
+         "c": "s’écartent,",
+         "g": 1
+        },
+        {
+         "p": 8,
+         "b": [
+          79.4,
+          231.1,
+          89.7,
+          246.6
+         ],
+         "t": "case",
+         "c": "se rapprochent.",
+         "g": 1
+        },
+        {
+         "p": 8,
+         "b": [
+          79.4,
+          284.8,
+          89.8,
+          300.3
+         ],
+         "t": "case",
+         "c": "à la rupture de la plaque de polystyrène,",
+         "g": 2
+        },
+        {
+         "p": 8,
+         "b": [
+          79.4,
+          306.8,
+          89.7,
+          322.2
+         ],
+         "t": "case",
+         "c": "à l’installation du serre-joint sur la plaque de polystyrène en début de l’expér",
+         "g": 2
+        },
+        {
+         "p": 8,
+         "b": [
+          79.4,
+          328.7,
+          89.8,
+          344.2
+         ],
+         "t": "case",
+         "c": "à la déformation de la plaque de polystyrène.",
+         "g": 2
+        },
+        {
+         "p": 8,
+         "b": [
+          79.4,
+          402.2,
+          89.8,
+          417.7
+         ],
+         "t": "case",
+         "c": "des contraintes* de convergence (allant l’une vers l’autre) exercées sur la plaq",
+         "g": 3
+        },
+        {
+         "p": 8,
+         "b": [
+          79.4,
+          424.2,
+          89.8,
+          439.6
+         ],
+         "t": "case",
+         "c": "des contraintes verticales exercées sur la plaque,",
+         "g": 3
+        },
+        {
+         "p": 8,
+         "b": [
+          79.4,
+          446.1,
+          89.7,
+          461.6
+         ],
+         "t": "case",
+         "c": "des contraintes de divergence (s’éloignant l’une de l’autre) exercées sur la pla",
+         "g": 3
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+      }
+     }
+    ]
    },
    {
     "pages": [
@@ -465,7 +1045,173 @@
     ],
     "pages_total": 10,
     "enonce": "Question 1 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "SVT\nQuestion 1 (6 points) : grâce aux informations fournies par le document 1, répondre aux questions sur l’annexe (à rendre avec la copie)."
+    "enonce_correction": "SVT\nQuestion 1 (6 points) : grâce aux informations fournies par le document 1, répondre aux questions sur l’annexe (à rendre avec la copie).",
+    "widgets": [
+     {
+      "question": "Question 1",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/svt-brevet-2024-amerique-du-nord.pdf",
+       "morceaux": [
+        [
+         8,
+         114.9,
+         818.6,
+         30,
+         565.3200073242188
+        ]
+       ],
+       "champs": [
+        {
+         "p": 8,
+         "b": [
+          113.5,
+          188.2,
+          124.2,
+          201.5
+         ],
+         "t": "case",
+         "c": "L’autruche",
+         "g": 1
+        },
+        {
+         "p": 8,
+         "b": [
+          113.5,
+          208.9,
+          124.2,
+          222.2
+         ],
+         "t": "case",
+         "c": "L’émeu",
+         "g": 1
+        },
+        {
+         "p": 8,
+         "b": [
+          113.5,
+          229.6,
+          124.2,
+          242.9
+         ],
+         "t": "case",
+         "c": "Le kiwi",
+         "g": 1
+        },
+        {
+         "p": 8,
+         "b": [
+          113.5,
+          302.7,
+          124.2,
+          316.0
+         ],
+         "t": "case",
+         "c": "95 millions d’années",
+         "g": 2
+        },
+        {
+         "p": 8,
+         "b": [
+          113.5,
+          323.4,
+          124.2,
+          336.7
+         ],
+         "t": "case",
+         "c": "30 millions d’années",
+         "g": 2
+        },
+        {
+         "p": 8,
+         "b": [
+          113.5,
+          344.1,
+          124.2,
+          357.4
+         ],
+         "t": "case",
+         "c": "2 millions d’années",
+         "g": 2
+        },
+        {
+         "p": 8,
+         "b": [
+          113.5,
+          417.2,
+          124.2,
+          430.5
+         ],
+         "t": "case",
+         "c": "95 millions d’années",
+         "g": 3
+        },
+        {
+         "p": 8,
+         "b": [
+          113.5,
+          437.9,
+          124.2,
+          451.2
+         ],
+         "t": "case",
+         "c": "30 millions d’années",
+         "g": 3
+        },
+        {
+         "p": 8,
+         "b": [
+          113.5,
+          458.6,
+          124.2,
+          471.9
+         ],
+         "t": "case",
+         "c": "2 millions d’années",
+         "g": 3
+        },
+        {
+         "p": 8,
+         "b": [
+          113.5,
+          552.4,
+          124.2,
+          565.8
+         ],
+         "t": "case",
+         "c": "55 millions d’années",
+         "g": 4
+        },
+        {
+         "p": 8,
+         "b": [
+          113.5,
+          573.1,
+          124.2,
+          586.5
+         ],
+         "t": "case",
+         "c": "70 millions d’années",
+         "g": 4
+        },
+        {
+         "p": 8,
+         "b": [
+          113.5,
+          593.8,
+          124.2,
+          607.2
+         ],
+         "t": "case",
+         "c": "95 millions d’années",
+         "g": 4
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+      }
+     }
+    ]
    },
    {
     "pages": [
@@ -574,7 +1320,77 @@
     ],
     "pages_total": 8,
     "enonce": "Question 2 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "SVT\nQuestion 2 (4 points) : à l’aide des documents 1A et 1B, répondre au questionnaire directement sur l’annexe 1."
+    "enonce_correction": "SVT\nQuestion 2 (4 points) : à l’aide des documents 1A et 1B, répondre au questionnaire directement sur l’annexe 1.",
+    "widgets": [
+     {
+      "question": "Question 2",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/svt-brevet-2025-amerique-du-nord.pdf",
+       "morceaux": [
+        [
+         6,
+         127.7,
+         809.5,
+         30,
+         565.3200073242188
+        ]
+       ],
+       "champs": [
+        {
+         "p": 6,
+         "b": [
+          85.0,
+          176.2,
+          102.2,
+          201.9
+         ],
+         "t": "case",
+         "c": "",
+         "g": 1
+        },
+        {
+         "p": 6,
+         "b": [
+          85.0,
+          234.7,
+          102.2,
+          260.4
+         ],
+         "t": "case",
+         "c": "",
+         "g": 2
+        },
+        {
+         "p": 6,
+         "b": [
+          85.1,
+          293.2,
+          102.3,
+          318.9
+         ],
+         "t": "case",
+         "c": "",
+         "g": 3
+        },
+        {
+         "p": 6,
+         "b": [
+          85.6,
+          336.8,
+          102.8,
+          362.5
+         ],
+         "t": "case",
+         "c": "",
+         "g": 4
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+      }
+     }
+    ]
    },
    {
     "pages": [

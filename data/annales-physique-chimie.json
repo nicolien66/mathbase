@@ -3411,7 +3411,62 @@
     ],
     "pages_total": 11,
     "enonce": "Question 3 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 3 (3 points) : recopier le schéma suivant et compléter les pointillés afin de représenter cette conversion d’énergie dans l’oreille interne du grand dauphin."
+    "enonce_correction": "Physique-chimie\nQuestion 3 (3 points) : recopier le schéma suivant et compléter les pointillés afin de représenter cette conversion d’énergie dans l’oreille interne du grand dauphin.",
+    "widgets": [
+     {
+      "question": "Question 3",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/pc-brevet-2023-asie.pdf",
+       "morceaux": [
+        [
+         2,
+         325,
+         428,
+         50,
+         500
+        ]
+       ],
+       "champs": [
+        {
+         "p": 2,
+         "b": [
+          218,
+          378,
+          306,
+          394
+         ],
+         "t": "texte",
+         "c": "forme d'énergie dans l'ellipse (convertisseur)"
+        },
+        {
+         "p": 2,
+         "b": [
+          72,
+          404,
+          156,
+          421
+         ],
+         "t": "texte",
+         "c": "énergie reçue (flèche de gauche)"
+        },
+        {
+         "p": 2,
+         "b": [
+          360,
+          404,
+          444,
+          421
+         ],
+         "t": "texte",
+         "c": "énergie fournie (flèche de droite)"
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones à remplir."
+      }
+     }
+    ]
    },
    {
     "pages": [
@@ -3747,7 +3802,62 @@
     ],
     "pages_total": 10,
     "enonce": "Question 4 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 4 (3 points) : Sans recopier le diagramme énergétique du vélo, affecter à chaque numéro une forme d’énergie."
+    "enonce_correction": "Physique-chimie\nQuestion 4 (3 points) : Sans recopier le diagramme énergétique du vélo, affecter à chaque numéro une forme d’énergie.",
+    "widgets": [
+     {
+      "question": "Question 4",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/pc-brevet-2024-amerique-du-nord.pdf",
+       "morceaux": [
+        [
+         4,
+         385,
+         505,
+         60,
+         470
+        ]
+       ],
+       "champs": [
+        {
+         "p": 4,
+         "b": [
+          186,
+          457,
+          230,
+          478
+         ],
+         "t": "texte",
+         "c": "forme d'énergie n° 1"
+        },
+        {
+         "p": 4,
+         "b": [
+          352,
+          438,
+          402,
+          456
+         ],
+         "t": "texte",
+         "c": "forme d'énergie n° 2"
+        },
+        {
+         "p": 4,
+         "b": [
+          352,
+          474,
+          402,
+          492
+         ],
+         "t": "texte",
+         "c": "forme d'énergie n° 3"
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones à remplir."
+      }
+     }
+    ]
    },
    {
     "pages": [
@@ -3851,7 +3961,62 @@
     ],
     "pages_total": 8,
     "enonce": "Question 8 — reporte-toi au sujet PDF ci-dessus.",
-    "enonce_correction": "Physique-chimie\nQuestion 8 (3 points) : le diagramme de conversion d’énergie ci-contre concerne un des moteurs du taxi volant. Sans recopier le diagramme sur la copie, attribuer aux numéros 1, 2 et 3 les différentes formes d’énergie en choisissant parmi les suivantes : lumineuse, électrique, thermique, cinétique et potentielle, nucléaire."
+    "enonce_correction": "Physique-chimie\nQuestion 8 (3 points) : le diagramme de conversion d’énergie ci-contre concerne un des moteurs du taxi volant. Sans recopier le diagramme sur la copie, attribuer aux numéros 1, 2 et 3 les différentes formes d’énergie en choisissant parmi les suivantes : lumineuse, électrique, thermique, cinétique et potentielle, nucléaire.",
+    "widgets": [
+     {
+      "question": "Question 8",
+      "interactif": {
+       "widget": "annoter",
+       "pdf": "annales-pdf/pc-brevet-2024-asie.pdf",
+       "morceaux": [
+        [
+         3,
+         105,
+         265,
+         295,
+         520
+        ]
+       ],
+       "champs": [
+        {
+         "p": 3,
+         "b": [
+          300,
+          140,
+          352,
+          158
+         ],
+         "t": "texte",
+         "c": "énergie n° 1"
+        },
+        {
+         "p": 3,
+         "b": [
+          436,
+          147,
+          490,
+          164
+         ],
+         "t": "texte",
+         "c": "énergie n° 2"
+        },
+        {
+         "p": 3,
+         "b": [
+          420,
+          215,
+          464,
+          235
+         ],
+         "t": "texte",
+         "c": "énergie n° 3"
+        }
+       ],
+       "marqueurs": false,
+       "consigne": "Complète directement sur le document : clique dans les zones à remplir."
+      }
+     }
+    ]
    },
    {
     "pages": [

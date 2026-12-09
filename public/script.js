@@ -1717,7 +1717,7 @@ function paintExamQuestion() {
   /* Widget de la question, s'il y en a un : tableau à compléter, axe gradué,
      diagramme… En son absence, la page reste en réponse rédigée. */
   if (window.MB_EXAM_WIDGET) {
-    const pose = MB_EXAM_WIDGET.monter(q, { corrige: figee });
+    const pose = MB_EXAM_WIDGET.monter(q, { corrige: figee, etat: saved && saved.widget });
     const lab = document.getElementById("exam-answer-label");
     if (!pose && lab) lab.textContent = "Ta réponse (rédige comme sur ta copie)";
   }
@@ -1801,7 +1801,7 @@ async function submitExamAnswer() {
     result = { verdict: "partial", analyse: "Correction indisponible pour l'instant — compare ta copie avec le corrigé. (Détail : " + ((e && e.message) || "erreur inconnue") + ")", solution: q.solution || "—" };
   }
   btn.disabled = false;
-  EXAM.answers[EXAM.index] = { answer, result, skipped: false };
+  EXAM.answers[EXAM.index] = { answer, result, skipped: false, widget: plateau || undefined };
   memoriserExamen(true);
   paintExamQuestion();
 }
@@ -1839,7 +1839,8 @@ function examFeedbackHTML(r) {
 
 function skipExamQuestion() {
   const ta = document.getElementById("exam-answer");
-  EXAM.answers[EXAM.index] = { answer: ta.value.trim(), result: null, skipped: true };
+  EXAM.answers[EXAM.index] = { answer: ta.value.trim(), result: null, skipped: true,
+    widget: (window.MB_EXAM_WIDGET && MB_EXAM_WIDGET.lire()) || undefined };
   nextExamQuestion();
 }
 
