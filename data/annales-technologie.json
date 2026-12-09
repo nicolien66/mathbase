@@ -44,7 +44,7 @@
           150.4
          ],
          "t": "texte",
-         "c": "FONCTION TECHNIQUE (zone 1)"
+         "c": "fonction technique dont la solution est « Selle »"
         },
         {
          "p": 6,
@@ -55,7 +55,7 @@
           181.9
          ],
          "t": "texte",
-         "c": "Selle (zone 2)"
+         "c": "solution technique de la fonction « Diriger »"
         },
         {
          "p": 6,
@@ -66,7 +66,7 @@
           213.2
          ],
          "t": "texte",
-         "c": "l’hélice (zone 3)"
+         "c": "solution technique de la fonction « Faire tourner l’hélice »"
         },
         {
          "p": 6,
@@ -77,7 +77,7 @@
           275.6
          ],
          "t": "texte",
-         "c": "Propulser le vélo en avant (zone 4)"
+         "c": "fonction technique dont la solution est « Foils avant et arrière »"
         },
         {
          "p": 6,
@@ -88,7 +88,7 @@
           319.8
          ],
          "t": "texte",
-         "c": "Foils avant et arrière (zone 5)"
+         "c": "solution technique de la fonction « Stocker et alimenter le système en énergie »"
         },
         {
          "p": 6,
@@ -99,11 +99,13 @@
           402.6
          ],
          "t": "texte",
-         "c": " puissance état de charge délivrée par la batterie / Moteur électrique (zone 6)"
+         "c": "solution technique de la fonction « Moduler la puissance délivrée par la batterie / afficher son état de charge »"
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases.",
+       "enonce": "Question 1 (2 points) : sur le document réponses N°1, à l’aide du document 2, pour le vélo hydrofoil à assistance électrique, compléter le tableau en associant fonction et solution.",
+       "texte_doc": "Question 1, ci-dessous (2 points) : FONCTION TECHNIQUE SOLUTION TECHNIQUE ………………………………………… Selle Diriger ………………………………………… Faire tourner l’hélice ………………………………………… Propulser le vélo en avant Hélice ………………………………………… Foils avant et arrière Stocker et alimenter le système en énergie ………………………………………… Faire tourner l’hélice pour pouvoir disposer Moteur électrique d’une assistance électrique Moduler la puissance délivrée par la batterie ………………………………………… Afficher son état de charge"
       }
      }
     ]
@@ -201,7 +203,9 @@
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases.",
+       "enonce": "Question 2 (2 points) : sur le document réponses N°1, à l’aide du document 2, compléter : • l’énergie de sortie, pendant la phase d’utilisation ; • la chaîne d’énergie (de l’assistance électrique) ; l h î d’i f ti",
+       "texte_doc": "Question 2, ci-dessous (2 points) :"
       }
      }
     ]
@@ -249,7 +253,7 @@
           278.1
          ],
          "t": "texte",
-         "c": "programme ci-dessous (zone 1)"
+         "c": "programme, 1er bloc (en haut) : AffichageLED avec Valeur …"
         },
         {
          "p": 8,
@@ -260,7 +264,7 @@
           329.5
          ],
          "t": "texte",
-         "c": "zone 2, en haut à droite du document"
+         "c": "programme, 2e bloc : si NiveauBatterie > 10 et NiveauBatterie ≤ … alors AffichageLED « ROUGE »"
         },
         {
          "p": 8,
@@ -271,7 +275,7 @@
           492.8
          ],
          "t": "texte",
-         "c": "zone 3, au milieu à gauche du document"
+         "c": "programme, 3e bloc : si NiveauBatterie > 25 et NiveauBatterie ≤ 50 alors AffichageLED avec Valeur …"
         },
         {
          "p": 8,
@@ -282,11 +286,13 @@
           543.8
          ],
          "t": "texte",
-         "c": "zone 4, au milieu à droite du document"
+         "c": "programme, 4e bloc : si NiveauBatterie > 50 et NiveauBatterie ≤ … alors"
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases.",
+       "enonce": "Question 4 (2 points) : sur le document réponses N°2, à l’aide du document 3, compléter les cases vides du programme.",
+       "texte_doc": "Question 4, ci-dessous (2 points) : à l’aide du document 3, compléter les cases vides du programme ci-dessous."
       }
      }
     ]
@@ -394,7 +400,9 @@
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases.",
+       "enonce": "Question 1 (8 points) : Sur l’annexe page 7 (à rendre avec la copie). À l’aide du document 1, compléter le schéma de la chaîne d’énergie du Domespace.",
+       "texte_doc": ""
       }
      }
     ]
@@ -503,7 +511,9 @@
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases.",
+       "enonce": "Question 2 (7 points) : Calculer la durée du déplacement de la maison lors de la rotation de nuit, puis sur l’annexe page 7 (à rendre avec la copie), compléter le programme « mode automatique » et le sous-programme « rotation de nuit ».",
+       "texte_doc": "Question 2 : Compléter le programme « mode automatique » et le sous-programme « rotation de nuit »."
       }
      }
     ]
@@ -644,7 +654,9 @@
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones à remplir."
+       "consigne": "Complète directement sur le document : clique dans les zones à remplir.",
+       "enonce": "Question 1 (5 points) Sur le document annexe réponse 1, identifier le besoin auquel répond la vigie. Sur le document annexe réponse 1, à l’aide du document 1, associer les solutions techniques aux fonctions techniques en replaçant les numéros dans les cases (six réponses attendues).",
+       "texte_doc": "Question 1 besoin : Solutions techniques : 1 volets pliants 4 panneau photovoltaïque et batterie 2 appareil photo 1 5 appareil photo 2 3 isolation laine de bois 6 ventilation 7 structure métallique acier"
       }
      }
     ]
@@ -698,7 +710,9 @@
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases.",
+       "enonce": "Question 2 - (4 points) Sur le document annexe réponse 1, à l’aide du document 2 : - indiquer la nature du mouvement de l’appareil photo 1 ; - déterminer pour la position 6 (60°) le temps écoulé entre deux prises de vue.",
+       "texte_doc": "Question 2 nature du mouvement de l’appareil photo 1 : temps écoulé :"
       }
      }
     ]
@@ -741,7 +755,9 @@
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones à remplir."
+       "consigne": "Complète directement sur le document : clique dans les zones à remplir.",
+       "enonce": "Question 3 (6 points) Sur le document annexe réponse 1, à l’aide du document 3, calculer la capacité de la batterie en respectant l’exigence suivante : « assurer une autonomie énergétique du système pendant 12 heures, sans apport solaire » https://groupe-reussite.fr/cours-particuliers/physique-chimie/tous-niveaux/france/",
+       "texte_doc": "Question 3 capacité de la batterie :"
       }
      }
     ]
@@ -894,7 +910,9 @@
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones à remplir."
+       "consigne": "Complète directement sur le document : clique dans les zones à remplir.",
+       "enonce": "Question 4 (5 points) Sur le document annexe réponse 2, à l’aide des documents 4 et 5 : - exprimer la valeur en écriture binaire du pixel P pour le cycle 2 ; - rechercher la valeur en écriture décimale du pixel P pour le cycle 1 et pour le cycle 2 ; - déduire si une alerte est donnée suite à la comparaison des images A et B en argumentant.",
+       "texte_doc": "valeur du pixel en écriture binaire valeur du pixel en écriture décimale pixel P 1 1 0 0 0 1 1 0 cycle 1 b8 b7 b6 b5 b4 b3 b2 b1 pixel P cycle 2 b8 b7 b6 b5 b4 b3 b2 b1 alerte (oui / non) et argumentation :"
       }
      }
     ]
@@ -981,7 +999,9 @@
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases.",
+       "enonce": "Question 5 (5 points) Sur le document annexe réponse 2, à l’aide du document 2, compléter le programme (cinq éléments attendus).",
+       "texte_doc": "Question 5"
       }
      }
     ]
@@ -1088,7 +1108,9 @@
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases.",
+       "enonce": "Question 3 (4 points) À l’aide du document 3, compléter le diagramme des blocs internes. Répondre sur le document annexe 1.",
+       "texte_doc": "Question 3"
       }
      }
     ]
@@ -1145,7 +1167,7 @@
           410.0
          ],
          "t": "texte",
-         "c": "zone 1, au milieu au centre du document"
+         "c": "si Bordure A détectée : tourner à droite de … degrés"
         },
         {
          "p": 8,
@@ -1156,7 +1178,7 @@
           446.5
          ],
          "t": "texte",
-         "c": "A (zone 2)"
+         "c": "si Bordure A détectée : puis avancer de … cm"
         },
         {
          "p": 8,
@@ -1167,7 +1189,7 @@
           576.5
          ],
          "t": "texte",
-         "c": "zone 3, au milieu à gauche du document"
+         "c": "condition du 2e bloc « si … alors »"
         },
         {
          "p": 8,
@@ -1178,7 +1200,7 @@
           611.8
          ],
          "t": "texte",
-         "c": "zone 4, en bas au centre du document"
+         "c": "2e bloc : tourner à … (direction) de 90°"
         },
         {
          "p": 8,
@@ -1189,11 +1211,13 @@
           646.6
          ],
          "t": "texte",
-         "c": "zone 5, en bas au centre du document"
+         "c": "2e bloc : puis avancer de … cm"
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases.",
+       "enonce": "Question 6 (5 points) À l'aide du document 6, compléter le programme sur l’annexe. Répondre sur le document annexe 2",
+       "texte_doc": "Question 6 A à compléter à compléter à compléter à compléter à compléter Page 8/8"
       }
      }
     ]

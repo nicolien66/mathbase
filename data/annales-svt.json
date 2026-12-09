@@ -182,7 +182,9 @@
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases.",
+       "enonce": "Question 1 (2 points) : à l’aide du document 1, compléter le QCM sur l’annexe.",
+       "texte_doc": "Question 1 (2 points) : à l’aide du document 1, pour chaque affirmation, cocher la bonne réponse. 1 Le SMB est une infection due à : ☐ un virus, ☐ une bactérie, ☐ un champignon microscopique. 2 P. destructans se développe : ☐ quelle que soit la température, ☐ à des températures situées entre 2°C et 20°C, ☐ à des températures supérieures à 20°C. 3 P. destructans infecte : ☐ les organes internes des chauves-souris, ☐ les poils des chauves-souris, ☐ les parties du corps de la chauve-souris dépourvues de poils. 4 La transmission de P. destructans à une chauve-souris se fait par : ☐ voies aériennes (projection de salive), ☐ contacts, ☐ la salive lors d’une morsure."
       }
      }
     ]
@@ -221,7 +223,7 @@
           628.4
          ],
          "t": "texte",
-         "c": "Question 2 (2 points) : à l’aide du document 2, compléter le tableau c (zone 1)"
+         "c": "Température corporelle en °C d’une chauve-souris en période de réveil"
         },
         {
          "p": 6,
@@ -232,7 +234,7 @@
           676.6
          ],
          "t": "texte",
-         "c": " torpeur corporelle : en °C d’une chauve-souris en (zone 2)"
+         "c": "Température corporelle en °C d’une chauve-souris en période de torpeur"
         },
         {
          "p": 6,
@@ -243,11 +245,13 @@
           724.7
          ],
          "t": "texte",
-         "c": "s du de SMB réveil : pendant l’hibernation pour un (zone 3)"
+         "c": "Nombre de périodes de réveil pendant l’hibernation pour un animal non atteint du SMB"
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases.",
+       "enonce": "Question 2 (2 points) : à l’aide du graphique du document 2, compléter le tableau sur l’annexe.",
+       "texte_doc": "Question 2 (2 points) : à l’aide du document 2, compléter le tableau ci-dessous. Température corporelle en °C d’une chauve-souris en …………….…… période de réveil : Température corporelle en °C d’une chauve-souris en …………….…… période de torpeur : Nombre de périodes de réveil pendant l’hibernation pour un …………….…… animal non atteint du SMB :"
       }
      }
     ]
@@ -688,7 +692,9 @@
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases.",
+       "enonce": "Question 1 (5 points) : voir annexe 1 page 7, à rendre avec la copie.",
+       "texte_doc": "Question 1 : À l’aide du document 1 et de vos connaissances, cocher la bonne réponse pour chaque proposition. 1. Les racines de la plante permettent de  prélever du dioxyde de carbone dans l’air,  capter la lumière,  absorber de l’eau et des sels minéraux dans le sol. 2. La production initiale de matière organique a lieu  dans les racines,  dans la tige,  dans les feuilles,  dans les grains de maïs. 3. La production initiale de matière organique nécessite  de la lumière et de la matière minérale (eau, sels minéraux, dioxyde de carbone),  de la lumière et de la matière organique,  de la matière apportée par la sève élaborée,  de la lumière et du dioxyde de carbone seulement. 4. La sève élaborée permet le transport  de sels minéraux et d’eau, des racines vers les feuilles,  de matière organique, des feuilles vers les autres organes de la plante,  de sels minéraux et d’eau, des feuilles vers les autres organes de la plante,  de dioxyde de carbone, des feuilles vers les organes de la plante. 5. Les grains de maïs contiennent de la matière organique  produite par les feuilles,  transportée par la sève brute,  provenant des racines,  sous forme de dioxyde de carbone. DNB – Épreuve de Sciences – Série générale"
       }
      }
     ]
@@ -875,7 +881,9 @@
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases.",
+       "enonce": "Question 2 (9 points) : répondre à la question sur l’annexe page 4 (à rendre avec la copie).",
+       "texte_doc": "Question 2 (9 points) : en utilisant les documents 3 et 4, cocher la bonne réponse pour chaque proposition. 2.1. D’après le document 3, dans la région de Coquimbo, les plaques tectoniques : ☐ s’écartent, ☐ se rapprochent. 2.2. D’après le document 4, les vibrations enregistrées à l’aide du logiciel Audacity sont dues : ☐ à la rupture de la plaque de polystyrène, ☐ à l’installation du serre-joint sur la plaque de polystyrène en début de l’expérience, ☐ à la déformation de la plaque de polystyrène. 2.3. D’après les documents 3 et 4, les forces exercées par le serre-joint représentent dans la réalité : ☐ des contraintes* de convergence (allant l’une vers l’autre) exercées sur la plaque, ☐ des contraintes verticales exercées sur la plaque, ☐ des contraintes de divergence (s’éloignant l’une de l’autre) exercées sur la plaque. *Contrainte : pression exercée sur… DNB – Épreuve de Sciences – Série générale"
       }
      }
     ]
@@ -1213,7 +1221,9 @@
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases.",
+       "enonce": "Question 1 (6 points) : grâce aux informations fournies par le document 1, répondre aux questions sur l’annexe (à rendre avec la copie).",
+       "texte_doc": "Question 1 (6 points) : grâce aux informations fournies par le document 1, indiquer, pour chaque phrase, la bonne réponse parmi les trois propositions. a. L’espèce la plus proche des genres Æpyornis et Mullerornis est :  L’autruche  L’émeu  Le kiwi b. Les genres Æpyornis et Mullerornis ont divergé il y a environ :  95 millions d’années  30 millions d’années  2 millions d’années c. Les deux espèces du genre Æpyornis ont divergé il y a environ :  95 millions d’années  30 millions d’années  2 millions d’années d. D’après cet arbre de parenté, l’ancêtre commun à l’ensemble des paléognathes serait vieux de :  55 millions d’années  70 millions d’années  95 millions d’années"
       }
      }
     ]
@@ -1393,7 +1403,9 @@
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases."
+       "consigne": "Complète directement sur le document : clique dans les zones en pointillés ou les cases.",
+       "enonce": "Question 2 (4 points) : à l’aide des documents 1A et 1B, répondre au questionnaire directement sur l’annexe 1.",
+       "texte_doc": "Question 2 (4 points) : cocher la ou les bonnes réponses : ☐ Les vers de terre permettent d'enrichir le sol en nitrates et phosphates grâce à leurs déjections. ☐ Les vers de terre fabriquent de la matière organique à partir de matière minérale. ☐ Le compost est riche en déjections de vers de terre. ☐ Il faut au moins un mois aux vers de terre pour dégrader des déchets alimentaires. DNB – Épreuve de Sciences – Série générale"
       }
      }
     ]

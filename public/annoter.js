@@ -196,7 +196,8 @@
             + (it.cochees.length ? "l'élève a coché « " + it.cochees.join(" » et « ") + " »" : "AUCUNE case cochée")
             + " — propositions de l'item : " + it.props.map(p => "« " + p + " »").join(" ; "));
         });
-        const out = { zones_remplies: reponses, cases_cochees: cochees };
+        const out = { consigne: params.enonce || "", texte_document: params.texte_doc || "",
+          zones_remplies: reponses, cases_cochees: cochees };
         if (params.marqueurs) out.reperes = reperes.map((r, k) => ({
           n: k + 1, nom: r.texte, position: Math.round(r.x * 100) + " % depuis la gauche, " + Math.round(r.y * 100) + " % depuis le haut" }));
         out._valeurs = valeurs.slice();

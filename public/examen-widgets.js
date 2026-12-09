@@ -135,12 +135,16 @@
     if (!l) return "";
     try {
       if (l.widget === "annoter") {
-        const e = l.etat, out = ["[Ce que l'élève a complété directement sur le document du sujet]"];
+        const e = l.etat, out = ["[Question traitée directement sur un document du sujet à compléter (annexe, tableau, schéma, programme ou carte)]"];
+        if (e.consigne) out.push("Consigne complète de la question : " + e.consigne);
+        if (e.texte_document) out.push("Texte imprimé sur le document à compléter (vierge) : " + e.texte_document);
+        out.push("Ce que l'élève a écrit ou coché — recopié MOT POUR MOT de sa copie. L'image jointe montre le document VIERGE : "
+          + "ne prête à l'élève aucune valeur qui ne figure pas ci-dessous, et compte faux ce qui est absent ou ne veut rien dire.");
         (e.zones_remplies || []).forEach(x => out.push("- " + x));
         if ((e.cases_cochees || []).length) out.push("QCM — une ligne par item ; juge chaque item séparément (une seule bonne réponse par item, sauf si la consigne dit « la ou les ») :");
         (e.cases_cochees || []).forEach(x => out.push("- " + x));
         (e.reperes || []).forEach(r => out.push("- repère " + r.n + " « " + (r.nom || "sans nom") + " » placé à " + r.position + " de la carte"));
-        if (out.length === 1) out.push("(rien)");
+        if (!(e.zones_remplies || []).length && !(e.cases_cochees || []).length && !(e.reperes || []).length) out.push("(rien)");
         return out.join("\n");
       }
       return "[" + l.widget + "] " + JSON.stringify(l.etat);

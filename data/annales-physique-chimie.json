@@ -3463,7 +3463,9 @@
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones à remplir."
+       "consigne": "Complète directement sur le document : clique dans les zones à remplir.",
+       "enonce": "Question 3 (3 points) : recopier le schéma suivant et compléter les pointillés afin de représenter cette conversion d’énergie dans l’oreille interne du grand dauphin. La courbe suivante indique le seuil de perception sonore d’un grand dauphin en fonction de la fréquence du signal. Le seuil de perception est le niveau sonore minimal, exprimé en décibels (dB), pour qu'un signal soit perçu. 140 120 (dB) 100 80 perception de 60 Seuil 40 20 20 200 2000 20 000 200000 Fréquence (Hz)",
+       "texte_doc": "Question 3 (3 points) : recopier le schéma suivant et compléter les pointillés af représenter cette conversion d’énergie dans l’oreille interne du grand dauphin."
       }
      }
     ]
@@ -3854,7 +3856,9 @@
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones à remplir."
+       "consigne": "Complète directement sur le document : clique dans les zones à remplir.",
+       "enonce": "Question 4 : (3 points) Sans recopier le diagramme énergétique du vélo, affecter à chaque numéro une forme d’énergie.",
+       "texte_doc": "( p ) Sans recopier le diagramme énergétique du vélo, affecter à chaque numéro d’énergie."
       }
      }
     ]
@@ -4013,7 +4017,9 @@
         }
        ],
        "marqueurs": false,
-       "consigne": "Complète directement sur le document : clique dans les zones à remplir."
+       "consigne": "Complète directement sur le document : clique dans les zones à remplir.",
+       "enonce": "Question 8 (3 points) : le diagramme de conversion d’énergie ci-contre concerne un des moteurs du taxi volant. Sans recopier le diagramme sur la copie, attribuer aux numéros 1, 2 et 3 les différentes formes d’énergie en choisissant parmi les suivantes : lumineuse, électrique, thermique, cinétique et potentielle, nucléaire. L’autonomie des batteries permet au taxi volant de voler pendant 19 minutes au maximum.",
+       "texte_doc": ""
       }
      }
     ]
