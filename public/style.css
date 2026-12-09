@@ -2479,8 +2479,8 @@ tr.cpx-partiel td:nth-child(4){color:#e6c26e;}
 .dz-exo { color: var(--muted); font-size: .8rem; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dz-plier { flex: none; border: 1px solid var(--border2); background: transparent; color: var(--muted); border-radius: 8px; padding: .35rem .7rem; font-size: .82rem; cursor: pointer; }
 .dz-plier:hover { color: var(--accent); border-color: var(--accent); }
-.dz-corps { max-height: 48vh; overflow: auto; padding: .5rem; background: #fff; }
-.dz-corps .az-cadre { max-height: none; overflow: visible; border: 0; }
+.dz-corps { padding: .5rem; background: #fff; }   /* document affiché en entier, sans barre de défilement */
+.dz-corps .az-cadre, .qz .az-cadre { max-height: none !important; overflow: visible !important; border: 0; }
 .dz.plie .dz-corps, .dz.plie .dz-fl, .dz.plie .dz-num { display: none; }
 .dz-replie { color: var(--muted); font-size: .85rem; }
 .qz { margin: .2rem 0 .5rem; }
