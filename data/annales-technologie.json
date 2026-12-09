@@ -13,6 +13,7 @@
   "questions": [
    {
     "pages": [
+     7,
      5
     ],
     "pages_total": 10,
@@ -43,7 +44,7 @@
           150.4
          ],
          "t": "texte",
-         "c": ""
+         "c": "FONCTION TECHNIQUE (zone 1)"
         },
         {
          "p": 6,
@@ -54,7 +55,7 @@
           181.9
          ],
          "t": "texte",
-         "c": ""
+         "c": "Selle (zone 2)"
         },
         {
          "p": 6,
@@ -65,7 +66,7 @@
           213.2
          ],
          "t": "texte",
-         "c": ""
+         "c": "l’hélice (zone 3)"
         },
         {
          "p": 6,
@@ -76,7 +77,7 @@
           275.6
          ],
          "t": "texte",
-         "c": ""
+         "c": "Propulser le vélo en avant (zone 4)"
         },
         {
          "p": 6,
@@ -87,7 +88,7 @@
           319.8
          ],
          "t": "texte",
-         "c": ""
+         "c": "Foils avant et arrière (zone 5)"
         },
         {
          "p": 6,
@@ -98,7 +99,7 @@
           402.6
          ],
          "t": "texte",
-         "c": ""
+         "c": " puissance état de charge délivrée par la batterie / Moteur électrique (zone 6)"
         }
        ],
        "marqueurs": false,
@@ -109,6 +110,7 @@
    },
    {
     "pages": [
+     7,
      5,
      6
     ],
@@ -215,6 +217,7 @@
    },
    {
     "pages": [
+     9,
      6,
      5
     ],
@@ -246,7 +249,7 @@
           278.1
          ],
          "t": "texte",
-         "c": "case du programme"
+         "c": "programme ci-dessous (zone 1)"
         },
         {
          "p": 8,
@@ -257,7 +260,7 @@
           329.5
          ],
          "t": "texte",
-         "c": "case du programme"
+         "c": "zone 2, en haut à droite du document"
         },
         {
          "p": 8,
@@ -268,7 +271,7 @@
           492.8
          ],
          "t": "texte",
-         "c": "case du programme"
+         "c": "zone 3, au milieu à gauche du document"
         },
         {
          "p": 8,
@@ -279,7 +282,7 @@
           543.8
          ],
          "t": "texte",
-         "c": "case du programme"
+         "c": "zone 4, au milieu à droite du document"
         }
        ],
        "marqueurs": false,
@@ -322,6 +325,7 @@
   "questions": [
    {
     "pages": [
+     7,
      6,
      5
     ],
@@ -397,6 +401,7 @@
    },
    {
     "pages": [
+     7,
      6,
      5
     ],
@@ -537,6 +542,7 @@
   "questions": [
    {
     "pages": [
+     9,
      6,
      7
     ],
@@ -645,6 +651,7 @@
    },
    {
     "pages": [
+     9,
      7,
      6
     ],
@@ -698,6 +705,7 @@
    },
    {
     "pages": [
+     9,
      7,
      8
     ],
@@ -740,6 +748,7 @@
    },
    {
     "pages": [
+     10,
      8,
      7
     ],
@@ -793,7 +802,7 @@
           190
          ],
          "t": "texte",
-         "c": "pixel P cycle 2 — bit b8"
+         "c": "pixel P cycle 2 — bit b8 (poids 128, 1e case en partant de la gauche)"
         },
         {
          "p": 9,
@@ -804,7 +813,7 @@
           190
          ],
          "t": "texte",
-         "c": "pixel P cycle 2 — bit b7"
+         "c": "pixel P cycle 2 — bit b7 (poids 64, 2e case en partant de la gauche)"
         },
         {
          "p": 9,
@@ -815,7 +824,7 @@
           190
          ],
          "t": "texte",
-         "c": "pixel P cycle 2 — bit b6"
+         "c": "pixel P cycle 2 — bit b6 (poids 32, 3e case en partant de la gauche)"
         },
         {
          "p": 9,
@@ -826,7 +835,7 @@
           190
          ],
          "t": "texte",
-         "c": "pixel P cycle 2 — bit b5"
+         "c": "pixel P cycle 2 — bit b5 (poids 16, 4e case en partant de la gauche)"
         },
         {
          "p": 9,
@@ -837,7 +846,7 @@
           190
          ],
          "t": "texte",
-         "c": "pixel P cycle 2 — bit b4"
+         "c": "pixel P cycle 2 — bit b4 (poids 8, 5e case en partant de la gauche)"
         },
         {
          "p": 9,
@@ -848,7 +857,7 @@
           190
          ],
          "t": "texte",
-         "c": "pixel P cycle 2 — bit b3"
+         "c": "pixel P cycle 2 — bit b3 (poids 4, 6e case en partant de la gauche)"
         },
         {
          "p": 9,
@@ -859,7 +868,7 @@
           190
          ],
          "t": "texte",
-         "c": "pixel P cycle 2 — bit b2"
+         "c": "pixel P cycle 2 — bit b2 (poids 2, 7e case en partant de la gauche)"
         },
         {
          "p": 9,
@@ -870,7 +879,7 @@
           190
          ],
          "t": "texte",
-         "c": "pixel P cycle 2 — bit b1"
+         "c": "pixel P cycle 2 — bit b1 (poids 1, 8e case en partant de la gauche)"
         },
         {
          "p": 9,
@@ -892,6 +901,7 @@
    },
    {
     "pages": [
+     10,
      8,
      9
     ],
@@ -1009,6 +1019,7 @@
    },
    {
     "pages": [
+     7,
      6,
      5
     ],
@@ -1102,6 +1113,7 @@
    },
    {
     "pages": [
+     9,
      6,
      10
     ],
@@ -1133,7 +1145,7 @@
           410.0
          ],
          "t": "texte",
-         "c": "cadre vide"
+         "c": "zone 1, au milieu au centre du document"
         },
         {
          "p": 8,
@@ -1144,7 +1156,7 @@
           446.5
          ],
          "t": "texte",
-         "c": "cadre vide"
+         "c": "A (zone 2)"
         },
         {
          "p": 8,
@@ -1155,7 +1167,7 @@
           576.5
          ],
          "t": "texte",
-         "c": "cadre vide"
+         "c": "zone 3, au milieu à gauche du document"
         },
         {
          "p": 8,
@@ -1166,7 +1178,7 @@
           611.8
          ],
          "t": "texte",
-         "c": "cadre vide"
+         "c": "zone 4, en bas au centre du document"
         },
         {
          "p": 8,
@@ -1177,7 +1189,7 @@
           646.6
          ],
          "t": "texte",
-         "c": "cadre vide"
+         "c": "zone 5, en bas au centre du document"
         }
        ],
        "marqueurs": false,
