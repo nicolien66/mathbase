@@ -59,6 +59,12 @@ let _pdfjsKO = false, _canvasKO = false;
 async function _loadPdfjs() {
   if (_pdfjsKO) return null;
   if (_pdfjs) return _pdfjs;
+  /* pdfjs a besoin de DOMMatrix / Path2D pour certains motifs et images ; sous
+     Node, @napi-rs/canvas les fournit (sinon : « DOMMatrix is not defined »). */
+  try {
+    const c = require("@napi-rs/canvas");
+    for (const k of ["DOMMatrix", "Path2D", "ImageData"]) if (!globalThis[k] && c[k]) globalThis[k] = c[k];
+  } catch (_) { /* rendu d'images indisponible : le texte reste lisible */ }
   // Le chemin du module varie selon la version de pdfjs-dist : on essaie les
   // variantes connues plutôt que d'échouer sur la première.
   const chemins = [
@@ -117,6 +123,20 @@ function _cheminSujet(relUrl) {
   return path.join(__dirname, "public", rel);
 }
 
+class _FabriqueCanevas {
+  constructor(lib) { this.lib = lib; }
+  create(w, h) {
+    const canvas = this.lib.createCanvas(Math.max(1, w | 0), Math.max(1, h | 0));
+    return { canvas, context: canvas.getContext("2d") };
+  }
+  reset(c, w, h) { c.canvas.width = Math.max(1, w | 0); c.canvas.height = Math.max(1, h | 0); }
+  destroy(c) { if (c.canvas) { c.canvas.width = 1; c.canvas.height = 1; } c.canvas = null; c.context = null; }
+}
+function _policesPdfjs() {
+  try { return path.join(path.dirname(require.resolve("pdfjs-dist/package.json")), "standard_fonts") + path.sep; }
+  catch (_) { return undefined; }
+}
+
 async function renderPageImage(relUrl, pageNum, scale = 1.7) {
   const cle = relUrl + "#" + pageNum;
   if (_pageCache.has(cle)) return _pageCache.get(cle);
@@ -128,7 +148,12 @@ async function renderPageImage(relUrl, pageNum, scale = 1.7) {
 
   try {
     const data = new Uint8Array(fs.readFileSync(file));
-    const task = mod.pdfjs.getDocument({ data, isEvalSupported: false });
+    /* pdfjs crée des canevas intermédiaires pour les photos (image B des sujets de
+       français, cartes…) : sans fabrique, il réclame le module « canvas », absent,
+       et l'erreur, levée hors de toute promesse, faisait tomber tout le serveur. */
+    const fabrique = new _FabriqueCanevas(mod.canvas);
+    const task = mod.pdfjs.getDocument({ data, isEvalSupported: false, canvasFactory: fabrique,
+      standardFontDataUrl: _policesPdfjs() });
     const doc  = await task.promise;
     const fermer = () => { try { task.destroy(); } catch (_) {} };
     if (pageNum < 1 || pageNum > doc.numPages) { fermer(); return null; }
@@ -138,7 +163,7 @@ async function renderPageImage(relUrl, pageNum, scale = 1.7) {
     const ctx = cv.getContext("2d");
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, cv.width, cv.height);
-    await page.render({ canvasContext: ctx, viewport }).promise;
+    await page.render({ canvasContext: ctx, viewport, canvasFactory: fabrique }).promise;
     const url = "data:image/png;base64," + cv.toBuffer("image/png").toString("base64");
     fermer();
 
@@ -151,6 +176,11 @@ async function renderPageImage(relUrl, pageNum, scale = 1.7) {
   }
 }
 const MISTRAL_API_KEY = process.env.MISTRAL_KEY;
+
+/* Garde-fou : une erreur levée hors d'une promesse (rendu PDF notamment) ne doit
+   plus arrêter le serveur entier — la requête concernée échoue, les autres continuent. */
+process.on("uncaughtException", e => console.error("[serveur] erreur non rattrapée :", e && (e.stack || e.message)));
+process.on("unhandledRejection", e => console.error("[serveur] promesse rejetée non traitée :", e && (e.stack || e.message || e)));
 
 /* ═══════════ AUTHENTIFICATION (zéro dépendance : crypto natif) ═══════════ */
 const JWT_SECRET = process.env.JWT_SECRET || "mathbase-dev-secret-changez-moi-en-production";
