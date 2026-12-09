@@ -160,5 +160,50 @@
     }
   }
 
-  window.MB_ZONES = { charger, utilisable, dessiner };
+  /* ── Sujets à documents (sciences, français, histoire-géo) ──
+     docs : blocs non-questions (documents, textes, énoncés, annexes) ;
+     q[i].zp : la question seule ; q[i].choix : sujets au choix. */
+  function aDocs(z, zi) {
+    const q = z && z.q && z.q[zi];
+    return !!(window.pdfjsLib && z && Array.isArray(z.docs) && q && Array.isArray(q.zp) && q.zp.length);
+  }
+  /* Dessine une liste de morceaux [page, haut, bas], empilés, sans surlignage. */
+  async function peindre(hote, z, morceaux, message) {
+    if (!hote) return false;
+    if (!morceaux || !morceaux.length) { hote.innerHTML = ""; return false; }
+    const url = "/" + z.pdf.replace(/^\//, "");
+    const jeton = (hote._jeton = (hote._jeton || 0) + 1);
+    hote.innerHTML = `<div class="az-charge">${message || "Chargement…"}</div>`;
+    try {
+      const largeur = m => { const x = z.x[String(m[0])] || [20, 575]; return x[1] - x[0]; };
+      const W = Math.max.apply(null, morceaux.map(largeur));
+      const toiles = [];
+      for (const [p, y0, y1] of morceaux) {
+        const [x0, x1] = z.x[String(p)] || [20, 575];
+        const src = await page(url, p);
+        const cv = document.createElement("canvas");
+        cv.width = Math.round(W * ECHELLE);
+        cv.height = Math.max(1, Math.round((y1 - y0) * ECHELLE));
+        const g = cv.getContext("2d");
+        g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+        g.drawImage(src, x0 * ECHELLE, y0 * ECHELLE, (x1 - x0) * ECHELLE, (y1 - y0) * ECHELLE,
+          0, 0, (x1 - x0) * ECHELLE, (y1 - y0) * ECHELLE);
+        cv.className = "az-morceau";
+        toiles.push(cv);
+      }
+      if (jeton !== hote._jeton) return false;      /* un autre dessin a pris la place */
+      hote.innerHTML = "";
+      const cadre = document.createElement("div");
+      cadre.className = "az-cadre seule";
+      toiles.forEach(t => cadre.appendChild(t));
+      hote.appendChild(cadre);
+      return true;
+    } catch (e) {
+      console.error(e);
+      if (jeton === hote._jeton) hote.innerHTML = `<div class="az-charge">Ce passage n'a pas pu être affiché : ouvre le sujet complet.</div>`;
+      return false;
+    }
+  }
+
+  window.MB_ZONES = { charger, utilisable, dessiner, aDocs, peindre };
 })();

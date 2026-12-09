@@ -1503,6 +1503,138 @@ function allerQuestion(i) {
   window.scrollTo(0, 0);
 }
 
+/* ═══════════ SUJETS À DOCUMENTS ═══════════
+   Sciences, français, histoire-géographie : en haut, les documents du sujet
+   (flèches pour passer de l'un à l'autre, quelle que soit la question), puis
+   la question seule. Pour une rédaction, les documents sont repliés et la zone
+   de réponse est agrandie ; les sujets au choix sont présentés en onglets. */
+const MATIERES_DOCS = ["physique-chimie", "svt", "technologie", "francais", "histoire", "geographie"];
+const _cleZ = (p, y) => p * 10000 + y;
+function modeDocuments(q) {
+  const mat = (EXAM.annale && EXAM.annale.matiere) || (window.MB_MAT ? MB_MAT.id : "");
+  return !!(EXAM.pdf && EXAM.zones && q && q._zi != null && window.MB_ZONES && MB_ZONES.aDocs
+    && MB_ZONES.aDocs(EXAM.zones, q._zi) && MATIERES_DOCS.includes(mat));
+}
+/* document à montrer en arrivant sur une question : l'énoncé intermédiaire qui
+   la précède directement, sinon le premier document de son exercice */
+function docDeDepart(zi) {
+  const z = EXAM.zones, q = z.q[zi];
+  const debut = _cleZ(q.zp[0][0], q.zp[0][1]);
+  const ds = z.docs.map((d, i) => ({ d, i })).filter(x => x.d.e === q.e);
+  if (!ds.length) return null;
+  let prec = -1;
+  z.q.forEach((r, j) => {
+    if (j === zi || r.e !== q.e || !r.zp || !r.zp.length) return;
+    const f = r.zp[r.zp.length - 1], k = _cleZ(f[0], f[2]);
+    if (k <= debut + 2 && k > prec) prec = k;
+  });
+  const juste = ds.filter(x => {
+    const f = x.d.z[x.d.z.length - 1];
+    return !x.d.t && _cleZ(f[0], f[2]) <= debut + 4 && _cleZ(x.d.z[0][0], x.d.z[0][1]) >= prec - 4;
+  });
+  return juste.length ? { i: juste[juste.length - 1].i, juste: true } : { i: ds[0].i, juste: false };
+}
+function nomExerciceDoc(e) {
+  const q = EXAM.qs.find(x => x._zi != null && EXAM.zones.q[x._zi] && EXAM.zones.q[x._zi].e === e);
+  return q && q._label ? String(q._label).split(" \u00b7 ")[0] : "";
+}
+function afficherDocument() {
+  const z = EXAM.zones, n = z.docs.length;
+  const boite = document.getElementById("dz");
+  if (!boite || !n) return;
+  const i = Math.max(0, Math.min(n - 1, EXAM.docI || 0));
+  const d = z.docs[i];
+  const exo = nomExerciceDoc(d.e);
+  const plie0 = boite.classList.contains("plie");
+  document.getElementById("dz-titre").innerHTML = plie0
+    ? `<span class="dz-replie">Documents du sujet (${n}) \u2014 repli\u00e9s pour te laisser la place d'\u00e9crire</span>`
+    : `<span class="dz-num">${i + 1} / ${n}</span> <strong>${escapeHtml(d.t || "\u00c9nonc\u00e9")}</strong>`
+    + (exo ? `<span class="dz-exo">${escapeHtml(exo)}</span>` : "");
+  document.getElementById("dz-prec").disabled = i <= 0;
+  document.getElementById("dz-suiv").disabled = i >= n - 1;
+  const plie = boite.classList.contains("plie");
+  document.getElementById("dz-plier").textContent = plie
+    ? "\ud83d\udcc4 Afficher les documents" : "Masquer les documents";
+  if (!plie) MB_ZONES.peindre(document.getElementById("dz-hote"), z, d.z, "Chargement du document\u2026");
+}
+function monterDocuments(q) {
+  const z = EXAM.zones;
+  if (!z.docs.length) { const b = document.getElementById("dz"); if (b) b.remove(); return; }
+  const qz = z.q[q._zi];
+  const dep = docDeDepart(q._zi);
+  if (dep && (EXAM.docE !== qz.e || EXAM.docI == null || dep.juste)) EXAM.docI = dep.i;
+  if (EXAM.docI == null) EXAM.docI = 0;
+  EXAM.docE = qz.e;
+  document.getElementById("dz-prec").onclick = () => { EXAM.docI--; afficherDocument(); };
+  document.getElementById("dz-suiv").onclick = () => { EXAM.docI++; afficherDocument(); };
+  document.getElementById("dz-plier").onclick = () => {
+    document.getElementById("dz").classList.toggle("plie");
+    afficherDocument();
+  };
+  afficherDocument();
+}
+function choixCourant(qz) {
+  if (!qz || !qz.choix) return null;
+  EXAM.choix = EXAM.choix || {};
+  const k = EXAM.choix[EXAM.index];
+  return k != null && qz.choix[k] ? k : 0;
+}
+function dessinerQuestionSeule(q) {
+  const z = EXAM.zones, qz = z.q[q._zi];
+  const hote = document.getElementById("az-hote");
+  if (qz.choix) {
+    const k = choixCourant(qz);
+    const ong = document.getElementById("qz-onglets");
+    if (ong) {
+      ong.innerHTML = qz.choix.map((c, j) =>
+        `<button type="button" class="qz-onglet${j === k ? " actif" : ""}" data-choix="${j}">${escapeHtml(c.t)}</button>`).join("");
+      ong.querySelectorAll("[data-choix]").forEach(b => {
+        b.onclick = () => {
+          EXAM.choix[EXAM.index] = Number(b.dataset.choix);
+          dessinerQuestionSeule(q);
+          majCompteur();
+        };
+      });
+    }
+    MB_ZONES.peindre(hote, z, (qz.zc || []).concat(qz.choix[k].z), "Chargement du sujet\u2026");
+  } else {
+    MB_ZONES.peindre(hote, z, qz.zp, "Chargement de la question\u2026");
+  }
+}
+/* longueur attendue pour la question courante (ou le sujet au choix) */
+function longueurAttendue() {
+  const q = EXAM.qs[EXAM.index];
+  if (!modeDocuments(q)) return null;
+  const qz = EXAM.zones.q[q._zi];
+  const k = choixCourant(qz);
+  return (k != null && qz.choix[k].lg) || qz.lg || null;
+}
+function compterMots(t) {
+  return (String(t || "").match(/[\p{L}\p{N}]+(?:['\u2019\-][\p{L}\p{N}]+)*/gu) || []).length;
+}
+function majCompteur() {
+  const el = document.getElementById("exam-compteur");
+  if (!el || el.hidden) return;
+  const ta = document.getElementById("exam-answer");
+  const mots = compterMots(ta.value);
+  const lignes = mots / 12;
+  const lg = longueurAttendue();
+  const fmt = x => (Math.round(x * 10) / 10).toString().replace(".", ",");
+  let objectif = "", part = null;
+  if (lg) {
+    const sens = lg.s === "min" ? "au moins " : "environ ";
+    if (lg.u === "mots") { objectif = `objectif : ${sens}${lg.n} mots`; part = mots / lg.n; }
+    else {
+      objectif = `objectif : ${sens}${lg.l} ligne${lg.l > 1 ? "s" : ""}` + (lg.u === "pages" ? ` (${lg.txt})` : "");
+      part = lignes / lg.l;
+    }
+  }
+  el.innerHTML = `<span><strong>${mots}</strong> mot${mots > 1 ? "s" : ""} \u00b7 \u2248 <strong>${fmt(lignes)}</strong> ligne${lignes >= 2 ? "s" : ""}`
+    + ` <span class="exam-compteur-aide">(12 mots par ligne)</span></span>`
+    + (objectif ? `<span class="exam-compteur-obj${part >= 1 ? " ok" : ""}">${objectif}${part >= 1 ? " \u2714" : ""}</span>` : "")
+    + (part != null ? `<span class="exam-compteur-barre"><span style="width:${Math.min(100, Math.round(part * 100))}%"></span></span>` : "");
+}
+
 function paintExamQuestion() {
   const q = EXAM.qs[EXAM.index];
   const saved = EXAM.answers[EXAM.index];
@@ -1514,8 +1646,22 @@ function paintExamQuestion() {
   if (window.MB_DICTEE) MB_DICTEE.arreter();
   /* Dictée du brevet : pas d'énoncé dans le PDF, le texte est lu à voix haute. */
   const dictee = !!(q.dictee && q.dictee.texte && window.MB_DICTEE);
+  const docs = !dictee && modeDocuments(q);
+  const qzDocs = docs ? EXAM.zones.q[q._zi] : null;
+  const longue = !!(qzDocs && qzDocs.long);
   const zone = !dictee && EXAM.pdf && EXAM.zones && q._zi != null && window.MB_ZONES && MB_ZONES.utilisable(EXAM.zones, q._zi);
+  const sujetComplet = `<details class="exam-pdf-bar"><summary>\ud83d\udcc4 Voir le sujet complet (PDF)</summary>`
+      + `<iframe class="annale-pdf" style="height:52vh;margin-top:0.6rem" src="${escapeHtml(EXAM.annale.image_url)}#view=FitH" title="Sujet PDF"></iframe></details>`;
   const pdfBar = dictee ? MB_DICTEE.html(q)
+    : docs
+    ? `<div class="dz${longue ? " plie" : ""}" id="dz"><div class="dz-barre">`
+      + `<button type="button" class="dz-fl" id="dz-prec" aria-label="Document pr\u00e9c\u00e9dent">\u25c0</button>`
+      + `<div class="dz-titre" id="dz-titre"></div>`
+      + `<button type="button" class="dz-fl" id="dz-suiv" aria-label="Document suivant">\u25b6</button>`
+      + `<button type="button" class="dz-plier" id="dz-plier"></button></div>`
+      + `<div class="dz-corps" id="dz-hote"></div></div>`
+      + `<div class="qz">${qzDocs.choix ? `<div class="qz-onglets" id="qz-onglets"></div>` : ""}`
+      + `<div class="az-hote" id="az-hote"></div></div>` + sujetComplet
     : zone
     ? `<div class="az-hote" id="az-hote"></div>`
       + `<details class="exam-pdf-bar"><summary>\ud83d\udcc4 Voir le sujet complet (PDF)</summary>`
@@ -1542,7 +1688,8 @@ function paintExamQuestion() {
   document.querySelectorAll("[data-go]").forEach(b => {
     b.onclick = () => allerQuestion(Number(b.dataset.go));
   });
-  if (zone) MB_ZONES.dessiner(document.getElementById("az-hote"), EXAM.zones, q._zi);
+  if (docs) { monterDocuments(q); dessinerQuestionSeule(q); }
+  else if (zone) MB_ZONES.dessiner(document.getElementById("az-hote"), EXAM.zones, q._zi);
   if (dictee) MB_DICTEE.monter(q);
   const ta = document.getElementById("exam-answer");
   /* Une question PASSÉE reste ouverte : c'est tout l'intérêt d'y revenir.
@@ -1556,6 +1703,17 @@ function paintExamQuestion() {
   ta.spellcheck = !dictee;   /* pas de correcteur orthographique pendant la dictée */
   ta.setAttribute("autocorrect", dictee ? "off" : "on");
   ta.setAttribute("autocapitalize", dictee ? "off" : "sentences");
+  /* rédaction : grande zone de réponse et compteur de mots / lignes */
+  ta.classList.toggle("exam-answer-long", longue);
+  let cpt = document.getElementById("exam-compteur");
+  if (!cpt) {
+    cpt = document.createElement("div");
+    cpt.id = "exam-compteur"; cpt.className = "exam-compteur";
+    ta.insertAdjacentElement("afterend", cpt);
+    ta.addEventListener("input", majCompteur);
+  }
+  cpt.hidden = !(docs && (longue || qzDocs.lg));
+  majCompteur();
   /* Widget de la question, s'il y en a un : tableau à compléter, axe gradué,
      diagramme… En son absence, la page reste en réponse rédigée. */
   if (window.MB_EXAM_WIDGET) {
@@ -1622,9 +1780,13 @@ async function submitExamAnswer() {
       await new Promise(r => setTimeout(r, 600));
       result = { verdict: "partial", analyse: "Mode démo : compare ta réponse au corrigé ci-dessous — le serveur Polymates fournira une correction détaillée de ta démarche.", solution: q.solution || "—" };
     } else {
+      /* sujet au choix : le correcteur doit savoir lequel l'élève a traité */
+      const qzc = modeDocuments(q) ? EXAM.zones.q[q._zi] : null;
+      const kc = choixCourant(qzc);
+      const reponse = kc != null && answer ? "[Sujet choisi : " + qzc.choix[kc].t + "]\n\n" + answer : answer;
       const envoi = resumePlateau
-        ? (answer ? answer + "\n\n" + resumePlateau : resumePlateau)
-        : answer;
+        ? (reponse ? reponse + "\n\n" + resumePlateau : resumePlateau)
+        : reponse;
       const res = await MB_AUTH.apiFetch("/exercises/correct", { method: "POST", body: JSON.stringify({ exercise: pseudoEx, answer: envoi }) });
       if (!res.ok) {
         // On récupère le message réel du serveur au lieu de le perdre.

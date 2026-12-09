@@ -2465,3 +2465,34 @@ tr.cpx-partiel td:nth-child(4){color:#e6c26e;}
 .dic-rythme { font-size: .85rem; color: var(--muted); display: inline-flex; gap: .4rem; align-items: center; margin-left: auto; text-transform: none; letter-spacing: 0; }
 .dic-rythme select { padding: .3rem .5rem; border-radius: 6px; border: 1px solid var(--border2); background: var(--surface3); color: var(--text); }
 .dic-etat { margin-top: .7rem; font-size: .88rem; color: var(--accent); min-height: 1.2em; }
+
+/* ── Sujets à documents : visionneuse de documents + question seule ── */
+.dz { border: 1px solid rgba(200,185,122,0.35); border-radius: 12px; background: var(--surface2); margin: .4rem 0 .8rem; overflow: hidden; }
+.dz-barre { display: flex; align-items: center; gap: .5rem; padding: .45rem .6rem; border-bottom: 1px solid rgba(200,185,122,0.2); }
+.dz.plie .dz-barre { border-bottom: 0; }
+.dz-fl { flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--border2); background: var(--surface3); color: var(--text); font-size: .9rem; cursor: pointer; }
+.dz-fl:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.dz-fl:disabled { opacity: .3; cursor: default; }
+.dz-titre { flex: 1; min-width: 0; font-size: .92rem; color: var(--text); display: flex; flex-wrap: wrap; gap: .1rem .5rem; align-items: baseline; }
+.dz-titre strong { font-weight: 600; }
+.dz-num { color: var(--accent); font-variant-numeric: tabular-nums; }
+.dz-exo { color: var(--muted); font-size: .8rem; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dz-plier { flex: none; border: 1px solid var(--border2); background: transparent; color: var(--muted); border-radius: 8px; padding: .35rem .7rem; font-size: .82rem; cursor: pointer; }
+.dz-plier:hover { color: var(--accent); border-color: var(--accent); }
+.dz-corps { max-height: 48vh; overflow: auto; padding: .5rem; background: #fff; }
+.dz-corps .az-cadre { max-height: none; overflow: visible; border: 0; }
+.dz.plie .dz-corps, .dz.plie .dz-fl, .dz.plie .dz-num { display: none; }
+.dz-replie { color: var(--muted); font-size: .85rem; }
+.qz { margin: .2rem 0 .5rem; }
+.qz .az-cadre { max-height: none; }
+.qz-onglets { display: flex; gap: .3rem; margin-bottom: -1px; }
+.qz-onglet { border: 1px solid var(--border2); border-bottom: 0; background: var(--surface2); color: var(--muted); padding: .45rem .9rem; border-radius: 9px 9px 0 0; font-size: .9rem; cursor: pointer; }
+.qz-onglet.actif { background: #fff; color: #17120c; font-weight: 600; }
+.exam-answer.exam-answer-long { min-height: 62vh; font-size: 1rem; line-height: 1.6; }
+.exam-compteur { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; font-size: .85rem; color: var(--muted); margin: .35rem 0 .2rem; }
+.exam-compteur strong { color: var(--text); }
+.exam-compteur-aide { opacity: .7; }
+.exam-compteur-obj.ok { color: #7fbf7f; }
+.exam-compteur-barre { flex: 1 1 120px; max-width: 260px; height: 6px; border-radius: 3px; background: var(--surface3); overflow: hidden; }
+.exam-compteur-barre span { display: block; height: 100%; background: var(--accent); }
+.exam-compteur[hidden] { display: none; }
