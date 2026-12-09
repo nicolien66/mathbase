@@ -45,7 +45,7 @@
           176.5
          ],
          "t": "case",
-         "c": "1 Le SMB est une infection due à → un virus,",
+         "c": "1. Le SMB est une infection due à → un virus",
          "g": 1
         },
         {
@@ -57,7 +57,7 @@
           201.0
          ],
          "t": "case",
-         "c": "1 Le SMB est une infection due à → une bactérie,",
+         "c": "1. Le SMB est une infection due à → une bactérie",
          "g": 1
         },
         {
@@ -69,7 +69,7 @@
           225.5
          ],
          "t": "case",
-         "c": "1 Le SMB est une infection due à → un champignon microscopique",
+         "c": "1. Le SMB est une infection due à → un champignon microscopique",
          "g": 1
         },
         {
@@ -81,7 +81,7 @@
           281.7
          ],
          "t": "case",
-         "c": "2 P. destructans se développe → quelle que soit la température,",
+         "c": "2. P. destructans se développe → quelle que soit la température",
          "g": 2
         },
         {
@@ -93,7 +93,7 @@
           306.2
          ],
          "t": "case",
-         "c": "2 P. destructans se développe → à des températures situées entre 2°C et 20°C,",
+         "c": "2. P. destructans se développe → à des températures situées entre 2 °C et 20 °C",
          "g": 2
         },
         {
@@ -105,7 +105,7 @@
           330.6
          ],
          "t": "case",
-         "c": "2 P. destructans se développe → à des températures supérieures à 20°C",
+         "c": "2. P. destructans se développe → à des températures supérieures à 20 °C",
          "g": 2
         },
         {
@@ -117,7 +117,7 @@
           386.9
          ],
          "t": "case",
-         "c": "3 P. destructans infecte → les organes internes des chauves-souris,",
+         "c": "3. P. destructans infecte → les organes internes des chauves-souris",
          "g": 3
         },
         {
@@ -129,7 +129,7 @@
           411.4
          ],
          "t": "case",
-         "c": "3 P. destructans infecte → les poils des chauves-souris,",
+         "c": "3. P. destructans infecte → les poils des chauves-souris",
          "g": 3
         },
         {
@@ -141,7 +141,7 @@
           435.9
          ],
          "t": "case",
-         "c": "3 P. destructans infecte → les parties du corps de la chauve-souris dépourvues de",
+         "c": "3. P. destructans infecte → les parties du corps de la chauve-souris dépourvues de poils",
          "g": 3
         },
         {
@@ -153,7 +153,7 @@
           492.1
          ],
          "t": "case",
-         "c": "4 La transmission de P. destructans à une chauve-souris se fait par → voies aériennes (projection de salive),",
+         "c": "4. La transmission de P. destructans à une chauve-souris se fait par → voies aériennes (projection de salive)",
          "g": 4
         },
         {
@@ -165,7 +165,7 @@
           516.5
          ],
          "t": "case",
-         "c": "4 La transmission de P. destructans à une chauve-souris se fait par → contacts,",
+         "c": "4. La transmission de P. destructans à une chauve-souris se fait par → contacts",
          "g": 4
         },
         {
@@ -177,7 +177,7 @@
           541.0
          ],
          "t": "case",
-         "c": "4 La transmission de P. destructans à une chauve-souris se fait par → la salive lors d’une morsure",
+         "c": "4. La transmission de P. destructans à une chauve-souris se fait par → la salive lors d’une morsure",
          "g": 4
         }
        ],
@@ -467,7 +467,7 @@
           237.8
          ],
          "t": "case",
-         "c": "1. Les racines de la plante permettent de → prélever du dioxyde de carbone dans l’air,",
+         "c": "1. Les racines de la plante permettent de → prélever du dioxyde de carbone dans l’air",
          "g": 1
         },
         {
@@ -479,7 +479,7 @@
           253.7
          ],
          "t": "case",
-         "c": "1. Les racines de la plante permettent de → capter la lumière,",
+         "c": "1. Les racines de la plante permettent de → capter la lumière",
          "g": 1
         },
         {
@@ -503,7 +503,7 @@
           334.0
          ],
          "t": "case",
-         "c": "2. La production initiale de matière organique a lieu → dans les racines,",
+         "c": "2. La production initiale de matière organique a lieu → dans les racines",
          "g": 2
         },
         {
@@ -515,7 +515,7 @@
           349.9
          ],
          "t": "case",
-         "c": "2. La production initiale de matière organique a lieu → dans la tige,",
+         "c": "2. La production initiale de matière organique a lieu → dans la tige",
          "g": 2
         },
         {
@@ -527,7 +527,7 @@
           365.7
          ],
          "t": "case",
-         "c": "2. La production initiale de matière organique a lieu → dans les feuilles,",
+         "c": "2. La production initiale de matière organique a lieu → dans les feuilles",
          "g": 2
         },
         {
@@ -551,7 +551,7 @@
           445.1
          ],
          "t": "case",
-         "c": "3. La production initiale de matière organique nécessite → de la lumière et de la matière minérale (eau, sels minéraux,",
+         "c": "3. La production initiale de matière organique nécessite → de la lumière et de la matière minérale (eau, sels minéraux, dioxyde de carbone)",
          "g": 3
         },
         {
@@ -563,7 +563,7 @@
           460.9
          ],
          "t": "case",
-         "c": "3. La production initiale de matière organique nécessite → de la lumière et de la matière organique,",
+         "c": "3. La production initiale de matière organique nécessite → de la lumière et de la matière organique",
          "g": 3
         },
         {
@@ -575,7 +575,7 @@
           476.8
          ],
          "t": "case",
-         "c": "3. La production initiale de matière organique nécessite → de la matière apportée par la sève élaborée,",
+         "c": "3. La production initiale de matière organique nécessite → de la matière apportée par la sève élaborée",
          "g": 3
         },
         {
@@ -599,7 +599,7 @@
           556.2
          ],
          "t": "case",
-         "c": "4. La sève élaborée permet le transport → de sels minéraux et d’eau, des racines vers les feuilles,",
+         "c": "4. La sève élaborée permet le transport → de sels minéraux et d’eau, des racines vers les feuilles",
          "g": 4
         },
         {
@@ -611,7 +611,7 @@
           572.0
          ],
          "t": "case",
-         "c": "4. La sève élaborée permet le transport → de matière organique, des feuilles vers les autres",
+         "c": "4. La sève élaborée permet le transport → de matière organique, des feuilles vers les autres organes de la plante",
          "g": 4
         },
         {
@@ -623,7 +623,7 @@
           587.9
          ],
          "t": "case",
-         "c": "4. La sève élaborée permet le transport → de sels minéraux et d’eau, des feuilles vers les autres",
+         "c": "4. La sève élaborée permet le transport → de sels minéraux et d’eau, des feuilles vers les autres organes de la plante",
          "g": 4
         },
         {
@@ -635,7 +635,7 @@
           603.8
          ],
          "t": "case",
-         "c": "4. La sève élaborée permet le transport → de dioxyde de carbone, des feuilles vers les organes de",
+         "c": "4. La sève élaborée permet le transport → de dioxyde de carbone, des feuilles vers les organes de la plante",
          "g": 4
         },
         {
@@ -647,7 +647,7 @@
           667.2
          ],
          "t": "case",
-         "c": "5. Les grains de maïs contiennent de la matière organique → produite par les feuilles,",
+         "c": "5. Les grains de maïs contiennent de la matière organique → produite par les feuilles",
          "g": 5
         },
         {
@@ -659,7 +659,7 @@
           683.1
          ],
          "t": "case",
-         "c": "5. Les grains de maïs contiennent de la matière organique → transportée par la sève brute,",
+         "c": "5. Les grains de maïs contiennent de la matière organique → transportée par la sève brute",
          "g": 5
         },
         {
@@ -671,7 +671,7 @@
           699.0
          ],
          "t": "case",
-         "c": "5. Les grains de maïs contiennent de la matière organique → provenant des racines,",
+         "c": "5. Les grains de maïs contiennent de la matière organique → provenant des racines",
          "g": 5
         },
         {
@@ -786,7 +786,7 @@
           224.6
          ],
          "t": "case",
-         "c": "2.1. D’après le document 3, dans la région de Coquimbo, les plaques tectoniques → s’écartent,",
+         "c": "2.1. D’après le document 3, dans la région de Coquimbo, les plaques tectoniques → s’écartent",
          "g": 1
         },
         {
@@ -810,7 +810,7 @@
           300.3
          ],
          "t": "case",
-         "c": "2.2. D’après le document 4, les vibrations enregistrées à l’aide du logiciel Audacity sont → à la rupture de la plaque de polystyrène,",
+         "c": "2.2. D’après le document 4, les vibrations enregistrées à l’aide du logiciel Audacity sont dues → à la rupture de la plaque de polystyrène",
          "g": 2
         },
         {
@@ -822,7 +822,7 @@
           322.2
          ],
          "t": "case",
-         "c": "2.2. D’après le document 4, les vibrations enregistrées à l’aide du logiciel Audacity sont → à l’installation du serre-joint sur la plaque de polystyrène en",
+         "c": "2.2. D’après le document 4, les vibrations enregistrées à l’aide du logiciel Audacity sont dues → à l’installation du serre-joint sur la plaque de polystyrène en début de l’expérience",
          "g": 2
         },
         {
@@ -834,7 +834,7 @@
           344.2
          ],
          "t": "case",
-         "c": "2.2. D’après le document 4, les vibrations enregistrées à l’aide du logiciel Audacity sont → à la déformation de la plaque de polystyrène",
+         "c": "2.2. D’après le document 4, les vibrations enregistrées à l’aide du logiciel Audacity sont dues → à la déformation de la plaque de polystyrène",
          "g": 2
         },
         {
@@ -846,7 +846,7 @@
           417.7
          ],
          "t": "case",
-         "c": "2.3. D’après les documents 3 et 4, les forces exercées par le serre-joint représentent dan → des contraintes* de convergence (allant l’une vers l’autre)",
+         "c": "2.3. D’après les documents 3 et 4, les forces exercées par le serre-joint représentent dans la réalité → des contraintes de convergence (allant l’une vers l’autre) exercées sur la plaque",
          "g": 3
         },
         {
@@ -858,7 +858,7 @@
           439.6
          ],
          "t": "case",
-         "c": "2.3. D’après les documents 3 et 4, les forces exercées par le serre-joint représentent dan → des contraintes verticales exercées sur la plaque,",
+         "c": "2.3. D’après les documents 3 et 4, les forces exercées par le serre-joint représentent dans la réalité → des contraintes verticales exercées sur la plaque",
          "g": 3
         },
         {
@@ -870,7 +870,7 @@
           461.6
          ],
          "t": "case",
-         "c": "2.3. D’après les documents 3 et 4, les forces exercées par le serre-joint représentent dan → des contraintes de divergence (s’éloignant l’une de l’autre)",
+         "c": "2.3. D’après les documents 3 et 4, les forces exercées par le serre-joint représentent dans la réalité → des contraintes de divergence (s’éloignant l’une de l’autre) exercées sur la plaque",
          "g": 3
         }
        ],
@@ -1076,7 +1076,7 @@
           201.5
          ],
          "t": "case",
-         "c": "a. L’espèce la plus proche des genres Æpyornis et Mullerornis est → L’autruche",
+         "c": "a. L’espèce la plus proche des genres Æpyornis et Mullerornis est → l’autruche",
          "g": 1
         },
         {
@@ -1088,7 +1088,7 @@
           222.2
          ],
          "t": "case",
-         "c": "a. L’espèce la plus proche des genres Æpyornis et Mullerornis est → L’émeu",
+         "c": "a. L’espèce la plus proche des genres Æpyornis et Mullerornis est → l’émeu",
          "g": 1
         },
         {
@@ -1100,7 +1100,7 @@
           242.9
          ],
          "t": "case",
-         "c": "a. L’espèce la plus proche des genres Æpyornis et Mullerornis est → Le kiwi",
+         "c": "a. L’espèce la plus proche des genres Æpyornis et Mullerornis est → le kiwi",
          "g": 1
         },
         {
@@ -1184,7 +1184,7 @@
           565.8
          ],
          "t": "case",
-         "c": "serait vieux de → 55 millions d’années",
+         "c": "d. D’après cet arbre de parenté, l’ancêtre commun à l’ensemble des paléognathes serait vieux de → 55 millions d’années",
          "g": 4
         },
         {
@@ -1196,7 +1196,7 @@
           586.5
          ],
          "t": "case",
-         "c": "serait vieux de → 70 millions d’années",
+         "c": "d. D’après cet arbre de parenté, l’ancêtre commun à l’ensemble des paléognathes serait vieux de → 70 millions d’années",
          "g": 4
         },
         {
@@ -1208,7 +1208,7 @@
           607.2
          ],
          "t": "case",
-         "c": "serait vieux de → 95 millions d’années",
+         "c": "d. D’après cet arbre de parenté, l’ancêtre commun à l’ensemble des paléognathes serait vieux de → 95 millions d’années",
          "g": 4
         }
        ],
@@ -1352,7 +1352,7 @@
           201.9
          ],
          "t": "case",
-         "c": "Question 2 (4 points) : cocher la ou les bonnes réponses → Les vers de terre permettent d'enrichir le sol en nitrates",
+         "c": "Cocher la ou les bonnes réponses (plusieurs cases possibles), affirmation A → Les vers de terre permettent d'enrichir le sol en nitrates et phosphates grâce à leurs déjections",
          "g": 1
         },
         {
@@ -1364,7 +1364,7 @@
           260.4
          ],
          "t": "case",
-         "c": "Question 2 (4 points) : cocher la ou les bonnes réponses → Les vers de terre fabriquent de la matière organique",
+         "c": "affirmation B → Les vers de terre fabriquent de la matière organique à partir de matière minérale",
          "g": 2
         },
         {
@@ -1376,7 +1376,7 @@
           318.9
          ],
          "t": "case",
-         "c": "Le compost est riche en déjections de vers de terre",
+         "c": "affirmation C → Le compost est riche en déjections de vers de terre",
          "g": 3
         },
         {
@@ -1388,7 +1388,7 @@
           362.5
          ],
          "t": "case",
-         "c": "Il faut au moins un mois aux vers de terre pour",
+         "c": "affirmation D → Il faut au moins un mois aux vers de terre pour dégrader des déchets alimentaires",
          "g": 4
         }
        ],

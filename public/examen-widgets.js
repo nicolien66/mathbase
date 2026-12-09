@@ -137,7 +137,8 @@
       if (l.widget === "annoter") {
         const e = l.etat, out = ["[Ce que l'élève a complété directement sur le document du sujet]"];
         (e.zones_remplies || []).forEach(x => out.push("- " + x));
-        (e.cases_cochees || []).forEach(x => out.push("- case cochée : " + x));
+        if ((e.cases_cochees || []).length) out.push("QCM — une ligne par item ; juge chaque item séparément (une seule bonne réponse par item, sauf si la consigne dit « la ou les ») :");
+        (e.cases_cochees || []).forEach(x => out.push("- " + x));
         (e.reperes || []).forEach(r => out.push("- repère " + r.n + " « " + (r.nom || "sans nom") + " » placé à " + r.position + " de la carte"));
         if (out.length === 1) out.push("(rien)");
         return out.join("\n");

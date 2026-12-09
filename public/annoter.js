@@ -175,9 +175,26 @@
         const reponses = [], cochees = [];
         champs.forEach((c, i) => {
           const v = (valeurs[i] || "").trim();
-          if (!v) return;
-          if (c.t === "case") cochees.push((c.g != null ? "item " + c.g + " : " : "") + (c.c || "case " + i));
-          else reponses.push((c.c ? c.c + " → " : "zone " + (i + 1) + " → ") + v);
+          if (!v || c.t === "case") return;
+          reponses.push((c.c ? c.c + " → " : "zone " + (i + 1) + " → ") + v);
+        });
+        /* QCM : une ligne par item, avec toutes ses propositions et celle(s) cochée(s) */
+        const items = [];
+        champs.forEach((c, i) => {
+          if (c.t !== "case") return;
+          const g = c.g != null ? c.g : "c" + i;
+          let it = items.find(x => x.g === g);
+          if (!it) { it = { g, enonce: "", props: [], cochees: [] }; items.push(it); }
+          const parts = String(c.c || "").split(" → ");
+          const prop = (parts.length > 1 ? parts.slice(1).join(" → ") : parts[0]) || "proposition " + (it.props.length + 1);
+          if (parts.length > 1 && !it.enonce) it.enonce = parts[0];
+          it.props.push(prop);
+          if ((valeurs[i] || "").trim()) it.cochees.push(prop);
+        });
+        items.forEach((it, k) => {
+          cochees.push("item " + (k + 1) + (it.enonce ? " « " + it.enonce + " »" : "") + " : "
+            + (it.cochees.length ? "l'élève a coché « " + it.cochees.join(" » et « ") + " »" : "AUCUNE case cochée")
+            + " — propositions de l'item : " + it.props.map(p => "« " + p + " »").join(" ; "));
         });
         const out = { zones_remplies: reponses, cases_cochees: cochees };
         if (params.marqueurs) out.reperes = reperes.map((r, k) => ({
