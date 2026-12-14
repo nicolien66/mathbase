@@ -35833,18 +35833,6 @@
 },
 {
 "g": "ecoles-normales-superieures-ens",
-"f": "ens-physique",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS BCPST — Physique",
-"session": "2017",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/17_bcpst_sujet_phy.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "e573d58cca42"
-},
-{
-"g": "ecoles-normales-superieures-ens",
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
@@ -35926,18 +35914,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/2017_Info_sujet_infoA.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "3b50b807bd1f"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-mathematiques",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS MPI — Mathématiques",
-"session": "2017",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2017_MP_sujet_mathC.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "2164fbdcaa25"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -36133,18 +36109,6 @@
 },
 {
 "g": "ecoles-normales-superieures-ens",
-"f": "ens-physique",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS BCPST — Physique",
-"session": "2018",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2018_bcpst_physique.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "0ad647e207be"
-},
-{
-"g": "ecoles-normales-superieures-ens",
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
@@ -36253,30 +36217,6 @@
 },
 {
 "g": "ecoles-normales-superieures-ens",
-"f": "ens-mathematiques",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS MPI — Mathématiques",
-"session": "2018",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2018_mpi_sujet_mathd.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "447108d6e889"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-physique",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS MPI — Physique",
-"session": "2018",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2018_mp_sujet_phy.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "0507fbc097ff"
-},
-{
-"g": "ecoles-normales-superieures-ens",
 "f": "ens-chimie",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
@@ -36310,18 +36250,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/2018_pc_sujet_maths.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "7285f1b8c7b0"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-physique",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS PC — Physique",
-"session": "2018",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2018_pc_sujet_phyb.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "2749b6eb2233"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -36418,18 +36346,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/19_bcpst_fr_sujet.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "7d6b1c8e7e07"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS BCPST — Langue vivante",
-"session": "2019",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/19_bcpst_lve_sujet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "bd84f79e4972"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -36688,30 +36604,6 @@
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — anglais",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/20_albel_commentaire-compose-de-litterature-anglaise-et-court-theme_sujet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "da3136912781"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — espagnol",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/20_albel_commentaire-compose-de-litterature-espagnole-et-court-theme_sujet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "f17909b2bf18"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
 "titre": "Concours ENS A/L — Langue vivante — italien",
 "session": "2020",
 "type": "sujet",
@@ -36742,30 +36634,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/20_albel_commentaire-d-un-texte-litteraire_sujet.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "a6e144e09355"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langues anciennes",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/20_albel_trad-et-comm-texte-grec_sujet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "48fbd3824503"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langues anciennes",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/20_albel_trad-et-comm-texte-latin_sujet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "be4d54b96fff"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -36808,48 +36676,12 @@
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — espagnol",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/20_albel_version-et-theme-espagnol_sujet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "d505541bd99a"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
 "titre": "Concours ENS A/L — Langue vivante — italien",
 "session": "2020",
 "type": "sujet",
 "url": "https://www.ens.psl.eu/sites/default/files/20_albel_version-et-theme-italien_sujet.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "f881cd80975f"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — portugais",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/20_albel_version-et-theme-portugais_sujet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "93945ac19821"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — russe",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/20_albel_version-et-theme-russe_sujet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "15548ec710e2"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -36940,18 +36772,6 @@
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — grec moderne",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/comm-et-trad-en-lve_grec-moderne.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "f0fb2d52a10c"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
 "titre": "Concours ENS A/L — Langue vivante — italien",
 "session": "2020",
 "type": "sujet",
@@ -36970,18 +36790,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/comm-et-trad-en-lve_polonais.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "b1b8291ad135"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — portugais",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/comm-et-trad-en-lve_portugais.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "af420da69805"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -37027,18 +36835,6 @@
 "titre": "Concours ENS A/L — Arts (spécialité)",
 "session": "2020",
 "type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/epreuves-dart_histoire_des_arts.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "abfa3ace1570"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Arts (spécialité)",
-"session": "2020",
-"type": "sujet",
 "url": "https://www.ens.psl.eu/sites/default/files/epreuves-dart_musique.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "4d9e52e118ea"
@@ -37054,18 +36850,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/epreuves-dart_theatre.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "76d10a2953a1"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-philosophie",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Philosophie",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/20_albel_commentaire-d-un-texte-philosophique_sujet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "402887ee70d1"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -37174,18 +36958,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/20_blses_francais_sujet.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "581ea487bd53"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-histoire-geographie-et-sciences-sociales",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS B/L — Géographie",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/20_blses_geographie_sujet1.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "7d4abf95e2fa"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -37381,42 +37153,6 @@
 },
 {
 "g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS MP/PC — Langue vivante — arabe",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2020_sujet_ecrit_arabe_xeulcr.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "a052af7d1160"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS MP/PC — Langue vivante — espagnol",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2020_sujet_ecrit_espagnol_xeulcr.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "19b787cf5bf8"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-informatique",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS MPI — Informatique",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/20_mp_infoa_sujet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "883f56637414"
-},
-{
-"g": "ecoles-normales-superieures-ens",
 "f": "ens-mathematiques",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
@@ -37438,30 +37174,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/20_mp_mathd_sujet.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "05ab341619d2"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-physique",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS MPI — Physique",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/20_mp_phy_sujet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "dab0756bca26"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-chimie",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS PC — Chimie",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/20_pc_chia_sujet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "cc09cb3da76e"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -37513,18 +37225,6 @@
 },
 {
 "g": "ecoles-normales-superieures-ens",
-"f": "ens-physique",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS PSI — Physique",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/20_psi_phy_sujet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "c19709ab8b1f"
-},
-{
-"g": "ecoles-normales-superieures-ens",
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
@@ -37537,18 +37237,6 @@
 },
 {
 "g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — chinois",
-"session": "2021",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2021_bel_commentaire-et-traduction-en-lve_chinois.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "aed609779d00"
-},
-{
-"g": "ecoles-normales-superieures-ens",
 "f": "ens-histoire-geographie-et-sciences-sociales",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
@@ -37558,18 +37246,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/2021_al_composition_de_geographie.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "9323309a12e0"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-histoire-geographie-et-sciences-sociales",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Histoire",
-"session": "2021",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2021_al_epreuve_option_histoire.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "c276431b63c2"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -37708,18 +37384,6 @@
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
-"titre": "Concours ENS A/L — Langues anciennes",
-"session": "2021",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2021_al_traduction_commentaire_texte_latin.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "77f193ee3a12"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
 "titre": "Concours ENS A/L — Langue vivante — allemand",
 "session": "2021",
 "type": "sujet",
@@ -37816,18 +37480,6 @@
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
-"titre": "Concours ENS A/L — Langues anciennes",
-"session": "2021",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2021_al_version_latine_court_theme.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "30be4a9eabb3"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
 "titre": "Concours ENS A/L — Langue vivante — allemand",
 "session": "2021",
 "type": "sujet",
@@ -37846,18 +37498,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/2021_bel_commentaire-et-traduction-en-lve_anglais.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "43be2a1bc715"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — arabe",
-"session": "2021",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2021_bel_commentaire-et-traduction-en-lve_arabe.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "18022b330bc5"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -37978,30 +37618,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/21_bcpst_sujet_sciences_de_la_terre.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "d42c883a87f3"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-chimie",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS BCPST — Chimie",
-"session": "2021",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/21_bcpst_sujet_chimie.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "40f1169ee25c"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS BCPST — Français / lettres",
-"session": "2021",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/21_bcpst_sujet_francais.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "02e08b8939ec"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -38140,60 +37756,12 @@
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
-"titre": "Concours ENS B/L — Langue vivante — hebreu",
-"session": "2021",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/bl_21_analyse_et_commentaire_hebreu.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "8079e99a015a"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS B/L — Langue vivante — italien",
-"session": "2021",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/bl_21_analyse_et_commentaire_italien.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "1ea4f392799a"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS B/L — Langue vivante — portugais",
-"session": "2021",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/bl_21_analyse_et_commentaire_portugais.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "5a0304a90734"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
 "titre": "Concours ENS B/L — Français / lettres",
 "session": "2021",
 "type": "sujet",
 "url": "https://www.ens.psl.eu/sites/default/files/bl_21_composition_francaise.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "783e9c68a58e"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS B/L — Langues anciennes",
-"session": "2021",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/bl_21_version_grecque.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "fe374541185e"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -38488,30 +38056,6 @@
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — espagnol",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/session-2022_bel_commentaire-et-traduction_espagnol.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "f85436ca1abc"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — italien",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/session-2022_bel_commentaire-et-traduction_italien.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "d296e253a5ba"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
 "titre": "Concours ENS A/L — Langue vivante — japonais",
 "session": "2022",
 "type": "sujet",
@@ -38596,18 +38140,6 @@
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — anglais",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/al_22_commentaire_court_theme_anglais.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "b29acaa50b2e"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
 "titre": "Concours ENS A/L — Langue vivante — espagnol",
 "session": "2022",
 "type": "sujet",
@@ -38620,60 +38152,12 @@
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — italien",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/al_22_commentaire_court_theme_italien.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "f2f63fde7c60"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — polonais",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/al_22_commentaire_court_theme_polonais.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "673ed6e832a1"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
 "titre": "Concours ENS A/L — Français / lettres",
 "session": "2022",
 "type": "sujet",
 "url": "https://www.ens.psl.eu/sites/default/files/al_22_commentaire_texte_litteraire.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "d255eb590197"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langues anciennes",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/al_22_traduction_commentaire_grec.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "30bde4e9d35f"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langues anciennes",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/al_22_traduction_commentaire_latin.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "a588896daef3"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -38728,60 +38212,12 @@
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — espagnol",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/al_22_version_theme_espagnol.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "cf98651be1a0"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — italien",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/al_22_version_theme_italien.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "1a00e7f852fe"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langues anciennes",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/al_22_version_theme_latin.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "c4712fd4c59b"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
 "titre": "Concours ENS A/L — Langue vivante — polonais",
 "session": "2022",
 "type": "sujet",
 "url": "https://www.ens.psl.eu/sites/default/files/al_22_version_theme_polonais.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "f9ae47b5d6c7"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — russe",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/al_22_version_theme_russe.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "3c53796df1a2"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -38932,18 +38368,6 @@
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
-"titre": "Concours ENS B/L — Langue vivante — arabe",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/bl_22_analyse_commentaire_arabe.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "4ab16662e7fb"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
 "titre": "Concours ENS B/L — Langue vivante — espagnol",
 "session": "2022",
 "type": "sujet",
@@ -39055,18 +38479,6 @@
 "titre": "Concours ENS B/L — Mathématiques",
 "session": "2022",
 "type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2022_bl_sujets_oraux_mathematiques.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "0833355074cc"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-mathematiques",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS B/L — Mathématiques",
-"session": "2022",
-"type": "sujet",
 "url": "https://www.ens.psl.eu/sites/default/files/bl_22_mathematiques.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "fe542ea590f8"
@@ -39151,33 +38563,9 @@
 "titre": "Concours ENS MP/PC — Langue vivante",
 "session": "2022",
 "type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/22_mppc_sujet_ang.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "fb03f6e45fb1"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS MP/PC — Langue vivante",
-"session": "2022",
-"type": "sujet",
 "url": "https://www.ens.psl.eu/sites/default/files/22_mppc_sujet_ar.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "5de89269a149"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS MP/PC — Langue vivante",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/22_mppc_sujet_esp.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "31a4b26f69a1"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -39235,45 +38623,9 @@
 "titre": "Concours ENS PC — Physique",
 "session": "2022",
 "type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/22_pc_sujet_phyc.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "1dbdbe1c62e1"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-physique",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS PC — Physique",
-"session": "2022",
-"type": "sujet",
 "url": "https://www.ens.psl.eu/sites/default/files/22_pc_sujet_physb.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "a928b8ec3191"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-mathematiques",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS PSI — Mathématiques",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/sujet_mahts_psi_20221.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "8997b25b8977"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-physique",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS PSI — Physique",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/22_psi_sujet_phyu.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "e4f44f404861"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -39310,18 +38662,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/2023_bel_sujet_commentaire-dun-texte-en-lve_chinois.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "6e66ce1a0ea0"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-histoire-geographie-et-sciences-sociales",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Géographie",
-"session": "2023",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2023_al_sujet_geographie.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "13182d677a85"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -39376,60 +38716,12 @@
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — espagnol",
-"session": "2023",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2023_al_sujet_ccct_espagnol.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "b796af0baffe"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — italien",
-"session": "2023",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2023_al_sujet_ccct_italien.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "2ab1a9201baf"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
 "titre": "Concours ENS A/L — Français / lettres",
 "session": "2023",
 "type": "sujet",
 "url": "https://www.ens.psl.eu/sites/default/files/2023_al_sujet_option_francais.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "13fe0b3836ce"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langues anciennes",
-"session": "2023",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2023_al_sujet_trad_comm_grec.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "ab8eb98f19f5"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langues anciennes",
-"session": "2023",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2023_al_sujet_trad_comm_latin.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "6ba2c3fbc109"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -39496,54 +38788,6 @@
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — espagnol",
-"session": "2023",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2023_al_sujet_vt_espagnol.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "c9ea0b27627d"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — italien",
-"session": "2023",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2023_al_sujet_vt_italien.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "43528ee91e1c"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — polonais",
-"session": "2023",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2023_al_sujet_vt_polonais.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "108c819ebc2f"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — russe",
-"session": "2023",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2023_al_sujet_vt_russe.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "d9c4c3e63747"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
 "titre": "Concours ENS A/L — Langue vivante — allemand",
 "session": "2023",
 "type": "sujet",
@@ -39598,18 +38842,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/2023_bel_sujet_commentaire-dun-texte-en-lve_grec_moderne.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "48c92ea110d6"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — italien",
-"session": "2023",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2023_bel_sujet_commentaire-dun-texte-en-lve_italien.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "502e88be55ed"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -39844,18 +39076,6 @@
 "f": "ens-histoire-geographie-et-sciences-sociales",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
-"titre": "Concours ENS B/L — Géographie",
-"session": "2023",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2023_blses_sujet_geographie_complet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "e6b99106cc85"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-histoire-geographie-et-sciences-sociales",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
 "titre": "Concours ENS B/L — Histoire",
 "session": "2023",
 "type": "sujet",
@@ -39898,18 +39118,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/2023_blses_sujet_option-ulm_lve_anglais.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "4fe7d85185ad"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS B/L — Langue vivante — chinois",
-"session": "2023",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2023_blses_sujet_option-ulm_lve_chinois.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "de957cd8dfbc"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -40063,18 +39271,6 @@
 "titre": "Concours ENS MP — Mathématiques",
 "session": "2023",
 "type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/23_mp_sujet_mathc.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "39dd5b0d57f9"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-mathematiques",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS MP — Mathématiques",
-"session": "2023",
-"type": "sujet",
 "url": "https://www.ens.psl.eu/sites/default/files/23_mp_sujet_mathd.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "5eb315dda33c"
@@ -40132,18 +39328,6 @@
 "f": "ens-histoire-geographie-et-sciences-sociales",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
-"titre": "Concours ENS A/L — Géographie",
-"session": "2024",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2024_al_sujet_composition_geographie.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "ae7b5d68c835"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-histoire-geographie-et-sciences-sociales",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
 "titre": "Concours ENS A/L — Histoire",
 "session": "2024",
 "type": "sujet",
@@ -40186,90 +39370,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/2024_al_sujet_anglais_commentaire_compose_court_theme.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "fd19886fd692"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — anglais",
-"session": "2024",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2024_al_sujet_anglais_version_theme.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "ee38dbe3ae21"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Français / lettres",
-"session": "2024",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2024_al_sujet_commentaire_texte_litteraire_francais.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "e6759b851429"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — espagnol",
-"session": "2024",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2024_al_sujet_espagnol_commentaire_compose_court_theme.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "86166c56e479"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — espagnol",
-"session": "2024",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2024_al_sujet_espagnol_version_theme.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "121c5aea0ca8"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — italien",
-"session": "2024",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2024_al_sujet_italien_commentaire_compose_court_theme.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "9548fe937b60"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — italien",
-"session": "2024",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2024_al_sujet_italien_version_theme.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "1f3b2ec837cb"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS A/L — Langue vivante — russe",
-"session": "2024",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2024_al_sujet_russe_version_theme.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "910b4048816e"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -40381,18 +39481,6 @@
 },
 {
 "g": "ecoles-normales-superieures-ens",
-"f": "ens-chimie",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS BCPST — Chimie",
-"session": "2024",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/4-ens-bcpst_2024_chimie-jeudi_02_mai-8h30_mn.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "d21ce2e46beb"
-},
-{
-"g": "ecoles-normales-superieures-ens",
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
@@ -40438,18 +39526,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/7-ens-bcpst_2024_espagnol-vendredi_03_mai_-14h30_mn.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "cce28875878c"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-mathematiques",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS BCPST — Mathématiques",
-"session": "2024",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/5-ens-bcpst_2024_mathematiques-jeudi_02_mai_-14h30_mn.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "d40f382d1075"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -40684,18 +39760,6 @@
 "f": "ens-lettres-et-langues",
 "niveau": "Concours d'entrée (CPGE)",
 "ordre": 0,
-"titre": "Concours ENS MP/PC — Langue vivante",
-"session": "2024",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/24_mp_pc_sujet_esp.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "82d6e5258d7f"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
 "titre": "Concours ENS MP/PC — Français / lettres",
 "session": "2024",
 "type": "sujet",
@@ -40858,30 +39922,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/2024_psi_lv_arabe_xusr.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "0697a5806601"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-lettres-et-langues",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS PSI — Langue vivante — espagnol",
-"session": "2024",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2024_psi_lv_espagnol_xusr.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "94c0ab2987b8"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-mathematiques",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS PSI — Mathématiques",
-"session": "2024",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2024_psi_maths_xusr.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "b7d3454d2cb9"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -41218,18 +40258,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/bcpst_sujet_lve_espagnol_2025.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "4c614f882793"
-},
-{
-"g": "ecoles-normales-superieures-ens",
-"f": "ens-mathematiques",
-"niveau": "Concours d'entrée (CPGE)",
-"ordre": 0,
-"titre": "Concours ENS BCPST — Mathématiques",
-"session": "2025",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/bcpst_sujet_maths_tbi1.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "f4fb5563089b"
 },
 {
 "g": "ecoles-normales-superieures-ens",
@@ -43975,18 +43003,6 @@
 "titre": "Banque X-ENS MPI — Mathématiques",
 "session": "2017",
 "type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2017_MP_sujet_mathC.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "2164fbdcaa25"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
-"titre": "Banque X-ENS MPI — Mathématiques",
-"session": "2017",
-"type": "sujet",
 "url": "https://www.ens.psl.eu/sites/default/files/2017_MP_sujet_mathD.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "dc5a6b9a2762"
@@ -44212,30 +43228,6 @@
 "f": "ecole-polytechnique",
 "niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
 "ordre": 0,
-"titre": "Banque X-ENS MPI — Mathématiques",
-"session": "2018",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2018_mpi_sujet_mathd.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "447108d6e889"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
-"titre": "Banque X-ENS MPI — Physique",
-"session": "2018",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2018_mp_sujet_phy.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "0507fbc097ff"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
 "titre": "Banque X-ENS PC — Chimie",
 "session": "2018",
 "type": "sujet",
@@ -44266,18 +43258,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/2018_pc_sujet_maths.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "7285f1b8c7b0"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
-"titre": "Banque X-ENS PC — Physique",
-"session": "2018",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2018_pc_sujet_phyb.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "2749b6eb2233"
 },
 {
 "g": "ecoles-militaires-et-de-la-defense",
@@ -44536,42 +43516,6 @@
 "f": "ecole-polytechnique",
 "niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
 "ordre": 0,
-"titre": "Banque X-ENS MP/PC — Langue vivante — arabe",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2020_sujet_ecrit_arabe_xeulcr.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "a052af7d1160"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
-"titre": "Banque X-ENS MP/PC — Langue vivante — espagnol",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2020_sujet_ecrit_espagnol_xeulcr.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "19b787cf5bf8"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
-"titre": "Banque X-ENS MPI — Informatique",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/20_mp_infoa_sujet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "883f56637414"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
 "titre": "Banque X-ENS MPI — Mathématiques",
 "session": "2020",
 "type": "sujet",
@@ -44590,30 +43534,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/20_mp_mathd_sujet.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "05ab341619d2"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
-"titre": "Banque X-ENS MPI — Physique",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/20_mp_phy_sujet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "dab0756bca26"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
-"titre": "Banque X-ENS PC — Chimie",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/20_pc_chia_sujet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "cc09cb3da76e"
 },
 {
 "g": "ecoles-militaires-et-de-la-defense",
@@ -44662,18 +43582,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/20_pc_phyc_sujet.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "88baa606ad11"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
-"titre": "Banque X-ENS PSI — Physique",
-"session": "2020",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/20_psi_phy_sujet.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "c19709ab8b1f"
 },
 {
 "g": "ecoles-militaires-et-de-la-defense",
@@ -44899,33 +43807,9 @@
 "titre": "Banque X-ENS MP/PC — Langue vivante",
 "session": "2022",
 "type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/22_mppc_sujet_ang.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "fb03f6e45fb1"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
-"titre": "Banque X-ENS MP/PC — Langue vivante",
-"session": "2022",
-"type": "sujet",
 "url": "https://www.ens.psl.eu/sites/default/files/22_mppc_sujet_ar.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "5de89269a149"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
-"titre": "Banque X-ENS MP/PC — Langue vivante",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/22_mppc_sujet_esp.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "31a4b26f69a1"
 },
 {
 "g": "ecoles-militaires-et-de-la-defense",
@@ -44983,45 +43867,9 @@
 "titre": "Banque X-ENS PC — Physique",
 "session": "2022",
 "type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/22_pc_sujet_phyc.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "1dbdbe1c62e1"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
-"titre": "Banque X-ENS PC — Physique",
-"session": "2022",
-"type": "sujet",
 "url": "https://www.ens.psl.eu/sites/default/files/22_pc_sujet_physb.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "a928b8ec3191"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
-"titre": "Banque X-ENS PSI — Mathématiques",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/sujet_mahts_psi_20221.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "8997b25b8977"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
-"titre": "Banque X-ENS PSI — Physique",
-"session": "2022",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/22_psi_sujet_phyu.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "e4f44f404861"
 },
 {
 "g": "ecoles-militaires-et-de-la-defense",
@@ -45094,18 +43942,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/23_mppc_sujet_esp.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "3cec232010a6"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
-"titre": "Banque X-ENS MP — Mathématiques",
-"session": "2023",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/23_mp_sujet_mathc.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "39dd5b0d57f9"
 },
 {
 "g": "ecoles-militaires-et-de-la-defense",
@@ -45190,18 +44026,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/24_mp_pc_sujet_arabe.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "52b2992fc10e"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
-"titre": "Banque X-ENS MP/PC — Langue vivante",
-"session": "2024",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/24_mp_pc_sujet_esp.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "82d6e5258d7f"
 },
 {
 "g": "ecoles-militaires-et-de-la-defense",
@@ -45370,30 +44194,6 @@
 "url": "https://www.ens.psl.eu/sites/default/files/2024_psi_lv_arabe_xusr.pdf",
 "source": "ENS (rapports et sujets officiels)",
 "id": "0697a5806601"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
-"titre": "Banque X-ENS PSI — Langue vivante — espagnol",
-"session": "2024",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2024_psi_lv_espagnol_xusr.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "94c0ab2987b8"
-},
-{
-"g": "ecoles-militaires-et-de-la-defense",
-"f": "ecole-polytechnique",
-"niveau": "Concours d'entrée (CPGE MP, PC, PSI)",
-"ordre": 0,
-"titre": "Banque X-ENS PSI — Mathématiques",
-"session": "2024",
-"type": "sujet",
-"url": "https://www.ens.psl.eu/sites/default/files/2024_psi_maths_xusr.pdf",
-"source": "ENS (rapports et sujets officiels)",
-"id": "b7d3454d2cb9"
 },
 {
 "g": "ecoles-militaires-et-de-la-defense",
