@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polymates — Annales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b09; --surface:#111110; --surface2:#181815;
+  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.13);
+  --accent:#c8b97a; --text:#f0ece0; --muted:rgba(240,236,224,0.5);
+  --serif:'Playfair Display',Georgia,serif; --sans:'DM Sans',sans-serif; --mono:'DM Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 70% 45% at 50% -10%, rgba(200,185,122,.08), transparent);}
+.wrap{max-width:980px;margin:0 auto;padding:2.2rem 1.6rem 5rem;position:relative;z-index:1;}
+.retour{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.85rem;margin-bottom:1.6rem;}
+.retour:hover{color:var(--accent);}
+.eyebrow{font-family:var(--mono);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem;}
+h1{font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2;margin-bottom:.6rem;}
+h1 em{font-style:italic;color:var(--accent);}
+.sub{color:var(--muted);font-size:.92rem;line-height:1.65;max-width:640px;}
+.outils{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:1.8rem 0 1.2rem;}
+.recherche{flex:1;min-width:220px;background:var(--surface);border:1px solid var(--border2);border-radius:10px;
+  color:var(--text);font:inherit;font-size:.92rem;padding:.65rem .9rem;}
+.recherche:focus{outline:none;border-color:var(--accent);}
+.choix{background:var(--surface);border:1px solid var(--border2);border-radius:10px;color:var(--text);font:inherit;font-size:.88rem;padding:.6rem .7rem;max-width:100%;}
+.onglets{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.4rem;}
+.onglet{background:transparent;border:1px solid var(--border2);color:var(--muted);border-radius:999px;
+  padding:.42rem .95rem;font:inherit;font-size:.82rem;cursor:pointer;}
+.onglet:hover{color:var(--text);}
+.onglet.on{background:var(--accent);border-color:var(--accent);color:#14130f;font-weight:500;}
+.onglet .n{opacity:.65;font-family:var(--mono);font-size:.72rem;margin-left:.3rem;}
+.bloc{margin-bottom:1.6rem;}
+.bloc-titre{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem;}
+.bloc-titre::after{content:'';flex:1;height:1px;background:var(--border2);}
+.sujet{display:flex;align-items:center;gap:.9rem;background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:.8rem 1rem;margin-bottom:.5rem;}
+.sujet:hover{border-color:var(--border2);background:var(--surface2);}
+.sujet-ic{font-size:1.2rem;flex:none;}
+.sujet-txt{flex:1;min-width:0;}
+.sujet-titre{font-size:.93rem;line-height:1.4;}
+.sujet-meta{font-size:.76rem;color:var(--muted);margin-top:.2rem;}
+.sujet-meta .copie{color:#8fc89a;}
+.btn{flex:none;background:transparent;border:1px solid var(--accent);color:var(--accent);border-radius:8px;
+  padding:.45rem .8rem;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:none;white-space:nowrap;}
+.btn:hover{background:var(--accent);color:#14130f;}
+.vide{color:var(--muted);text-align:center;padding:3rem 1rem;line-height:1.7;}
+.plus{display:block;margin:1rem auto 0;}
+/* lecteur */
+.lecteur{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;display:none;flex-direction:column;}
+.lecteur.on{display:flex;}
+.lecteur-barre{display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;background:var(--surface);border-bottom:1px solid var(--border2);}
+.lecteur-titre{flex:1;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lecteur iframe{flex:1;border:0;background:#2a2a28;width:100%;}
+.lecteur-attente{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--muted);font-size:.9rem;pointer-events:none;}
+@media (max-width:600px){ .sujet{flex-wrap:wrap;} .btn{margin-left:auto;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="retour" id="retour" href="matieres.html">← Retour aux matières</a>
+  <div class="eyebrow">Annales · sujets d'examens et de concours</div>
+  <h1 id="titre">Annales</h1>
+  <p class="sub" id="sous-titre">Sujets des années précédentes, classés par année d'études. Ouvre un sujet pour le lire ici même.</p>
+
+  <div class="outils">
+    <input class="recherche" id="q" type="search" placeholder="Chercher (matière, année, épreuve…)" autocomplete="off">
+    <select class="choix" id="formation" hidden></select>
+  </div>
+  <div class="onglets" id="onglets"></div>
+  <div id="liste"></div>
+</div>
+
+<div class="lecteur" id="lecteur" role="dialog" aria-modal="true" aria-label="Lecture du sujet">
+  <div class="lecteur-barre">
+    <div class="lecteur-titre" id="lecteur-titre"></div>
+    <a class="btn" id="lecteur-telecharger" href="#" download>Télécharger</a>
+    <a class="btn" id="lecteur-source" href="#" target="_blank" rel="noopener">Source</a>
+    <button class="btn" id="lecteur-fermer" type="button">Fermer ✕</button>
+  </div>
+  <div class="lecteur-attente" id="lecteur-attente">Chargement du sujet…</div>
+  <iframe id="lecteur-cadre" title="Sujet"></iframe>
+</div>
+
+<script src="auth.js" data-protect></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const P = new URLSearchParams(location.search);
+  const G = P.get('g') || '', F0 = P.get('f') || '';
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const sansAccent = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  if (G) $('retour').href = 'matieres.html#' + encodeURIComponent(G);
+
+  let TOUT = [], NOMS = {}, niveau = '', formation = F0, PAGE = 60, montres = PAGE;
+
+  /* noms lisibles des parties et des boutons, repris de la page Matières */
+  function nomsDepuisCatalogue() {
+    return fetch('matieres.html').then(r => r.text()).then(html => {
+      const noms = {};
+      const reTitre = /titre:\s*"([^"]+)"/g; let m;
+      while ((m = reTitre.exec(html))) noms[cle(m[1])] = m[1];
+      const reNom = /\["([^"]+)","[^"]*",[^,\]]+,"/g;
+      while ((m = reNom.exec(html))) noms[cle(m[1])] = m[1];
+      const reNom2 = /nom:\s*"([^"]+)"/g;
+      while ((m = reNom2.exec(html))) noms[cle(m[1])] = m[1];
+      return noms;
+    }).catch(() => ({}));
+  }
+  function cle(t) { return sansAccent(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+
+  Promise.all([
+    fetch('/annales-sup/catalogue?g=' + encodeURIComponent(G)).then(r => r.ok ? r.json() : { entrees: [] }),
+    nomsDepuisCatalogue(),
+  ]).then(([d, noms]) => {
+    NOMS = noms;
+    TOUT = d.entrees || [];
+    const nomG = NOMS[G] || 'Annales';
+    document.title = 'Polymates — Annales · ' + nomG;
+    preparerFormations();
+    dessinerTitre();
+    dessinerOnglets();
+    dessiner();
+  }).catch(() => { $('liste').innerHTML = '<p class="vide">Le catalogue des annales est indisponible pour le moment.</p>'; });
+
+  function preparerFormations() {
+    const fs = [...new Set(TOUT.map(e => e.f).filter(Boolean))];
+    if (fs.length < 2 && !F0) return;
+    const sel = $('formation');
+    sel.hidden = false;
+    sel.innerHTML = '<option value="">Tous les cursus de la partie</option>' +
+      fs.sort((a, b) => (NOMS[a] || a).localeCompare(NOMS[b] || b, 'fr'))
+        .map(f => `<option value="${esc(f)}"${f === formation ? ' selected' : ''}>${esc(NOMS[f] || f)}</option>`).join('');
+    sel.onchange = () => {
+      formation = sel.value; niveau = ''; montres = PAGE;
+      const u = new URL(location.href);
+      if (formation) u.searchParams.set('f', formation); else u.searchParams.delete('f');
+      history.replaceState(null, '', u);
+      dessinerTitre(); dessinerOnglets(); dessiner();
+    };
+  }
+  function dessinerTitre() {
+    const nomG = NOMS[G] || '';
+    $('titre').innerHTML = formation
+      ? 'Annales · <em>' + esc(NOMS[formation] || formation) + '</em>'
+      : 'Annales' + (nomG ? ' · <em>' + esc(nomG) + '</em>' : '');
+  }
+  function visibles() {
+    const q = sansAccent($('q').value.trim());
+    return TOUT.filter(e => (!formation || e.f === formation || e.f === '')
+      && (!q || sansAccent(e.titre + ' ' + e.session + ' ' + e.niveau + ' ' + e.source + ' ' + (NOMS[e.f] || '')).includes(q)));
+  }
+  /* une même copie peut être rangée sous plusieurs boutons : une ligne par fichier */
+  function uniques(l) { const v = new Set(); return l.filter(e => !v.has(e.id) && v.add(e.id)); }
+
+  function dessinerOnglets() {
+    const l = uniques(visibles());
+    const niv = {};
+    l.forEach(e => { niv[e.niveau] = niv[e.niveau] || { n: 0, o: e.ordre }; niv[e.niveau].n++; });
+    const cles = Object.keys(niv).sort((a, b) => niv[a].o - niv[b].o || a.localeCompare(b, 'fr'));
+    if (niveau && !niv[niveau]) niveau = '';
+    $('onglets').innerHTML = cles.length < 2 ? '' :
+      `<button class="onglet${niveau ? '' : ' on'}" data-n="">Toutes les années<span class="n">${l.length}</span></button>` +
+      cles.map(k => `<button class="onglet${k === niveau ? ' on' : ''}" data-n="${esc(k)}">${esc(k)}<span class="n">${niv[k].n}</span></button>`).join('');
+    $('onglets').querySelectorAll('.onglet').forEach(b => b.onclick = () => { niveau = b.dataset.n; montres = PAGE; dessinerOnglets(); dessiner(); });
+  }
+
+  function dessiner() {
+    const l = uniques(visibles()).filter(e => !niveau || e.niveau === niveau)
+      .sort((a, b) => a.ordre - b.ordre || a.niveau.localeCompare(b.niveau, 'fr')
+        || String(b.session).localeCompare(String(a.session)) || a.titre.localeCompare(b.titre, 'fr'));
+    if (!l.length) {
+      $('liste').innerHTML = TOUT.length
+        ? '<p class="vide">Aucun sujet ne correspond à ta recherche.</p>'
+        : '<p class="vide">Pas encore d\'annales pour cette partie.<br>Elles arrivent au fur et à mesure que nous les rassemblons.</p>';
+      return;
+    }
+    let html = '', courant = null;
+    l.slice(0, montres).forEach(e => {
+      if (e.niveau !== courant) { if (courant !== null) html += '</div>'; courant = e.niveau; html += `<div class="bloc"><div class="bloc-titre">${esc(courant)}</div>`; }
+      const ic = e.type === 'corrigé' ? '✅' : e.type === 'sujet' ? '📝' : '📚';
+      const genre = e.type === 'recueil' ? 'Recueil de sujets' : e.type === 'corrigé' ? 'Corrigé' : e.type === 'rapport' ? 'Rapport du jury' : 'Sujet';
+      const cursus = (!formation && e.f && NOMS[e.f]) ? ' · ' + esc(NOMS[e.f]) : '';
+      html += `<div class="sujet"><div class="sujet-ic">${ic}</div><div class="sujet-txt">
+        <div class="sujet-titre">${esc(e.titre)}</div>
+        <div class="sujet-meta">${genre}${e.session ? ' · ' + esc(e.session) : ''}${cursus} · ${esc(e.source)}</div></div>
+        <button class="btn" data-id="${esc(e.id)}">Ouvrir</button></div>`;
+    });
+    html += '</div>';
+    if (l.length > montres) html += `<button class="btn plus" id="plus">Afficher plus (${l.length - montres} restants)</button>`;
+    $('liste').innerHTML = html;
+    $('liste').querySelectorAll('[data-id]').forEach(b => b.onclick = () => ouvrir(TOUT.find(e => e.id === b.dataset.id)));
+    if ($('plus')) $('plus').onclick = () => { montres += PAGE; dessiner(); };
+  }
+
+  let tq;
+  $('q').addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(() => { montres = PAGE; dessinerOnglets(); dessiner(); }, 150); });
+
+  /* lecteur : le PDF s'affiche dans la page ; la première ouverture copie le fichier sur le site */
+  function ouvrir(e) {
+    if (!e) return;
+    const src = '/annales-sup/f/' + encodeURIComponent(e.id);
+    $('lecteur-titre').textContent = e.titre + (e.session ? ' — ' + e.session : '');
+    $('lecteur-telecharger').href = src;
+    $('lecteur-source').href = e.url;
+    $('lecteur-attente').style.display = '';
+    $('lecteur-cadre').onload = () => { $('lecteur-attente').style.display = 'none'; };
+    $('lecteur-cadre').src = src;
+    $('lecteur').classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function fermer() {
+    $('lecteur').classList.remove('on');
+    $('lecteur-cadre').src = 'about:blank';
+    document.body.style.overflow = '';
+  }
+  $('lecteur-fermer').onclick = fermer;
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && $('lecteur').classList.contains('on')) fermer(); });
+})();
+</script>
+</body>
+</html>

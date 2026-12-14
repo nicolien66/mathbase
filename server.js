@@ -432,6 +432,9 @@ async function debiterCredits(userId, montant, motif, detail) {
 
 app.get("/auth/ping", (req, res) => res.json({ ok: true }));
 
+/* Annales du supérieur (licences, médecine, BTS, concours…) : catalogue + copie des PDF */
+require("./annales-sup")(app, pool, auth, requireAdmin);
+
 /* Un pseudo : 2 à 40 caractères, sans « @ » (le « @ » sert à reconnaître une
    adresse e-mail à la connexion, pour les anciens comptes et l'administrateur). */
 function pseudoValide(p) {

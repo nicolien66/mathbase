@@ -37,6 +37,9 @@ h1 em{font-style:italic;color:var(--accent);}
 .groupe-titre{display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem;
   font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);}
 .groupe-titre::after{content:'';flex:1;height:1px;background:var(--border2);}
+.annales-lien{display:inline-flex;align-items:center;gap:.4rem;margin:-.3rem 0 1.1rem;padding:.45rem .9rem;
+  border:1px solid rgba(200,185,122,.45);border-radius:999px;color:var(--accent);text-decoration:none;font-size:.82rem;}
+.annales-lien:hover{background:var(--accent);color:#14130f;}
 
 .subject{
   --sc:var(--accent);
@@ -770,6 +773,15 @@ h1 em{font-style:italic;color:var(--accent);}
     return Promise.race([lecture, new Promise(r => setTimeout(r, 2500))]);
   }
 
+  const cleTexte = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  let gCle = '';
+  /* bouton sans page mais avec des annales : il mène à ses annales */
+  function avecAnnales(m) {
+    if (m.href || !gCle) return m;
+    const n = ANNALES[gCle + '/' + cleTexte(m.nom)] || 0;
+    return n ? Object.assign({}, m, { href: 'annales-sup.html?g=' + encodeURIComponent(gCle) + '&f=' + encodeURIComponent(cleTexte(m.nom)), annales: n }) : m;
+  }
+
   /* famille de métiers dépliée (une seule à la fois) ; survol possible ou non */
   const SURVOL = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   let ouverte = null;
@@ -779,7 +791,11 @@ h1 em{font-style:italic;color:var(--accent);}
   GROUPES.forEach(g => {
     const sec = document.createElement('section');
     sec.className = 'groupe';
-    sec.innerHTML = `<h2 class="groupe-titre">${g.titre}</h2>` + (g.note ? `<p class="groupe-note">${g.note}</p>` : '');
+    gCle = cleTexte(g.titre);
+    const nAnn = Object.keys(ANNALES).filter(k => k.startsWith(gCle + '/')).reduce((t, k) => t + ANNALES[k], 0);
+    sec.innerHTML = `<h2 class="groupe-titre">${g.titre}</h2>` + (g.note ? `<p class="groupe-note">${g.note}</p>` : '')
+      + (nAnn && g.titre !== 'Matières scolaires'
+          ? `<a class="annales-lien" href="annales-sup.html?g=${encodeURIComponent(gCle)}">📚 Annales de cette partie · ${nAnn} sujet${nAnn > 1 ? 's' : ''} →</a>` : '');
     if (g.familles) {
       if (g.matieres && g.matieres.length) {
         const tete = document.createElement('div');
@@ -852,6 +868,7 @@ h1 em{font-style:italic;color:var(--accent);}
   /* Bouton compact d'une spécialité. Il s'ouvre dès qu'on lui donne un href ;
      sans href, il est « à venir ». Les options éventuelles sont rappelées dessous. */
   function carteBac(m, i) {
+    m = avecAnnales(m);
     const ferme = !!m.href && FERME.has(m.href);
     const dispo = !!m.href && (!ferme || SUIS_ADMIN);
     const el = document.createElement(dispo ? 'a' : 'button');
@@ -868,6 +885,7 @@ h1 em{font-style:italic;color:var(--accent);}
   }
 
   function carte(m, i) {
+    m = avecAnnales(m);
     const ferme = !!m.href && FERME.has(m.href);
     const ouverte = !!m.href && (!ferme || SUIS_ADMIN);
     const el = document.createElement(ouverte ? 'a' : 'button');
@@ -881,6 +899,7 @@ h1 em{font-style:italic;color:var(--accent);}
       `<div class="subject-title">${m.nom}</div>` +
       `<div class="subject-desc">${m.desc}</div>` +
       (ouverte ? (ferme ? `<div class="subject-go" style="color:#e6826e">À venir pour les élèves · Entrer →</div>`
+                        : m.annales ? `<div class="subject-go">📚 ${m.annales} sujet${m.annales > 1 ? 's' : ''} d'annales →</div>`
                         : `<div class="subject-go">Entrer →</div>`)
                : `<div class="subject-badge">À venir</div>`);
     if (!ouverte) el.onclick = () => toast(m.nom + " arrive bientôt sur Polymates.");
@@ -980,7 +999,14 @@ h1 em{font-style:italic;color:var(--accent);}
     depuisAdresse(false);
   })();
   }
-  etatMatieres().then(demarrer);
+  /* Annales du supérieur : nombre de sujets par bouton (« partie/bouton »).
+     Un bouton « à venir » qui a des annales mène à sa page d'annales. */
+  let ANNALES = {};
+  function comptesAnnales() {
+    const l = fetch('/annales-sup/comptes').then(r => r.ok ? r.json() : {}).then(d => { ANNALES = d || {}; }).catch(() => {});
+    return Promise.race([l, new Promise(r => setTimeout(r, 2500))]);
+  }
+  Promise.all([etatMatieres(), comptesAnnales()]).then(demarrer);
 
   /* petit message éphémère */
   let tid;
