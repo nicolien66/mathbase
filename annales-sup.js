@@ -62,7 +62,12 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     try {
       const r = await fetch(url, {
         signal: ctrl.signal, redirect: "follow",
-        headers: { "User-Agent": "Mozilla/5.0 (Polymates; archive des annales)", "Accept": "application/pdf,*/*" },
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Accept": "application/pdf,text/html;q=0.9,*/*;q=0.8",
+          "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8",
+          "Referer": new URL(url).origin + "/",
+        },
       });
       if (!r.ok) throw new Error("HTTP " + r.status);
       const long = Number(r.headers.get("content-length") || 0);
@@ -165,11 +170,12 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
       while (file.length) {
         const e = file.shift();
         const buf = await copier(e);
+        await new Promise(r => setTimeout(r, 1500));
         travail.faits++;
         if (buf) travail.copies++; else travail.echecs++;
       }
     };
-    await Promise.all([ouvrier(), ouvrier(), ouvrier()]);
+    await Promise.all([ouvrier(), ouvrier()]);
     travail.enCours = false;
     travail.fin = new Date();
   });
