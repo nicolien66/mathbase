@@ -20,13 +20,22 @@ const DELAI_TELECHARGEMENT = 90 * 1000;
 module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
   let catalogue = [];
   let parId = new Map();
+  let base = [];
+  let dynamiques = new Map();   // id de source -> entrées extraites de sa page
   function charger() {
     try {
-      catalogue = JSON.parse(fs.readFileSync(FICHIER_CATALOGUE, "utf8"));
+      base = JSON.parse(fs.readFileSync(FICHIER_CATALOGUE, "utf8"));
     } catch (e) {
       console.error("annales-sup : catalogue illisible —", e.message);
-      catalogue = [];
+      base = [];
     }
+    assembler();
+  }
+  function assembler() {
+    const deja = new Set(base.map(e => e.url + "|" + e.f));
+    catalogue = base.slice();
+    for (const liste of dynamiques.values())
+      for (const e of liste) if (!deja.has(e.url + "|" + e.f)) { deja.add(e.url + "|" + e.f); catalogue.push(e); }
     parId = new Map();
     catalogue.forEach(e => { if (!parId.has(e.id)) parId.set(e.id, e); });
     console.log(`annales-sup : ${catalogue.length} entrées, ${parId.size} fichiers`);
@@ -44,6 +53,125 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
       erreur     TEXT,
       maj        TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )`).catch(e => console.error("annales-sup : table —", e.message));
+
+  /* ── sources dynamiques ──
+     Certaines universités publient leurs annales sur une page qui s'enrichit
+     chaque année. data/annales-sup-sources.json décrit ces pages et des règles
+     (expressions régulières sur le texte du lien et le nom du fichier) qui
+     disent à quel bouton et à quelle année d'études rattacher chaque PDF.
+     Le serveur relit ces pages (POST /admin/annales-sup/sources) et garde le
+     résultat en base. */
+  const FICHIER_SOURCES = path.join(__dirname, "data", "annales-sup-sources.json");
+  const crypto = require("crypto");
+  function lireSources() {
+    try { return JSON.parse(fs.readFileSync(FICHIER_SOURCES, "utf8")); } catch (_) { return []; }
+  }
+  const pretDyn = pret.then(() => pool.query(`
+    CREATE TABLE IF NOT EXISTS annales_sup_sources (
+      id TEXT PRIMARY KEY, entrees JSONB NOT NULL DEFAULT '[]', nb INTEGER, ignores JSONB, erreur TEXT,
+      maj TIMESTAMP DEFAULT CURRENT_TIMESTAMP)`)).catch(e => console.error("annales-sup : table sources —", e.message));
+  pretDyn.then(async () => {
+    try {
+      const r = await pool.query("SELECT id, entrees FROM annales_sup_sources");
+      const valides = new Set(lireSources().map(x => x.id));
+      r.rows.forEach(x => { if (valides.has(x.id)) dynamiques.set(x.id, x.entrees || []); });
+      assembler();
+      /* première mise en service : on lit les pages jamais lues */
+      const jamais = lireSources().filter(x => !dynamiques.has(x.id));
+      if (jamais.length) setTimeout(() => rafraichirSources(jamais).catch(() => {}), 20 * 1000);
+    } catch (_) {}
+  });
+
+  const ENTITES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", "#39": "'" };
+  function texte(h) {
+    return h.replace(/<[^>]+>/g, " ")
+      .replace(/&(#x?[0-9a-f]+|\w+);/gi, (m, c) => {
+        if (c[0] === "#") { const n = c[1] === "x" || c[1] === "X" ? parseInt(c.slice(2), 16) : parseInt(c.slice(1), 10); return isNaN(n) ? m : String.fromCodePoint(n); }
+        return ENTITES[c.toLowerCase()] !== undefined ? ENTITES[c.toLowerCase()] : m;
+      })
+      .replace(/\s+/g, " ").trim();
+  }
+  function liensPdf(html, page) {
+    const out = [], vus = new Set();
+    const re = /<a\b[^>]*?href\s*=\s*(["'])(.*?)\1[^>]*>([\s\S]*?)<\/a>/gi;
+    let m;
+    while ((m = re.exec(html))) {
+      let href = texte(m[2]);
+      let u;
+      try { u = new URL(href, page); } catch (_) { continue; }
+      if (!/\.pdf$/i.test(u.pathname)) continue;
+      u.hash = "";
+      const url = u.href;
+      if (vus.has(url)) continue;
+      vus.add(url);
+      out.push({ url, texte: texte(m[3]), fichier: decodeURIComponent(u.pathname.split("/").pop()).replace(/\.pdf$/i, "") });
+    }
+    return out;
+  }
+  function annee(t) {
+    const m = t.match(/(20\d\d)\s*[-_/]\s*(20\d\d)/);
+    if (m) return m[1] + "-" + m[2];
+    const n = t.match(/20\d\d/);
+    return n ? n[0] : "";
+  }
+  async function lirePage(src) {
+    const r = await fetch(src.page, { headers: {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Accept": "text/html,*/*;q=0.8", "Accept-Language": "fr-FR,fr;q=0.9" } });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const liens = liensPdf(await r.text(), src.page);
+    const regles = (src.regles || []).map(x => ({ ...x, re: new RegExp(x.si, "i") }));
+    const exclure = src.exclure ? new RegExp(src.exclure, "i") : null;
+    const nettoyer = src.nettoyer ? new RegExp(src.nettoyer, "i") : null;
+    const entrees = [], ignores = [];
+    for (const l of liens) {
+      const cle = (l.texte + " | " + l.fichier).replace(/_/g, " ");
+      if (exclure && exclure.test(cle)) continue;
+      const regle = regles.find(x => x.re.test(cle));
+      if (!regle) { ignores.push(l.texte || l.fichier); continue; }
+      let titre = l.texte || l.fichier;
+      if (nettoyer) titre = titre.replace(nettoyer, "");
+      titre = titre.replace(/_/g, " ");
+      titre = titre.replace(/\s+/g, " ").trim();
+      const id = crypto.createHash("sha1").update(l.url).digest("hex").slice(0, 12);
+      for (const f of String(regle.f).split(",")) entrees.push({
+        id, g: regle.g, f: f.trim(), niveau: regle.niveau, ordre: regle.ordre || 0,
+        titre, session: annee(cle), type: /corrig/i.test(cle) ? "corrigé" : "sujet",
+        url: l.url, source: src.source,
+      });
+    }
+    return { entrees, ignores };
+  }
+  let majSources = null;
+  async function rafraichirSources(liste) {
+    await pretDyn;
+    const bilan = [];
+    for (const src of liste) {
+      try {
+        const { entrees, ignores } = await lirePage(src);
+        dynamiques.set(src.id, entrees);
+        await pool.query(`INSERT INTO annales_sup_sources (id, entrees, nb, ignores, erreur, maj) VALUES ($1,$2,$3,$4,NULL,NOW())
+          ON CONFLICT (id) DO UPDATE SET entrees=$2, nb=$3, ignores=$4, erreur=NULL, maj=NOW()`,
+          [src.id, JSON.stringify(entrees), entrees.length, JSON.stringify(ignores.slice(0, 200))]);
+        bilan.push({ id: src.id, entrees: entrees.length, ignores: ignores.length });
+      } catch (err) {
+        await pool.query(`INSERT INTO annales_sup_sources (id, erreur, maj) VALUES ($1,$2,NOW())
+          ON CONFLICT (id) DO UPDATE SET erreur=$2, maj=NOW()`, [src.id, String(err.message || err)]).catch(() => {});
+        bilan.push({ id: src.id, erreur: String(err.message || err) });
+      }
+    }
+    assembler();
+    majSources = { fin: new Date(), bilan };
+    return bilan;
+  }
+  app.post("/admin/annales-sup/sources", auth, requireAdmin, async (req, res) => {
+    try { res.json({ ok: true, bilan: await rafraichirSources(lireSources()) }); }
+    catch (err) { res.status(500).json({ erreur: String(err.message || err) }); }
+  });
+  app.get("/admin/annales-sup/sources", auth, requireAdmin, async (req, res) => {
+    const r = await pool.query("SELECT id, nb, ignores, erreur, maj FROM annales_sup_sources ORDER BY id").catch(() => ({ rows: [] }));
+    res.json({ sources: r.rows, derniere: majSources });
+  });
 
   /* état des copies, pour marquer dans la liste ce qui est déjà sur le site */
   let etats = new Map();
@@ -159,7 +287,7 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     if (travail && travail.enCours) return res.json(travail);
     await lireEtats();
     const refaire = !!(req.body && req.body.refaireEchecs);
-    const aFaire = [...parId.values()].filter(e => {
+    const aFaire = [...parId.values()].filter(e => !/\.docx?$/i.test(e.url)).filter(e => {
       const s = etats.get(e.id);
       return !s || (refaire && s === "echec");
     });

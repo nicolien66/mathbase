@@ -47,7 +47,7 @@ h1 em{font-style:italic;color:var(--accent);}
 .sujet-titre{font-size:.93rem;line-height:1.4;}
 .sujet-meta{font-size:.76rem;color:var(--muted);margin-top:.2rem;}
 .sujet-meta .copie{color:#8fc89a;}
-.btn{flex:none;background:transparent;border:1px solid var(--accent);color:var(--accent);border-radius:8px;
+.btn{flex:none;text-decoration:none;background:transparent;border:1px solid var(--accent);color:var(--accent);border-radius:8px;
   padding:.45rem .8rem;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:none;white-space:nowrap;}
 .btn:hover{background:var(--accent);color:#14130f;}
 .vide{color:var(--muted);text-align:center;padding:3rem 1rem;line-height:1.7;}
@@ -190,7 +190,7 @@ h1 em{font-style:italic;color:var(--accent);}
       html += `<div class="sujet"><div class="sujet-ic">${ic}</div><div class="sujet-txt">
         <div class="sujet-titre">${esc(e.titre)}</div>
         <div class="sujet-meta">${genre}${e.session ? ' · ' + esc(e.session) : ''}${cursus} · ${esc(e.source)}</div></div>
-        <button class="btn" data-id="${esc(e.id)}">Ouvrir</button></div>`;
+        ${/\.docx?$/i.test(e.url) ? `<a class="btn" href="${esc(e.url)}" target="_blank" rel="noopener">Télécharger (Word)</a>` : `<button class="btn" data-id="${esc(e.id)}">Ouvrir</button>`}</div>`;
     });
     html += '</div>';
     if (l.length > montres) html += `<button class="btn plus" id="plus">Afficher plus (${l.length - montres} restants)</button>`;
