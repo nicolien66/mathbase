@@ -130,13 +130,20 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
       const regle = regles.find(x => x.re.test(cle));
       if (!regle) { ignores.push(l.texte || l.fichier); continue; }
       let titre = l.texte || l.fichier;
+      if (src.titreFichier) {
+        titre = l.fichier.replace(/[-_]+/g, " ").replace(/\s\d{5,}(\s\d+)?$/, "")
+          .replace(/^(baccalaur[ée]?at|bac)\s+professionnel\s+(20\d\d\s+)?/i, "")
+          .replace(/^cap\s+(20\d\d\s+)?/i, "").trim();
+        titre = titre.charAt(0).toUpperCase() + titre.slice(1);
+      }
       if (nettoyer) titre = titre.replace(nettoyer, "");
       titre = titre.replace(/_/g, " ");
+      if (regle.titre) titre = regle.titre + " — " + titre;
       titre = titre.replace(/\s+/g, " ").trim();
       const id = crypto.createHash("sha1").update(l.url).digest("hex").slice(0, 12);
       for (const f of String(regle.f).split(",")) entrees.push({
         id, g: regle.g, f: f.trim(), niveau: regle.niveau, ordre: regle.ordre || 0,
-        titre, session: annee(cle), type: /corrig/i.test(cle) ? "corrigé" : "sujet",
+        titre, session: annee(cle) || src.annee || "", type: /corrig/i.test(cle) ? "corrigé" : "sujet",
         url: l.url, source: src.source,
       });
     }

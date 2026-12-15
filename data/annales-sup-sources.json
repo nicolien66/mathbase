@@ -62,5 +62,300 @@
     "ordre": 9
    }
   ]
+ },
+ {
+  "id": "education-gouv-2026",
+  "page": "https://www.education.gouv.fr/brevet-bac-et-cap-les-sujets-des-examens-2026-504911",
+  "source": "Ministère de l'Éducation nationale (sujets officiels 2026)",
+  "annee": "2026",
+  "regles": [
+   {
+    "si": "\\bcap\\b.*(pr[ée]vention|\\bpse\\b)|(pr[ée]vention|\\bpse\\b).*\\bcap\\b",
+    "g": "filiere-professionnelle",
+    "f": "prevention-sante-environnement-pse",
+    "niveau": "CAP",
+    "ordre": 1
+   },
+   {
+    "si": "\\bcap[ -]20\\d\\d|certificat d.aptitude|\\bcap\\b",
+    "g": "filiere-professionnelle",
+    "f": "",
+    "niveau": "CAP",
+    "ordre": 1
+   },
+   {
+    "si": "profession.*(pr[ée]vention|\\bpse\\b)|(pr[ée]vention|\\bpse\\b).*profession",
+    "g": "filiere-professionnelle",
+    "f": "prevention-sante-environnement-pse",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   },
+   {
+    "si": "profession.*[ée]conomie.?(et.?)?gestion|[ée]conomie.?(et.?)?gestion.*profession",
+    "g": "filiere-professionnelle",
+    "f": "economie-gestion",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   },
+   {
+    "si": "profession.*[ée]conomie.?(et.?)?droit|[ée]conomie.?(et.?)?droit.*profession",
+    "g": "filiere-professionnelle",
+    "f": "economie-droit",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   },
+   {
+    "si": "profession|\\bbcp\\b",
+    "g": "filiere-professionnelle",
+    "f": "",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   }
+  ],
+  "titreFichier": true
+ },
+ {
+  "id": "education-gouv-2025",
+  "page": "https://www.education.gouv.fr/brevet-bac-et-cap-les-sujets-des-examens-2025-450400",
+  "source": "Ministère de l'Éducation nationale (sujets officiels 2025)",
+  "annee": "2025",
+  "regles": [
+   {
+    "si": "\\bcap\\b.*(pr[ée]vention|\\bpse\\b)|(pr[ée]vention|\\bpse\\b).*\\bcap\\b",
+    "g": "filiere-professionnelle",
+    "f": "prevention-sante-environnement-pse",
+    "niveau": "CAP",
+    "ordre": 1
+   },
+   {
+    "si": "\\bcap[ -]20\\d\\d|certificat d.aptitude|\\bcap\\b",
+    "g": "filiere-professionnelle",
+    "f": "",
+    "niveau": "CAP",
+    "ordre": 1
+   },
+   {
+    "si": "profession.*(pr[ée]vention|\\bpse\\b)|(pr[ée]vention|\\bpse\\b).*profession",
+    "g": "filiere-professionnelle",
+    "f": "prevention-sante-environnement-pse",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   },
+   {
+    "si": "profession.*[ée]conomie.?(et.?)?gestion|[ée]conomie.?(et.?)?gestion.*profession",
+    "g": "filiere-professionnelle",
+    "f": "economie-gestion",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   },
+   {
+    "si": "profession.*[ée]conomie.?(et.?)?droit|[ée]conomie.?(et.?)?droit.*profession",
+    "g": "filiere-professionnelle",
+    "f": "economie-droit",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   },
+   {
+    "si": "profession|\\bbcp\\b",
+    "g": "filiere-professionnelle",
+    "f": "",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   }
+  ],
+  "titreFichier": true
+ },
+ {
+  "id": "education-gouv-2024",
+  "page": "https://www.education.gouv.fr/reussir-au-lycee/brevet-bac-et-cap-les-sujets-des-examens-2024-414462",
+  "source": "Ministère de l'Éducation nationale (sujets officiels 2024)",
+  "annee": "2024",
+  "regles": [
+   {
+    "si": "\\bcap\\b.*(pr[ée]vention|\\bpse\\b)|(pr[ée]vention|\\bpse\\b).*\\bcap\\b",
+    "g": "filiere-professionnelle",
+    "f": "prevention-sante-environnement-pse",
+    "niveau": "CAP",
+    "ordre": 1
+   },
+   {
+    "si": "\\bcap[ -]20\\d\\d|certificat d.aptitude|\\bcap\\b",
+    "g": "filiere-professionnelle",
+    "f": "",
+    "niveau": "CAP",
+    "ordre": 1
+   },
+   {
+    "si": "profession.*(pr[ée]vention|\\bpse\\b)|(pr[ée]vention|\\bpse\\b).*profession",
+    "g": "filiere-professionnelle",
+    "f": "prevention-sante-environnement-pse",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   },
+   {
+    "si": "profession.*[ée]conomie.?(et.?)?gestion|[ée]conomie.?(et.?)?gestion.*profession",
+    "g": "filiere-professionnelle",
+    "f": "economie-gestion",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   },
+   {
+    "si": "profession.*[ée]conomie.?(et.?)?droit|[ée]conomie.?(et.?)?droit.*profession",
+    "g": "filiere-professionnelle",
+    "f": "economie-droit",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   },
+   {
+    "si": "profession|\\bbcp\\b",
+    "g": "filiere-professionnelle",
+    "f": "",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   }
+  ],
+  "titreFichier": true
+ },
+ {
+  "id": "education-gouv-2023",
+  "page": "https://www.education.gouv.fr/reussir-au-lycee/brevet-bac-et-cap-les-sujets-des-examens-2023-378356",
+  "source": "Ministère de l'Éducation nationale (sujets officiels 2023)",
+  "annee": "2023",
+  "regles": [
+   {
+    "si": "\\bcap\\b.*(pr[ée]vention|\\bpse\\b)|(pr[ée]vention|\\bpse\\b).*\\bcap\\b",
+    "g": "filiere-professionnelle",
+    "f": "prevention-sante-environnement-pse",
+    "niveau": "CAP",
+    "ordre": 1
+   },
+   {
+    "si": "\\bcap[ -]20\\d\\d|certificat d.aptitude|\\bcap\\b",
+    "g": "filiere-professionnelle",
+    "f": "",
+    "niveau": "CAP",
+    "ordre": 1
+   },
+   {
+    "si": "profession.*(pr[ée]vention|\\bpse\\b)|(pr[ée]vention|\\bpse\\b).*profession",
+    "g": "filiere-professionnelle",
+    "f": "prevention-sante-environnement-pse",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   },
+   {
+    "si": "profession.*[ée]conomie.?(et.?)?gestion|[ée]conomie.?(et.?)?gestion.*profession",
+    "g": "filiere-professionnelle",
+    "f": "economie-gestion",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   },
+   {
+    "si": "profession.*[ée]conomie.?(et.?)?droit|[ée]conomie.?(et.?)?droit.*profession",
+    "g": "filiere-professionnelle",
+    "f": "economie-droit",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   },
+   {
+    "si": "profession|\\bbcp\\b",
+    "g": "filiere-professionnelle",
+    "f": "",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   }
+  ],
+  "titreFichier": true
+ },
+ {
+  "id": "education-gouv-2022",
+  "page": "https://www.education.gouv.fr/reussir-au-lycee/brevet-bac-bep-et-cap-les-sujets-des-examens-2022-341396",
+  "source": "Ministère de l'Éducation nationale (sujets officiels 2022)",
+  "annee": "2022",
+  "regles": [
+   {
+    "si": "\\bcap\\b.*(pr[ée]vention|\\bpse\\b)|(pr[ée]vention|\\bpse\\b).*\\bcap\\b",
+    "g": "filiere-professionnelle",
+    "f": "prevention-sante-environnement-pse",
+    "niveau": "CAP",
+    "ordre": 1
+   },
+   {
+    "si": "\\bcap[ -]20\\d\\d|certificat d.aptitude|\\bcap\\b",
+    "g": "filiere-professionnelle",
+    "f": "",
+    "niveau": "CAP",
+    "ordre": 1
+   },
+   {
+    "si": "profession.*(pr[ée]vention|\\bpse\\b)|(pr[ée]vention|\\bpse\\b).*profession",
+    "g": "filiere-professionnelle",
+    "f": "prevention-sante-environnement-pse",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   },
+   {
+    "si": "profession.*[ée]conomie.?(et.?)?gestion|[ée]conomie.?(et.?)?gestion.*profession",
+    "g": "filiere-professionnelle",
+    "f": "economie-gestion",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   },
+   {
+    "si": "profession.*[ée]conomie.?(et.?)?droit|[ée]conomie.?(et.?)?droit.*profession",
+    "g": "filiere-professionnelle",
+    "f": "economie-droit",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   },
+   {
+    "si": "profession|\\bbcp\\b",
+    "g": "filiere-professionnelle",
+    "f": "",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3
+   }
+  ],
+  "titreFichier": true
+ },
+ {
+  "id": "bordeaux-lettres-histoire-lp",
+  "page": "https://ent2d.ac-bordeaux.fr/disciplines/lettres-histoire/?p=38",
+  "source": "Académie de Bordeaux (lettres-histoire en lycée professionnel)",
+  "exclure": "dnb|dnc|profr|prohgemc|cuenca|bobin|sujet-21-sept|grille|annexe|note|infographie|attendus|rep[eè]res|progr|ensel|\\bBP\\b|BP-|BF-FR|\\bcap\\b|CAP-",
+  "regles": [
+   {
+    "si": "sujetzero",
+    "g": "filiere-professionnelle",
+    "f": "",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3,
+    "titre": "Français / histoire-géographie — sujet zéro (réforme 2021)"
+   },
+   {
+    "si": "hg|hist|g[ée]o",
+    "g": "filiere-professionnelle",
+    "f": "",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3,
+    "titre": "Histoire-géographie et EMC"
+   },
+   {
+    "si": "fran|\\bfr\\b|bcf",
+    "g": "filiere-professionnelle",
+    "f": "",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3,
+    "titre": "Français"
+   },
+   {
+    "si": "^.*\\|\\s*Sujet$",
+    "g": "filiere-professionnelle",
+    "f": "",
+    "niveau": "Bac pro (épreuves générales)",
+    "ordre": 3,
+    "titre": "Histoire-géographie et EMC"
+   }
+  ]
  }
 ]
