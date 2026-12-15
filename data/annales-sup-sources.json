@@ -357,5 +357,358 @@
     "titre": "Histoire-géographie et EMC"
    }
   ]
+ },
+ {
+  "id": "chlorofil-btsa",
+  "type": "chlorofil",
+  "page": "https://chlorofil.fr/diplomes-et-ressources-pour-lenseignement/examens/annales",
+  "prefixe": "tx_cnertasujetsexamens_sujets",
+  "garder": "/sujets-examens/20\\d\\d/",
+  "source": "ChloroFil — ministère de l'Agriculture (sujets officiels)",
+  "options": {
+   "32": {
+    "g": "bts",
+    "f": "btsa-agronomie-et-cultures-durables"
+   },
+   "113": {
+    "g": "bts",
+    "f": "btsa-agronomie-et-cultures-durables"
+   },
+   "33": {
+    "g": "bts",
+    "f": "btsa-amenagements-paysagers"
+   },
+   "34": {
+    "g": "bts",
+    "f": "btsa-anabiotec"
+   },
+   "114": {
+    "g": "bts",
+    "f": "btsa-anabiotec"
+   },
+   "31": {
+    "g": "bts",
+    "f": "btsa-analyse-conduite-et-strategie-de-l-entreprise-agricole-acse"
+   },
+   "88": {
+    "g": "bts",
+    "f": "btsa-analyse-conduite-et-strategie-de-l-entreprise-agricole-acse"
+   },
+   "89": {
+    "g": "bts",
+    "f": "btsa-analyse-conduite-et-strategie-de-l-entreprise-agricole-acse"
+   },
+   "35": {
+    "g": "bts",
+    "f": "btsa-aquaculture"
+   },
+   "36": {
+    "g": "bts",
+    "f": "btsa-developpement-de-l-agriculture-des-regions-chaudes-darc"
+   },
+   "87": {
+    "g": "bts",
+    "f": "btsa-developpement-animation-des-territoires-ruraux-datr"
+   },
+   "43": {
+    "g": "bts",
+    "f": "btsa-developpement-animation-des-territoires-ruraux-datr"
+   },
+   "38": {
+    "g": "bts",
+    "f": "btsa-genie-des-equipements-agricoles"
+   },
+   "37": {
+    "g": "bts",
+    "f": "btsa-gestion-et-maitrise-de-l-eau-gemeau"
+   },
+   "40": {
+    "g": "bts",
+    "f": "btsa-gestion-et-protection-de-la-nature"
+   },
+   "39": {
+    "g": "bts",
+    "f": "btsa-gestion-forestiere"
+   },
+   "116": {
+    "g": "bts",
+    "f": "btsa-metiers-du-vegetal-alimentation-ornement-et-environnement"
+   },
+   "41": {
+    "g": "bts",
+    "f": "btsa-metiers-du-vegetal-alimentation-ornement-et-environnement"
+   },
+   "102": {
+    "g": "bts",
+    "f": "btsa-metiers-du-vegetal-alimentation-ornement-et-environnement"
+   },
+   "42": {
+    "g": "bts",
+    "f": "btsa-productions-animales"
+   },
+   "115": {
+    "g": "bts",
+    "f": "btsa-bioqualim"
+   },
+   "44": {
+    "g": "bts",
+    "f": "btsa-bioqualim"
+   },
+   "45": {
+    "g": "bts",
+    "f": "btsa-technico-commercial"
+   },
+   "110": {
+    "g": "bts",
+    "f": "btsa-technico-commercial"
+   },
+   "46": {
+    "g": "bts",
+    "f": "btsa-viticulture-nologie"
+   }
+  }
+ },
+ {
+  "id": "ens-paris-saclay",
+  "type": "drupal-annales",
+  "page": "https://ens-paris-saclay.fr/admission/concours/concours-pre-master/annales-concours-pre-master",
+  "champAnnee": "field_year_target_id",
+  "annees": [
+   605,
+   602,
+   589,
+   583,
+   572,
+   545,
+   541,
+   263,
+   277,
+   279,
+   281,
+   283,
+   453,
+   486,
+   489
+  ],
+  "source": "ENS Paris-Saclay — annales et rapports du concours 1re année",
+  "regles": [
+   {
+    "si": "[ÉE]conomie gestion",
+    "g": "ecoles-normales-superieures-ens",
+    "f": "ens-economie-et-gestion",
+    "niveau": "Concours D2 (économie-gestion)",
+    "ordre": 5
+   },
+   {
+    "si": "BL Sciences sociales",
+    "g": "ecoles-normales-superieures-ens",
+    "f": "ens-histoire-geographie-et-sciences-sociales,ens-economie-et-gestion",
+    "niveau": "Concours BL sciences sociales",
+    "ordre": 6
+   },
+   {
+    "si": "BEL Anglais",
+    "g": "ecoles-normales-superieures-ens",
+    "f": "ens-lettres-et-langues",
+    "niveau": "Concours D3 anglais",
+    "ordre": 6
+   },
+   {
+    "si": "(BCPST|\\bTB\\b)",
+    "g": "ecoles-normales-superieures-ens",
+    "f": "ens-biologie-et-sciences-de-la-terre",
+    "niveau": "Concours BCPST / TB",
+    "ordre": 4
+   },
+   {
+    "si": "Design",
+    "g": "ecoles-normales-superieures-ens",
+    "f": "ens-sciences-de-l-ingenieur-et-mecatronique",
+    "niveau": "Concours Design",
+    "ordre": 7
+   },
+   {
+    "si": "\\|[^|]*informatique",
+    "g": "ecoles-normales-superieures-ens",
+    "f": "ens-informatique",
+    "niveau": "Concours scientifiques (Paris-Saclay)",
+    "ordre": 3
+   },
+   {
+    "si": "\\|[^|]*math",
+    "g": "ecoles-normales-superieures-ens",
+    "f": "ens-mathematiques",
+    "niveau": "Concours scientifiques (Paris-Saclay)",
+    "ordre": 3
+   },
+   {
+    "si": "\\|[^|]*chimie",
+    "g": "ecoles-normales-superieures-ens",
+    "f": "ens-chimie,ens-physique",
+    "niveau": "Concours scientifiques (Paris-Saclay)",
+    "ordre": 3
+   },
+   {
+    "si": "\\|[^|]*physique",
+    "g": "ecoles-normales-superieures-ens",
+    "f": "ens-physique",
+    "niveau": "Concours scientifiques (Paris-Saclay)",
+    "ordre": 3
+   },
+   {
+    "si": ".",
+    "g": "ecoles-normales-superieures-ens",
+    "f": "ens-sciences-de-l-ingenieur-et-mecatronique",
+    "niveau": "Concours scientifiques (Paris-Saclay)",
+    "ordre": 3
+   }
+  ]
+ },
+ {
+  "id": "groupe-reussite-iep-anglais",
+  "page": "https://groupe-reussite.fr/ressources/annales-sciences-po-anglais/",
+  "source": "Groupe Réussite (annales et corrigés)",
+  "regles": [
+   {
+    "si": ".",
+    "g": "instituts-d-etudes-politiques-sciences-po",
+    "f": "",
+    "niveau": "Concours d'entrée (concours commun des IEP)",
+    "ordre": 0
+   }
+  ]
+ },
+ {
+  "id": "groupe-reussite-iep-espagnol",
+  "page": "https://groupe-reussite.fr/ressources/annales-sciences-po-espagnol/",
+  "source": "Groupe Réussite (annales et corrigés)",
+  "regles": [
+   {
+    "si": ".",
+    "g": "instituts-d-etudes-politiques-sciences-po",
+    "f": "",
+    "niveau": "Concours d'entrée (concours commun des IEP)",
+    "ordre": 0
+   }
+  ]
+ },
+ {
+  "id": "groupe-reussite-iep-histoire",
+  "page": "https://groupe-reussite.fr/ressources/annales-sciences-po-histoire/",
+  "source": "Groupe Réussite (annales et corrigés)",
+  "regles": [
+   {
+    "si": ".",
+    "g": "instituts-d-etudes-politiques-sciences-po",
+    "f": "",
+    "niveau": "Concours d'entrée (concours commun des IEP)",
+    "ordre": 0
+   }
+  ]
+ },
+ {
+  "id": "groupe-reussite-iep-questions-contemporaines",
+  "page": "https://groupe-reussite.fr/ressources/annales-sciences-po-questions-contemporaines/",
+  "source": "Groupe Réussite (annales et corrigés)",
+  "regles": [
+   {
+    "si": ".",
+    "g": "instituts-d-etudes-politiques-sciences-po",
+    "f": "",
+    "niveau": "Concours d'entrée (concours commun des IEP)",
+    "ordre": 0
+   }
+  ]
+ },
+ {
+  "id": "groupe-reussite-esa-francais",
+  "page": "https://groupe-reussite.fr/ressources/annales-esa-francais/",
+  "source": "Groupe Réussite (annales et corrigés)",
+  "regles": [
+   {
+    "si": ".",
+    "g": "ecoles-militaires-et-de-la-defense",
+    "f": "service-de-sante-des-armees",
+    "niveau": "Concours d'entrée (médecins des armées)",
+    "ordre": 1
+   }
+  ]
+ },
+ {
+  "id": "groupe-reussite-esa-maths",
+  "page": "https://groupe-reussite.fr/ressources/annales-esa-maths/",
+  "source": "Groupe Réussite (annales et corrigés)",
+  "regles": [
+   {
+    "si": ".",
+    "g": "ecoles-militaires-et-de-la-defense",
+    "f": "service-de-sante-des-armees",
+    "niveau": "Concours d'entrée (médecins des armées)",
+    "ordre": 1
+   }
+  ]
+ },
+ {
+  "id": "groupe-reussite-esa-physique-chimie",
+  "page": "https://groupe-reussite.fr/ressources/annales-esa-physique-chimie/",
+  "source": "Groupe Réussite (annales et corrigés)",
+  "regles": [
+   {
+    "si": ".",
+    "g": "ecoles-militaires-et-de-la-defense",
+    "f": "service-de-sante-des-armees",
+    "niveau": "Concours d'entrée (médecins des armées)",
+    "ordre": 1
+   }
+  ]
+ },
+ {
+  "id": "groupe-reussite-esa-svt",
+  "page": "https://groupe-reussite.fr/ressources/annales-esa-svt/",
+  "source": "Groupe Réussite (annales et corrigés)",
+  "regles": [
+   {
+    "si": ".",
+    "g": "ecoles-militaires-et-de-la-defense",
+    "f": "service-de-sante-des-armees",
+    "niveau": "Concours d'entrée (médecins des armées)",
+    "ordre": 1
+   }
+  ]
+ },
+ {
+  "id": "groupe-reussite-architecture",
+  "page": "https://groupe-reussite.fr/ressources/annales-concours-ecoles-architecture/",
+  "source": "Groupe Réussite (annales et corrigés)",
+  "regles": [
+   {
+    "si": "patrimoine",
+    "g": "ecoles-d-architecture-de-paysage-et-d-urbanisme",
+    "f": "patrimoine-et-conservation",
+    "niveau": "Concours d'architecte (fonction publique)",
+    "ordre": 6
+   },
+   {
+    "si": "urbanisme",
+    "g": "ecoles-d-architecture-de-paysage-et-d-urbanisme",
+    "f": "urbanisme-et-amenagement",
+    "niveau": "Concours d'architecte (fonction publique)",
+    "ordre": 6
+   },
+   {
+    "si": "paysag",
+    "g": "ecoles-d-architecture-de-paysage-et-d-urbanisme",
+    "f": "paysage",
+    "niveau": "Concours d'architecte (fonction publique)",
+    "ordre": 6
+   },
+   {
+    "si": ".",
+    "g": "ecoles-d-architecture-de-paysage-et-d-urbanisme",
+    "f": "architecture-diplome-d-etat,architecte-habilitation-a-la-maitrise-d-uvre-hmonp",
+    "niveau": "Concours d'architecte (fonction publique)",
+    "ordre": 6
+   }
+  ]
  }
 ]

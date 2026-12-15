@@ -114,12 +114,88 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     const n = t.match(/20\d\d/);
     return n ? n[0] : "";
   }
-  async function lirePage(src) {
-    const r = await fetch(src.page, { headers: {
-      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-      "Accept": "text/html,*/*;q=0.8", "Accept-Language": "fr-FR,fr;q=0.9" } });
+  /* ChloroFil (enseignement agricole) : la liste n'apparaît qu'après l'envoi du
+     formulaire de recherche (TYPO3) ; on rejoue ce formulaire pour chaque option. */
+  async function lireChlorofil(src) {
+    const ENTETES = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "Accept-Language": "fr-FR,fr;q=0.9" };
+    const r = await fetch(src.page, { headers: ENTETES });
     if (!r.ok) throw new Error("HTTP " + r.status);
-    const liens = liensPdf(await r.text(), src.page);
+    const html = await r.text();
+    const action = ([...html.matchAll(/<form[^>]*action="([^"]*)"/gi)].map(m => m[1]).find(a => a.includes(src.prefixe.replace(/^tx_|_[^_]*$/g, "").replace(/_/g, ""))) || "").replace(/&amp;/g, "&");
+    const caches = [...html.matchAll(/<input\b[^>]*type="hidden"[^>]*>/gi)].map(m => m[0])
+      .map(t => [(t.match(/name="([^"]*)"/) || [])[1], ((t.match(/value="([^"]*)"/) || [])[1] || "").replace(/&quot;/g, '"').replace(/&amp;/g, "&")])
+      .filter(x => x[0] && x[0].includes(src.prefixe));
+    if (!action || !caches.length) throw new Error("formulaire introuvable");
+    const entrees = [], ignores = [];
+    for (const [valeur, opt] of Object.entries(src.options)) {
+      const corps = new URLSearchParams();
+      caches.forEach(([n, v]) => corps.append(n, v));
+      corps.set(src.prefixe + "[option]", valeur);
+      ["annee", "zoneGeo", "session"].forEach(k => corps.set(src.prefixe + "[" + k + "]", ""));
+      const rr = await fetch(new URL(action, src.page).href, { method: "POST", body: corps,
+        headers: { ...ENTETES, "Content-Type": "application/x-www-form-urlencoded" } });
+      if (!rr.ok) { ignores.push(valeur + " : HTTP " + rr.status); continue; }
+      const page = await rr.text();
+      const vus = new Map();
+      for (const bloc of page.split('accordion-title-link-text">').slice(1)) {
+        const epreuve = texte(bloc.slice(0, bloc.indexOf("</span>"))).replace(/\s*-\s*\d+\s*sujets?\s*$/i, "").trim();
+        const re = /fa-calendar-alt[\s\S]*?<\/span>([^<]*)<\/li>[\s\S]*?fa-map-marker-alt[\s\S]*?<\/span>([^<]*)<\/li>[\s\S]*?href="([^"]+\.pdf)"/gi;
+        let m;
+        while ((m = re.exec(bloc))) {
+          const url = new URL(m[3].replace(/&amp;/g, "&"), src.page).href;
+          if (src.garder && !new RegExp(src.garder).test(url)) continue;
+          const date = texte(m[1]).trim(), zone = texte(m[2]).trim();
+          if (vus.has(url)) { const e = vus.get(url); if (zone && !e._z.includes(zone)) e._z.push(zone); continue; }
+          vus.set(url, { url, epreuve: epreuve || "Épreuve", date, _z: zone ? [zone] : [] });
+        }
+      }
+      for (const e of vus.values()) {
+        const id = crypto.createHash("sha1").update(e.url).digest("hex").slice(0, 12);
+        const zones = e._z.length && !(e._z.length === 1 && e._z[0] === "Métropole") ? " — " + e._z.join(", ") : "";
+        entrees.push({ id, g: opt.g, f: opt.f, niveau: opt.niveau || "Épreuves finales", ordre: 2,
+          titre: e.epreuve + (e.date ? " — " + e.date.toLowerCase() : "") + zones,
+          session: annee(e.date) || (e.url.match(/\/(20\d\d)\//) || [, ""])[1], type: /corrig/i.test(e.url) ? "corrigé" : "sujet",
+          url: e.url, source: src.source });
+      }
+    }
+    return { entrees, ignores };
+  }
+
+  async function lirePage(src) {
+    if (src.type === "chlorofil") return lireChlorofil(src);
+    const ENT = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Accept": "text/html,*/*;q=0.8", "Accept-Language": "fr-FR,fr;q=0.9" };
+    let liens;
+    if (src.type === "drupal-annales") {
+      /* vue Drupal paginée (ENS Paris-Saclay) : une passe par année, page=0,1,2… */
+      liens = []; const vus = new Set();
+      for (const an of src.annees) {
+        for (let p = 0; p < 60; p++) {
+          const u = src.page + "?" + src.champAnnee + "%5B%5D=" + an + "&page=" + p;
+          const r = await fetch(u, { headers: ENT });
+          if (!r.ok) throw new Error("HTTP " + r.status + " (" + an + "/" + p + ")");
+          const html = await r.text();
+          const blocs = html.split('class="annal-title"').slice(1);
+          if (!blocs.length) break;
+          for (const b of blocs) {
+            const h = b.match(/>\s*(\d{4})\s*-\s*<span>([\s\S]*?)<\/span>/);
+            const cat = b.match(/annal-category">([\s\S]*?)<\/div>/);
+            const a = b.match(/href="([^"]+\.pdf)"/i);
+            if (!h || !a) continue;
+            const url = new URL(a[1].replace(/&amp;/g, "&"), src.page).href;
+            if (vus.has(url)) continue; vus.add(url);
+            const categorie = texte(cat ? cat[1] : "").replace(/\s*-\s*-\s*/g, " — ").trim();
+            liens.push({ url, texte: categorie + " | " + texte(h[2]), fichier: url.split("/").pop(),
+              titre: texte(h[2]).trim(), annee: h[1], rapport: /rapport/i.test(categorie) });
+          }
+          await new Promise(ok => setTimeout(ok, 300));
+        }
+      }
+    } else {
+      const r = await fetch(src.page, { headers: ENT });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      liens = liensPdf(await r.text(), src.page);
+    }
     const regles = (src.regles || []).map(x => ({ ...x, re: new RegExp(x.si, "i") }));
     const exclure = src.exclure ? new RegExp(src.exclure, "i") : null;
     const nettoyer = src.nettoyer ? new RegExp(src.nettoyer, "i") : null;
@@ -129,7 +205,7 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
       if (exclure && exclure.test(cle)) continue;
       const regle = regles.find(x => x.re.test(cle));
       if (!regle) { ignores.push(l.texte || l.fichier); continue; }
-      let titre = l.texte || l.fichier;
+      let titre = l.titre || l.texte || l.fichier;
       if (src.titreFichier) {
         titre = l.fichier.replace(/[-_]+/g, " ").replace(/\s\d{5,}(\s\d+)?$/, "")
           .replace(/^(baccalaur[ée]?at|bac)\s+professionnel\s+(20\d\d\s+)?/i, "")
@@ -143,7 +219,7 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
       const id = crypto.createHash("sha1").update(l.url).digest("hex").slice(0, 12);
       for (const f of String(regle.f).split(",")) entrees.push({
         id, g: regle.g, f: f.trim(), niveau: regle.niveau, ordre: regle.ordre || 0,
-        titre, session: annee(cle) || src.annee || "", type: /corrig/i.test(cle) ? "corrigé" : "sujet",
+        titre, session: l.annee || annee(cle) || src.annee || "", type: l.rapport ? "rapport" : /corrig/i.test(cle) ? "corrigé" : "sujet",
         url: l.url, source: src.source,
       });
     }
