@@ -17,6 +17,82 @@ const FICHIER_CATALOGUE = path.join(__dirname, "data", "annales-sup.json");
 const TAILLE_MAX = 40 * 1024 * 1024;       // au-delà, on renvoie vers l'original
 const DELAI_TELECHARGEMENT = 90 * 1000;
 
+/* ── fiche de chaque sujet : établissement, année de cursus, domaine ──
+   Ces trois informations servent à trier et regrouper les sujets. Elles
+   viennent de l'entrée elle-même quand la source les donne, sinon elles sont
+   déduites de la source, de l'adresse du fichier et de l'année d'études. */
+let LIBELLES = {};
+try { LIBELLES = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "annales-sup-libelles.json"), "utf8")); } catch (_) {}
+
+const ETAB_PAR_SOURCE = [
+  [/^APMEP/, "Examen national du BTS (Éducation nationale)"],
+  [/agronomiques et vétérinaires/, "Concours commun Agro-Véto (écoles d'agronomie et vétérinaires)"],
+  [/^ENS \(rapports/, "ENS (banque commune Ulm, Lyon, Paris-Saclay, Rennes)"],
+  [/facultés de droit/, "Faculté de droit (recueil Pamplemousse, université non précisée)"],
+  [/^CRCF/, "Examen national DCG / DSCG (ministère de l'Enseignement supérieur)"],
+  [/Centrale-Supélec/, "Concours Centrale-Supélec"],
+  [/Concours commun INP/, "Concours commun INP"],
+  [/Mines-Ponts/, "Concours commun Mines-Ponts"],
+  [/Université de Bourgogne/, "Université de Bourgogne (UFR STAPS, Dijon)"],
+  [/annales IRA|\(IRA\)/, "Instituts régionaux d'administration (IRA)"],
+  [/Finances publiques/, "DGFiP (concours des finances publiques)"],
+  [/pénitentiaires/, "Administration pénitentiaire (ENAP)"],
+  [/greffes/, "École nationale des greffes"],
+  [/police/i, "Police nationale"],
+  [/Gendarmerie/, "Gendarmerie nationale"],
+  [/\(INSP\)/, "Institut national du service public (INSP)"],
+  [/\(ENM\)/, "École nationale de la magistrature (ENM)"],
+  [/territoriale/, "Fonction publique territoriale (CNFPT / INET)"],
+  [/^CNG/, "Épreuves nationales de médecine (CNG)"],
+  [/Lyon 1/, "Université Claude Bernard Lyon 1"],
+  [/^L'Etudiant/, "Examen national (Éducation nationale)"],
+  [/Saint-Cyr/, "École spéciale militaire de Saint-Cyr"],
+  [/Marine nationale/, "École navale"],
+];
+function etablissementDe(e, sourceEtab) {
+  if (e.etablissement) return e.etablissement;
+  if (sourceEtab && sourceEtab.get(e.source)) return sourceEtab.get(e.source);
+  if (/Banque X-ENS/.test(e.titre)) return "École polytechnique et ENS (banque X-ENS)";
+  const t = ETAB_PAR_SOURCE.find(([re]) => re.test(e.source || ""));
+  if (t) {
+    if (/Lyon 1/.test(t[1])) { const fac = (e.titre.match(/faculté ([^,—]+)/i) || [])[1]; if (fac) return t[1] + " — faculté " + fac.trim(); }
+    return t[1];
+  }
+  return e.source || "";
+}
+function anneeCursusDe(e) {
+  const n = e.niveau || "", g = e.g;
+  let m;
+  if ((m = n.match(/\bL ?([123])\b/)) && !/L1 à L3/.test(n))
+    return "Licence " + (m[1] === "1" ? "1re" : m[1] + "e") + " année (L" + m[1] + ")";
+  if (/L1 à L3/.test(n)) return "Licence (L1 à L3)";
+  if (g === "bts") return /^btsa-/.test(e.f) ? "BTSA 2e année (épreuves finales)" : "BTS 2e année (épreuves finales)";
+  if (/^DCG/.test(n)) return "Bac+3 (DCG)";
+  if (/^DSCG/.test(n)) return "Bac+5 (DSCG)";
+  if (/^Bac pro/.test(n)) return "Bac pro (terminale)";
+  if (/^CAP/.test(n)) return "CAP";
+  if (g === "medecine") return n;
+  if (/enseignement \(CRPE/.test(n)) return "Bac+3 à bac+5 (concours de recrutement des enseignants)";
+  if (g === "instituts-d-etudes-politiques-sciences-po" || /médecins des armées/.test(n)) return "Après le bac (concours post-bac)";
+  if (/CPGE|Concours D[12]|Concours BL|Concours D3|Concours BCPST|Concours Design|Concours scientifiques|rapports du jury|ECT/.test(n)) return "Bac+2 (concours après classe préparatoire)";
+  if (/admission parallèle|pré-master/i.test(n)) return "Bac+2 / bac+3 (admission parallèle)";
+  if (/étudiants de licence/.test(n)) return "Bac+2 / bac+3 (concours étudiants)";
+  if (g === "ecoles-du-service-public" || /fonction publique/i.test(n)) return "Concours de la fonction publique (bac+3 à bac+5)";
+  if (g === "ecoles-militaires-et-de-la-defense" && /^Concours d'entrée$/.test(n)) return "Concours d'officier (bac+3 à bac+5)";
+  if (/^Concours/.test(n)) return n;
+  if (/non précisée/.test(n)) return "Année non précisée";
+  return n;
+}
+function domaineDe(e) {
+  const G = LIBELLES[e.g];
+  if (!G) return "";
+  const b = e.f && G.items[e.f];
+  return b ? G.titre + " › " + b : G.titre + " (toute la partie)";
+}
+function ficher(e, sourceEtab) {
+  return { ...e, etablissement: etablissementDe(e, sourceEtab), anneeCursus: anneeCursusDe(e), domaine: domaineDe(e) };
+}
+
 module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
   let catalogue = [];
   let parId = new Map();
@@ -32,10 +108,15 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     assembler();
   }
   function assembler() {
-    const deja = new Set(base.map(e => e.url + "|" + e.f));
-    catalogue = base.slice();
+    const sourceEtab = new Map();
+    try { lireSources().forEach(s => { if (s.etablissement) sourceEtab.set(s.source, s.etablissement); }); } catch (_) {}
+    const deja = new Set(base.map(e => e.url + "|" + e.g + "|" + e.f));
+    catalogue = base.map(e => ficher(e, sourceEtab));
     for (const liste of dynamiques.values())
-      for (const e of liste) if (!deja.has(e.url + "|" + e.f)) { deja.add(e.url + "|" + e.f); catalogue.push(e); }
+      for (const e of liste) {
+        const k = e.url + "|" + e.g + "|" + e.f;
+        if (!deja.has(k)) { deja.add(k); catalogue.push(ficher(e, sourceEtab)); }
+      }
     parId = new Map();
     catalogue.forEach(e => { if (!parId.has(e.id)) parId.set(e.id, e); });
     console.log(`annales-sup : ${catalogue.length} entrées, ${parId.size} fichiers`);
@@ -78,7 +159,11 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
       assembler();
       /* première mise en service : on lit les pages jamais lues */
       const jamais = lireSources().filter(x => !dynamiques.has(x.id));
-      if (jamais.length) setTimeout(() => rafraichirSources(jamais).catch(() => {}), 20 * 1000);
+      if (jamais.length) setTimeout(() => {
+        if (enCours) return;
+        enCours = { debut: new Date(), total: jamais.length, auto: true };
+        rafraichirSources(jamais).catch(() => {}).finally(() => { enCours = null; });
+      }, 20 * 1000);
     } catch (_) {}
   });
 
@@ -191,6 +276,57 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
           await new Promise(ok => setTimeout(ok, 300));
         }
       }
+    } else if (src.type === "rubriques") {
+      /* page découpée en rubriques (CNG…) : le titre de chaque lien est complété
+         par l'intitulé de sa rubrique, et l'année vient du dernier titre « 20xx … » */
+      const r = await fetch(src.page, { headers: ENT });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const html = await r.text();
+      const garder = new RegExp(src.garder || "\\.pdf$", "i");
+      const re = /<(h[2-6]|button)\b[^>]*>([\s\S]*?)<\/\1>|<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+      let m, rubrique = "", an = ""; const vus = new Set(); liens = [];
+      while ((m = re.exec(html))) {
+        if (m[2] !== undefined) {
+          const t = texte(m[2]).replace(/\s+/g, " ").trim();
+          const y = t.match(/^(20\d\d)\b/);
+          if (y) { an = y[1]; rubrique = ""; } else if (t && t.length > 3 && t.length < 120) rubrique = t;
+          continue;
+        }
+        const href = m[3].replace(/&amp;/g, "&");
+        if (!garder.test(href.split("?")[0])) continue;
+        const url = new URL(href, src.page).href;
+        if (vus.has(url)) continue; vus.add(url);
+        const lt = texte(m[4]).replace(/\s+/g, " ").trim();
+        const ti = (rubrique ? rubrique.replace(/\s*-\s*concours$/i, "") + " — " : "") + lt;
+        liens.push({ url, texte: ti, fichier: decodeURIComponent(href.split("/").pop()), titre: ti.charAt(0).toUpperCase() + ti.slice(1),
+          annee: (lt.match(/\b(20\d\d)\b/) || [, ""])[1] || an, rapport: /rapport/i.test(lt) });
+      }
+    } else if (src.type === "pagine") {
+      /* liste paginée (devenirenseignant.gouv.fr…) : page=0,1,2… jusqu'à une page vide */
+      liens = []; const vus = new Set();
+      const re = new RegExp(src.lien, "gi");
+      for (let p = 0; p < (src.maxPages || 600); p++) {
+        if (p > 0 && !src.page.includes("{p}")) break;
+        const u = src.page.replace("{p}", p);
+        let r;
+        for (let essai = 0; essai < 3; essai++) {
+          r = await fetch(u, { headers: ENT }).catch(() => null);
+          if (r && r.ok) break;
+          await new Promise(ok => setTimeout(ok, 3000));
+        }
+        if (!r || !r.ok) throw new Error("HTTP " + (r ? r.status : "réseau") + " (page " + p + ")");
+        const html = await r.text();
+        let m, n = 0;
+        re.lastIndex = 0;
+        while ((m = re.exec(html))) {
+          n++;
+          const url = new URL(m[1].replace(/&amp;/g, "&"), src.page).href;
+          if (vus.has(url)) continue; vus.add(url);
+          liens.push({ url, texte: texte(m[2]).replace(/\s+/g, " ").trim(), fichier: "" });
+        }
+        if (!n) break;
+        await new Promise(ok => setTimeout(ok, src.pause || 250));
+      }
     } else {
       const r = await fetch(src.page, { headers: ENT });
       if (!r.ok) throw new Error("HTTP " + r.status);
@@ -217,10 +353,12 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
       if (regle.titre) titre = regle.titre + " — " + titre;
       titre = titre.replace(/\s+/g, " ").trim();
       const id = crypto.createHash("sha1").update(l.url).digest("hex").slice(0, 12);
-      for (const f of String(regle.f).split(",")) entrees.push({
-        id, g: regle.g, f: f.trim(), niveau: regle.niveau, ordre: regle.ordre || 0,
-        titre, session: l.annee || annee(cle) || src.annee || "", type: l.rapport ? "rapport" : /corrig/i.test(cle) ? "corrigé" : "sujet",
-        url: l.url, source: src.source,
+      const cibles = String(regle.f).split(",").map(f => ({ g: regle.g, f: f.trim(), niveau: regle.niveau, ordre: regle.ordre || 0 }))
+        .concat((regle.aussi || []).map(a => ({ g: a.g, f: a.f, niveau: a.niveau || regle.niveau, ordre: a.ordre ?? regle.ordre ?? 0 })));
+      for (const c of cibles) entrees.push({
+        id, g: c.g, f: c.f, niveau: c.niveau, ordre: c.ordre,
+        titre, session: l.annee || annee(cle) || src.annee || "", type: (l.rapport || src.typeEntrees === "rapport") ? "rapport" : /corrig/i.test(cle) ? "corrigé" : "sujet",
+        url: l.url, source: src.source, ...(src.etablissement ? { etablissement: src.etablissement } : {}),
       });
     }
     return { entrees, ignores };
@@ -230,6 +368,7 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     await pretDyn;
     const bilan = [];
     for (const src of liste) {
+      if (enCours) { enCours.actuelle = src.id; enCours.faites = bilan.length; }
       try {
         const { entrees, ignores } = await lirePage(src);
         dynamiques.set(src.id, entrees);
@@ -247,13 +386,22 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     majSources = { fin: new Date(), bilan };
     return bilan;
   }
+  /* la lecture de toutes les sources peut prendre plusieurs minutes : elle tourne en
+     arrière-plan ; GET /admin/annales-sup/sources donne l'avancement et le bilan. */
+  let enCours = null;
   app.post("/admin/annales-sup/sources", auth, requireAdmin, async (req, res) => {
-    try { res.json({ ok: true, bilan: await rafraichirSources(lireSources()) }); }
-    catch (err) { res.status(500).json({ erreur: String(err.message || err) }); }
+    if (enCours) return res.json({ ok: true, deja: true, message: "lecture déjà en cours" });
+    const toutes = lireSources();
+    const liste = req.query.id ? toutes.filter(s => String(req.query.id).split(",").includes(s.id)) : toutes;
+    enCours = { debut: new Date(), total: liste.length };
+    rafraichirSources(liste).catch(err => { majSources = { fin: new Date(), erreur: String(err.message || err) }; })
+      .finally(() => { enCours = null; });
+    res.json({ ok: true, lance: liste.length, message: "lecture lancée en arrière-plan ; vérifie l'avancement avec GET /admin/annales-sup/sources" });
   });
   app.get("/admin/annales-sup/sources", auth, requireAdmin, async (req, res) => {
     const r = await pool.query("SELECT id, nb, ignores, erreur, maj FROM annales_sup_sources ORDER BY id").catch(() => ({ rows: [] }));
-    res.json({ sources: r.rows, derniere: majSources });
+    res.json({ enCours, sources: r.rows.map(x => ({ id: x.id, nb: x.nb, erreur: x.erreur, maj: x.maj, ignores: (x.ignores || []).length })),
+      derniere: majSources, total: catalogue.length });
   });
 
   /* état des copies, pour marquer dans la liste ce qui est déjà sur le site */
@@ -328,6 +476,16 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     res.json({
       entrees: liste.map(e => ({ ...e, copie: etats.get(e.id) === "copie" })),
     });
+  });
+
+  /* export pour le tri : un fichier CSV (séparateur « ; », lisible par Excel) */
+  app.get("/admin/annales-sup/export.csv", auth, requireAdmin, (req, res) => {
+    const col = ["id", "etablissement", "anneeCursus", "domaine", "g", "f", "niveau", "session", "type", "titre", "source", "url"];
+    const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+    const lignes = [col.join(";")].concat(catalogue.map(e => col.map(c => q(e[c])).join(";")));
+    res.set("Content-Type", "text/csv; charset=utf-8");
+    res.set("Content-Disposition", 'attachment; filename="annales-sup.csv"');
+    res.send("\ufeff" + lignes.join("\r\n"));
   });
 
   /* compte par bouton, pour la page Matières (badge « Annales ») */

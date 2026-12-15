@@ -61,7 +61,8 @@
     "niveau": "Année non précisée",
     "ordre": 9
    }
-  ]
+  ],
+  "etablissement": "Université d'Orléans (CES de Châteauroux)"
  },
  {
   "id": "education-gouv-2026",
@@ -112,7 +113,8 @@
     "ordre": 3
    }
   ],
-  "titreFichier": true
+  "titreFichier": true,
+  "etablissement": "Examen national (Éducation nationale)"
  },
  {
   "id": "education-gouv-2025",
@@ -163,7 +165,8 @@
     "ordre": 3
    }
   ],
-  "titreFichier": true
+  "titreFichier": true,
+  "etablissement": "Examen national (Éducation nationale)"
  },
  {
   "id": "education-gouv-2024",
@@ -214,7 +217,8 @@
     "ordre": 3
    }
   ],
-  "titreFichier": true
+  "titreFichier": true,
+  "etablissement": "Examen national (Éducation nationale)"
  },
  {
   "id": "education-gouv-2023",
@@ -265,7 +269,8 @@
     "ordre": 3
    }
   ],
-  "titreFichier": true
+  "titreFichier": true,
+  "etablissement": "Examen national (Éducation nationale)"
  },
  {
   "id": "education-gouv-2022",
@@ -316,7 +321,8 @@
     "ordre": 3
    }
   ],
-  "titreFichier": true
+  "titreFichier": true,
+  "etablissement": "Examen national (Éducation nationale)"
  },
  {
   "id": "bordeaux-lettres-histoire-lp",
@@ -356,7 +362,8 @@
     "ordre": 3,
     "titre": "Histoire-géographie et EMC"
    }
-  ]
+  ],
+  "etablissement": "Examen national du bac pro (Éducation nationale) — site de l'académie de Bordeaux"
  },
  {
   "id": "chlorofil-btsa",
@@ -466,7 +473,8 @@
     "g": "bts",
     "f": "btsa-viticulture-nologie"
    }
-  }
+  },
+  "etablissement": "Examen national du BTSA (ministère de l'Agriculture)"
  },
  {
   "id": "ens-paris-saclay",
@@ -492,6 +500,57 @@
   ],
   "source": "ENS Paris-Saclay — annales et rapports du concours 1re année",
   "regles": [
+   {
+    "si": "micro",
+    "g": "ecoles-normales-superieures-ens",
+    "f": "ens-economie-et-gestion",
+    "niveau": "Concours D2 (économie-gestion)",
+    "ordre": 5,
+    "aussi": [
+     {
+      "g": "economie-et-gestion",
+      "f": "microeconomie",
+      "niveau": "Concours (bac+2)",
+      "ordre": 5
+     }
+    ]
+   },
+   {
+    "si": "macro",
+    "g": "ecoles-normales-superieures-ens",
+    "f": "ens-economie-et-gestion",
+    "niveau": "Concours D2 (économie-gestion)",
+    "ordre": 5,
+    "aussi": [
+     {
+      "g": "economie-et-gestion",
+      "f": "macroeconomie",
+      "niveau": "Concours (bac+2)",
+      "ordre": 5
+     }
+    ]
+   },
+   {
+    "si": "analyse [ée]conomique|\\bAEG\\b",
+    "g": "ecoles-normales-superieures-ens",
+    "f": "ens-economie-et-gestion",
+    "niveau": "Concours D2 (économie-gestion)",
+    "ordre": 5,
+    "aussi": [
+     {
+      "g": "economie-et-gestion",
+      "f": "microeconomie",
+      "niveau": "Concours (bac+2)",
+      "ordre": 5
+     },
+     {
+      "g": "economie-et-gestion",
+      "f": "macroeconomie",
+      "niveau": "Concours (bac+2)",
+      "ordre": 5
+     }
+    ]
+   },
    {
     "si": "[ÉE]conomie gestion",
     "g": "ecoles-normales-superieures-ens",
@@ -562,12 +621,13 @@
     "niveau": "Concours scientifiques (Paris-Saclay)",
     "ordre": 3
    }
-  ]
+  ],
+  "etablissement": "ENS Paris-Saclay"
  },
  {
   "id": "groupe-reussite-iep-anglais",
   "page": "https://groupe-reussite.fr/ressources/annales-sciences-po-anglais/",
-  "source": "Groupe Réussite (annales et corrigés)",
+  "source": "Groupe Réussite (annales du concours commun des IEP)",
   "regles": [
    {
     "si": ".",
@@ -576,12 +636,13 @@
     "niveau": "Concours d'entrée (concours commun des IEP)",
     "ordre": 0
    }
-  ]
+  ],
+  "etablissement": "Réseau Sciences Po (concours commun des IEP)"
  },
  {
   "id": "groupe-reussite-iep-espagnol",
   "page": "https://groupe-reussite.fr/ressources/annales-sciences-po-espagnol/",
-  "source": "Groupe Réussite (annales et corrigés)",
+  "source": "Groupe Réussite (annales du concours commun des IEP)",
   "regles": [
    {
     "si": ".",
@@ -590,12 +651,13 @@
     "niveau": "Concours d'entrée (concours commun des IEP)",
     "ordre": 0
    }
-  ]
+  ],
+  "etablissement": "Réseau Sciences Po (concours commun des IEP)"
  },
  {
   "id": "groupe-reussite-iep-histoire",
   "page": "https://groupe-reussite.fr/ressources/annales-sciences-po-histoire/",
-  "source": "Groupe Réussite (annales et corrigés)",
+  "source": "Groupe Réussite (annales du concours commun des IEP)",
   "regles": [
    {
     "si": ".",
@@ -604,12 +666,13 @@
     "niveau": "Concours d'entrée (concours commun des IEP)",
     "ordre": 0
    }
-  ]
+  ],
+  "etablissement": "Réseau Sciences Po (concours commun des IEP)"
  },
  {
   "id": "groupe-reussite-iep-questions-contemporaines",
   "page": "https://groupe-reussite.fr/ressources/annales-sciences-po-questions-contemporaines/",
-  "source": "Groupe Réussite (annales et corrigés)",
+  "source": "Groupe Réussite (annales du concours commun des IEP)",
   "regles": [
    {
     "si": ".",
@@ -618,12 +681,13 @@
     "niveau": "Concours d'entrée (concours commun des IEP)",
     "ordre": 0
    }
-  ]
+  ],
+  "etablissement": "Réseau Sciences Po (concours commun des IEP)"
  },
  {
   "id": "groupe-reussite-esa-francais",
   "page": "https://groupe-reussite.fr/ressources/annales-esa-francais/",
-  "source": "Groupe Réussite (annales et corrigés)",
+  "source": "Groupe Réussite (annales du concours de l'École de santé des armées)",
   "regles": [
    {
     "si": ".",
@@ -632,12 +696,13 @@
     "niveau": "Concours d'entrée (médecins des armées)",
     "ordre": 1
    }
-  ]
+  ],
+  "etablissement": "École de santé des armées (Lyon-Bron)"
  },
  {
   "id": "groupe-reussite-esa-maths",
   "page": "https://groupe-reussite.fr/ressources/annales-esa-maths/",
-  "source": "Groupe Réussite (annales et corrigés)",
+  "source": "Groupe Réussite (annales du concours de l'École de santé des armées)",
   "regles": [
    {
     "si": ".",
@@ -646,12 +711,13 @@
     "niveau": "Concours d'entrée (médecins des armées)",
     "ordre": 1
    }
-  ]
+  ],
+  "etablissement": "École de santé des armées (Lyon-Bron)"
  },
  {
   "id": "groupe-reussite-esa-physique-chimie",
   "page": "https://groupe-reussite.fr/ressources/annales-esa-physique-chimie/",
-  "source": "Groupe Réussite (annales et corrigés)",
+  "source": "Groupe Réussite (annales du concours de l'École de santé des armées)",
   "regles": [
    {
     "si": ".",
@@ -660,12 +726,13 @@
     "niveau": "Concours d'entrée (médecins des armées)",
     "ordre": 1
    }
-  ]
+  ],
+  "etablissement": "École de santé des armées (Lyon-Bron)"
  },
  {
   "id": "groupe-reussite-esa-svt",
   "page": "https://groupe-reussite.fr/ressources/annales-esa-svt/",
-  "source": "Groupe Réussite (annales et corrigés)",
+  "source": "Groupe Réussite (annales du concours de l'École de santé des armées)",
   "regles": [
    {
     "si": ".",
@@ -674,12 +741,13 @@
     "niveau": "Concours d'entrée (médecins des armées)",
     "ordre": 1
    }
-  ]
+  ],
+  "etablissement": "École de santé des armées (Lyon-Bron)"
  },
  {
   "id": "groupe-reussite-architecture",
   "page": "https://groupe-reussite.fr/ressources/annales-concours-ecoles-architecture/",
-  "source": "Groupe Réussite (annales et corrigés)",
+  "source": "Groupe Réussite (annales du concours d'architecte)",
   "regles": [
    {
     "si": "patrimoine",
@@ -705,10 +773,445 @@
    {
     "si": ".",
     "g": "ecoles-d-architecture-de-paysage-et-d-urbanisme",
-    "f": "architecture-diplome-d-etat,architecte-habilitation-a-la-maitrise-d-uvre-hmonp",
+    "f": "architecture-diplome-d-etat,architecte-habilitation-a-la-maitrise-d-uvre-hmonp,architecture-et-ingenierie",
     "niveau": "Concours d'architecte (fonction publique)",
     "ordre": 6
    }
-  ]
+  ],
+  "etablissement": "Concours d'architecte de la fonction publique"
+ },
+ {
+  "id": "devenirenseignant-sujets",
+  "type": "pagine",
+  "page": "https://www.devenirenseignant.gouv.fr/ressources?f%5B0%5D=resources_type%3A43&page={p}",
+  "lien": "href=\"(/media/\\d+/download)\"[^>]*>([\\s\\S]*?)<span",
+  "pause": 300,
+  "source": "devenirenseignant.gouv.fr — sujets officiels des concours de l'enseignement",
+  "regles": [
+   {
+    "si": "CRPE|professeurs des écoles",
+    "g": "licences",
+    "f": "professorat-des-ecoles,sciences-de-l-education-et-de-la-formation",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "éducation physique|CAPEPS",
+    "g": "licences",
+    "f": "staps-education-et-motricite",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8,
+    "aussi": [
+     {
+      "g": "ecoles-normales-superieures-ens",
+      "f": "ens-sciences-du-sport",
+      "niveau": "Agrégation d'EPS (préparée au département 2SEP de l'ENS Rennes)",
+      "ordre": 9
+     }
+    ]
+   },
+   {
+    "si": "lettres[ -]+histoire",
+    "g": "licences",
+    "f": "lettres,histoire",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "math[ée]matiques[ -]+(physique|sciences)",
+    "g": "licences",
+    "f": "mathematiques,physique-chimie",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "histoire des arts|histoire de l'art",
+    "g": "licences",
+    "f": "histoire-de-l-art-et-archeologie",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "histoire[ -]+(et )?g[ée]ographie",
+    "g": "licences",
+    "f": "histoire,geographie-et-amenagement",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "section g[ée]ographie",
+    "g": "licences",
+    "f": "geographie-et-amenagement",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "section histoire",
+    "g": "licences",
+    "f": "histoire",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "philosophie",
+    "g": "licences",
+    "f": "philosophie",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "sciences économiques et sociales",
+    "g": "licences",
+    "f": "sciences-sociales,economie,sociologie",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "[ée]conomie[ -]+(et )?gestion",
+    "g": "licences",
+    "f": "economie-et-gestion,gestion",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "informatique|\\bNSI\\b",
+    "g": "licences",
+    "f": "informatique",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "médico-sociales|médico-social|sanitaires et sociales|santé[ -]environnement",
+    "g": "licences",
+    "f": "sciences-sanitaires-et-sociales",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "biochimie|biotechnolog|biologi|sciences de la vie|SVT",
+    "g": "licences",
+    "f": "sciences-de-la-vie-et-de-la-terre,sciences-de-la-vie",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "physique|chimie",
+    "g": "licences",
+    "f": "physique-chimie,physique,chimie",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "math[ée]matiques",
+    "g": "licences",
+    "f": "mathematiques",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "arts plastiques|arts appliqu|design|métiers d'art",
+    "g": "licences",
+    "f": "arts-plastiques,arts",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "musique|musicale",
+    "g": "licences",
+    "f": "musicologie",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "cinéma|théâtre|danse|section arts",
+    "g": "licences",
+    "f": "arts-du-spectacle,arts",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "documentation",
+    "g": "licences",
+    "f": "information-communication",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "langue|anglais|allemand|espagnol|italien|arabe|chinois|russe|portugais|japonais|hébreu|néerlandais|polonais|turc|coréen|breton|corse|occitan|basque|catalan|créole|tahitien|alsacien",
+    "g": "licences",
+    "f": "langues-litteratures-et-civilisations-etrangeres-et-regionales-llcer,lettres-langues",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "grammaire",
+    "g": "licences",
+    "f": "sciences-du-langage,lettres,humanites",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "lettres",
+    "g": "licences",
+    "f": "lettres,humanites",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "génie civil",
+    "g": "licences",
+    "f": "genie-civil,sciences-pour-l-ingenieur",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "génie électrique|électronique|électrotechnique",
+    "g": "licences",
+    "f": "electronique-energie-electrique-automatique-eea,sciences-pour-l-ingenieur",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "génie mécanique|génie industriel|mécanique",
+    "g": "licences",
+    "f": "mecanique,sciences-pour-l-ingenieur",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "sciences industrielles|ingénieur",
+    "g": "licences",
+    "f": "sciences-pour-l-ingenieur,sciences-et-technologies",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   }
+  ],
+  "etablissement": "Concours nationaux de l'enseignement (ministère de l'Éducation nationale)"
+ },
+ {
+  "id": "devenirenseignant-rapports",
+  "type": "pagine",
+  "page": "https://www.devenirenseignant.gouv.fr/ressources?f%5B0%5D=resources_type%3A298&page={p}",
+  "lien": "href=\"(/media/\\d+/download)\"[^>]*>([\\s\\S]*?)<span",
+  "pause": 300,
+  "source": "devenirenseignant.gouv.fr — rapports de jury des concours de l'enseignement",
+  "regles": [
+   {
+    "si": "CRPE|professeurs des écoles",
+    "g": "licences",
+    "f": "professorat-des-ecoles,sciences-de-l-education-et-de-la-formation",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "éducation physique|CAPEPS",
+    "g": "licences",
+    "f": "staps-education-et-motricite",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8,
+    "aussi": [
+     {
+      "g": "ecoles-normales-superieures-ens",
+      "f": "ens-sciences-du-sport",
+      "niveau": "Agrégation d'EPS (préparée au département 2SEP de l'ENS Rennes)",
+      "ordre": 9
+     }
+    ]
+   },
+   {
+    "si": "lettres[ -]+histoire",
+    "g": "licences",
+    "f": "lettres,histoire",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "math[ée]matiques[ -]+(physique|sciences)",
+    "g": "licences",
+    "f": "mathematiques,physique-chimie",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "histoire des arts|histoire de l'art",
+    "g": "licences",
+    "f": "histoire-de-l-art-et-archeologie",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "histoire[ -]+(et )?g[ée]ographie",
+    "g": "licences",
+    "f": "histoire,geographie-et-amenagement",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "section g[ée]ographie",
+    "g": "licences",
+    "f": "geographie-et-amenagement",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "section histoire",
+    "g": "licences",
+    "f": "histoire",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "philosophie",
+    "g": "licences",
+    "f": "philosophie",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "sciences économiques et sociales",
+    "g": "licences",
+    "f": "sciences-sociales,economie,sociologie",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "[ée]conomie[ -]+(et )?gestion",
+    "g": "licences",
+    "f": "economie-et-gestion,gestion",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "informatique|\\bNSI\\b",
+    "g": "licences",
+    "f": "informatique",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "médico-sociales|médico-social|sanitaires et sociales|santé[ -]environnement",
+    "g": "licences",
+    "f": "sciences-sanitaires-et-sociales",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "biochimie|biotechnolog|biologi|sciences de la vie|SVT",
+    "g": "licences",
+    "f": "sciences-de-la-vie-et-de-la-terre,sciences-de-la-vie",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "physique|chimie",
+    "g": "licences",
+    "f": "physique-chimie,physique,chimie",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "math[ée]matiques",
+    "g": "licences",
+    "f": "mathematiques",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "arts plastiques|arts appliqu|design|métiers d'art",
+    "g": "licences",
+    "f": "arts-plastiques,arts",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "musique|musicale",
+    "g": "licences",
+    "f": "musicologie",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "cinéma|théâtre|danse|section arts",
+    "g": "licences",
+    "f": "arts-du-spectacle,arts",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "documentation",
+    "g": "licences",
+    "f": "information-communication",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "langue|anglais|allemand|espagnol|italien|arabe|chinois|russe|portugais|japonais|hébreu|néerlandais|polonais|turc|coréen|breton|corse|occitan|basque|catalan|créole|tahitien|alsacien",
+    "g": "licences",
+    "f": "langues-litteratures-et-civilisations-etrangeres-et-regionales-llcer,lettres-langues",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "grammaire",
+    "g": "licences",
+    "f": "sciences-du-langage,lettres,humanites",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "lettres",
+    "g": "licences",
+    "f": "lettres,humanites",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "génie civil",
+    "g": "licences",
+    "f": "genie-civil,sciences-pour-l-ingenieur",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "génie électrique|électronique|électrotechnique",
+    "g": "licences",
+    "f": "electronique-energie-electrique-automatique-eea,sciences-pour-l-ingenieur",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "génie mécanique|génie industriel|mécanique",
+    "g": "licences",
+    "f": "mecanique,sciences-pour-l-ingenieur",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   },
+   {
+    "si": "sciences industrielles|ingénieur",
+    "g": "licences",
+    "f": "sciences-pour-l-ingenieur,sciences-et-technologies",
+    "niveau": "Concours de l'enseignement (CRPE, CAPES, agrégation)",
+    "ordre": 8
+   }
+  ],
+  "typeEntrees": "rapport",
+  "etablissement": "Concours nationaux de l'enseignement (ministère de l'Éducation nationale)"
+ },
+ {
+  "id": "cng-ehesp",
+  "type": "rubriques",
+  "page": "https://www.cng.sante.fr/candidats/concours/devenir-dh-d3s-ds/annales-rapports-jurys",
+  "garder": "^/documents/|\\.pdf$",
+  "source": "CNG — annales et rapports des concours DH, D3S, DS et AAH (formation à l'EHESP)",
+  "regles": [
+   {
+    "si": ".",
+    "g": "ecoles-du-service-public",
+    "f": "ecole-des-hautes-etudes-en-sante-publique-ehesp",
+    "niveau": "Concours d'entrée (DH, D3S, DS, AAH)",
+    "ordre": 1
+   }
+  ],
+  "etablissement": "EHESP (concours nationaux organisés par le CNG)"
  }
 ]

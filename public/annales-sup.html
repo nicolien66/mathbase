@@ -45,6 +45,7 @@ h1 em{font-style:italic;color:var(--accent);}
 .sujet-ic{font-size:1.2rem;flex:none;}
 .sujet-txt{flex:1;min-width:0;}
 .sujet-titre{font-size:.93rem;line-height:1.4;}
+.sujet-fiche{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:3px;font-size:.72rem;color:var(--muted);}
 .sujet-meta{font-size:.76rem;color:var(--muted);margin-top:.2rem;}
 .sujet-meta .copie{color:#8fc89a;}
 .btn{flex:none;text-decoration:none;background:transparent;border:1px solid var(--accent);color:var(--accent);border-radius:8px;
@@ -154,7 +155,7 @@ h1 em{font-style:italic;color:var(--accent);}
   function visibles() {
     const q = sansAccent($('q').value.trim());
     return TOUT.filter(e => (!formation || e.f === formation || e.f === '')
-      && (!q || sansAccent(e.titre + ' ' + e.session + ' ' + e.niveau + ' ' + e.source + ' ' + (NOMS[e.f] || '')).includes(q)));
+      && (!q || sansAccent(e.titre + ' ' + e.session + ' ' + e.niveau + ' ' + e.source + ' ' + (NOMS[e.f] || '') + ' ' + (e.etablissement || '') + ' ' + (e.anneeCursus || '') + ' ' + (e.domaine || '')).includes(q)));
   }
   /* une même copie peut être rangée sous plusieurs boutons : une ligne par fichier */
   function uniques(l) { const v = new Set(); return l.filter(e => !v.has(e.id) && v.add(e.id)); }
@@ -189,7 +190,8 @@ h1 em{font-style:italic;color:var(--accent);}
       const cursus = (!formation && e.f && NOMS[e.f]) ? ' · ' + esc(NOMS[e.f]) : '';
       html += `<div class="sujet"><div class="sujet-ic">${ic}</div><div class="sujet-txt">
         <div class="sujet-titre">${esc(e.titre)}</div>
-        <div class="sujet-meta">${genre}${e.session ? ' · ' + esc(e.session) : ''}${cursus} · ${esc(e.source)}</div></div>
+        <div class="sujet-meta">${genre}${e.session ? ' · ' + esc(e.session) : ''}${cursus} · ${esc(e.source)}</div>
+        <div class="sujet-fiche">${e.etablissement ? '<span title="Établissement">🏛 ' + esc(e.etablissement) + '</span>' : ''}${e.anneeCursus ? '<span title="Année de cursus">🎓 ' + esc(e.anneeCursus) + '</span>' : ''}${e.domaine ? '<span title="Domaine">📂 ' + esc(e.domaine) + '</span>' : ''}</div></div>
         ${/\.docx?$/i.test(e.url) ? `<a class="btn" href="${esc(e.url)}" target="_blank" rel="noopener">Télécharger (Word)</a>` : `<button class="btn" data-id="${esc(e.id)}">Ouvrir</button>`}</div>`;
     });
     html += '</div>';
