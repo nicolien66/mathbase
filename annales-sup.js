@@ -549,6 +549,107 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     travail.fin = new Date();
   });
 
+  /* ── administration : vérification des liens (sans rien copier) ──
+     chaque URL est lue sur ses premiers octets : on regarde le code HTTP et si le
+     fichier commence bien par « %PDF- ». Résultat gardé en base (table annales_sup_liens). */
+  let verif = null;
+  async function tableLiens() {
+    await pret;
+    await pool.query(`CREATE TABLE IF NOT EXISTS annales_sup_liens (
+      url TEXT PRIMARY KEY, statut TEXT, code INT, detail TEXT, maj TIMESTAMPTZ DEFAULT NOW())`);
+  }
+  async function testerLien(url) {
+    const ctrl = new AbortController();
+    const minuteur = setTimeout(() => ctrl.abort(), 20000);
+    try {
+      const r = await fetch(url, {
+        signal: ctrl.signal, redirect: "follow",
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Accept": "application/pdf,text/html;q=0.9,*/*;q=0.8",
+          "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8",
+          "Range": "bytes=0-1023",
+          "Referer": new URL(url).origin + "/",
+        },
+      });
+      const code = r.status;
+      let debut = Buffer.alloc(0);
+      try {
+        const lecteur = r.body.getReader();
+        const { value } = await lecteur.read();
+        if (value) debut = Buffer.from(value.slice(0, 1024));
+        lecteur.cancel().catch(() => {});
+      } catch (_) {}
+      const type = (r.headers.get("content-type") || "").split(";")[0].trim();
+      if (code === 404 || code === 410) return { statut: "mort", code, detail: "introuvable" };
+      if (code === 401 || code === 403 || code === 429 || code === 503)
+        return { statut: "bloque", code, detail: "le site refuse le serveur (non concluant)" };
+      if (code >= 400) return { statut: "mort", code, detail: "HTTP " + code };
+      if (/\.docx?$/i.test(url)) return { statut: "ok", code, detail: "document Word" };
+      if (debut.slice(0, 5).toString() === "%PDF-" || /pdf/i.test(type)) return { statut: "ok", code, detail: type };
+      return { statut: "pas_pdf", code, detail: "le lien ne renvoie pas un PDF (" + (type || "type inconnu") + ")" };
+    } catch (err) {
+      const m = String((err && (err.cause && err.cause.code || err.message)) || err);
+      if (/ENOTFOUND|ECONNREFUSED/.test(m)) return { statut: "mort", code: 0, detail: "site introuvable (" + m + ")" };
+      return { statut: "inconnu", code: 0, detail: m.slice(0, 120) };
+    } finally { clearTimeout(minuteur); }
+  }
+
+  app.post("/admin/annales-sup/verifier", auth, requireAdmin, async (req, res) => {
+    if (verif && verif.enCours) return res.json(verif);
+    await tableLiens();
+    const refaire = !!(req.body && req.body.tout);
+    const deja = new Set((await pool.query("SELECT url FROM annales_sup_liens").catch(() => ({ rows: [] }))).rows.map(x => x.url));
+    const urls = [...new Set([...parId.values()].map(e => e.url))].filter(u => refaire || !deja.has(u));
+    /* on alterne les sites pour ne pas marteler le même serveur */
+    const parSite = new Map();
+    urls.forEach(u => { let h = ""; try { h = new URL(u).host; } catch (_) {} (parSite.get(h) || parSite.set(h, []).get(h)).push(u); });
+    const file = [];
+    for (let i = 0; file.length < urls.length; i++)
+      for (const l of parSite.values()) if (i < l.length) file.push(l[i]);
+    verif = { enCours: true, total: file.length, faits: 0, ok: 0, morts: 0, bloques: 0, debut: new Date() };
+    res.json(verif);
+    const ouvrier = async () => {
+      while (file.length) {
+        const u = file.shift();
+        const t = await testerLien(u);
+        await pool.query(`INSERT INTO annales_sup_liens (url, statut, code, detail) VALUES ($1,$2,$3,$4)
+          ON CONFLICT (url) DO UPDATE SET statut=$2, code=$3, detail=$4, maj=NOW()`, [u, t.statut, t.code, t.detail]).catch(() => {});
+        verif.faits++;
+        if (t.statut === "ok") verif.ok++; else if (t.statut === "mort" || t.statut === "pas_pdf") verif.morts++; else verif.bloques++;
+        await new Promise(r => setTimeout(r, 300));
+      }
+    };
+    await Promise.all([ouvrier(), ouvrier(), ouvrier(), ouvrier(), ouvrier()]);
+    verif.enCours = false; verif.fin = new Date();
+  });
+
+  app.get("/admin/annales-sup/verifier", auth, requireAdmin, async (req, res) => {
+    await tableLiens();
+    const r = await pool.query("SELECT statut, COUNT(*)::int n FROM annales_sup_liens GROUP BY statut").catch(() => ({ rows: [] }));
+    res.json({ travail: verif, par_statut: r.rows, fichiers: parId.size });
+  });
+
+  /* rapport des liens à remplacer : un CSV avec l'entrée du catalogue à côté de chaque lien */
+  app.get("/admin/annales-sup/verifier.csv", auth, requireAdmin, async (req, res) => {
+    await tableLiens();
+    const voir = String(req.query.statuts || "mort,pas_pdf,inconnu").split(",");
+    const r = await pool.query("SELECT url, statut, code, detail FROM annales_sup_liens WHERE statut = ANY($1)", [voir]).catch(() => ({ rows: [] }));
+    const mauvais = new Map(r.rows.map(x => [x.url, x]));
+    const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+    const col = ["statut", "code", "detail", "g", "f", "niveau", "session", "titre", "etablissement", "url"];
+    const lignes = [col.join(";")];
+    const vus = new Set();
+    catalogue.forEach(e => {
+      const m = mauvais.get(e.url); const k = e.url + "|" + e.f;
+      if (!m || vus.has(k)) return; vus.add(k);
+      lignes.push(col.map(c => q(c in m ? m[c] : e[c])).join(";"));
+    });
+    res.set("Content-Type", "text/csv; charset=utf-8");
+    res.set("Content-Disposition", 'attachment; filename="annales-sup-liens.csv"');
+    res.send("﻿" + lignes.join("\r\n"));
+  });
+
   app.get("/admin/annales-sup/etat", auth, requireAdmin, async (req, res) => {
     await lireEtats();
     const r = await pool.query(`SELECT etat, COUNT(*)::int n, COALESCE(SUM(taille),0)::bigint octets

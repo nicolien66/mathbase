@@ -82467,6 +82467,45 @@
 "id": "15c755269532"
 },
 {
+"g": "licences",
+"f": "chimie",
+"niveau": "2e année (L2)",
+"ordre": 2,
+"titre": "Chimie inorganique Chim3A (L2) — examen de décembre 2023, session 1",
+"session": "2024",
+"type": "sujet",
+"url": "https://sciences-techniques.ube.fr/wp-content/uploads/2024/11/Chim3A-Semestre-3-Session-1.pdf",
+"source": "Université Bourgogne Europe (Dijon) (annales publiées par l'université)",
+"etablissement": "Université Bourgogne Europe (Dijon)",
+"id": "8eadbcfd8dbd"
+},
+{
+"g": "licences",
+"f": "chimie",
+"niveau": "2e année (L2)",
+"ordre": 2,
+"titre": "Chimie inorganique Chim3A (L2) — examen de décembre 2021, étude de la corrosion du béton armé",
+"session": "2022",
+"type": "sujet",
+"url": "https://sciences-techniques.u-bourgogne.fr/wp-content/uploads/2022/12/Chim3A.pdf",
+"source": "Université Bourgogne Europe (Dijon) (annales publiées par l'université)",
+"etablissement": "Université Bourgogne Europe (Dijon)",
+"id": "0d8295d9b8e2"
+},
+{
+"g": "licences",
+"f": "sciences-de-la-vie",
+"niveau": "2e année (L2)",
+"ordre": 2,
+"titre": "Physiologie animale et immunologie (L2 biologie, UE HLBI302) — recueil d'examens de 2010 à 2015",
+"session": "2015",
+"type": "sujet",
+"url": "https://moodle.umontpellier.fr/pluginfile.php/140417/course/overviewfiles/ANNALES%20HLBI302.pdf",
+"source": "Université de Montpellier (annales publiées par l'université)",
+"etablissement": "Université de Montpellier",
+"id": "ae14bf342be8"
+},
+{
 "g": "ecoles-militaires-et-de-la-defense",
 "f": "saint-cyr-coetquidan-armee-de-terre",
 "niveau": "Concours d'entrée (rapports du jury)",
