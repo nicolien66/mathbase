@@ -6,6 +6,48 @@
   "nettoyer": "^\\s*ces_\\s*",
   "regles": [
    {
+    "si": "\\bL ?1\\b[^|]*\\b(HISTOIRE|HITOIRE)\\b[^|]*(g[ée]o|climat|oc[ée]an)",
+    "g": "licences",
+    "f": "histoire,geographie-et-amenagement",
+    "niveau": "1re année (L1)",
+    "ordre": 1
+   },
+   {
+    "si": "\\bL ?1\\b[^|]*\\b(HISTOIRE|HITOIRE)\\b[^|]*(iconographie|numismatique|sigillographie|pal[ée]ographie|image objet|mus[ée]ologie|patrimoine)",
+    "g": "licences",
+    "f": "histoire,histoire-de-l-art-et-archeologie",
+    "niveau": "1re année (L1)",
+    "ordre": 1
+   },
+   {
+    "si": "\\bL2 (L3 )?(HISTOIRE|HITOIRE)\\b[^|]*(g[ée]o|climat|oc[ée]an)",
+    "g": "licences",
+    "f": "histoire,geographie-et-amenagement",
+    "niveau": "2e année (L2)",
+    "ordre": 2
+   },
+   {
+    "si": "\\bL2 (L3 )?(HISTOIRE|HITOIRE)\\b[^|]*(iconographie|numismatique|sigillographie|pal[ée]ographie|image objet|mus[ée]ologie|patrimoine)",
+    "g": "licences",
+    "f": "histoire,histoire-de-l-art-et-archeologie",
+    "niveau": "2e année (L2)",
+    "ordre": 2
+   },
+   {
+    "si": "\\bL ?3\\b[^|]*\\b(HISTOIRE|HITOIRE)\\b[^|]*(g[ée]o|climat|oc[ée]an)",
+    "g": "licences",
+    "f": "histoire,geographie-et-amenagement",
+    "niveau": "3e année (L3)",
+    "ordre": 3
+   },
+   {
+    "si": "\\bL ?3\\b[^|]*\\b(HISTOIRE|HITOIRE)\\b[^|]*(iconographie|numismatique|sigillographie|pal[ée]ographie|image objet|mus[ée]ologie|patrimoine)",
+    "g": "licences",
+    "f": "histoire,histoire-de-l-art-et-archeologie",
+    "niveau": "3e année (L3)",
+    "ordre": 3
+   },
+   {
     "si": "\\bL ?1\\b[^|]*\\bLEA\\b|\\bLEA ?1\\b|L1-LEA",
     "g": "licences",
     "f": "langues-etrangeres-appliquees-lea",
