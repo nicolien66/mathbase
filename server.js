@@ -4,6 +4,7 @@ const bodyParser = require("body-parser");
 const path       = require("path");
 const crypto     = require("crypto");
 const fs         = require("fs");
+const stockage   = require("./stockage");   // copie des PDF dans Object Storage
 const KHOLLES    = require("./kholles");   // le Khôlleur : génération, chat, correction
 
 /* ── LECTURE TOLÉRANTE DU JSON RENVOYÉ PAR LE MODÈLE ──────────────────────
@@ -390,6 +391,7 @@ app.use(bodyParser.json({ limit: "25mb" }));
    serveur n'a pas redémarré sur le code attendu. */
 const SERVEUR_VERSION = "2026-09-24-cours";
 
+app.use(stockage.middleware);
 app.use(express.static(path.join(__dirname, "public"), {
   etag: true,
   setHeaders(res, chemin) {
@@ -679,6 +681,7 @@ app.post("/annales/upload", auth, requireAdmin, async (req, res) => {
     const texteComplet = analyse.questions.map(q => q.enonce_correction || q.enonce).join("\n\n");
     let rows;
     try {
+      await stockage.envoyer(fichier, buffer);
       ({ rows } = await pool.query(
         `INSERT INTO annales (title, exam, year, level, classe, subject, duration, content, image_url, questions, matiere)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id, title`,
@@ -1395,6 +1398,7 @@ Réponds UNIQUEMENT en JSON :
     const parsed = parseJsonTolerant((d.choices && d.choices[0] && d.choices[0].message.content) || "");
     if (!parsed || !parsed.enonce) throw new Error("Le modèle n'a pas renvoyé d'énoncé exploitable.");
 
+    await stockage.envoyer(fichier, buffer);
     res.json(Object.assign({ image_url: "annales-pdf/" + fichier, pages_total: pages.length }, parsed));
   } catch (e) {
     console.error("Erreur problème depuis PDF:", e.message);
@@ -3520,6 +3524,7 @@ app.post("/cours/progression", auth, async (req, res) => {
 /* ── LANCEMENT ── */
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
+  stockage.restaurerTout();
   console.log(`Serveur lancé sur http://localhost:${PORT} — version ${SERVEUR_VERSION}`);
   /* Diagnostic de démarrage : sans ce moteur de rendu, le correcteur ne voit
      JAMAIS les figures des sujets et travaille à l'aveugle sur le texte. */
