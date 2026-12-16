@@ -29,4 +29,4 @@ jobs:
         run: curl -s https://raw.githubusercontent.com/scaleway/scaleway-cli/master/scripts/get.sh | sh
 
       - name: Déploiement
-        run: scw container container update ${{ secrets.SCW_CONTAINER_ID }} image="$IMAGE" port=3000
+        run: scw container container update ${{ secrets.SCW_CONTAINER_ID }} image="$IMAGE"
