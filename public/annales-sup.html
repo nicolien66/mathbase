@@ -53,6 +53,21 @@ h1 em{font-style:italic;color:var(--accent);}
 .btn:hover{background:var(--accent);color:#14130f;}
 .vide{color:var(--muted);text-align:center;padding:3rem 1rem;line-height:1.7;}
 .plus{display:block;margin:1rem auto 0;}
+.etape{margin:1.6rem 0 .6rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+.puces{display:flex;flex-wrap:wrap;gap:.45rem;}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem;margin-top:.3rem;}
+.mat{display:flex;flex-direction:column;gap:.35rem;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:.9rem 1rem;color:var(--text);font:inherit;cursor:pointer;transition:border-color .15s,background .15s;}
+.mat:hover{border-color:var(--accent);background:var(--surface2);}
+.mat-nom{font-size:.95rem;line-height:1.35;}
+.mat-nom small{display:block;color:var(--muted);font-size:.76rem;margin-top:.15rem;}
+.mat-n{font-family:var(--mono);font-size:.68rem;color:var(--accent);}
+.mat-ep{font-size:.72rem;color:var(--muted);line-height:1.4;}
+.fil{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1.4rem 0 .4rem;font-size:.85rem;color:var(--muted);}
+.fil button{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0;}
+.fil button:hover{text-decoration:underline;}
+.fil .sep{opacity:.5;}
+.etab{font-size:.74rem;color:var(--muted);}
 /* lecteur */
 .lecteur{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;display:none;flex-direction:column;}
 .lecteur.on{display:flex;}
@@ -68,13 +83,13 @@ h1 em{font-style:italic;color:var(--accent);}
   <a class="retour" id="retour" href="matieres.html">← Retour aux matières</a>
   <div class="eyebrow">Annales · sujets d'examens et de concours</div>
   <h1 id="titre">Annales</h1>
-  <p class="sub" id="sous-titre">Sujets des années précédentes, classés par année d'études. Ouvre un sujet pour le lire ici même.</p>
+  <p class="sub" id="sous-titre">Choisis ton année, ton option si tu en as une, puis ta matière : tu retrouves ses contrôles continus, partiels et examens des années précédentes. Ouvre un sujet pour le lire ici même.</p>
 
   <div class="outils">
-    <input class="recherche" id="q" type="search" placeholder="Chercher (matière, année, épreuve…)" autocomplete="off">
+    <input class="recherche" id="q" type="search" placeholder="Chercher dans tous les sujets de ce cursus…" autocomplete="off">
     <select class="choix" id="formation" hidden></select>
   </div>
-  <div class="onglets" id="onglets"></div>
+  <div id="nav"></div>
   <div id="liste"></div>
 </div>
 
@@ -94,14 +109,31 @@ h1 em{font-style:italic;color:var(--accent);}
 (function () {
   const $ = id => document.getElementById(id);
   const P = new URLSearchParams(location.search);
-  const G = P.get('g') || '', F0 = P.get('f') || '';
-  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const sansAccent = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const G = P.get('g') || '';
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const sansAccent = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const cle = t => sansAccent(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const tri = (a, b) => String(a).localeCompare(String(b), 'fr', { numeric: true });
   if (G) $('retour').href = 'matieres.html#' + encodeURIComponent(G);
 
-  let TOUT = [], NOMS = {}, niveau = '', formation = F0, PAGE = 60, montres = PAGE;
+  /* état de la navigation, gardé dans l'adresse pour que « retour » du navigateur marche */
+  const S = { f: P.get('f') || '', a: P.get('a') || '', o: P.get('o') || '', m: P.get('m') || '', e: P.get('e') || '' };
+  let TOUT = [], NOMS = {}, PAGE = 60, montres = PAGE;
+  function pousser(remplacer) {
+    const u = new URL(location.href);
+    ['f', 'a', 'o', 'm', 'e'].forEach(k => S[k] ? u.searchParams.set(k, S[k]) : u.searchParams.delete(k));
+    (remplacer ? history.replaceState : history.pushState).call(history, { ...S }, '', u);
+  }
+  window.addEventListener('popstate', ev => { if (ev.state) { Object.assign(S, ev.state); montres = PAGE; tout(); } });
 
-  /* noms lisibles des parties et des boutons, repris de la page Matières */
+  /* ordre des années : L1, L2, L3, puis le reste dans l'ordre du catalogue */
+  const ORDRE_EPREUVES = ['Contrôle continu', 'Partiel', 'Examen', 'Rattrapage (2e session)', 'Exercices (TD)', 'Examen national',
+    'Concours', 'Concours (ECN / EDN)', 'Sujet zéro (exemple officiel)', 'Recueil de sujets', 'Rapport du jury'];
+  const PLURIEL = { 'Contrôle continu': 'contrôles continus', 'Partiel': 'partiels', 'Examen': 'examens', 'Rattrapage (2e session)': 'rattrapages',
+    'Exercices (TD)': 'TD', 'Examen national': 'sujets d\'examen', 'Concours': 'sujets de concours', 'Concours (ECN / EDN)': 'sujets ECN/EDN',
+    'Sujet zéro (exemple officiel)': 'sujets zéro', 'Recueil de sujets': 'recueils', 'Rapport du jury': 'rapports du jury' };
+  const rangEp = e => { const i = ORDRE_EPREUVES.indexOf(e); return i < 0 ? 99 : i; };
+
   function nomsDepuisCatalogue() {
     return fetch('matieres.html').then(r => r.text()).then(html => {
       const noms = {};
@@ -114,7 +146,6 @@ h1 em{font-style:italic;color:var(--accent);}
       return noms;
     }).catch(() => ({}));
   }
-  function cle(t) { return sansAccent(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
 
   Promise.all([
     fetch('/annales-sup/catalogue?g=' + encodeURIComponent(G)).then(r => r.ok ? r.json() : { entrees: [] }),
@@ -122,87 +153,155 @@ h1 em{font-style:italic;color:var(--accent);}
   ]).then(([d, noms]) => {
     NOMS = noms;
     TOUT = d.entrees || [];
-    const nomG = NOMS[G] || 'Annales';
-    document.title = 'Polymates — Annales · ' + nomG;
+    document.title = 'Polymates — Annales · ' + (NOMS[S.f] || NOMS[G] || '');
     preparerFormations();
-    dessinerTitre();
-    dessinerOnglets();
-    dessiner();
+    pousser(true);
+    tout();
   }).catch(() => { $('liste').innerHTML = '<p class="vide">Le catalogue des annales est indisponible pour le moment.</p>'; });
+
+  /* sujets du bouton choisi (les épreuves communes à toute la partie, f vide, en font partie) */
+  const duBouton = () => TOUT.filter(e => !S.f || e.f === S.f || e.f === '');
+  const uniques = l => { const v = new Set(); return l.filter(e => !v.has(e.id) && v.add(e.id)); };
 
   function preparerFormations() {
     const fs = [...new Set(TOUT.map(e => e.f).filter(Boolean))];
-    if (fs.length < 2 && !F0) return;
+    if (fs.length < 2 && !S.f) return;
     const sel = $('formation');
     sel.hidden = false;
     sel.innerHTML = '<option value="">Tous les cursus de la partie</option>' +
-      fs.sort((a, b) => (NOMS[a] || a).localeCompare(NOMS[b] || b, 'fr'))
-        .map(f => `<option value="${esc(f)}"${f === formation ? ' selected' : ''}>${esc(NOMS[f] || f)}</option>`).join('');
-    sel.onchange = () => {
-      formation = sel.value; niveau = ''; montres = PAGE;
-      const u = new URL(location.href);
-      if (formation) u.searchParams.set('f', formation); else u.searchParams.delete('f');
-      history.replaceState(null, '', u);
-      dessinerTitre(); dessinerOnglets(); dessiner();
-    };
+      fs.sort((a, b) => tri(NOMS[a] || a, NOMS[b] || b))
+        .map(f => `<option value="${esc(f)}"${f === S.f ? ' selected' : ''}>${esc(NOMS[f] || f)}</option>`).join('');
+    sel.onchange = () => { S.f = sel.value; S.a = S.o = S.m = S.e = ''; montres = PAGE; pousser(); tout(); };
   }
-  function dessinerTitre() {
+
+  function tout() {
     const nomG = NOMS[G] || '';
-    $('titre').innerHTML = formation
-      ? 'Annales · <em>' + esc(NOMS[formation] || formation) + '</em>'
-      : 'Annales' + (nomG ? ' · <em>' + esc(nomG) + '</em>' : '');
-  }
-  function visibles() {
-    const q = sansAccent($('q').value.trim());
-    return TOUT.filter(e => (!formation || e.f === formation || e.f === '')
-      && (!q || sansAccent(e.titre + ' ' + e.session + ' ' + e.niveau + ' ' + e.source + ' ' + (NOMS[e.f] || '') + ' ' + (e.etablissement || '') + ' ' + (e.anneeCursus || '') + ' ' + (e.domaine || '')).includes(q)));
-  }
-  /* une même copie peut être rangée sous plusieurs boutons : une ligne par fichier */
-  function uniques(l) { const v = new Set(); return l.filter(e => !v.has(e.id) && v.add(e.id)); }
-
-  function dessinerOnglets() {
-    const l = uniques(visibles());
-    const niv = {};
-    l.forEach(e => { niv[e.niveau] = niv[e.niveau] || { n: 0, o: e.ordre }; niv[e.niveau].n++; });
-    const cles = Object.keys(niv).sort((a, b) => niv[a].o - niv[b].o || a.localeCompare(b, 'fr'));
-    if (niveau && !niv[niveau]) niveau = '';
-    $('onglets').innerHTML = cles.length < 2 ? '' :
-      `<button class="onglet${niveau ? '' : ' on'}" data-n="">Toutes les années<span class="n">${l.length}</span></button>` +
-      cles.map(k => `<button class="onglet${k === niveau ? ' on' : ''}" data-n="${esc(k)}">${esc(k)}<span class="n">${niv[k].n}</span></button>`).join('');
-    $('onglets').querySelectorAll('.onglet').forEach(b => b.onclick = () => { niveau = b.dataset.n; montres = PAGE; dessinerOnglets(); dessiner(); });
-  }
-
-  function dessiner() {
-    const l = uniques(visibles()).filter(e => !niveau || e.niveau === niveau)
-      .sort((a, b) => a.ordre - b.ordre || a.niveau.localeCompare(b.niveau, 'fr')
-        || String(b.session).localeCompare(String(a.session)) || a.titre.localeCompare(b.titre, 'fr'));
-    if (!l.length) {
-      $('liste').innerHTML = TOUT.length
-        ? '<p class="vide">Aucun sujet ne correspond à ta recherche.</p>'
-        : '<p class="vide">Pas encore d\'annales pour cette partie.<br>Elles arrivent au fur et à mesure que nous les rassemblons.</p>';
+    $('titre').innerHTML = S.f ? 'Annales · <em>' + esc(NOMS[S.f] || S.f) + '</em>' : 'Annales' + (nomG ? ' · <em>' + esc(nomG) + '</em>' : '');
+    if ($('formation').value !== S.f && !$('formation').hidden) $('formation').value = S.f;
+    if ($('q').value.trim()) return recherche();
+    const base = uniques(duBouton());
+    if (!base.length) {
+      $('nav').innerHTML = '';
+      $('liste').innerHTML = '<p class="vide">Pas encore d\'annales pour ce cursus.<br>Elles arrivent au fur et à mesure que nous les rassemblons.</p>';
       return;
     }
+    /* 1. année de cursus */
+    const annees = {};
+    base.forEach(e => { const a = e.annee || 'Année non précisée'; annees[a] = annees[a] || { n: 0, o: e.ordre || 0 }; annees[a].n++; });
+    const listeA = Object.keys(annees).sort((x, y) => annees[x].o - annees[y].o || tri(x, y));
+    if (S.a && !annees[S.a]) S.a = '';
+    if (!S.a && listeA.length === 1) S.a = listeA[0];
+    let html = `<div class="etape">1 · Année de cursus</div><div class="puces">` +
+      listeA.map(a => `<button class="onglet${a === S.a ? ' on' : ''}" data-a="${esc(a)}">${esc(a)}<span class="n">${annees[a].n}</span></button>`).join('') + '</div>';
+    if (!S.a) {
+      $('nav').innerHTML = html;
+      $('liste').innerHTML = '<p class="vide">Choisis ton année de cursus pour voir les matières.</p>';
+      return brancher();
+    }
+    let l = base.filter(e => (e.annee || 'Année non précisée') === S.a);
+
+    /* 2. option ou spécialité : affichée seulement si elle sépare vraiment les sujets */
+    const opts = {};
+    l.forEach(e => (e.options || []).forEach(o => opts[o] = (opts[o] || 0) + 1));
+    const listeO = Object.keys(opts).sort(tri);
+    const utile = listeO.length > 1 || (listeO.length === 1 && l.some(e => !(e.options || []).length));
+    if (!utile || (S.o && !opts[S.o])) S.o = '';
+    if (utile) {
+      html += `<div class="etape">2 · Option ou spécialité</div><div class="puces">` +
+        `<button class="onglet${S.o ? '' : ' on'}" data-o="">Toutes</button>` +
+        listeO.map(o => `<button class="onglet${o === S.o ? ' on' : ''}" data-o="${esc(o)}">${esc(o)}<span class="n">${opts[o]}</span></button>`).join('') + '</div>';
+    }
+    if (S.o) l = l.filter(e => !(e.options || []).length || e.options.includes(S.o));
+
+    /* 3. matières de l'année (et de l'option) */
+    const mats = {};
+    l.forEach(e => {
+      const m = mats[e.matiere] = mats[e.matiere] || { n: 0, ep: {}, noms: {}, sem: {} };
+      m.n++; m.ep[e.epreuve] = (m.ep[e.epreuve] || 0) + 1;
+      if (e.nomEpreuve) m.noms[e.nomEpreuve] = (m.noms[e.nomEpreuve] || 0) + 1;
+      if (e.semestre) m.sem[e.semestre] = 1;
+    });
+    if (S.m && !mats[S.m]) S.m = '';
+    const num = utile ? '3' : '2';
+    const libelle = k => { const noms = Object.entries(mats[k].noms).sort((a, b) => b[1] - a[1]); return noms.length ? noms[0][0] : ''; };
+
+    if (!S.m) {
+      const listeM = Object.keys(mats).sort(tri);
+      html += `<div class="etape">${num} · Matière (${listeM.length})</div><div class="grille">` + listeM.map(k => {
+        const m = mats[k];
+        const ep = Object.entries(m.ep).sort((a, b) => rangEp(a[0]) - rangEp(b[0])).map(([x, n]) => n + ' ' + (n > 1 ? PLURIEL[x] || x : (PLURIEL[x] || x).replace(/s\b/g, ''))).join(' · ');
+        const sous = libelle(k) || Object.keys(m.sem).sort(tri).join(', ');
+        return `<button class="mat" data-m="${esc(k)}"><span class="mat-nom">${esc(k)}${sous ? '<small>' + esc(sous) + '</small>' : ''}</span>` +
+          `<span class="mat-n">📚 ${m.n} document${m.n > 1 ? 's' : ''}</span><span class="mat-ep">${esc(ep)}</span></button>`;
+      }).join('') + '</div>';
+      $('nav').innerHTML = html;
+      $('liste').innerHTML = '';
+      return brancher();
+    }
+
+    /* 4. sujets de la matière, rangés par genre d'épreuve */
+    l = l.filter(e => e.matiere === S.m);
+    const eps = {};
+    l.forEach(e => eps[e.epreuve] = (eps[e.epreuve] || 0) + 1);
+    const listeE = Object.keys(eps).sort((a, b) => rangEp(a) - rangEp(b));
+    if (S.e && !eps[S.e]) S.e = '';
+    html += `<div class="fil"><button data-retour="m">← Toutes les matières</button><span class="sep">›</span>${esc(S.a)}` +
+      (S.o ? `<span class="sep">›</span>${esc(S.o)}` : '') + `<span class="sep">›</span><strong style="color:var(--text)">${esc(S.m)}</strong>` +
+      (libelle(S.m) ? ' — ' + esc(libelle(S.m)) : '') + '</div>';
+    if (listeE.length > 1) html += `<div class="puces" style="margin-top:.6rem">` +
+      `<button class="onglet${S.e ? '' : ' on'}" data-e="">Tout<span class="n">${l.length}</span></button>` +
+      listeE.map(x => `<button class="onglet${x === S.e ? ' on' : ''}" data-e="${esc(x)}">${esc(x)}<span class="n">${eps[x]}</span></button>`).join('') + '</div>';
+    $('nav').innerHTML = html;
+    if (S.e) l = l.filter(e => e.epreuve === S.e);
+    l.sort((a, b) => rangEp(a.epreuve) - rangEp(b.epreuve) || tri(b.session, a.session) || tri(a.titre, b.titre)
+      || (a.type === 'corrigé') - (b.type === 'corrigé'));
+    lister(l, e => e.epreuve);
+    brancher();
+  }
+
+  function recherche() {
+    const q = sansAccent($('q').value.trim());
+    $('nav').innerHTML = '<div class="fil">Résultats de la recherche · <button data-vider="1">effacer</button></div>';
+    const l = uniques(duBouton()).filter(e => sansAccent([e.titre, e.session, e.matiere, e.epreuve, e.annee, e.etablissement, (e.options || []).join(' '), NOMS[e.f] || ''].join(' ')).includes(q))
+      .sort((a, b) => tri(a.annee, b.annee) || tri(a.matiere, b.matiere) || tri(b.session, a.session));
+    lister(l, e => (e.annee || '') + ' · ' + e.matiere);
+    brancher();
+  }
+
+  function lister(l, groupe) {
+    if (!l.length) { $('liste').innerHTML = '<p class="vide">Aucun sujet ne correspond.</p>'; return; }
     let html = '', courant = null;
     l.slice(0, montres).forEach(e => {
-      if (e.niveau !== courant) { if (courant !== null) html += '</div>'; courant = e.niveau; html += `<div class="bloc"><div class="bloc-titre">${esc(courant)}</div>`; }
+      const gr = groupe(e);
+      if (gr !== courant) { if (courant !== null) html += '</div>'; courant = gr; html += `<div class="bloc"><div class="bloc-titre">${esc(gr)}</div>`; }
       const ic = e.type === 'corrigé' ? '✅' : e.type === 'sujet' ? '📝' : '📚';
       const genre = e.type === 'recueil' ? 'Recueil de sujets' : e.type === 'corrigé' ? 'Corrigé' : e.type === 'rapport' ? 'Rapport du jury' : 'Sujet';
-      const cursus = (!formation && e.f && NOMS[e.f]) ? ' · ' + esc(NOMS[e.f]) : '';
+      const cursus = (!S.f && e.f && NOMS[e.f]) ? ' · ' + esc(NOMS[e.f]) : '';
       html += `<div class="sujet"><div class="sujet-ic">${ic}</div><div class="sujet-txt">
         <div class="sujet-titre">${esc(e.titre)}</div>
-        <div class="sujet-meta">${genre}${e.session ? ' · ' + esc(e.session) : ''}${cursus} · ${esc(e.source)}</div>
-        <div class="sujet-fiche">${e.etablissement ? '<span title="Établissement">🏛 ' + esc(e.etablissement) + '</span>' : ''}${e.anneeCursus ? '<span title="Année de cursus">🎓 ' + esc(e.anneeCursus) + '</span>' : ''}${e.domaine ? '<span title="Domaine">📂 ' + esc(e.domaine) + '</span>' : ''}</div></div>
+        <div class="sujet-meta">${genre}${e.session ? ' · ' + esc(e.session) : ''}${e.semestre ? ' · ' + esc(e.semestre) : ''}${cursus}</div>
+        <div class="sujet-fiche">${e.etablissement ? '<span title="Établissement">🏛 ' + esc(e.etablissement) + '</span>' : ''}${(e.options || []).length ? '<span title="Option">🎯 ' + esc(e.options.join(', ')) + '</span>' : ''}</div></div>
         ${/\.docx?$/i.test(e.url) ? `<a class="btn" href="${esc(e.url)}" target="_blank" rel="noopener">Télécharger (Word)</a>` : `<button class="btn" data-id="${esc(e.id)}">Ouvrir</button>`}</div>`;
     });
     html += '</div>';
     if (l.length > montres) html += `<button class="btn plus" id="plus">Afficher plus (${l.length - montres} restants)</button>`;
     $('liste').innerHTML = html;
     $('liste').querySelectorAll('[data-id]').forEach(b => b.onclick = () => ouvrir(TOUT.find(e => e.id === b.dataset.id)));
-    if ($('plus')) $('plus').onclick = () => { montres += PAGE; dessiner(); };
+    if ($('plus')) $('plus').onclick = () => { montres += PAGE; $('q').value.trim() ? recherche() : tout(); };
+  }
+
+  function brancher() {
+    const nav = $('nav');
+    nav.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { S.a = b.dataset.a; S.o = S.m = S.e = ''; montres = PAGE; pousser(); tout(); });
+    nav.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { S.o = b.dataset.o; S.m = S.e = ''; montres = PAGE; pousser(); tout(); });
+    nav.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.m = b.dataset.m; S.e = ''; montres = PAGE; pousser(); tout(); window.scrollTo({ top: nav.offsetTop - 20, behavior: 'smooth' }); });
+    nav.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { S.e = b.dataset.e; montres = PAGE; pousser(); tout(); });
+    nav.querySelectorAll('[data-retour]').forEach(b => b.onclick = () => { S.m = S.e = ''; montres = PAGE; pousser(); tout(); });
+    nav.querySelectorAll('[data-vider]').forEach(b => b.onclick = () => { $('q').value = ''; tout(); });
   }
 
   let tq;
-  $('q').addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(() => { montres = PAGE; dessinerOnglets(); dessiner(); }, 150); });
+  $('q').addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(() => { montres = PAGE; tout(); }, 150); });
 
   /* lecteur : le PDF s'affiche dans la page ; la première ouverture copie le fichier sur le site */
   function ouvrir(e) {

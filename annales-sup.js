@@ -89,8 +89,11 @@ function domaineDe(e) {
   const b = e.f && G.items[e.f];
   return b ? G.titre + " › " + b : G.titre + " (toute la partie)";
 }
+const { classer, anneeCourte, unifierOptions } = require("./annales-classer");
 function ficher(e, sourceEtab) {
-  return { ...e, etablissement: etablissementDe(e, sourceEtab), anneeCursus: anneeCursusDe(e), domaine: domaineDe(e) };
+  const anneeCursus = anneeCursusDe(e);
+  return { ...e, etablissement: etablissementDe(e, sourceEtab), anneeCursus, annee: anneeCourte(anneeCursus),
+           domaine: domaineDe(e), ...classer({ ...e }) };
 }
 
 module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
@@ -117,6 +120,7 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
         const k = e.url + "|" + e.g + "|" + e.f;
         if (!deja.has(k)) { deja.add(k); catalogue.push(ficher(e, sourceEtab)); }
       }
+    unifierOptions(catalogue);
     parId = new Map();
     catalogue.forEach(e => { if (!parId.has(e.id)) parId.set(e.id, e); });
     console.log(`annales-sup : ${catalogue.length} entrées, ${parId.size} fichiers`);
