@@ -151,8 +151,16 @@
           const r = await MB_AUTH.apiFetch("/matieres/etat");
           const d = r.ok ? await r.json() : null;
           const plein = page + location.search;
-          if (d && (d.a_venir || []).some(c => c === plein || c === page ||
-              (c.indexOf("?") > 0 && c.split("?")[0] === page && sameParams(c.split("?")[1], location.search)))) {
+          const vise = c => c === plein || c === page ||
+              (c.indexOf("?") > 0 && c.split("?")[0] === page && sameParams(c.split("?")[1], location.search));
+          if (d && (d.a_venir || []).some(vise)) {
+            location.replace("matieres.html");
+            return;
+          }
+          /* cours et QCM hors matières scolaires : cachés aux élèves sauf ceux que
+             l'administrateur a rendus visibles (les annales, elles, restent ouvertes) */
+          if (d && (d.cours_pages || []).includes(page) &&
+              !(d.cours_libres || []).concat(d.cours_visibles || []).some(vise)) {
             location.replace("matieres.html");
             return;
           }

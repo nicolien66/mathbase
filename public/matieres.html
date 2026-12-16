@@ -63,6 +63,14 @@ h1 em{font-style:italic;color:var(--accent);}
 .subject-icon{font-size:1.7rem;}
 .subject-title{font-family:var(--serif);font-size:1.3rem;}
 .subject-desc{font-size:.85rem;line-height:1.55;color:var(--muted);}
+.subject-ann{margin-top:auto;font-size:.8rem;color:var(--sc);}
+.subject-cours{align-self:flex-start;margin-top:.5rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--muted);text-decoration:none;border:1px solid var(--border2);border-radius:999px;padding:.2rem .6rem;}
+.subject-cours:hover{color:var(--sc);border-color:var(--sc);}
+.subject-cours[data-cache],.bac-cours[data-cache]{color:#e6826e;border-color:rgba(230,130,110,.45);}
+.bac-ann{font-size:.7rem;color:var(--accent);}
+.bac-cours{flex:none;font-family:var(--mono);font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;border:1px solid var(--border2);border-radius:999px;padding:.15rem .45rem;}
+.bac-cours:hover{color:var(--accent);border-color:var(--accent);}
+div.subject.ready,div.bac.ready{cursor:pointer;}
 .subject-go{margin-top:auto;font-size:.8rem;color:var(--sc);opacity:0;transform:translateX(-4px);transition:.2s;}
 .subject.ready:hover .subject-go,.subject.ready:focus-visible .subject-go{opacity:1;transform:none;}
 .subject-badge{align-self:flex-start;margin-top:auto;font-family:var(--mono);font-size:.55rem;
@@ -629,7 +637,7 @@ h1 em{font-style:italic;color:var(--accent);}
       { nom:"Hygiène alimentaire (HACCP)", href:"permis.html?permis=haccp", icone:"🧼", couleur:"#82d2a0",
         desc:"Microbes, températures, traçabilité et nettoyage en restauration." },
     ]},
-    { titre: "Filière professionnelle", note: "Les spécialités du bac professionnel, par famille de métiers. Chaque famille ouvre son cours de seconde ; passe la souris dessus pour voir ses spécialités.",
+    { titre: "Filière professionnelle", note: "Les spécialités du bac professionnel, par famille de métiers : passe la souris sur une famille pour voir ses spécialités et leurs sujets d'annales.",
       /* commun à toutes les spécialités, affiché avant les familles de métiers */
       matieres: [
         { nom:"Prévention Santé Environnement (PSE)", href:"medecine.html?matiere=pse", icone:"🦺", couleur:"#82b4d2",
@@ -762,12 +770,21 @@ h1 em{font-style:italic;color:var(--accent);}
      pour l'administrateur (signalé en rouge) et devient « à venir » pour les élèves.
      La clé d'un bouton est son href. Sans serveur (mode démo), tout reste accessible. */
   const FERME = new Set();
+  /* Hors matières scolaires, la partie « cours et QCM » d'un bouton est cachée aux
+     élèves sauf si l'administrateur l'a rendue visible (admin-matieres.html) ;
+     le bouton mène alors à sa banque d'annales. */
+  const VISIBLES = new Set();
+  let ETAT_LU = false;
   const SUIS_ADMIN = !!(window.MB_AUTH && MB_AUTH.user() && MB_AUTH.user().role === 'admin');
   function etatMatieres() {
     if (!window.MB_AUTH || MB_AUTH.isDemo()) return Promise.resolve();
     const lecture = MB_AUTH.apiFetch('/matieres/etat')
       .then(r => r.ok ? r.json() : null)
-      .then(d => { if (d && Array.isArray(d.a_venir)) d.a_venir.forEach(c => FERME.add(c)); })
+      .then(d => {
+        if (d && Array.isArray(d.a_venir)) d.a_venir.forEach(c => FERME.add(c));
+        if (d && Array.isArray(d.cours_visibles)) d.cours_visibles.forEach(c => VISIBLES.add(c));
+        if (d) ETAT_LU = true;
+      })
       .catch(() => {});
     /* serveur trop lent : on affiche quand même (tout accessible) plutôt que de bloquer la page */
     return Promise.race([lecture, new Promise(r => setTimeout(r, 2500))]);
@@ -775,11 +792,29 @@ h1 em{font-style:italic;color:var(--accent);}
 
   const cleTexte = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   let gCle = '';
-  /* bouton sans page mais avec des annales : il mène à ses annales */
-  function avecAnnales(m) {
-    if (m.href || !gCle) return m;
-    const n = ANNALES[gCle + '/' + cleTexte(m.nom)] || 0;
-    return n ? Object.assign({}, m, { href: 'annales-sup.html?g=' + encodeURIComponent(gCle) + '&f=' + encodeURIComponent(cleTexte(m.nom)), annales: n }) : m;
+  /* Bouton hors matières scolaires : ses annales (visibles par tous) et son cours
+     (visible pour l'administrateur, ou pour tous si l'administrateur l'a ouvert).
+     Sans serveur (mode démo), les cours restent ouverts. */
+  let gScol = false;
+  const coursVisible = href => !!href && (VISIBLES.has(href) || !ETAT_LU && !(window.MB_AUTH && !MB_AUTH.isDemo()));
+  function parties(m) {
+    const n = gCle ? (ANNALES[gCle + '/' + cleTexte(m.nom)] || 0) : 0;
+    const ann = n ? 'annales-sup.html?g=' + encodeURIComponent(gCle) + '&f=' + encodeURIComponent(cleTexte(m.nom)) : null;
+    const vis = coursVisible(m.href);
+    const cours = m.href && (vis || SUIS_ADMIN) ? m.href : null;
+    return { n, ann, cours, cache: !!cours && !vis };
+  }
+  const sujets = n => `📚 ${n} sujet${n > 1 ? 's' : ''} d'annales`;
+  /* lien secondaire « Cours · QCM » posé dans une carte qui mène aux annales */
+  function lienCours(p, cls) {
+    return `<a class="${cls}" href="${p.cours}"${p.cache ? ' data-cache="1" title="Caché aux élèves"' : ''}>`
+      + (p.cache ? '🔒 ' : '') + 'Cours · QCM →</a>';
+  }
+  /* carte non-lien (div) entièrement cliquable vers les annales */
+  function versAnnales(el, href) {
+    el.setAttribute('role', 'link'); el.tabIndex = 0;
+    el.onclick = e => { if (!e.target.closest('a')) location.href = href; };
+    el.onkeydown = e => { if (e.key === 'Enter' && e.target === el) location.href = href; };
   }
 
   /* famille de métiers dépliée (une seule à la fois) ; survol possible ou non */
@@ -792,6 +827,7 @@ h1 em{font-style:italic;color:var(--accent);}
     const sec = document.createElement('section');
     sec.className = 'groupe';
     gCle = cleTexte(g.titre);
+    gScol = g.titre === 'Matières scolaires';
     const nAnn = Object.keys(ANNALES).filter(k => k.startsWith(gCle + '/')).reduce((t, k) => t + ANNALES[k], 0);
     sec.innerHTML = `<h2 class="groupe-titre">${g.titre}</h2>` + (g.note ? `<p class="groupe-note">${g.note}</p>` : '')
       + (nAnn && g.titre !== 'Matières scolaires'
@@ -832,15 +868,18 @@ h1 em{font-style:italic;color:var(--accent);}
     el.className = 'famille' + (f.horsFamille ? ' hors' : '');
     el.style.animationDelay = Math.min(k * 35, 500) + 'ms';
     const nb = f.bacs.length;
-    const fermeF = !!f.href && FERME.has(f.href);
-    const lien = !!f.href && (!fermeF || SUIS_ADMIN);
+    const visF = coursVisible(f.href);
+    const fermeF = !!f.href && !visF;
+    const lien = !!f.href && (visF || SUIS_ADMIN);
+    const nAnnF = f.bacs.reduce((t, b) => t + (ANNALES[gCle + '/' + cleTexte(b.nom)] || 0), 0);
     el.innerHTML =
       (lien ? `<a class="famille-btn" href="${f.href}" title="Cours de seconde : ${f.titre}">`
               : `<button type="button" class="famille-btn" title="${f.horsFamille ? 'Bacs pros hors famille de métiers' : 'Famille de métiers : ' + f.titre}">`)
       + `<span class="famille-icone">${f.icone}</span>`
       + `<span class="famille-nom">${f.titre}</span>`
       + `<span class="famille-pied"><span class="famille-n">${nb} spécialité${nb > 1 ? 's' : ''}</span>`
-      + (lien ? `<span class="famille-pret"${fermeF ? ' style="color:#e6826e"' : ''}>${fermeF ? 'À venir pour les élèves · ' : ''}Cours de seconde · QCM →</span></span></a>`
+      + (lien ? `<span class="famille-pret"${fermeF ? ' style="color:#e6826e"' : ''}>${fermeF ? '🔒 Caché aux élèves · ' : ''}Cours de seconde · QCM →</span></span></a>`
+                : nAnnF ? `<span class="famille-pret">📚 ${nAnnF} sujet${nAnnF > 1 ? 's' : ''}</span></span></button>`
                 : `<span class="bac-badge">À venir</span></span></button>`)
       + `<button type="button" class="famille-fleche" aria-expanded="false" aria-label="Voir les spécialités : ${f.titre}">›</button>`
       + `<div class="famille-panneau">`
@@ -848,7 +887,7 @@ h1 em{font-style:italic;color:var(--accent);}
       + `</div>`;
     const pan = el.querySelector('.famille-panneau');
     f.bacs.forEach((m, i) => pan.appendChild(carteBac(m, i)));
-    if (!lien) el.querySelector('.famille-btn').onclick = () =>
+    if (!lien) el.querySelector('.famille-btn').onclick = () => nAnnF ? ouvrir(el, !el.classList.contains('ouvert')) :
       toast((f.horsFamille ? 'Les bacs pros hors famille arrivent' : 'La famille « ' + f.titre + ' » arrive') + ' bientôt sur Polymates.');
     el.querySelector('.famille-fleche').onclick = e => { e.stopPropagation(); ouvrir(el, !el.classList.contains('ouvert')); };
     if (SURVOL) {
@@ -868,24 +907,51 @@ h1 em{font-style:italic;color:var(--accent);}
   /* Bouton compact d'une spécialité. Il s'ouvre dès qu'on lui donne un href ;
      sans href, il est « à venir ». Les options éventuelles sont rappelées dessous. */
   function carteBac(m, i) {
-    m = avecAnnales(m);
-    const ferme = !!m.href && FERME.has(m.href);
-    const dispo = !!m.href && (!ferme || SUIS_ADMIN);
-    const el = document.createElement(dispo ? 'a' : 'button');
-    el.className = 'bac ' + (dispo ? 'ready' : 'soon');
-    el.title = 'Bac pro ' + m.nom;
-    if (dispo) el.href = m.href; else el.type = 'button';
+    const p = parties(m);
     const opts = m.options && m.options.length
       ? `<span class="bac-options">${m.options.length} options : ${m.options.join(' · ')}</span>` : '';
-    el.innerHTML = `<span class="bac-icone">${m.icone}</span><span class="bac-nom">${m.nom}${opts}</span>`
+    const dispo = !!(p.ann || p.cours);
+    const deux = !!(p.ann && p.cours);
+    const el = document.createElement(!dispo ? 'button' : deux ? 'div' : 'a');
+    el.className = 'bac ' + (dispo ? 'ready' : 'soon');
+    el.title = 'Bac pro ' + m.nom;
+    if (!dispo) el.type = 'button';
+    else if (deux) versAnnales(el, p.ann);
+    else el.href = p.ann || p.cours;
+    el.innerHTML = `<span class="bac-icone">${m.icone}</span><span class="bac-nom">${m.nom}${opts}`
+      + (p.ann ? `<span class="bac-ann">📚 ${p.n} sujet${p.n > 1 ? 's' : ''}</span>` : '') + `</span>`
       + (!dispo ? '<span class="bac-badge">À venir</span>'
-         : ferme ? '<span class="bac-badge" style="color:#e6826e;border-color:rgba(230,130,110,.45)">À venir (élèves)</span>' : '');
-    if (!dispo) el.onclick = e => { e.stopPropagation(); toast('Le bac pro ' + m.nom + ' arrive bientôt sur Polymates.'); };
+         : deux ? lienCours(p, 'bac-cours')
+         : p.cours ? `<span class="bac-badge"${p.cache ? ' style="color:#e6826e;border-color:rgba(230,130,110,.45)"' : ''}>${p.cache ? '🔒 Cours caché' : 'Cours · QCM'}</span>` : '');
+    if (!dispo) el.onclick = e => { e.stopPropagation(); toast('Les sujets du bac pro ' + m.nom + ' arrivent bientôt sur Polymates.'); };
     return el;
   }
 
   function carte(m, i) {
-    m = avecAnnales(m);
+    /* Matières scolaires : inchangées (accessible / à venir) */
+    if (gScol) return carteScolaire(m, i);
+    const p = parties(m);
+    const dispo = !!(p.ann || p.cours);
+    const deux = !!(p.ann && p.cours);
+    const el = document.createElement(!dispo ? 'button' : deux ? 'div' : 'a');
+    el.className = 'subject ' + (dispo ? 'ready' : 'soon');
+    el.style.setProperty('--sc', m.couleur);
+    el.style.animationDelay = Math.min(i * 50, 500) + 'ms';
+    if (!dispo) el.type = 'button';
+    else if (deux) versAnnales(el, p.ann);
+    else el.href = p.ann || p.cours;
+    el.innerHTML =
+      `<div class="subject-icon">${m.icone}</div>` +
+      `<div class="subject-title">${m.nom}</div>` +
+      `<div class="subject-desc">${m.desc}</div>` +
+      (!dispo ? `<div class="subject-badge">À venir</div>`
+       : p.ann ? `<div class="subject-ann">${sujets(p.n)} →</div>` + (p.cours ? lienCours(p, 'subject-cours') : '')
+       : `<div class="subject-go"${p.cache ? ' style="color:#e6826e;opacity:1;transform:none"' : ''}>${p.cache ? '🔒 Cours caché aux élèves · Entrer →' : 'Cours · QCM →'}</div>`);
+    if (!dispo) el.onclick = () => toast("Les sujets de « " + m.nom + " » arrivent bientôt sur Polymates.");
+    return el;
+  }
+
+  function carteScolaire(m, i) {
     const ferme = !!m.href && FERME.has(m.href);
     const ouverte = !!m.href && (!ferme || SUIS_ADMIN);
     const el = document.createElement(ouverte ? 'a' : 'button');
@@ -899,7 +965,6 @@ h1 em{font-style:italic;color:var(--accent);}
       `<div class="subject-title">${m.nom}</div>` +
       `<div class="subject-desc">${m.desc}</div>` +
       (ouverte ? (ferme ? `<div class="subject-go" style="color:#e6826e">À venir pour les élèves · Entrer →</div>`
-                        : m.annales ? `<div class="subject-go">📚 ${m.annales} sujet${m.annales > 1 ? 's' : ''} d'annales →</div>`
                         : `<div class="subject-go">Entrer →</div>`)
                : `<div class="subject-badge">À venir</div>`);
     if (!ouverte) el.onclick = () => toast(m.nom + " arrive bientôt sur Polymates.");

@@ -495,10 +495,41 @@ app.post("/auth/login", async (req, res) => {
    seuls les élèves en sont privés. La liste est lisible par tout compte connecté
    (la page Matières et le garde d'accès des pages en ont besoin) ; seul
    l'administrateur peut la modifier. */
+/* Hors matières scolaires, la partie « cours et QCM » de chaque bouton est cachée
+   aux élèves tant que l'administrateur ne l'a pas rendue visible (table
+   matieres_cours_visibles) ; seule la banque d'annales reste visible.
+   COURS_PAGES : les pages qui portent ces cours ; COURS_LIBRES : les cours scolaires
+   servis par ces mêmes pages, toujours ouverts. */
+const COURS_PAGES  = ["medecine.html", "permis.html"];
+const COURS_LIBRES = ["medecine.html?matiere=svt"];
 app.get("/matieres/etat", auth, async (req, res) => {
   try {
     const { rows } = await pool.query("SELECT cle FROM matieres_a_venir ORDER BY cle");
-    res.json({ a_venir: rows.map(r => r.cle) });
+    const vis = await pool.query("SELECT cle FROM matieres_cours_visibles ORDER BY cle");
+    res.json({ a_venir: rows.map(r => r.cle), cours_visibles: vis.rows.map(r => r.cle),
+               cours_pages: COURS_PAGES, cours_libres: COURS_LIBRES });
+  } catch (e) { console.error(e); res.status(500).json({ error: "Erreur serveur." }); }
+});
+
+app.put("/admin/matieres/cours", auth, requireAdmin, async (req, res) => {
+  try {
+    const { cles, visible } = req.body || {};
+    if (!Array.isArray(cles) || !cles.length || cles.length > 1500)
+      return res.status(400).json({ error: "Liste de boutons invalide." });
+    if (typeof visible !== "boolean") return res.status(400).json({ error: "« visible » doit valoir true ou false." });
+    const propres = [...new Set(cles.map(c => String(c || "").trim()).filter(c => c && c.length <= 300))];
+    if (!propres.length) return res.status(400).json({ error: "Liste de boutons vide." });
+    if (visible) {
+      await pool.query(
+        `INSERT INTO matieres_cours_visibles (cle, modifie_par)
+         SELECT c, $2 FROM unnest($1::text[]) AS c
+         ON CONFLICT (cle) DO UPDATE SET modifie_par = EXCLUDED.modifie_par, modifie_le = CURRENT_TIMESTAMP`,
+        [propres, req.user.pseudo || String(req.user.id)]);
+    } else {
+      await pool.query("DELETE FROM matieres_cours_visibles WHERE cle = ANY($1::text[])", [propres]);
+    }
+    const { rows } = await pool.query("SELECT cle FROM matieres_cours_visibles ORDER BY cle");
+    res.json({ ok: true, modifies: propres.length, cours_visibles: rows.map(r => r.cle) });
   } catch (e) { console.error(e); res.status(500).json({ error: "Erreur serveur." }); }
 });
 
@@ -1763,6 +1794,15 @@ async function initDB() {
   /* Boutons de la page « Matières » mis « à venir » par l'administrateur.
      On ne garde que les exceptions : un bouton absent de cette table est accessible.
      La clé est l'adresse du bouton (ex. « medecine.html?matiere=anatomie »). */
+  /* Cours et QCM (hors matières scolaires) rendus visibles aux élèves par l'administrateur.
+     Un bouton absent de cette table a sa partie cours cachée ; ses annales restent visibles. */
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS matieres_cours_visibles (
+      cle         TEXT PRIMARY KEY,
+      modifie_par TEXT,
+      modifie_le  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
   await pool.query(`
     CREATE TABLE IF NOT EXISTS matieres_a_venir (
       cle         TEXT PRIMARY KEY,
