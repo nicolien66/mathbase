@@ -68,6 +68,9 @@ h1 em{font-style:italic;color:var(--accent);}
 .fil button:hover{text-decoration:underline;}
 .fil .sep{opacity:.5;}
 .mat.vide-mat{opacity:.55;}
+.grille-annees{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));}
+.carte-annee .mat-nom{font-family:var(--serif,inherit);font-size:1.15rem;}
+.carte-annee{padding:1.1rem 1.2rem;gap:.5rem;}
 .mat.vide-mat:hover{opacity:.85;}
 .etab{font-size:.74rem;color:var(--muted);}
 /* lecteur */
@@ -325,8 +328,23 @@ h1 em{font-style:italic;color:var(--accent);}
     const nAn = a => { const v = new Set(); RANG.get(a).forEach(l => l.forEach(e => v.add(e.id))); return v.size; };
     if (S.a && !RANG.has(S.a)) S.a = '';
     if (!S.a && annees.length === 1) S.a = annees[0];
-    let html = `<div class="etape">1 · Année de cursus</div><div class="puces">` +
-      annees.map(a => `<button class="onglet${a === S.a ? ' on' : ''}" data-a="${esc(a)}">${esc(a)}<span class="n">${nAn(a)}</span></button>`).join('') + '</div>';
+    let html = `<div class="etape">1 · Année de cursus</div>`;
+    if (PROG.cartes && !S.a) {
+      /* grandes cartes : chaque année avec la liste de ses UE */
+      html += '<div class="grille grille-annees">' + annees.map(a => {
+        const A0 = PROG.annees.find(x => x.annee === a);
+        const ues = A0 ? A0.matieres.filter(m => !m.options).map(m => m.nom) : [];
+        const n = nAn(a);
+        return `<button class="mat carte-annee" data-a="${esc(a)}"><span class="mat-nom">${esc(a)}</span>` +
+          `<span class="mat-n">${n ? '📚 ' + n + ' document' + (n > 1 ? 's' : '') : 'Pas encore de sujet'}</span>` +
+          (ues.length ? `<span class="mat-ep">${ues.map(esc).join(' · ')}</span>` : '') +
+          (A0 && (A0.groupes || []).length ? `<span class="mat-ep" style="color:var(--accent)">Au choix : ${A0.groupes.map(g => esc((g.titre || 'option').toLowerCase())).join(', ')}</span>` : '') +
+          '</button>';
+      }).join('') + '</div>';
+    } else {
+      html += `<div class="puces">` +
+        annees.map(a => `<button class="onglet${a === S.a ? ' on' : ''}" data-a="${esc(a)}">${esc(a)}<span class="n">${nAn(a)}</span></button>`).join('') + '</div>';
+    }
     if (!S.a) {
       $('nav').innerHTML = html;
       $('liste').innerHTML = '<p class="vide">Choisis ton année de cursus pour voir ses matières.</p>';
@@ -334,22 +352,37 @@ h1 em{font-style:italic;color:var(--accent);}
     }
     const A = PROG.annees.find(x => x.annee === S.a) || { annee: S.a, options: [], matieres: [] };
     const opts = A.options || [];
-    if (S.o && !opts.includes(S.o)) S.o = '';
-    if (opts.length) html += `<div class="etape">2 · Option ou spécialité</div><div class="puces">` +
-      `<button class="onglet${S.o ? '' : ' on'}" data-o="">Toutes</button>` +
-      opts.map(o => `<button class="onglet${o === S.o ? ' on' : ''}" data-o="${esc(o)}">${esc(o)}</button>`).join('') + '</div>';
+    /* plusieurs choix possibles dans une année (ex. PASS : filière visée et mineure) ;
+       S.o garde un choix par groupe, séparés par « | » */
+    const groupes = (A.groupes && A.groupes.length) ? A.groupes : (opts.length ? [{ titre: '', options: opts }] : []);
+    const choix = (S.o || '').split('|');
+    groupes.forEach((g, i) => { if (choix[i] && !g.options.includes(choix[i])) choix[i] = ''; });
+    choix.length = groupes.length;
+    S.o = choix.map(x => x || '').join('|').replace(/^\|+$/, '');
+    groupes.forEach((g, i) => {
+      const cur = choix[i] || '';
+      html += `<div class="etape">${groupes.length > 1 ? '2' + String.fromCharCode(97 + i) : '2'} · ${esc(g.titre || 'Option ou spécialité')}</div><div class="puces">` +
+        `<button class="onglet${cur ? '' : ' on'}" data-o="" data-g="${i}">Toutes</button>` +
+        g.options.map(o => `<button class="onglet${o === cur ? ' on' : ''}" data-o="${esc(o)}" data-g="${i}">${esc(o)}</button>`).join('') + '</div>';
+    });
+    const choisis = choix.filter(Boolean);
     /* « Option A voitures particulières » (sujet) et « Option voitures particulières » (bouton) sont la même option */
     const coeur = o => sansAccent(o).replace(/^option\s+(?:[a-z]\b\s*)?/, '').trim();
-    const garde = e => !S.o || !(e.options || []).length || e.options.some(o => {
-      const a = coeur(o), c = coeur(S.o);
+    const garde = e => !choisis.length || !(e.options || []).length || e.options.some(o => choisis.some(sel => {
+      const a = coeur(o), c = coeur(sel);
       return a === c || (a && c && (a.includes(c) || c.includes(a)));
+    }));
+    /* une matière réservée à certaines options d'un groupe n'apparaît que si ce groupe est sur « Toutes » ou sur l'une d'elles */
+    const visible = m => !m.options || groupes.every((g, i) => {
+      const dansG = m.options.filter(o => g.options.includes(o));
+      return !dansG.length || !choix[i] || dansG.includes(choix[i]);
     });
-    const mats = A.matieres.filter(m => !S.o || !m.options || m.options.includes(S.o)).map(m => m.nom);
+    const mats = A.matieres.filter(visible).map(m => m.nom);
     if (RANG.get(S.a).has(RECUEILS)) mats.push(RECUEILS);
     if (RANG.get(S.a).has(AUTRE)) mats.push(AUTRE);
     const sujetsDe = nom => (RANG.get(S.a).get(nom) || []).filter(garde);
     if (S.m && !mats.includes(S.m)) S.m = '';
-    const num = opts.length ? '3' : '2';
+    const num = groupes.length ? '3' : '2';
     if (!S.m) {
       html += `<div class="etape">${num} · Matières et UE de l'année (${mats.length})</div><div class="grille">` + mats.map(k => {
         const l = sujetsDe(k), ep = {};
@@ -373,7 +406,7 @@ h1 em{font-style:italic;color:var(--accent);}
     const listeE = Object.keys(eps).sort((a, b) => rangEp(a) - rangEp(b));
     if (S.e && !eps[S.e]) S.e = '';
     html += `<div class="fil"><button data-retour="m">← Toutes les matières</button><span class="sep">›</span>${esc(S.a)}` +
-      (S.o ? `<span class="sep">›</span>${esc(S.o)}` : '') + `<span class="sep">›</span><strong style="color:var(--text)">${esc(S.m)}</strong></div>`;
+      (choisis.length ? `<span class="sep">›</span>${esc(choisis.join(' · '))}` : '') + `<span class="sep">›</span><strong style="color:var(--text)">${esc(S.m)}</strong></div>`;
     if (listeE.length > 1) html += `<div class="puces" style="margin-top:.6rem">` +
       `<button class="onglet${S.e ? '' : ' on'}" data-e="">Tout<span class="n">${l.length}</span></button>` +
       listeE.map(x => `<button class="onglet${x === S.e ? ' on' : ''}" data-e="${esc(x)}">${esc(x)}<span class="n">${eps[x]}</span></button>`).join('') + '</div>';
@@ -422,7 +455,14 @@ h1 em{font-style:italic;color:var(--accent);}
   function brancher() {
     const nav = $('nav');
     nav.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { S.a = b.dataset.a; S.o = S.m = S.e = ''; montres = PAGE; pousser(); tout(); });
-    nav.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { S.o = b.dataset.o; S.m = S.e = ''; montres = PAGE; pousser(); tout(); });
+    nav.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+      if (b.dataset.g !== undefined) {
+        const c = (S.o || '').split('|'); const i = +b.dataset.g;
+        while (c.length <= i) c.push('');
+        c[i] = b.dataset.o; S.o = c.join('|').replace(/^\|+$/, '');
+      } else S.o = b.dataset.o;
+      S.m = S.e = ''; montres = PAGE; pousser(); tout();
+    });
     nav.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.m = b.dataset.m; S.e = ''; montres = PAGE; pousser(); tout(); window.scrollTo({ top: nav.offsetTop - 20, behavior: 'smooth' }); });
     nav.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { S.e = b.dataset.e; montres = PAGE; pousser(); tout(); });
     nav.querySelectorAll('[data-retour]').forEach(b => b.onclick = () => { S.m = S.e = ''; montres = PAGE; pousser(); tout(); });

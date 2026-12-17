@@ -1,7 +1,7 @@
 [
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "Examens DCEM4 — faculté Laennec",
@@ -13,7 +13,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "Options et certificats",
 "ordre": 7,
 "titre": "Examens options — faculté Laennec",
@@ -25,7 +25,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "4e année (DFASM1)",
 "ordre": 4,
 "titre": "Examens DCEM2 — faculté Laennec",
@@ -37,7 +37,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "4e année (DFASM1)",
 "ordre": 4,
 "titre": "Examens DCEM2 — faculté Lyon Est",
@@ -49,7 +49,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PCEM1 — faculté Lyon Est",
@@ -61,7 +61,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "5e année (DFASM2)",
 "ordre": 5,
 "titre": "Examens DCEM3 session 1 et 2 — faculté Lyon Est",
@@ -73,7 +73,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PACES session 1 et 2 — faculté Lyon Est",
@@ -85,7 +85,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "3e année (DFGSM3)",
 "ordre": 3,
 "titre": "Examens DCEM1 — faculté Laennec",
@@ -109,7 +109,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "4e année (DFASM1)",
 "ordre": 4,
 "titre": "Examens DCEM2 — faculté Grange-Blanche",
@@ -121,7 +121,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "5e année (DFASM2)",
 "ordre": 5,
 "titre": "Examens DCEM3 — faculté Grange-Blanche",
@@ -157,7 +157,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "3e année (DFGSM3)",
 "ordre": 3,
 "titre": "Examens DCEM1 — faculté Grange-Blanche",
@@ -193,7 +193,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PASS sessions 1 et 2 — faculté Lyon Sud",
@@ -205,7 +205,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "2e année (DFGSM2)",
 "ordre": 2,
 "titre": "Examens DFGSM2 — faculté Lyon Est",
@@ -217,7 +217,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "5e année (DFASM2)",
 "ordre": 5,
 "titre": "Examens DCEM3 — faculté Lyon Est",
@@ -253,7 +253,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "4e année (DFASM1)",
 "ordre": 4,
 "titre": "Examens DCEM2 — faculté Grange-Blanche",
@@ -265,7 +265,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "2e année (DFGSM2)",
 "ordre": 2,
 "titre": "Examens PCEM2 — faculté Grange-Blanche",
@@ -277,7 +277,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "2e année (DFGSM2)",
 "ordre": 2,
 "titre": "Examens DFGSM 2 — faculté Lyon Est",
@@ -289,7 +289,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PACES sessions 1 et 2 — faculté Lyon Est",
@@ -301,7 +301,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens sessions 1 et 2 — faculté Lyon Sud",
@@ -313,7 +313,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "3e année (DFGSM3)",
 "ordre": 3,
 "titre": "Examens DFGSM3 — faculté Lyon Est",
@@ -325,7 +325,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "2e année (DFGSM2)",
 "ordre": 2,
 "titre": "Examens DFGSM2 — faculté Lyon Est",
@@ -337,7 +337,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "Examens ECN blancs 2013 — faculté Lyon Est",
@@ -349,7 +349,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "3e année (DFGSM3)",
 "ordre": 3,
 "titre": "Examens DFGSM3 (DCEM 1) — faculté Lyon Est",
@@ -361,7 +361,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "Examens DCEM4 — faculté Grange-Blanche",
@@ -373,7 +373,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "2e année (DFGSM2)",
 "ordre": 2,
 "titre": "Examens PCEM2 — faculté Laennec",
@@ -385,7 +385,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "3e année (DFGSM3)",
 "ordre": 3,
 "titre": "Examens DCEM1 — faculté Lyon Est",
@@ -397,7 +397,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "5e année (DFASM2)",
 "ordre": 5,
 "titre": "Examens DCEM3 — faculté Lyon Est",
@@ -409,7 +409,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "Examens DCEM4 — faculté Lyon Est",
@@ -421,7 +421,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "5e année (DFASM2)",
 "ordre": 5,
 "titre": "Examens DCEM3 — faculté Lyon Est",
@@ -433,7 +433,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "Examens DCEM4 — faculté Lyon Est",
@@ -445,7 +445,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "Examens DCEM4 sessions 1 et 2 — faculté Lyon Est",
@@ -457,7 +457,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens sessions 1 et 2 — faculté Lyon Sud",
@@ -469,7 +469,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens sessions 1 et 2 — faculté Lyon Sud",
@@ -481,7 +481,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "Examens DCEM4 — faculté Lyon Est",
@@ -493,7 +493,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PACES — faculté Lyon Est",
@@ -505,7 +505,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PACES — faculté Lyon Est",
@@ -517,7 +517,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PCEM1 — faculté Grange-Blanche",
@@ -529,7 +529,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PCEM1 — faculté Grange-Blanche",
@@ -541,7 +541,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "Options et certificats",
 "ordre": 7,
 "titre": "Examens DCEMoptions — faculté Laennec",
@@ -553,7 +553,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PCEM1 — faculté Lyon Nord",
@@ -565,7 +565,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "2e année (DFGSM2)",
 "ordre": 2,
 "titre": "Examens PCEM2 — faculté Lyon Est",
@@ -577,7 +577,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "3e année (DFGSM3)",
 "ordre": 3,
 "titre": "Examens DCEM1 — faculté Lyon Est",
@@ -589,7 +589,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PACES — faculté Lyon Est",
@@ -601,7 +601,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "3e année (DFGSM3)",
 "ordre": 3,
 "titre": "Examens DCEM1 session 1 et 2 — faculté Lyon Est",
@@ -613,7 +613,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "Examens DCEM4 CSCT — faculté Lyon Est",
@@ -649,7 +649,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens sessions 1 et 2 — faculté Lyon Sud",
@@ -685,7 +685,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "Options et certificats",
 "ordre": 7,
 "titre": "Examens options — faculté Grange-Blanche",
@@ -697,7 +697,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "5e année (DFASM2)",
 "ordre": 5,
 "titre": "Examens DCEM3 — faculté Grange-Blanche",
@@ -709,7 +709,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "2e année (DFGSM2)",
 "ordre": 2,
 "titre": "Examens PCEM2 — faculté Laennec",
@@ -721,7 +721,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PCEM1 — faculté Lyon Nord",
@@ -733,7 +733,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "5e année (DFASM2)",
 "ordre": 5,
 "titre": "Examens DCEM3 — faculté Laennec",
@@ -745,7 +745,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "Examens DCEM4 — faculté Laennec",
@@ -757,7 +757,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "Options et certificats",
 "ordre": 7,
 "titre": "Examens Certificats optionnels — faculté Lyon Est",
@@ -769,7 +769,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "4e année (DFASM1)",
 "ordre": 4,
 "titre": "Examens DCEM2 session 1 et 2 — faculté Lyon Est",
@@ -781,7 +781,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PACES sessions 1 et 2 — faculté Lyon Est",
@@ -793,7 +793,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PACES sessions 1 et 2 — faculté Lyon Est",
@@ -817,7 +817,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PACES sessions 1 et 2 — faculté Lyon Sud",
@@ -829,7 +829,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "3e année (DFGSM3)",
 "ordre": 3,
 "titre": "Examens DFGSM 3 — faculté Lyon Est",
@@ -841,7 +841,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "Examens CSCT — faculté Lyon Est",
@@ -853,7 +853,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "5e année (DFASM2)",
 "ordre": 5,
 "titre": "Examens DFASM2 (DCEM3) — faculté Lyon Est",
@@ -865,7 +865,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PACES — faculté Lyon Est",
@@ -877,7 +877,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PACES sessions 1 et 2 — faculté Lyon Est",
@@ -889,7 +889,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "3e année (DFGSM3)",
 "ordre": 3,
 "titre": "Examens DFGSM3 — faculté Lyon Est",
@@ -901,7 +901,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PACES sessions 1 et 2 — faculté Lyon Est",
@@ -913,7 +913,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "5e année (DFASM2)",
 "ordre": 5,
 "titre": "Examens DCEM3 — faculté Laennec",
@@ -925,7 +925,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PCEM1 — faculté Laennec",
@@ -937,7 +937,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "3e année (DFGSM3)",
 "ordre": 3,
 "titre": "Examens DCEM1 — faculté Laennec",
@@ -949,7 +949,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PCEM1 — faculté Laennec",
@@ -961,7 +961,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "Options et certificats",
 "ordre": 7,
 "titre": "Examens Modules optionnels — faculté Lyon Est",
@@ -973,7 +973,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "4e année (DFASM1)",
 "ordre": 4,
 "titre": "Examens DCEM2 — faculté Lyon Est",
@@ -985,7 +985,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "2e année (DFGSM2)",
 "ordre": 2,
 "titre": "Examens PCEM2 — faculté Lyon Est",
@@ -997,7 +997,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "2e année (DFGSM2)",
 "ordre": 2,
 "titre": "Examens DFGSM 2-PCEM 2 session 1 et 2 — faculté Lyon Est",
@@ -1009,7 +1009,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "Examens ECN interregionales — faculté Lyon Est",
@@ -1021,7 +1021,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "2e année (DFGSM2)",
 "ordre": 2,
 "titre": "Examens DFGSM 2 (PCEM 2) — faculté Lyon Est",
@@ -1033,7 +1033,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "4e année (DFASM1)",
 "ordre": 4,
 "titre": "Examens DCEM2 — faculté Lyon Est",
@@ -1057,7 +1057,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "Examens DCEM4 Module 11 — faculté Grange-Blanche",
@@ -1093,7 +1093,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "2e année (DFGSM2)",
 "ordre": 2,
 "titre": "Examens PCEM2 — faculté Grange-Blanche",
@@ -1105,7 +1105,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "Examens PACES sessions 1 et 2 — faculté Lyon Est",
@@ -1285,7 +1285,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "PASS — examens (UFR STAPS)",
@@ -1465,7 +1465,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "PASS — examens (UFR STAPS)",
@@ -1633,7 +1633,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "PASS — examens (UFR STAPS)",
@@ -1801,7 +1801,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "PASS — examens (UFR STAPS)",
@@ -1981,7 +1981,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "1re année (PASS / PACES)",
 "ordre": 1,
 "titre": "PASS — examens (UFR STAPS)",
@@ -3505,7 +3505,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2016 — 1er DCP",
@@ -3517,7 +3517,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2016 — QI",
@@ -3529,7 +3529,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2016 — 2e DCP",
@@ -3541,7 +3541,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2016 — LCA",
@@ -3553,7 +3553,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2016 — 3e DCP",
@@ -3565,7 +3565,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 (épreuves de février 2018) — 1er DCP",
@@ -3577,7 +3577,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 (épreuves de février 2018) — QI",
@@ -3589,7 +3589,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 (épreuves de février 2018) — 2e DCP",
@@ -3601,7 +3601,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 (épreuves de février 2018) — LCA",
@@ -3613,7 +3613,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 (épreuves de février 2018) — Article LCA 1",
@@ -3625,7 +3625,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 (épreuves de février 2018) — Article LCA 2",
@@ -3637,7 +3637,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 (épreuves de février 2018) — 3e DCP",
@@ -3649,7 +3649,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 (complémentaires de mars) — 1er DCP",
@@ -3661,7 +3661,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 (complémentaires de mars) — QI",
@@ -3673,7 +3673,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 (complémentaires de mars) — 2e DCP",
@@ -3685,7 +3685,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 (complémentaires de mars) — LCA",
@@ -3697,7 +3697,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 (complémentaires de mars) — 3e DCP",
@@ -3709,7 +3709,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 — 1er DCP",
@@ -3721,7 +3721,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 — QI",
@@ -3733,7 +3733,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 — 2e DCP",
@@ -3745,7 +3745,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 — LCA",
@@ -3757,7 +3757,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 — Article LCA 1",
@@ -3769,7 +3769,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 — Article LCA 2",
@@ -3781,7 +3781,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2017 — 3e DCP",
@@ -3793,7 +3793,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2018 (tests) — 1er DCP",
@@ -3805,7 +3805,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2018 (tests) — QI",
@@ -3817,7 +3817,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2018 (tests) — 2e DCP",
@@ -3829,7 +3829,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2018 (tests) — LCA",
@@ -3841,7 +3841,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2018 (tests) — Article LCA 1",
@@ -3853,7 +3853,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2018 (tests) — Article LCA 2",
@@ -3865,7 +3865,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2018 (tests) — 3e DCP",
@@ -3877,7 +3877,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2018 — 1er DCP",
@@ -3889,7 +3889,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2018 — QI",
@@ -3901,7 +3901,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2018 — 2e DCP",
@@ -3913,7 +3913,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2018 — LCA",
@@ -3925,7 +3925,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2018 — Article LCA 1",
@@ -3937,7 +3937,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2018 — Article LCA 2",
@@ -3949,7 +3949,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2018 — 3e DCP",
@@ -3961,7 +3961,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2019 — 1er DCP",
@@ -3973,7 +3973,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2019 — QI",
@@ -3985,7 +3985,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2019 — 2e DCP",
@@ -3997,7 +3997,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2019 — LCA",
@@ -4009,7 +4009,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2019 — Article LCA 1",
@@ -4021,7 +4021,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2019 — Article LCA 2",
@@ -4033,7 +4033,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2019 — 3e DCP",
@@ -4045,7 +4045,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2020 — 1er DCP",
@@ -4057,7 +4057,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2020 — QI",
@@ -4069,7 +4069,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2020 — 2e DCP",
@@ -4081,7 +4081,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2020 — LCA",
@@ -4093,7 +4093,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2020 — Article LCA 1",
@@ -4105,7 +4105,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2020 — Article LCA 2",
@@ -4117,7 +4117,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2020 — 3e DCP",
@@ -4129,7 +4129,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2021 — 1er DCP",
@@ -4141,7 +4141,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2021 — QI",
@@ -4153,7 +4153,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2021 — 2e DCP",
@@ -4165,7 +4165,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2021 — LCA",
@@ -4177,7 +4177,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2021 — Article LCA 1",
@@ -4189,7 +4189,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2021 — Article LCA 2",
@@ -4201,7 +4201,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2021 — 3e DCP",
@@ -4213,7 +4213,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2022 — 1er DCP",
@@ -4225,7 +4225,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2022 — QI",
@@ -4237,7 +4237,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2022 — 2e DCP",
@@ -4249,7 +4249,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2022 — LCA",
@@ -4261,7 +4261,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2022 — Article LCA 1",
@@ -4273,7 +4273,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2022 — Article LCA 2",
@@ -4285,7 +4285,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2022 — 3e DCP",
@@ -4297,7 +4297,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2023 (épreuve test) — Unité de composition 1",
@@ -4309,7 +4309,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2023 (épreuve test) — Unité de composition 2",
@@ -4321,7 +4321,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2023 (épreuve test) — LCA",
@@ -4333,7 +4333,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2023 (épreuve test) — Article LCA 1",
@@ -4345,7 +4345,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2023 (épreuve test) — Article LCA 2",
@@ -4357,7 +4357,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2023 (test d'avril) — Unité de composition 1",
@@ -4369,7 +4369,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2023 (test d'avril) — Unité de composition 3",
@@ -4381,7 +4381,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2023 — Unité de composition 1",
@@ -4393,7 +4393,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2023 — Unité de composition 2",
@@ -4405,7 +4405,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2023 — Unité de composition 3",
@@ -4417,7 +4417,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2023 — LCA",
@@ -4429,7 +4429,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2023 — Article LCA 1",
@@ -4441,7 +4441,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2023 — Article LCA 2",
@@ -4453,7 +4453,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2024 — Unité de composition 1",
@@ -4465,7 +4465,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2024 — Unité de composition 2",
@@ -4477,7 +4477,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2024 — Unité de composition 3",
@@ -4489,7 +4489,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2024 — LCA",
@@ -4501,7 +4501,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "ECN 2024 — Article LCA 1",
@@ -4513,7 +4513,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "EDN 2024 (octobre) — épreuve P1",
@@ -4525,7 +4525,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "EDN 2024 (octobre) — épreuve P2",
@@ -4537,7 +4537,7 @@
 },
 {
 "g": "medecine",
-"f": "",
+"f": "medecine",
 "niveau": "6e année (DFASM3, ECN)",
 "ordre": 6,
 "titre": "EDN 2024 (octobre) — épreuve P3",
