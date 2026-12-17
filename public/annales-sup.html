@@ -68,31 +68,44 @@ h1 em{font-style:italic;color:var(--accent);}
 .fil button:hover{text-decoration:underline;}
 .fil .sep{opacity:.5;}
 .mat.vide-mat{opacity:.55;}
-.carrousel-bloc{position:relative;margin:.2rem -.2rem 0;}
-.carrousel{display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.3rem .2rem .9rem;scrollbar-width:thin;}
-.carte-c{flex:0 0 220px;scroll-snap-align:start;display:flex;flex-direction:column;gap:.4rem;text-align:left;background:var(--surface);
-  border:1px solid var(--border);border-radius:14px;padding:1rem 1.05rem;color:var(--text);font:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .15s;}
-.carte-c:hover{border-color:var(--accent);background:var(--surface2);transform:translateY(-2px);}
-.carte-c.on{border-color:var(--accent);background:var(--surface2);box-shadow:0 0 0 1px var(--accent) inset;}
-.carte-c.annee{flex-basis:200px;}
-.carte-c.annee .c-titre{font-size:1.05rem;}
-.c-titre{font-size:.95rem;line-height:1.35;}
-.c-sous{font-size:.74rem;color:var(--muted);}
-.c-n{margin-top:auto;font-family:var(--mono);font-size:.66rem;color:var(--accent);}
-.carte-c.vide-mat .c-n{color:var(--muted);}
-.carte-c.vide-mat{opacity:.7;}
-.c-cat{align-self:flex-start;font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;padding:.15rem .5rem;border-radius:999px;border:1px solid currentColor;}
-.cat-medicale .c-cat{color:#7ac8b4;}
-.cat-majeure .c-cat{color:#c8a07a;}
-.cat-mineure .c-cat{color:#a07ac8;}
-.cat-recueil .c-cat{color:var(--accent);}
-.cat-autre .c-cat{color:var(--muted);}
-.fleche{position:absolute;top:50%;transform:translateY(-70%);z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid var(--border2,var(--border));
-  background:var(--bg,#111);color:var(--text);font-size:1.3rem;line-height:1;cursor:pointer;opacity:.9;}
-.fleche:hover{border-color:var(--accent);color:var(--accent);}
-.fleche.g{left:-14px;}
-.fleche.d{right:-14px;}
-@media (max-width:700px){.fleche{display:none;}.carte-c{flex-basis:70vw;}.carte-c.annee{flex-basis:46vw;}}
+/* carrousels de la page Maths (style.css), repris tels quels */
+.rubriques { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.6rem;
+  max-width:760px; margin:0 auto; padding:1.2rem 0 .2rem; }
+.rb-fleche { width:42px; height:42px; border-radius:50%; border:1px solid rgba(200,185,122,.35);
+  background:rgba(20,19,15,.9); color:var(--accent,#c8b97a); font-size:1.4rem; line-height:1;
+  cursor:pointer; transition:background .2s, transform .15s; }
+.rb-fleche:hover { background:rgba(200,185,122,.14); transform:scale(1.06); }
+.rb-fenetre { overflow:hidden; outline:none; touch-action:pan-y; user-select:none; border-radius:12px; }
+.rb-fenetre:focus-visible { box-shadow:0 0 0 2px rgba(200,185,122,.5); }
+.rb-piste { display:grid; grid-template-columns:1fr 1.6fr 1fr; align-items:center; }
+.rb-item { background:none; border:none; color:inherit; font:inherit; cursor:pointer; padding:.6rem .3rem;
+  text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.rb-centre { font-family:'Playfair Display',Georgia,serif; font-size:clamp(1.15rem,2.8vw,1.65rem);
+  letter-spacing:.02em; color:var(--accent,#c8b97a); cursor:default; white-space:normal; line-height:1.25; }
+.rb-cote { font-family:'DM Mono',monospace; font-size:clamp(.58rem,1.4vw,.72rem); letter-spacing:.12em; text-transform:uppercase;
+  color:rgba(240,236,224,.38); transition:color .2s; }
+.rb-cote:hover { color:rgba(240,236,224,.8); }
+.rb-points { grid-column:1 / -1; display:flex; justify-content:center; flex-wrap:wrap; gap:.5rem; }
+.rb-point { width:8px; height:8px; padding:0; border-radius:50%; border:none; cursor:pointer;
+  background:rgba(240,236,224,.2); transition:background .2s, transform .2s; }
+.rb-point.actif { background:var(--accent,#c8b97a); transform:scale(1.25); }
+.rb-de-droite { animation:rbDroite .32s ease; }
+.rb-de-gauche { animation:rbGauche .32s ease; }
+@keyframes rbDroite { from { transform:translateX(18%); opacity:.2; } to { transform:none; opacity:1; } }
+@keyframes rbGauche { from { transform:translateX(-18%); opacity:.2; } to { transform:none; opacity:1; } }
+@media (max-width:600px) { .rb-fleche { width:34px; height:34px; font-size:1.1rem; }
+  .rb-piste { grid-template-columns:1fr 2.2fr 1fr; } .rb-cote { letter-spacing:.06em; } }
+.classes-carrousel { padding-top:.6rem; padding-bottom:0; max-width:620px; }
+.classes-carrousel .rb-fleche { width:34px; height:34px; font-size:1.1rem; }
+.classes-carrousel .rb-centre { font-size:clamp(1rem,2.6vw,1.35rem); letter-spacing:.04em; }
+.classes-carrousel .rb-cote { font-size:clamp(.54rem,1.3vw,.66rem); letter-spacing:.1em; }
+.classes-carrousel .rb-piste { grid-template-columns:1fr 1.7fr 1fr; }
+.classes-carrousel .rb-point { width:6px; height:6px; }
+@media (max-width:600px) { .classes-carrousel .rb-fleche { width:30px; height:30px; } }
+#nav:has(.rubriques) + #liste { margin-top:1.6rem; }
+.rb-legende { text-align:center; font-family:var(--mono); font-size:.68rem; color:var(--muted); margin:.45rem 0 0; letter-spacing:.04em; }
+.c-cat { display:inline-block; font-family:var(--mono); font-size:.56rem; letter-spacing:.14em; text-transform:uppercase; padding:.12rem .5rem; border-radius:999px; border:1px solid currentColor; margin-right:.3rem; }
+.cat-medicale { color:#7ac8b4; } .cat-majeure { color:#c8a07a; } .cat-mineure { color:#a07ac8; } .cat-recueil { color:var(--accent); } .cat-autre { color:var(--muted); }
 .grille-annees{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));}
 .carte-annee .mat-nom{font-family:var(--serif,inherit);font-size:1.15rem;}
 .carte-annee{padding:1.1rem 1.2rem;gap:.5rem;}
@@ -348,8 +361,10 @@ h1 em{font-style:italic;color:var(--accent);}
     brancher();
   }
 
-  /* ── affichage en carrousels (médecine) : années en haut, UE de l'année en dessous ── */
-  const CATEGORIES = [['medicale', 'UE médicale'], ['majeure', 'Majeure'], ['mineure', 'Mineure'], ['recueil', 'Recueil'], ['autre', 'Autre']];
+  /* ── affichage en carrousels (médecine), comme la page Maths :
+        un petit carrousel des années en haut, celui des UE en dessous ;
+        les sujets de l'UE du centre s'affichent directement ── */
+  const CATEGORIES = { recueil: 'Recueil d\'examens', medicale: 'UE médicale', majeure: 'Majeure', mineure: 'Mineure', autre: 'Autre' };
   function categorie(nom) {
     if (nom === RECUEILS) return 'recueil';
     if (nom === AUTRE) return 'autre';
@@ -357,71 +372,82 @@ h1 em{font-style:italic;color:var(--accent);}
     if (/^Mineure\b/i.test(nom)) return 'mineure';
     return 'medicale';
   }
-  function carrousel(id, cartes) {
-    return `<div class="carrousel-bloc"><button class="fleche g" data-defile="${id}" data-sens="-1" aria-label="Précédent">‹</button>` +
-      `<div class="carrousel" id="${id}">${cartes}</div>` +
-      `<button class="fleche d" data-defile="${id}" data-sens="1" aria-label="Suivant">›</button></div>`;
+  const court = k => { const t = k.replace(/^(Majeure|Mineure)\s+/i, ''); return t.charAt(0).toUpperCase() + t.slice(1); };
+  /* trois intitulés visibles : le précédent, le courant (au centre), le suivant */
+  function carrouselRb(id, liste, courant, libelle, petit) {
+    const i = Math.max(0, liste.indexOf(courant)), n = liste.length;
+    const places = n >= 3 ? [-1, 0, 1] : n === 2 ? [null, 0, 1] : [null, 0, null];
+    const item = d => {
+      if (d === null) return '<span></span>';
+      const v = liste[(i + d + n) % n];
+      return `<button type="button" class="rb-item ${d ? 'rb-cote' : 'rb-centre'}" role="tab" aria-selected="${d ? 'false' : 'true'}"` +
+        (d ? ` data-tourne="${id}" data-pas="${d}"` : '') + ` title="${esc(libelle(v))}">${esc(libelle(v))}</button>`;
+    };
+    return `<div class="rubriques${petit ? ' classes-carrousel' : ''}" data-car="${id}">` +
+      `<button type="button" class="rb-fleche" data-tourne="${id}" data-pas="-1" aria-label="Précédent">‹</button>` +
+      `<div class="rb-fenetre" tabindex="0" role="tablist" data-fenetre="${id}"><div class="rb-piste" id="piste-${id}">${places.map(item).join('')}</div></div>` +
+      `<button type="button" class="rb-fleche" data-tourne="${id}" data-pas="1" aria-label="Suivant">›</button>` +
+      `<div class="rb-points">${n > 1 ? liste.map((v, k) => `<button type="button" class="rb-point${k === i ? ' actif' : ''}" aria-label="${esc(libelle(v))}" data-choisit="${id}" data-k="${k}"></button>`).join('') : ''}</div></div>`;
   }
+  let SENS = { annees: 0, ue: 0 };
   function toutCarrousel() {
     const annees = [...RANG.keys()];
     const nAn = a => { const v = new Set(); RANG.get(a).forEach(l => l.forEach(e => v.add(e.id))); return v.size; };
-    if (S.a && !RANG.has(S.a)) S.a = '';
-    if (!S.a) S.a = annees[0];
-    let html = `<div class="etape">1 · Année de cursus</div>` + carrousel('car-annees', annees.map(a => {
-      const A0 = PROG.annees.find(x => x.annee === a);
-      const n = nAn(a);
-      const nb = A0 ? A0.matieres.length : 0;
-      return `<button class="carte-c annee${a === S.a ? ' on' : ''}" data-a="${esc(a)}"><span class="c-titre">${esc(a)}</span>` +
-        `<span class="c-sous">${nb} UE${nb > 1 ? '' : ''}</span>` +
-        `<span class="c-n">${n ? '📚 ' + n + ' document' + (n > 1 ? 's' : '') : 'Pas encore de sujet'}</span></button>`;
-    }).join(''));
+    if (!S.a || !RANG.has(S.a)) S.a = annees[0];
     const A = PROG.annees.find(x => x.annee === S.a) || { matieres: [] };
     const noms = A.matieres.map(m => m.nom);
-    if (RANG.get(S.a).has(RECUEILS)) noms.push(RECUEILS);
-    if (RANG.get(S.a).has(AUTRE)) noms.push(AUTRE);
-    /* les recueils (examens complets de l'année) d'abord, puis UE médicales, majeures, mineures, autre */
-    const ORDRE_CAT = ['recueil', 'medicale', 'majeure', 'mineure', 'autre'];
-    const ordre = c => ORDRE_CAT.indexOf(c);
-    noms.sort((x, y) => ordre(categorie(x)) - ordre(categorie(y)));
-    const presentes = CATEGORIES.filter(([c]) => noms.some(n => categorie(n) === c) && ['medicale', 'majeure', 'mineure'].includes(c)).map(x => x[1].toLowerCase() + 's');
-    if (S.m && !noms.includes(S.m)) S.m = '';
+    if (RANG.get(S.a).has(AUTRE) && RANG.get(S.a).get(AUTRE).length) noms.push(AUTRE);
+    if (RANG.get(S.a).has(RECUEILS)) noms.unshift(RECUEILS);
+    if (!S.m || !noms.includes(S.m)) S.m = noms[0] || '';
     const sujetsDe = nom => RANG.get(S.a).get(nom) || [];
-    html += `<div class="etape">2 · ${esc(S.a)} — ${presentes.length > 1 ? presentes.join(', ').replace(/, ([^,]*)$/, ' et $1') : 'UE de l\'année'} (${noms.length})</div>` +
-      carrousel('car-ue', noms.map(k => {
-        const c = categorie(k);
-        const lab = CATEGORIES.find(x => x[0] === c)[1];
-        const l = sujetsDe(k);
-        const titre = k.replace(/^(Majeure|Mineure)\s+/i, '');
-        return `<button class="carte-c ue cat-${c}${k === S.m ? ' on' : ''}${l.length ? '' : ' vide-mat'}" data-m="${esc(k)}">` +
-          `<span class="c-cat">${esc(lab)}</span><span class="c-titre">${esc(titre.charAt(0).toUpperCase() + titre.slice(1))}</span>` +
-          `<span class="c-n">${l.length ? '📚 ' + l.length + ' document' + (l.length > 1 ? 's' : '') : 'Pas encore de sujet'}</span></button>`;
-      }).join(''));
-    if (PROG.source) html += `<p class="sub" style="margin-top:.6rem;font-size:.76rem">Programme : ${esc(PROG.source)}</p>`;
+    const nA = nAn(S.a), l0 = sujetsDe(S.m);
+    let html = carrouselRb('annees', annees, S.a, a => a, true) +
+      `<p class="rb-legende">${A.matieres.length} UE · ${nA ? nA + ' document' + (nA > 1 ? 's' : '') : 'pas encore de sujet'}</p>` +
+      carrouselRb('ue', noms, S.m, court, false) +
+      `<p class="rb-legende"><span class="c-cat cat-${categorie(S.m)}">${esc(CATEGORIES[categorie(S.m)])}</span>` +
+      ` ${l0.length ? '📚 ' + l0.length + ' document' + (l0.length > 1 ? 's' : '') : 'Pas encore de sujet'}` +
+      ` · ${noms.indexOf(S.m) + 1} / ${noms.length}</p>`;
+    if (PROG.source) html += `<p class="sub" style="text-align:center;margin-top:.2rem;font-size:.74rem">Programme : ${esc(PROG.source)}</p>`;
     $('nav').innerHTML = html;
-    /* garde la carte choisie visible dans chaque carrousel */
-    $('nav').querySelectorAll('.carrousel .on').forEach(el => { const c = el.parentElement; c.scrollLeft = el.offsetLeft - c.offsetLeft - 40; });
-    $('nav').querySelectorAll('[data-defile]').forEach(b => b.onclick = () => {
-      const c = $(b.dataset.defile); c.scrollBy({ left: +b.dataset.sens * c.clientWidth * 0.8, behavior: 'smooth' });
+    ['annees', 'ue'].forEach(id => {
+      if (SENS[id]) { const p = $('piste-' + id); void p.offsetWidth; p.classList.add(SENS[id] > 0 ? 'rb-de-droite' : 'rb-de-gauche'); }
+      SENS[id] = 0;
     });
-    if (!S.m) {
-      $('liste').innerHTML = '<p class="vide">Choisis une UE dans le carrousel pour voir ses sujets.</p>';
-      return brancherCarrousel();
-    }
-    let l = sujetsDe(S.m).slice().sort((a, b) => rangEp(a.epreuve) - rangEp(b.epreuve) || tri(b.session, a.session) || tri(a.titre, b.titre));
-    if (!l.length) {
-      $('liste').innerHTML = `<p class="vide">Pas encore de sujet pour « ${esc(S.m)} ».<br>Ils arrivent au fur et à mesure que nous les rassemblons.</p>`;
-      return brancherCarrousel();
-    }
-    lister(l, e => S.m + ' · ' + e.epreuve);
-    brancherCarrousel();
-  }
-  function brancherCarrousel() {
+    const tourner = (id, pas) => {
+      const liste = id === 'annees' ? annees : noms, cur = id === 'annees' ? S.a : S.m, n = liste.length;
+      const v = liste[(liste.indexOf(cur) + pas + n) % n];
+      SENS[id] = pas;
+      if (id === 'annees') { S.a = v; S.m = ''; } else S.m = v;
+      S.o = S.e = ''; montres = PAGE; pousser(); tout();
+      const f = document.querySelector(`[data-fenetre="${id}"]`); if (f) f.focus({ preventScroll: true });
+    };
     const nav = $('nav');
-    nav.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { S.a = b.dataset.a; S.o = S.m = S.e = ''; montres = PAGE; pousser(); tout(); });
-    nav.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
-      S.m = S.m === b.dataset.m ? '' : b.dataset.m; S.e = ''; montres = PAGE; pousser(); tout();
-      if (S.m) $('liste').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    nav.querySelectorAll('[data-tourne]').forEach(b => b.onclick = () => tourner(b.dataset.tourne, +b.dataset.pas));
+    nav.querySelectorAll('[data-choisit]').forEach(b => b.onclick = () => {
+      const id = b.dataset.choisit, liste = id === 'annees' ? annees : noms, cur = id === 'annees' ? S.a : S.m;
+      const k = +b.dataset.k, i = liste.indexOf(cur);
+      if (k !== i) tourner(id, k - i);
     });
+    nav.querySelectorAll('[data-fenetre]').forEach(f => {
+      let x0 = null;
+      f.addEventListener('pointerdown', e => { x0 = e.clientX; });
+      f.addEventListener('pointerup', e => {
+        if (x0 === null) return;
+        const dx = e.clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) tourner(f.dataset.fenetre, dx < 0 ? 1 : -1);
+      });
+      f.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); tourner(f.dataset.fenetre, 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); tourner(f.dataset.fenetre, -1); }
+      });
+    });
+    /* les sujets de l'UE du centre, directement en dessous */
+    const l = l0.slice().sort((a, b) => rangEp(a.epreuve) - rangEp(b.epreuve) || tri(b.session, a.session) || tri(a.titre, b.titre));
+    if (!l.length) {
+      $('liste').innerHTML = `<p class="vide">Pas encore de sujet pour « ${esc(court(S.m))} ».<br>Ils arrivent au fur et à mesure que nous les rassemblons.</p>`;
+      return;
+    }
+    lister(l, e => e.epreuve);
   }
 
   function toutProg() {
