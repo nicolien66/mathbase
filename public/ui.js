@@ -66,7 +66,7 @@
     logo.className = "mb-logo";
     logo.href = "matieres.html";
     logo.title = "Changer de matière";
-    logo.innerHTML = "Poly<em>mates</em>";
+    logo.innerHTML = "Poly<em>mathes</em>";
     header.appendChild(logo);
 
     // rappel de la matière en cours (renvoie à son accueil)
