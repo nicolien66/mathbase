@@ -339,7 +339,17 @@ select{appearance:none; cursor:pointer}
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const next = new URLSearchParams(location.search).get('next') || 'matieres.html';
+  /* Page où aller après la connexion : uniquement une page de CE site.
+     Une adresse « javascript:… » ou un autre site serait un piège (vol de session). */
+  const next = (function(){
+    const brut = new URLSearchParams(location.search).get('next') || '';
+    try {
+      const u = new URL(brut, location.href);
+      if (u.origin === location.origin && /^https?:$/.test(u.protocol) && brut.trim() && !/^\s*\/\//.test(brut))
+        return u.pathname + u.search + u.hash;
+    } catch (e) {}
+    return 'matieres.html';
+  })();
   let demo = false;
 
   /* ── MISE EN SCÈNE ────────────────────────────────────────────────────
