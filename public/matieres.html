@@ -800,13 +800,15 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
   let gScol = false;
   const coursVisible = href => !!href && (VISIBLES.has(href) || !ETAT_LU && !(window.MB_AUTH && !MB_AUTH.isDemo()));
   function parties(m) {
-    const n = gCle ? (ANNALES[gCle + '/' + cleTexte(m.nom)] || 0) : 0;
-    const ann = n ? 'annales-sup.html?g=' + encodeURIComponent(gCle) + '&f=' + encodeURIComponent(cleTexte(m.nom)) : null;
+    const cle = gCle + '/' + cleTexte(m.nom);
+    const n = gCle ? (ANNALES[cle] || 0) : 0;
+    /* compté (même 0) = le bouton a sa page d'annales : programme et matières, sujets s'il y en a */
+    const ann = gCle && !gScol && cle in ANNALES ? 'annales-sup.html?g=' + encodeURIComponent(gCle) + '&f=' + encodeURIComponent(cleTexte(m.nom)) : null;
     const vis = coursVisible(m.href);
     const cours = m.href && (vis || SUIS_ADMIN) ? m.href : null;
     return { n, ann, cours, cache: !!cours && !vis };
   }
-  const sujets = n => `📚 ${n} sujet${n > 1 ? 's' : ''} d'annales`;
+  const sujets = n => n ? `📚 ${n} sujet${n > 1 ? 's' : ''} d'annales` : '📚 Programme et matières';
   /* lien secondaire « Cours · QCM » posé dans une carte qui mène aux annales */
   function lienCours(p, cls) {
     return `<a class="${cls}" href="${p.cours}"${p.cache ? ' data-cache="1" title="Caché aux élèves"' : ''}>`
@@ -921,7 +923,7 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
     else if (deux) versAnnales(el, p.ann);
     else el.href = p.ann || p.cours;
     el.innerHTML = `<span class="bac-icone">${m.icone}</span><span class="bac-nom">${m.nom}${opts}`
-      + (p.ann ? `<span class="bac-ann">📚 ${p.n} sujet${p.n > 1 ? 's' : ''}</span>` : '') + `</span>`
+      + (p.ann ? `<span class="bac-ann">${p.n ? `📚 ${p.n} sujet${p.n > 1 ? 's' : ''}` : '📚 Programme'}</span>` : '') + `</span>`
       + (!dispo ? '<span class="bac-badge">À venir</span>'
          : deux ? lienCours(p, 'bac-cours')
          : p.cours ? `<span class="bac-badge"${p.cache ? ' style="color:#e6826e;border-color:rgba(230,130,110,.45)"' : ''}>${p.cache ? '🔒 Cours caché' : 'Cours · QCM'}</span>` : '');
