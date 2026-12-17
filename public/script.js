@@ -1112,7 +1112,7 @@ function openAnnale(id) {
       ${annaleBadges(a)}
       <div class="annale-toolbar-btns">
         ${isPdf
-          ? `<a class="annale-btn" href="${escapeHtml(a.image_url)}" target="_blank" rel="noopener">\ud83d\udda8 Ouvrir / Imprimer le PDF</a>`
+          ? `<a class="annale-btn" href="${escapeHtml(urlSure(a.image_url))}" target="_blank" rel="noopener">\ud83d\udda8 Ouvrir / Imprimer le PDF</a>`
           : `<button class="annale-btn" onclick="window.print()">\ud83d\udda8 Imprimer / PDF</button>`}
         <button class="annale-btn primary" onclick="closeAnnale(); startExamen(${a.id})">\u23f1 Composer \u2192</button>
         ${estAdmin() ? `<button class="annale-btn danger" onclick="deleteAnnale(${a.id})" title="R\u00e9serv\u00e9 aux administrateurs">\ud83d\uddd1 Supprimer</button>` : ""}
@@ -1129,8 +1129,8 @@ function openAnnale(id) {
       </div>
       <div class="sheet-note">La qualit\u00e9 de la r\u00e9daction et la pr\u00e9sentation des calculs seront prises en compte dans la notation.</div>
       ${isPdf
-        ? `<iframe class="annale-pdf" src="${escapeHtml(a.image_url)}#view=FitH" title="Sujet PDF"></iframe>`
-        : (a.image_url ? `<img class="annale-img" src="${escapeHtml(a.image_url)}" alt="Sujet complet">` : "")}
+        ? `<iframe class="annale-pdf" src="${escapeHtml(urlSure(a.image_url))}#view=FitH" title="Sujet PDF"></iframe>`
+        : (a.image_url ? `<img class="annale-img" src="${escapeHtml(urlSure(a.image_url))}" alt="Sujet complet">` : "")}
       ${a.content ? `<div class="sheet-content">${nl2br(a.content)}</div>` : ""}
       ${qs.map((q, i) => {
         // Sujet PDF : on n'affiche que le numéro et un espace pour rédiger.
@@ -1370,10 +1370,10 @@ async function lancerExamen(a) {
     </div>
     <div class="exam-notice">${decoupe ? noticeDecoupe : notice}</div>
     ${decoupe
-      ? `<details class="exam-pdf-bar"><summary>\ud83d\udcc4 Voir le sujet complet (PDF)</summary><iframe class="annale-pdf" style="margin-top:0.6rem" src="${escapeHtml(a.image_url)}#view=FitH" title="Sujet PDF"></iframe></details>`
+      ? `<details class="exam-pdf-bar"><summary>\ud83d\udcc4 Voir le sujet complet (PDF)</summary><iframe class="annale-pdf" style="margin-top:0.6rem" src="${escapeHtml(urlSure(a.image_url))}#view=FitH" title="Sujet PDF"></iframe></details>`
       : isPdf
-      ? `<iframe class="annale-pdf" src="${escapeHtml(a.image_url)}#view=FitH" title="Sujet PDF"></iframe>`
-      : (a.image_url ? `<img class="annale-img" src="${escapeHtml(a.image_url)}" alt="Sujet complet">` : "")}
+      ? `<iframe class="annale-pdf" src="${escapeHtml(urlSure(a.image_url))}#view=FitH" title="Sujet PDF"></iframe>`
+      : (a.image_url ? `<img class="annale-img" src="${escapeHtml(urlSure(a.image_url))}" alt="Sujet complet">` : "")}
     <div class="annale-content">${nl2br(a.content)}</div>
     ${isPdf
       ? `<div class="exam-notice">Ce sujet comporte ${exercicesDe(qs, brutes).length} exercice(s) : ${
@@ -1419,7 +1419,7 @@ function beginEpreuve(reprise) {
 function paintExamPdf() {
   document.getElementById("exam-progress").textContent = "Composition sur sujet officiel — copie unique";
   document.getElementById("exam-enonce").innerHTML = `
-    <iframe class="annale-pdf" style="height:58vh;margin-top:0" src="${escapeHtml(EXAM.annale.image_url)}#view=FitH" title="Sujet PDF"></iframe>
+    <iframe class="annale-pdf" style="height:58vh;margin-top:0" src="${escapeHtml(urlSure(EXAM.annale.image_url))}#view=FitH" title="Sujet PDF"></iframe>
     <div class="exam-notice" style="margin-top:0.9rem">Le sujet reste affiché ci-dessus pendant toute l'épreuve. Rédige tes réponses exercice par exercice dans ta copie (numérote-les), ou compose sur papier et sers-toi de la zone comme brouillon.</div>`;
   const ta = document.getElementById("exam-answer");
   ta.value = ""; ta.readOnly = false;
@@ -1651,7 +1651,7 @@ function paintExamQuestion() {
   const longue = !!(qzDocs && qzDocs.long);
   const zone = !dictee && EXAM.pdf && EXAM.zones && q._zi != null && window.MB_ZONES && MB_ZONES.utilisable(EXAM.zones, q._zi);
   const sujetComplet = `<details class="exam-pdf-bar"><summary>\ud83d\udcc4 Voir le sujet complet (PDF)</summary>`
-      + `<iframe class="annale-pdf" style="height:52vh;margin-top:0.6rem" src="${escapeHtml(EXAM.annale.image_url)}#view=FitH" title="Sujet PDF"></iframe></details>`;
+      + `<iframe class="annale-pdf" style="height:52vh;margin-top:0.6rem" src="${escapeHtml(urlSure(EXAM.annale.image_url))}#view=FitH" title="Sujet PDF"></iframe></details>`;
   const pdfBar = dictee ? MB_DICTEE.html(q)
     : docs
     ? `<div class="dz${longue ? " plie" : ""}" id="dz"><div class="dz-barre">`
@@ -1665,10 +1665,10 @@ function paintExamQuestion() {
     : zone
     ? `<div class="az-hote" id="az-hote"></div>`
       + `<details class="exam-pdf-bar"><summary>\ud83d\udcc4 Voir le sujet complet (PDF)</summary>`
-      + `<iframe class="annale-pdf" style="height:52vh;margin-top:0.6rem" src="${escapeHtml(EXAM.annale.image_url)}#view=FitH" title="Sujet PDF"></iframe></details>`
+      + `<iframe class="annale-pdf" style="height:52vh;margin-top:0.6rem" src="${escapeHtml(urlSure(EXAM.annale.image_url))}#view=FitH" title="Sujet PDF"></iframe></details>`
     : EXAM.pdf && EXAM.annale.image_url
     ? `<details class="exam-pdf-bar" open><summary>\ud83d\udcc4 Sujet officiel (PDF) \u2014 clique pour masquer/afficher</summary>`
-      + `<iframe class="annale-pdf" style="height:52vh;margin-top:0.6rem" src="${escapeHtml(EXAM.annale.image_url)}#view=FitH" title="Sujet PDF"></iframe>`
+      + `<iframe class="annale-pdf" style="height:52vh;margin-top:0.6rem" src="${escapeHtml(urlSure(EXAM.annale.image_url))}#view=FitH" title="Sujet PDF"></iframe>`
       + `<div class="exam-notice" style="margin-top:0.5rem">Le sujet complet (avec les figures) reste consultable ici. Ci-dessous, r\u00e9dige seulement la question demand\u00e9e.</div></details>`
     : "";
   // Sujet PDF : uniquement le numéro de l'exercice et le PDF. Le texte extrait
@@ -1877,7 +1877,7 @@ function finishExam() {
       <div class="exam-notice">Tu as compos\u00e9 sur un <strong>sujet officiel</strong> : compare maintenant ta copie au sujet, exercice par exercice, comme le ferait un correcteur.</div>
       ${copie ? `<details class="annale-q-sol" open><summary>Ta copie</summary><div>${nl2br(copie)}</div></details>` : ""}
       <div class="exam-start-row">
-        <a class="annale-btn" href="${escapeHtml(EXAM.annale.image_url)}" target="_blank" rel="noopener">\ud83d\udcc4 Revoir le sujet (PDF)</a>
+        <a class="annale-btn" href="${escapeHtml(urlSure(EXAM.annale.image_url))}" target="_blank" rel="noopener">\ud83d\udcc4 Revoir le sujet (PDF)</a>
         <button class="annale-btn" onclick="relancerExamen()">\u21bb Recommencer ce sujet</button>
         <button class="annale-btn primary" onclick="retourAnnales()">Retour aux annales \u2192</button>
       </div>`;
@@ -2370,7 +2370,7 @@ function puceAnnale(f) {
       <button type="button" class="an-fichier-x" aria-label="Retirer le fichier" onclick="event.stopPropagation(); retirerAnnale()">✕</button>
     </div>`;
   if (window.pdfjsLib) f.arrayBuffer()
-    .then(buf => pdfjsLib.getDocument({ data: buf }).promise)
+    .then(buf => pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise)
     .then(doc => { const i = document.getElementById("an-fichier-info");
       if (i && AN_FILE === f) i.textContent = Math.round(f.size / 1024) + " Ko · " + doc.numPages + " page" + (doc.numPages > 1 ? "s" : ""); })
     .catch(() => {});
@@ -2492,7 +2492,7 @@ async function verifierProbleme() {
 async function extraireTextePdf(file) {
   if (!window.pdfjsLib) return null;
   const buf = await file.arrayBuffer();
-  const doc = await pdfjsLib.getDocument({ data: buf }).promise;
+  const doc = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
   const pages = [];
   for (let n = 1; n <= doc.numPages; n++) {
     const page = await doc.getPage(n);
@@ -3355,6 +3355,14 @@ function showToast(msg, type="info") {
   t.textContent = msg; t.className = "toast "+type+" show";
   setTimeout(() => t.classList.remove("show"), 3500);
 }
+/* Adresse d'un sujet affichée dans une iframe, une image ou un lien : chemin du
+   site ou http(s) seulement. Un schéma « javascript: » exécuterait du code. */
+function urlSure(u) {
+  const t = String(u || "").trim();
+  if (/^[a-z][a-z0-9+.-]*:/i.test(t) && !/^(https?:\/\/|blob:)/i.test(t)) return "";
+  return t.startsWith("//") ? "" : t;
+}
+
 function escapeHtml(str) {
   if (!str) return "";
   return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");

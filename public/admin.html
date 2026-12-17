@@ -94,6 +94,17 @@
     <div class="stat"><div class="n" id="st-admins">—</div><div class="l">administrateurs</div></div>
   </div>
 
+  <div class="panel" style="margin-bottom:1.6rem">
+    <div class="panel-head">Créer un compte</div>
+    <form id="f-nouveau" style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:1rem 1.2rem">
+      <input id="n-pseudo" required minlength="2" maxlength="40" placeholder="Pseudo" autocomplete="off" style="flex:1;min-width:9rem">
+      <input id="n-pass" required minlength="8" placeholder="Mot de passe (8 car. min)" autocomplete="new-password" style="flex:1;min-width:11rem">
+      <select id="n-classe"><option value="">Classe (facultatif)</option><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>Autre</option></select>
+      <select id="n-role"><option value="eleve">élève</option><option value="admin">admin</option></select>
+      <button class="act" type="submit">Créer</button>
+    </form>
+  </div>
+
   <div class="panel">
     <div class="panel-head">Utilisateurs</div>
     <div style="overflow-x:auto">
@@ -202,6 +213,17 @@
     if (!res.ok) { showErr(d.error || 'Suppression impossible.'); return; }
     USERS = USERS.filter(x => x.id !== u.id); render();
   }
+
+  $('f-nouveau').onsubmit = async (e) => {
+    e.preventDefault();
+    const corps = { pseudo: $('n-pseudo').value.trim(), password: $('n-pass').value,
+                    classe: $('n-classe').value || null, role: $('n-role').value };
+    if (demo) { USERS.push({ id: Date.now(), email: null, created_at: new Date().toISOString(), ...corps }); render(); e.target.reset(); return; }
+    const res = await MB_AUTH.apiFetch('/admin/users', { method:'POST', body: JSON.stringify(corps) });
+    const d = await res.json().catch(()=>({}));
+    if (!res.ok) { showErr(d.error || 'Création impossible.'); return; }
+    USERS.unshift(d); render(); e.target.reset();
+  };
 
   load();
 })();

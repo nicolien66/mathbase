@@ -183,7 +183,18 @@ process.on("uncaughtException", e => console.error("[serveur] erreur non rattrap
 process.on("unhandledRejection", e => console.error("[serveur] promesse rejetée non traitée :", e && (e.stack || e.message || e)));
 
 /* ═══════════ AUTHENTIFICATION (zéro dépendance : crypto natif) ═══════════ */
-const JWT_SECRET = process.env.JWT_SECRET || "mathbase-dev-secret-changez-moi-en-production";
+/* Secret de signature des jetons. Il n'y a plus de valeur par défaut écrite dans
+   le code (elle était publique sur GitHub : n'importe qui pouvait se fabriquer un
+   jeton administrateur). Sans JWT_SECRET, un secret aléatoire est tiré au
+   démarrage : le site reste sûr, mais chaque redémarrage déconnecte tout le monde.
+   Définissez JWT_SECRET (longue chaîne aléatoire) dans les variables Railway. */
+const JWT_SECRET = (process.env.JWT_SECRET && process.env.JWT_SECRET.length >= 32)
+  ? process.env.JWT_SECRET
+  : (() => {
+      console.error("⚠ SÉCURITÉ : JWT_SECRET absente ou trop courte (32 caractères min). " +
+        "Secret aléatoire temporaire utilisé : les sessions seront perdues à chaque redémarrage.");
+      return crypto.randomBytes(48).toString("hex");
+    })();
 
 /* — mots de passe : scrypt + sel aléatoire — */
 function hashPassword(pw) {
@@ -215,6 +226,15 @@ function verifyToken(token) {
     if (payload.exp && payload.exp < Date.now()) return null;
     return payload;
   } catch { return null; }
+}
+
+/* Adresse d'un sujet ou d'une image : chemin du site (annales-pdf/…, /…) ou http(s).
+   Tout autre schéma (javascript:, data:…) permettrait d'exécuter du code dans la page. */
+function urlSujetSure(u) {
+  const t = String(u || "").trim();
+  if (!t) return true;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(t)) return /^https?:\/\//i.test(t);
+  return !t.startsWith("//");
 }
 
 /* — middlewares — */
@@ -453,20 +473,23 @@ async function pseudoPris(pseudo, sauf) {
 /* L'inscription ne demande plus que le pseudo et le mot de passe (la classe
    reste facultative). L'adresse e-mail n'est plus recueillie : la colonne est
    facultative, les anciens comptes gardent la leur. */
-app.post("/auth/register", async (req, res) => {
+app.post("/auth/register", (req, res) =>
+  res.status(403).json({ error: "Les inscriptions sont fermées. Demande un compte à l'administrateur." }));
+
+/* Création d'un compte par l'administrateur (les inscriptions publiques sont fermées). */
+app.post("/admin/users", auth, requireAdmin, async (req, res) => {
   try {
-    const { pseudo, password, classe } = req.body || {};
+    const { pseudo, password, classe, role } = req.body || {};
     const v = pseudoValide(pseudo);
     if (v.erreur) return res.status(400).json({ error: v.erreur });
-    if (!password || password.length < 6) return res.status(400).json({ error: "Mot de passe trop court (6 caractères min)." });
+    if (!password || String(password).length < 8) return res.status(400).json({ error: "Mot de passe trop court (8 caractères min)." });
+    if (role && !["eleve", "admin"].includes(role)) return res.status(400).json({ error: "Rôle invalide." });
     if (await pseudoPris(v.pseudo)) return res.status(409).json({ error: "Ce pseudo est déjà pris." });
     const { rows } = await pool.query(
-      `INSERT INTO users (email, pseudo, password_hash, classe)
-       VALUES (NULL, $1, $2, $3) RETURNING *`,
-      [v.pseudo, hashPassword(password), classe || null]
-    );
-    const user = rows[0];
-    res.status(201).json({ token: signToken(pubUser(user)), user: pubUser(user) });
+      `INSERT INTO users (email, pseudo, password_hash, classe, role)
+       VALUES (NULL, $1, $2, $3, $4) RETURNING id, email, pseudo, role, classe, created_at`,
+      [v.pseudo, hashPassword(String(password)), classe || null, role || "eleve"]);
+    res.status(201).json(rows[0]);
   } catch (e) {
     if (e.code === "23505") return res.status(409).json({ error: "Ce pseudo est déjà pris." });
     console.error(e); res.status(500).json({ error: "Erreur serveur." });
@@ -659,9 +682,11 @@ app.get("/annales/:id", auth, async (req, res) => {
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-app.post("/annales", auth, async (req, res) => {
+app.post("/annales", auth, requireAdmin, async (req, res) => {
   const { title, exam, year, level, classe, subject, duration, content, image_url, solution, questions, matiere } = req.body || {};
   if (!title || !content) return res.status(400).json({ error: "Titre et énoncé requis." });
+  if (image_url && !urlSujetSure(image_url))
+    return res.status(400).json({ error: "Adresse du sujet refusée : chemin du site ou lien http(s) uniquement." });
   try {
     const result = await pool.query(
       `INSERT INTO annales (title, exam, year, level, classe, subject, duration, content, image_url, solution, questions, matiere)
@@ -1664,9 +1689,8 @@ app.delete("/admin/signalements/:id", auth, requireAdmin, async (req, res) => {
 });
 
 /* ── CONFIG CLIENT (clé Mistral pour la séance) — réservé aux connectés ── */
-app.get("/config", auth, (req, res) => {
-  res.json({ mistralKey: process.env.MISTRAL_KEY || "" });
-});
+/* La route /config renvoyait la clé MISTRAL_KEY à tout compte connecté : supprimée.
+   La clé ne quitte plus jamais le serveur. */
 
 /* ── CRÉATION / MIGRATION TABLE ── */
 async function initDB() {
@@ -1940,7 +1964,7 @@ async function initDB() {
 async function seedAdmin() {
   const email = (process.env.ADMIN_EMAIL || "admin@polymathes.fr").toLowerCase();
   const pwVar = process.env.ADMIN_PASSWORD;
-  const pw    = pwVar || "admin123";
+  const pw    = pwVar;
 
   const { rows: existants } = await pool.query(
     "SELECT id, email FROM users WHERE role = 'admin' ORDER BY id");
@@ -1969,13 +1993,10 @@ async function seedAdmin() {
       "le mot de passe automatiquement. Définissez-le puis redémarrez.");
     return;
   }
-  await pool.query(
-    `INSERT INTO users (email, pseudo, password_hash, role)
-     VALUES ($1, $2, $3, 'admin')
-     ON CONFLICT (email) DO UPDATE SET role = 'admin'`,
-    [email, "Administrateur", hashPassword(pw)]);
-  console.log(`Compte admin créé : ${email}` +
-    "  ⚠ mot de passe par défaut « admin123 » — définissez ADMIN_PASSWORD !");
+  /* Aucun administrateur et aucun mot de passe fourni : on ne crée plus de compte
+     avec un mot de passe connu de tous (« admin123 »). */
+  console.log("⚠ Aucun compte administrateur : définissez ADMIN_PASSWORD (et ADMIN_EMAIL) " +
+    "dans les variables d'environnement puis redémarrez.");
 }
 
 /* ── DIAGNOSTIC DU COMPTE ADMINISTRATEUR ──
@@ -1983,7 +2004,7 @@ async function seedAdmin() {
    passe ni aucun jeton. Elle sert seulement à répondre à la question
    « pourquoi ne puis-je pas me connecter ? » — quelles adresses existent,
    et si les variables d'environnement sont bien lues. */
-app.get("/admin/diagnostic-connexion", async (req, res) => {
+app.get("/admin/diagnostic-connexion", auth, requireAdmin, async (req, res) => {
   try {
     const { rows } = await pool.query(
       "SELECT email, pseudo, role FROM users WHERE role = 'admin' ORDER BY id");

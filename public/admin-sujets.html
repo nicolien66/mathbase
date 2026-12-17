@@ -377,7 +377,7 @@
     if (!window.pdfjsLib) return null;
     try {
       const buf = await (await fetch(await urlPdf())).arrayBuffer();
-      const doc = await pdfjsLib.getDocument({ data: buf }).promise;
+      const doc = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
       const pages = [];
       for (let n = 1; n <= doc.numPages; n++) {
         const tc = await (await doc.getPage(n)).getTextContent();

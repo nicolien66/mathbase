@@ -34,7 +34,7 @@
   }
 
   function doc(url) {
-    if (!DOCS[url]) DOCS[url] = pdfjsLib.getDocument(url).promise;
+    if (!DOCS[url]) DOCS[url] = pdfjsLib.getDocument({ url, isEvalSupported: false }).promise;
     return DOCS[url];
   }
   function page(url, n) {

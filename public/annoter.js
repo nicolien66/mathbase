@@ -16,7 +16,7 @@
   function toile(url, n) {
     if (window.MB_ZONES && MB_ZONES.toile) return MB_ZONES.toile(url, n);
     const k = url + "|" + n;
-    if (!PAGES[k]) PAGES[k] = pdfjsLib.getDocument(url).promise.then(d => d.getPage(n + 1)).then(async pg => {
+    if (!PAGES[k]) PAGES[k] = pdfjsLib.getDocument({ url, isEvalSupported: false }).promise.then(d => d.getPage(n + 1)).then(async pg => {
       const vp = pg.getViewport({ scale: ECH });
       const c = document.createElement("canvas");
       c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);

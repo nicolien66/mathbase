@@ -314,11 +314,6 @@ select{appearance:none; cursor:pointer}
           sur cet appareil. Entre n'importe quels identifiants.
         </div>
 
-        <div class="onglets">
-          <button id="tab-login" class="on" type="button">Connexion</button>
-          <button id="tab-register" type="button">Inscription</button>
-        </div>
-
         <form id="form-login">
           <label for="l-email">Pseudo</label>
           <input type="text" id="l-email" required autocomplete="username" autocapitalize="none" placeholder="Ton pseudo">
@@ -330,21 +325,7 @@ select{appearance:none; cursor:pointer}
           <button class="valider" type="submit">Se connecter</button>
         </form>
 
-        <form id="form-register" class="hidden">
-          <label for="r-pseudo">Pseudo</label>
-          <input type="text" id="r-pseudo" required minlength="2" maxlength="40" autocomplete="username" autocapitalize="none" placeholder="Comment t'appelles-tu ?">
-          <label for="r-password">Mot de passe (6 caractères minimum)</label>
-          <div class="pw">
-            <input type="password" id="r-password" required minlength="6" autocomplete="new-password" placeholder="••••••••">
-            <button type="button" data-toggle="r-password">Voir</button>
-          </div>
-          <label for="r-classe">Classe</label>
-          <select id="r-classe">
-            <option value="">— facultatif —</option>
-            <option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>Autre</option>
-          </select>
-          <button class="valider" type="submit">Créer mon compte</button>
-        </form>
+        <p style="font-size:.82rem;margin-top:.8rem;text-align:center;opacity:.65">Pas de compte ? Demande-le à l'administrateur.</p>
 
         <div class="msg" id="msg"></div>
       </div>
@@ -445,16 +426,6 @@ select{appearance:none; cursor:pointer}
     };
   });
 
-  /* ── onglets ── */
-  $('tab-login').onclick    = () => switchTab(true);
-  $('tab-register').onclick = () => switchTab(false);
-  function switchTab(login){
-    $('tab-login').classList.toggle('on', login);
-    $('tab-register').classList.toggle('on', !login);
-    $('form-login').classList.toggle('hidden', !login);
-    $('form-register').classList.toggle('hidden', login);
-    hideMsg();
-  }
   function showMsg(text, ok){ const m=$('msg'); m.textContent=text; m.className='msg '+(ok?'ok':'err'); }
   function hideMsg(){ $('msg').className='msg'; }
 
@@ -482,15 +453,6 @@ select{appearance:none; cursor:pointer}
     e.preventDefault();
     if (demo) return demoSession($('l-email').value.trim());
     submit('/auth/login', { identifiant: $('l-email').value.trim(), password: $('l-password').value }, e.submitter);
-  };
-
-  $('form-register').onsubmit = (e) => {
-    e.preventDefault();
-    if (demo) return demoSession($('r-pseudo').value.trim(), $('r-pseudo').value.trim(), $('r-classe').value);
-    submit('/auth/register', {
-      pseudo: $('r-pseudo').value.trim(),
-      password: $('r-password').value, classe: $('r-classe').value || null,
-    }, e.submitter);
   };
 
   // la mise en scène vient en dernier : une erreur ici ne doit rien casser
