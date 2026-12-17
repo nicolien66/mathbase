@@ -245,7 +245,7 @@ setInterval(() => { const t = Date.now(); for (const [k, e] of ESSAIS) if (t > e
 /* — jetons signés HMAC-SHA256 (format JWT) — */
 const b64u = (obj) => Buffer.from(JSON.stringify(obj)).toString("base64url");
 function signToken(payload, days = 30) {
-  const body = { ...payload, exp: Date.now() + days * 864e5 };
+  const body = { ...payload, iat: Date.now(), exp: Date.now() + days * 864e5 };
   const data = b64u({ alg: "HS256", typ: "JWT" }) + "." + b64u(body);
   const sig  = crypto.createHmac("sha256", JWT_SECRET).update(data).digest("base64url");
   return data + "." + sig;
@@ -270,12 +270,43 @@ function urlSujetSure(u) {
   return !t.startsWith("//");
 }
 
+/* Erreur interne : le détail part dans les journaux Railway ; seul un
+   administrateur le voit aussi dans sa réponse. Un élève reçoit un message
+   neutre (les messages bruts révèlent tables, chemins et requêtes SQL). */
+function erreurServeur(req, res, err, code = 500) {
+  console.error("[erreur]", req.method, req.path, "—", err && (err.stack || err.message || err));
+  const admin = req.user && req.user.role === "admin";
+  res.status(code).json({ error: admin && err && err.message ? err.message : "Erreur serveur, réessaie dans un instant." });
+}
+
 /* — middlewares — */
-function auth(req, res, next) {
+/* Le jeton seul ne suffit plus : à chaque requête, le compte est relu en base
+   (avec un cache de 30 s). Un compte supprimé, rétrogradé ou dont le mot de
+   passe a changé perd donc ses anciennes sessions, au lieu de les garder 30 jours.
+   sessions_depuis : tout jeton émis avant cette date est refusé. */
+const COMPTES_CACHE = new Map();          // id → { u, t }
+function oublierCompte(id) { COMPTES_CACHE.delete(Number(id)); }
+async function compteActuel(id) {
+  const c = COMPTES_CACHE.get(id);
+  if (c && Date.now() - c.t < 30000) return c.u;
+  const { rows } = await pool.query(
+    "SELECT id, email, pseudo, role, classe, sessions_depuis FROM users WHERE id = $1", [id]);
+  const u = rows[0] || null;
+  COMPTES_CACHE.set(id, { u, t: Date.now() });
+  if (COMPTES_CACHE.size > 5000) COMPTES_CACHE.clear();
+  return u;
+}
+async function auth(req, res, next) {
   const m = (req.headers.authorization || "").match(/^Bearer (.+)$/);
   const payload = m && verifyToken(m[1]);
-  if (!payload) return res.status(401).json({ error: "Connexion requise." });
-  req.user = payload;
+  if (!payload || !Number.isInteger(payload.id)) return res.status(401).json({ error: "Connexion requise." });
+  let u;
+  try { u = await compteActuel(payload.id); }
+  catch (e) { console.error("[auth]", e.message); return res.status(503).json({ error: "Service momentanément indisponible." }); }
+  if (!u) return res.status(401).json({ error: "Compte introuvable : reconnecte-toi." });
+  if (u.sessions_depuis && (payload.iat || 0) < new Date(u.sessions_depuis).getTime())
+    return res.status(401).json({ error: "Session expirée : reconnecte-toi." });
+  req.user = { ...payload, id: u.id, email: u.email, pseudo: u.pseudo, role: u.role, classe: u.classe };
   next();
 }
 function requireAdmin(req, res, next) {
@@ -427,13 +458,45 @@ async function analyseAnnalePdf(buffer, nomFichier, pagesFournies) {
 }
 
 const app  = express();
-app.set("trust proxy", 1);   // Railway : un proxy devant, req.ip = vrai visiteur
+app.set("trust proxy", 1);
+app.disable("x-powered-by");
+/* En-têtes de sécurité : pas d'intégration du site dans une page étrangère
+   (clickjacking), pas de devinette du type de fichier, HTTPS imposé, pas de
+   fuite de l'adresse complète vers les autres sites. */
+app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "geolocation=(), microphone=(), payment=(), usb=()");
+  res.setHeader("Content-Security-Policy", "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'");
+  if (req.secure) res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  next();
+});   // Railway : un proxy devant, req.ip = vrai visiteur
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false }
 });
+/* Le certificat de la base Railway est auto-signé, d'où rejectUnauthorized:false.
+   Sans risque tant que l'adresse est celle du réseau privé Railway
+   (*.railway.internal) : le trafic ne passe pas par Internet. */
+try {
+  const hote = new URL(process.env.DATABASE_URL || "").hostname;
+  if (hote && !hote.endsWith(".railway.internal") && !["localhost", "127.0.0.1"].includes(hote))
+    console.warn("⚠ SÉCURITÉ : DATABASE_URL passe par Internet (" + hote + "). " +
+      "Utilisez l'adresse privée : DATABASE_URL = ${{Postgres.DATABASE_URL}} dans les variables Railway.");
+} catch {}
 
-app.use(bodyParser.json({ limit: "25mb" }));
+/* 25 Mo seulement pour les routes qui reçoivent des PDF ou des photos, et
+   seulement avec un jeton valide ; 1 Mo partout ailleurs. Évite qu'un inconnu
+   fasse lire au serveur des dizaines de requêtes de 25 Mo. */
+const jsonLourd = bodyParser.json({ limit: "25mb" });
+const jsonLeger = bodyParser.json({ limit: "1mb" });
+const ROUTES_LOURDES = /^\/(annales|depots|admin|problemes|exercises|examens)(\/|$)/;
+app.use((req, res, next) => {
+  const m = (req.headers.authorization || "").match(/^Bearer (.+)$/);
+  const lourd = ROUTES_LOURDES.test(req.path) && m && verifyToken(m[1]);
+  (lourd ? jsonLourd : jsonLeger)(req, res, next);
+});
 /* Fichiers statiques. Sans en-tête de cache explicite, le navigateur applique
    une fraîcheur « heuristique » et peut resservir un script.js périmé pendant
    des heures après un déploiement — les corrections semblent alors sans effet.
@@ -640,6 +703,7 @@ app.patch("/admin/users/:id", auth, requireAdmin, async (req, res) => {
     `UPDATE users SET role = COALESCE($1, role), classe = COALESCE($2, classe)
      WHERE id = $3 RETURNING id, email, pseudo, role, classe, created_at`,
     [role || null, classe || null, id]);
+  oublierCompte(id);
   if (!rows.length) return res.status(404).json({ error: "Utilisateur introuvable." });
   res.json(rows[0]);
 });
@@ -648,6 +712,7 @@ app.delete("/admin/users/:id", auth, requireAdmin, async (req, res) => {
   const id = Number(req.params.id);
   if (id === req.user.id) return res.status(400).json({ error: "Impossible de supprimer son propre compte." });
   await pool.query("DELETE FROM users WHERE id = $1", [id]);
+  oublierCompte(id);
   res.json({ ok: true });
 });
 
@@ -710,7 +775,7 @@ app.get("/annales", auth, async (req, res) => {
   try {
     const result = await pool.query(query, params);
     res.json(result.rows);
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 app.get("/annales/:id", auth, async (req, res) => {
@@ -718,7 +783,7 @@ app.get("/annales/:id", auth, async (req, res) => {
     const result = await pool.query("SELECT * FROM annales WHERE id = $1", [Number(req.params.id)]);
     if (!result.rows.length) return res.status(404).json({ error: "Annale introuvable." });
     res.json(result.rows[0]);
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 app.post("/annales", auth, requireAdmin, async (req, res) => {
@@ -735,7 +800,7 @@ app.post("/annales", auth, requireAdmin, async (req, res) => {
        JSON.stringify(Array.isArray(questions) ? questions : []), matiere || "mathematiques"]
     );
     res.json({ id: result.rows[0].id, message: "Annale ajoutée." });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* ── Dépôt d'une annale en PDF (administrateurs) ──────────────────────────
@@ -764,7 +829,7 @@ app.post("/annales/upload", auth, requireAdmin, async (req, res) => {
       analyse = await analyseAnnalePdf(buffer, fichier, req.body.pages_texte);
     } catch (e) {
       fs.unlinkSync(cible);                       // on ne garde pas un PDF inexploitable
-      return res.status(422).json({ error: e.message });
+      return erreurServeur(req, res, e, 422);
     }
 
     /* `content` est obligatoire dans la table (NOT NULL) : on y range le texte
@@ -798,7 +863,7 @@ app.post("/annales/upload", auth, requireAdmin, async (req, res) => {
     });
   } catch (e) {
     console.error("Erreur upload annale:", e.message);
-    res.status(500).json({ error: e.message });
+    erreurServeur(req, res, e);
   }
 });
 
@@ -913,7 +978,7 @@ app.post("/depots", auth, async (req, res) => {
        year ? Number(year) : null, duration ? Number(duration) : null, matiere || "mathematiques",
        (commentaire || "").trim().slice(0, 1000) || null, Number(depuis_images) > 0 ? Number(depuis_images) : null]);
     res.json({ ok: true, id: rows[0].id, statut: rows[0].statut });
-  } catch (e) { console.error("[dépôts] envoi :", e.message); res.status(500).json({ error: e.message }); }
+  } catch (e) { console.error("[dépôts] envoi :", e.message); erreurServeur(req, res, e); }
 });
 
 /* Mes dépôts, avec leur état. */
@@ -923,7 +988,7 @@ app.get("/depots/mes", auth, async (req, res) => {
       `SELECT id, nom_fichier, title, exam, classe, year, statut, motif_refus, annale_id, created_at, updated_at
          FROM depots_sujets WHERE user_id = $1 ORDER BY created_at DESC LIMIT 30`, [req.user.id]);
     res.json(rows);
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { erreurServeur(req, res, e); }
 });
 
 /* ── ADMINISTRATION ── */
@@ -939,7 +1004,7 @@ app.get("/admin/depots", auth, requireAdmin, async (req, res) => {
         ORDER BY CASE d.statut WHEN 'en_attente' THEN 0 WHEN 'lu' THEN 1 WHEN 'analyse' THEN 2
                                WHEN 'teste' THEN 3 WHEN 'publie' THEN 4 ELSE 5 END, d.created_at DESC`);
     res.json(rows);
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { erreurServeur(req, res, e); }
 });
 
 app.get("/admin/depots/:id", auth, requireAdmin, async (req, res) => {
@@ -949,7 +1014,7 @@ app.get("/admin/depots/:id", auth, requireAdmin, async (req, res) => {
       [Number(req.params.id)]);
     if (!rows.length) return res.status(404).json({ error: "Dépôt introuvable." });
     res.json(depotVisible(rows[0]));
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { erreurServeur(req, res, e); }
 });
 
 /* Le PDF lui-même (lecture dans la page d'administration). */
@@ -960,7 +1025,7 @@ app.get("/admin/depots/:id/pdf", auth, requireAdmin, async (req, res) => {
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader("Content-Disposition", "inline; filename=\"" + rows[0].nom_fichier + "\"");
     res.send(rows[0].pdf);
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { erreurServeur(req, res, e); }
 });
 
 /* Une page du dépôt en image (phase d'analyse : contrôle visuel des figures). */
@@ -971,7 +1036,7 @@ app.get("/admin/depots/:id/page/:n", auth, requireAdmin, async (req, res) => {
     const img = await renderPageImage(rel, Number(req.params.n), 1.4);
     if (!img) return res.status(404).json({ error: "Page indisponible (moteur de rendu absent ou numéro hors limites)." });
     res.json({ image: img, page: Number(req.params.n) });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { erreurServeur(req, res, e); }
 });
 
 /* Modifier les informations, l'état ou les questions. */
@@ -1010,7 +1075,7 @@ app.patch("/admin/depots/:id", auth, requireAdmin, async (req, res) => {
       "UPDATE depots_sujets SET " + champs.join(", ") + " WHERE id = $" + vals.length + " RETURNING *", vals);
     if (!rows.length) return res.status(404).json({ error: "Dépôt introuvable." });
     res.json(depotVisible(rows[0]));
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { erreurServeur(req, res, e); }
 });
 
 app.post("/admin/depots/:id/refuser", auth, requireAdmin, async (req, res) => {
@@ -1022,7 +1087,7 @@ app.post("/admin/depots/:id/refuser", auth, requireAdmin, async (req, res) => {
     if (!rows.length) return res.status(404).json({ error: "Dépôt introuvable." });
     try { fs.unlinkSync(path.join(DOSSIER_DEPOTS, Number(req.params.id) + ".pdf")); } catch (_) {}
     res.json({ ok: true });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { erreurServeur(req, res, e); }
 });
 
 app.delete("/admin/depots/:id", auth, requireAdmin, async (req, res) => {
@@ -1030,7 +1095,7 @@ app.delete("/admin/depots/:id", auth, requireAdmin, async (req, res) => {
     await pool.query("DELETE FROM depots_sujets WHERE id = $1 AND statut <> 'publie'", [Number(req.params.id)]);
     try { fs.unlinkSync(path.join(DOSSIER_DEPOTS, Number(req.params.id) + ".pdf")); } catch (_) {}
     res.json({ ok: true });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { erreurServeur(req, res, e); }
 });
 
 /* ── PHASE 2 : DÉCOUPAGE ET ANALYSE PAR L'IA ── */
@@ -1248,7 +1313,7 @@ app.post("/admin/depots/:id/analyser", auth, requireAdmin, async (req, res) => {
       `UPDATE depots_sujets SET "analyse" = $2, statut = CASE WHEN statut IN ('en_attente','lu') THEN 'analyse' ELSE statut END, updated_at = NOW() WHERE id = $1 RETURNING *`,
       [id, JSON.stringify(analyse)]);
     res.json(depotVisible(upd.rows[0]));
-  } catch (e) { console.error("[dépôts] analyse :", e.message); res.status(500).json({ error: e.message }); }
+  } catch (e) { console.error("[dépôts] analyse :", e.message); erreurServeur(req, res, e); }
 });
 
 /* ── PHASE 3 : le sujet tel que la page Examen le recevra ── */
@@ -1266,7 +1331,7 @@ app.get("/admin/depots/:id/annale", auth, requireAdmin, async (req, res) => {
       exam: d.exam || "Brevet", year: d.year, classe: d.classe || "3ème", level: "college",
       duration: d.duration, content: "", pdf_serveur: rel, questions: d.analyse.questions,
     });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { erreurServeur(req, res, e); }
 });
 
 /* ── PUBLICATION ── */
@@ -1299,7 +1364,7 @@ app.post("/admin/depots/:id/publier", auth, requireAdmin, async (req, res) => {
       [id, rel, ins.rows[0].id]);
     try { fs.unlinkSync(path.join(DOSSIER_DEPOTS, id + ".pdf")); } catch (_) {}
     res.json({ ok: true, annale_id: ins.rows[0].id, image_url: rel });
-  } catch (e) { console.error("[dépôts] publication :", e.message); res.status(500).json({ error: e.message }); }
+  } catch (e) { console.error("[dépôts] publication :", e.message); erreurServeur(req, res, e); }
 });
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -1346,7 +1411,7 @@ app.get("/examens/historique", auth, async (req, res) => {
         WHERE s.user_id = $1${filtre}
         ORDER BY s.updated_at DESC LIMIT 200`, params);
     res.json(rows);
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { erreurServeur(req, res, e); }
 });
 
 app.get("/examens/en-cours", auth, async (req, res) => {
@@ -1359,7 +1424,7 @@ app.get("/examens/en-cours", auth, async (req, res) => {
         ORDER BY s.updated_at DESC`,
       [req.user.id, req.query.matiere || "mathematiques"]);
     res.json(rows);
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { erreurServeur(req, res, e); }
 });
 
 /* Enregistre (ou crée) l'épreuve en cours de l'élève sur ce sujet. */
@@ -1382,7 +1447,7 @@ app.put("/examens/:annaleId", auth, async (req, res) => {
       [req.user.id, annaleId, b.matiere || "mathematiques", Math.max(0, Number(b.question_index) || 0),
        Number(b.nb_questions) || null, json, Math.max(0, Math.round(Number(b.temps_sec) || 0))]);
     res.json({ ok: true });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { erreurServeur(req, res, e); }
 });
 
 app.post("/examens/:annaleId/terminer", auth, async (req, res) => {
@@ -1397,7 +1462,7 @@ app.post("/examens/:annaleId/terminer", auth, async (req, res) => {
       [req.user.id, Number(req.params.annaleId), nombre(b.note), nombre(b.points), nombre(b.total),
        nombre(b.temps_sec) === null ? null : Math.round(nombre(b.temps_sec))]);
     res.json({ ok: true });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { erreurServeur(req, res, e); }
 });
 
 app.delete("/examens/:annaleId", auth, async (req, res) => {
@@ -1405,7 +1470,7 @@ app.delete("/examens/:annaleId", auth, async (req, res) => {
     await pool.query("DELETE FROM examen_sessions WHERE user_id = $1 AND annale_id = $2",
       [req.user.id, Number(req.params.annaleId)]);
     res.json({ ok: true });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { erreurServeur(req, res, e); }
 });
 
 /* ── Vérification qu'un énoncé est bien un PROBLÈME ─────────────────────── */
@@ -1493,7 +1558,7 @@ Réponds UNIQUEMENT en JSON :
     res.json(Object.assign({ image_url: "annales-pdf/" + fichier, pages_total: pages.length }, parsed));
   } catch (e) {
     console.error("Erreur problème depuis PDF:", e.message);
-    res.status(500).json({ error: e.message });
+    erreurServeur(req, res, e);
   }
 });
 
@@ -1540,7 +1605,7 @@ Réponds UNIQUEMENT en JSON :
     res.json(parsed);
   } catch (e) {
     console.error("Erreur vérification problème:", e.message);
-    res.status(500).json({ error: e.message });
+    erreurServeur(req, res, e);
   }
 });
 
@@ -1569,7 +1634,7 @@ app.get("/annales/:id/page/:n", auth, async (req, res) => {
     if (!img) return res.status(404).json({
       error: "Page indisponible (PDF absent du serveur, ou numéro hors limites)." });
     res.json({ image: img, page: n });
-  } catch (err) { console.error(err); res.status(500).json({ error: err.message }); }
+  } catch (err) { console.error(err); erreurServeur(req, res, err); }
 });
 
 app.delete("/annales/:id", auth, requireAdmin, async (req, res) => {
@@ -1587,7 +1652,7 @@ app.delete("/annales/:id", auth, requireAdmin, async (req, res) => {
     if (url) await pool.query("INSERT INTO annales_retirees (image_url) VALUES ($1) ON CONFLICT DO NOTHING", [url]).catch(() => {});
     console.log("[annales] sujet " + id + " supprimé par " + (req.user && req.user.email || "?"));
     res.json({ ok: true, supprimes: r.rowCount });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* ── SIGNALEMENTS : dépôt par l'élève ── */
@@ -1619,7 +1684,7 @@ app.post("/signalements", auth, async (req, res) => {
        String(chapitre || "").slice(0, 120) || null,
        String(famille || "").slice(0, 120) || null]);
     res.json({ ok: true });
-  } catch (err) { console.error(err); res.status(500).json({ error: err.message }); }
+  } catch (err) { console.error(err); erreurServeur(req, res, err); }
 });
 
 /* ── SIGNALEMENTS : consultation par l'administrateur ── */
@@ -1665,7 +1730,7 @@ app.get("/admin/signalements", auth, requireAdmin, async (req, res) => {
       par_sujet: [...parSujet.values()].sort((a, b) => b.total - a.total),
       signalements: rows
     });
-  } catch (err) { console.error(err); res.status(500).json({ error: err.message }); }
+  } catch (err) { console.error(err); erreurServeur(req, res, err); }
 });
 
 /* ── SIGNALEMENTS : la messagerie de l'administrateur ──
@@ -1694,7 +1759,7 @@ app.patch("/admin/signalements/:id", auth, requireAdmin, async (req, res) => {
                                 RETURNING id, statut, lu_at, traite_at, note`, params);
     if (!r.rowCount) return res.status(404).json({ error: "Signalement introuvable." });
     res.json({ ok: true, ...r.rows[0] });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* Tout marquer comme lu (optionnellement une seule source). */
@@ -1705,7 +1770,7 @@ app.post("/admin/signalements/tout-lu", auth, requireAdmin, async (req, res) => 
       ? await pool.query("UPDATE signalements SET lu_at = CURRENT_TIMESTAMP WHERE lu_at IS NULL AND COALESCE(source,'annale') = $1", [source])
       : await pool.query("UPDATE signalements SET lu_at = CURRENT_TIMESTAMP WHERE lu_at IS NULL");
     res.json({ ok: true, marques: r.rowCount });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* Compteur pour la pastille de la page d'administration. */
@@ -1716,7 +1781,7 @@ app.get("/admin/signalements/compte", auth, requireAdmin, async (req, res) => {
         COUNT(*) FILTER (WHERE statut = 'nouveau')::int AS a_traiter,
         COUNT(*)::int AS total FROM signalements`);
     res.json(rows[0]);
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 app.delete("/admin/signalements/:id", auth, requireAdmin, async (req, res) => {
@@ -1724,7 +1789,7 @@ app.delete("/admin/signalements/:id", auth, requireAdmin, async (req, res) => {
     const r = await pool.query("DELETE FROM signalements WHERE id = $1", [Number(req.params.id)]);
     if (!r.rowCount) return res.status(404).json({ error: "Signalement introuvable." });
     res.json({ ok: true });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* ── CONFIG CLIENT (clé Mistral pour la séance) — réservé aux connectés ── */
@@ -1849,6 +1914,7 @@ async function initDB() {
      l'index ne peut pas se créer : on le signale, et l'inscription vérifie
      quand même l'unicité côté code. */
   await pool.query("ALTER TABLE users ALTER COLUMN email DROP NOT NULL");
+  await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS sessions_depuis TIMESTAMPTZ");
   try {
     await pool.query("CREATE UNIQUE INDEX IF NOT EXISTS users_pseudo_unique ON users (lower(pseudo))");
   } catch (e) {
@@ -2061,7 +2127,7 @@ app.get("/admin/diagnostic-connexion", auth, requireAdmin, async (req, res) => {
             ? "Tout est cohérent. Connectez-vous avec l'adresse ci-dessus et la valeur d'ADMIN_PASSWORD. Attention aux espaces en fin de variable."
             : "ADMIN_PASSWORD est définie mais aucun compte ne porte l'adresse attendue : redémarrez le service pour que le compte soit créé.")
     });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { erreurServeur(req, res, e); }
 });
 
 /* ── SEED : banque de départ (insérée uniquement si la table est vide) ── */
@@ -2359,7 +2425,7 @@ app.post("/admin/reparer-pages", auth, requireAdmin, async (req, res) => {
       detail,
       memoire_mo: Math.round(process.memoryUsage().rss / 1048576)
     });
-  } catch (e) { console.error(e); res.status(500).json({ error: e.message }); }
+  } catch (e) { console.error(e); erreurServeur(req, res, e); }
 });
 
 /* ── QUELLES QUESTIONS DEMANDENT UN TRACÉ ? ──
@@ -2406,7 +2472,7 @@ app.get("/admin/diagnostic-constructions", auth, requireAdmin, async (req, res) 
       sujets: sujets.slice(0, 60),
       sujets_total: sujets.length
     });
-  } catch (e) { console.error(e); res.status(500).json({ error: e.message }); }
+  } catch (e) { console.error(e); erreurServeur(req, res, e); }
 });
 
 app.get("/admin/diagnostic-figures", auth, requireAdmin, async (req, res) => {
@@ -2483,7 +2549,7 @@ app.get("/admin/diagnostic-figures", auth, requireAdmin, async (req, res) => {
     });
   } catch (err) {
     console.error("Erreur diagnostic figures:", err.message);
-    res.status(500).json({ error: err.message });
+    erreurServeur(req, res, err);
   }
 });
 
@@ -2773,7 +2839,7 @@ Réponds UNIQUEMENT en JSON valide, sans markdown. Les champs sont dans l'ordre 
     res.json(parsed);
   } catch (err) {
     console.error("Erreur correction:", err.message);
-    res.status(500).json({ error: err.message });
+    erreurServeur(req, res, err);
   }
 });
 
@@ -2790,7 +2856,7 @@ app.post("/exercises/analyse", auth, async (req, res) => {
     res.json(analyse);
   } catch (err) {
     console.error("Erreur analyse Mistral:", err.message);
-    res.status(500).json({ error: err.message });
+    erreurServeur(req, res, err);
   }
 });
 
@@ -2878,7 +2944,7 @@ app.get("/admin/diagnostic-matieres", auth, requireAdmin, async (req, res) => {
     });
   } catch (err) {
     console.error("Erreur diagnostic matières:", err.message);
-    res.status(500).json({ error: err.message });
+    erreurServeur(req, res, err);
   }
 });
 
@@ -2903,7 +2969,7 @@ app.post("/exercises", auth, requireAdmin, async (req, res) => {
     );
     res.json({ id: result.rows[0].id, message: "Exercice ajouté." });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    erreurServeur(req, res, err);
   }
 });
 
@@ -2973,7 +3039,7 @@ app.get("/exercises", auth, async (req, res) => {
     const result = await pool.query(query, params);
     res.json(result.rows);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    erreurServeur(req, res, err);
   }
 });
 
@@ -3017,6 +3083,8 @@ app.patch("/auth/me", auth, async (req, res) => {
       if (!ok) return res.status(403).json({ error: "Mot de passe actuel incorrect." });
       champs.push(`password_hash = $${i++}`);
       vals.push(hashPassword(String(nouveau_mot_de_passe)));
+      champs.push(`sessions_depuis = $${i++}`);
+      vals.push(new Date());
     }
 
     if (!champs.length) return res.status(400).json({ error: "Rien à modifier." });
@@ -3024,8 +3092,12 @@ app.patch("/auth/me", auth, async (req, res) => {
     const { rows } = await pool.query(
       `UPDATE users SET ${champs.join(", ")} WHERE id = $${i} RETURNING id, email, pseudo, role, classe`,
       vals);
+    oublierCompte(req.user.id);
+    /* Après un nouveau mot de passe, les autres appareils sont déconnectés ;
+       celui-ci reçoit un jeton neuf pour rester connecté. */
+    if (nouveau_mot_de_passe) return res.json({ ...rows[0], token: signToken(pubUser(rows[0])) });
     res.json(rows[0]);
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* ── SUPPRIMER SON COMPTE ──
@@ -3052,7 +3124,7 @@ app.delete("/auth/me", auth, async (req, res) => {
     await pool.query("UPDATE signalements SET user_id = NULL WHERE user_id = $1", [req.user.id]);
     await pool.query("DELETE FROM users WHERE id = $1", [req.user.id]);
     res.json({ supprime: true });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* ── TIRELIRE : SOLDE ET MOUVEMENTS ── */
@@ -3071,7 +3143,7 @@ app.get("/credits", auth, async (req, res) => {
       solde, mouvements, consommation: parMotif,
       tarifs: { correction: COUT_CORRECTION, correction_avec_image: COUT_CORRECTION_IMG },
     });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* ── RECHARGER ──
@@ -3091,7 +3163,7 @@ app.post("/credits/recharge", auth, async (req, res) => {
       "INSERT INTO credits (user_id, delta, motif, detail) VALUES ($1,$2,'recharge',$3)",
       [cible, montant, (req.body && req.body.detail) || "Recharge manuelle"]);
     res.json({ solde: await soldeCredits(cible) });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -3122,7 +3194,7 @@ app.post("/progression", auth, async (req, res) => {
        e.type, e.difficulty, !!reussi,
        Number.isFinite(Number(note)) ? Number(note) : null]);
     res.json({ ok: true });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* ── STATISTIQUES POUR LE TABLEAU DE BORD ──
@@ -3185,7 +3257,7 @@ app.get("/progression/stats", auth, async (req, res) => {
       }),
       chapitres: parChapitre,
     });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* ── LISTE DES CLASSES ──
@@ -3202,7 +3274,7 @@ app.get("/programme/classes", async (req, res) => {
         GROUP BY classe ORDER BY classe`,
       [req.query.matiere || "mathematiques"]);
     res.json({ classes: rows });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* ── PROGRAMME DE LA CLASSE, AVEC LA PROGRESSION ──
@@ -3282,7 +3354,7 @@ app.get("/progression/programme", auth, async (req, res) => {
     }).sort((a, b) => a.chapitre.localeCompare(b.chapitre, "fr"));
 
     res.json({ matiere, classe: classe || null, chapitres: liste });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* ── RÉINITIALISER ──
@@ -3296,7 +3368,7 @@ app.delete("/progression", auth, async (req, res) => {
     if (chapitre) { q += ` AND chapitre = $${i++}`; p.push(chapitre); }
     const r = await pool.query(q, p);
     res.json({ efface: r.rowCount });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* ── RÉCUPÉRER UN EXERCICE PAR ID ── */
@@ -3308,7 +3380,7 @@ app.get("/exercises/:id", auth, async (req, res) => {
     if (ex.type === "kholle") return res.status(403).json({ error: "Les khôlles se consultent via /kholles." });
     res.json(ex);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    erreurServeur(req, res, err);
   }
 });
 
@@ -3330,7 +3402,7 @@ app.delete("/exercises/:id", auth, requireAdmin, async (req, res) => {
     console.log(`[admin] exercice ${id} supprimé par ${req.user.email || req.user.id}`);
     res.json({ deleted: result.rowCount });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    erreurServeur(req, res, err);
   }
 });
 
@@ -3395,7 +3467,7 @@ app.get("/kholles", auth, async (req, res) => {
     sql += " ORDER BY e.chapitre, e.id";
     const { rows } = await pool.query(sql, params);
     res.json(rows.map(r => ({ ...r, note: r.note == null ? null : Number(r.note) })));
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* ── UNE KHÔLLE ET LA SESSION DE L'ÉLÈVE ── */
@@ -3408,7 +3480,7 @@ app.get("/kholles/:id", auth, async (req, res) => {
     /* Le corrigé n'est révélé qu'une fois la copie rendue. */
     if (s && s.etat === "redige") out.corrige = ex.solution;
     res.json(out);
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* ── (RE)COMMENCER : efface la session ── */
@@ -3419,7 +3491,7 @@ app.post("/kholles/:id/reset", auth, async (req, res) => {
     await pool.query("DELETE FROM kholle_sessions WHERE user_id = $1 AND exercise_id = $2",
       [req.user.id, ex.id]);
     res.json({ ok: true });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* ── UN TOUR DE CHAT AVEC LE KHÔLLEUR ── */
@@ -3480,7 +3552,7 @@ app.post("/kholles/:id/chat", auth, async (req, res) => {
     res.json({ session: sessionVisible(upd.rows[0]), solde });
   } catch (err) {
     console.error("[kholle] chat :", err.message);
-    res.status(500).json({ error: err.message });
+    erreurServeur(req, res, err);
   }
 });
 
@@ -3528,7 +3600,7 @@ app.post("/kholles/:id/reponse", auth, async (req, res) => {
     res.json({ session: sessionVisible(upd.rows[0]), corrige: ex.solution, solde });
   } catch (err) {
     console.error("[kholle] correction :", err.message);
-    res.status(500).json({ error: err.message });
+    erreurServeur(req, res, err);
   }
 });
 
@@ -3551,7 +3623,7 @@ app.get("/admin/kholles/couverture", auth, requireAdmin, async (req, res) => {
         return { ...c, n: e ? e.n : 0, titres: e ? e.titres : [] };
       }),
     });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 app.post("/admin/kholles/generer", auth, requireAdmin, async (req, res) => {
@@ -3584,7 +3656,7 @@ app.post("/admin/kholles/generer", auth, requireAdmin, async (req, res) => {
     res.json({ fait: true, id: ins.rows[0].id, matiere: cible.matiere, chapitre: cible.chapitre, titre: k.title });
   } catch (err) {
     console.error("[kholle] génération :", err.message);
-    res.status(500).json({ error: err.message });
+    erreurServeur(req, res, err);
   }
 });
 
@@ -3600,7 +3672,7 @@ app.get("/cours/progression", auth, async (req, res) => {
     const progression = {};
     rows.forEach(r => { progression[r.lecon] = { page: r.page, derniere: r.page, total: r.total, terminee: r.terminee, updated_at: r.updated_at }; });
     res.json({ progression });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 app.post("/cours/progression", auth, async (req, res) => {
@@ -3616,7 +3688,7 @@ app.post("/cours/progression", auth, async (req, res) => {
              terminee = lecture_cours.terminee OR EXCLUDED.terminee, updated_at = NOW()`,
       [req.user.id, String(matiere || "mathematiques"), lecon, p, t, !!terminee]);
     res.json({ ok: true });
-  } catch (err) { res.status(500).json({ error: err.message }); }
+  } catch (err) { erreurServeur(req, res, err); }
 });
 
 /* ── LANCEMENT ── */

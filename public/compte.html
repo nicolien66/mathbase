@@ -276,6 +276,9 @@
         body: JSON.stringify({ mot_de_passe_actuel: actuel, nouveau_mot_de_passe: neuf }),
       });
       if (!res.ok) throw new Error(await lireErreur(res));
+      /* Nouveau mot de passe = anciennes sessions coupées ; on garde celle-ci. */
+      const d = await res.json().catch(() => ({}));
+      if (d.token) MB_AUTH.save(d.token, { ...(MB_AUTH.user() || {}), ...d, token: undefined });
       $("f-mdp-actuel").value = ""; $("f-mdp-neuf").value = "";
       dire("msg-mdp", "Mot de passe modifié.", true);
     } catch (e) { dire("msg-mdp", e.message, false); }
