@@ -24,6 +24,8 @@
     },
     /* efface la session sans quitter la page */
     clear() {
+      /* le cookie est HttpOnly : seul le serveur peut l'effacer */
+      fetch("/auth/logout", { method: "POST", keepalive: true }).catch(() => {});
       localStorage.removeItem(TOKEN_KEY);
       localStorage.removeItem(USER_KEY);
     },

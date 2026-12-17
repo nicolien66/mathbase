@@ -517,7 +517,7 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     });
     /* un bouton qui a un programme (années, UE) s'ouvre même sans sujet : il est compté 0 */
     Object.keys(PROGRAMMES).forEach(k => { if (!(k in c)) c[k] = 0; });
-    res.set("Cache-Control", "public, max-age=300");
+    res.set("Cache-Control", "private, max-age=300");
     res.json(c);
   });
 
@@ -533,7 +533,7 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
       if (!buf) return res.redirect(302, e.url);
       res.set("Content-Type", "application/pdf");
       res.set("Content-Disposition", `inline; filename="${e.id}.pdf"`);
-      res.set("Cache-Control", "public, max-age=86400");
+      res.set("Cache-Control", "private, max-age=86400");
       res.send(buf);
     } catch (err) {
       res.redirect(302, e.url);

@@ -401,7 +401,15 @@ select{appearance:none; cursor:pointer}
     const u = MB_AUTH.user();
     const sessionValable = demo ? !!u : !!(u && MB_AUTH.token() && !MB_AUTH.isDemo());
 
-    if (sessionValable) showResume(u);
+    if (sessionValable && !demo) {
+      /* avant de proposer « continuer », on s'assure que le serveur reconnaît la
+         session et a posé le cookie, sans quoi les pages renverraient ici */
+      fetch('/auth/me', { headers: MB_AUTH.headers() }).then(r => {
+        if (r.status === 401) MB_AUTH.clear();
+        else showResume(u);
+      }).catch(() => showResume(u));
+    }
+    else if (sessionValable) showResume(u);
     else if (u) MB_AUTH.clear();   // session démo résiduelle alors qu'un serveur existe
   });
 
