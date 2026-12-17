@@ -600,7 +600,10 @@ app.post("/auth/login", async (req, res) => {
   try {
     const { identifiant, pseudo, email, password } = req.body || {};
     const id = String(identifiant || pseudo || email || "").trim();
-    const cles = ["ip:" + req.ip, "id:" + id.toLowerCase()];
+    /* Derrière Cloudflare, req.ip est l'adresse d'un serveur Cloudflare, partagée
+       par des milliers de visiteurs : la vraie adresse est dans CF-Connecting-IP. */
+    const ipReelle = String(req.headers["cf-connecting-ip"] || req.ip || "").slice(0, 64);
+    const cles = ["ip:" + ipReelle, "id:" + id.toLowerCase()];
     const attente = Math.max(...cles.map(essaisBloque));
     if (attente) return res.status(429).json({ error: `Trop d'essais. Réessaie dans ${attente} min.` });
     const { rows } = id.includes("@")
