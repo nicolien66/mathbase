@@ -807,6 +807,9 @@ async function importerAnnalesFournies() {
     let ajouts = 0, majs = 0;
     for (const f of fs.readdirSync(dossier).filter(n => /^annales-.*\.json$/.test(n))) {
       const liste = JSON.parse(fs.readFileSync(path.join(dossier, f), "utf8"));
+      /* data/ contient aussi des fichiers « annales-… » qui ne sont pas des listes
+         de sujets (programmes, libellés) : on les passe sans interrompre l'import. */
+      if (!Array.isArray(liste)) continue;
       for (const a of liste) {
         if (!a.image_url || retirees.has(a.image_url)) continue;
         if (!fs.existsSync(path.join(__dirname, "public", a.image_url))) continue;
