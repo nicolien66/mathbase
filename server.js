@@ -209,6 +209,39 @@ function verifyPassword(pw, stored) {
   return test.length === ref.length && crypto.timingSafeEqual(test, ref);
 }
 
+/* Version asynchrone : scryptSync bloque tout le serveur ~50 ms par appel, de
+   quoi le figer avec quelques requêtes de connexion en rafale. */
+function scryptAsync(pw, salt) {
+  return new Promise((ok, ko) => crypto.scrypt(pw, salt, 64, (e, k) => e ? ko(e) : ok(k)));
+}
+async function verifyPasswordAsync(pw, stored) {
+  pw = String(pw || "");
+  if (!stored || !stored.includes(":") || pw.length > 200) return false;
+  const [salt, hash] = stored.split(":");
+  const test = await scryptAsync(pw, salt);
+  const ref  = Buffer.from(hash, "hex");
+  return test.length === ref.length && crypto.timingSafeEqual(test, ref);
+}
+
+/* Limite des essais de connexion, sur 15 minutes : 10 échecs par pseudo visé,
+   30 par adresse IP (plus large : une classe entière peut partager la même IP),
+   puis blocage jusqu'à la fin de la fenêtre. Empêche de deviner un mot de passe
+   en essayant des milliers de combinaisons. */
+const ESSAIS = new Map();
+const ESSAIS_MAX = 10, ESSAIS_FENETRE = 15 * 60 * 1000;
+function essaisBloque(cle) {
+  const e = ESSAIS.get(cle);
+  if (!e || Date.now() > e.fin) return 0;
+  return e.n >= (cle.startsWith("ip:") ? 3 * ESSAIS_MAX : ESSAIS_MAX) ? Math.ceil((e.fin - Date.now()) / 60000) : 0;
+}
+function essaiRate(cle) {
+  const e = ESSAIS.get(cle);
+  if (!e || Date.now() > e.fin) ESSAIS.set(cle, { n: 1, fin: Date.now() + ESSAIS_FENETRE });
+  else e.n++;
+}
+setInterval(() => { const t = Date.now(); for (const [k, e] of ESSAIS) if (t > e.fin) ESSAIS.delete(k); },
+            10 * 60 * 1000).unref();
+
 /* — jetons signés HMAC-SHA256 (format JWT) — */
 const b64u = (obj) => Buffer.from(JSON.stringify(obj)).toString("base64url");
 function signToken(payload, days = 30) {
@@ -394,6 +427,7 @@ async function analyseAnnalePdf(buffer, nomFichier, pagesFournies) {
 }
 
 const app  = express();
+app.set("trust proxy", 1);   // Railway : un proxy devant, req.ip = vrai visiteur
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false }
@@ -503,12 +537,17 @@ app.post("/auth/login", async (req, res) => {
   try {
     const { identifiant, pseudo, email, password } = req.body || {};
     const id = String(identifiant || pseudo || email || "").trim();
+    const cles = ["ip:" + req.ip, "id:" + id.toLowerCase()];
+    const attente = Math.max(...cles.map(essaisBloque));
+    if (attente) return res.status(429).json({ error: `Trop d'essais. Réessaie dans ${attente} min.` });
     const { rows } = id.includes("@")
       ? await pool.query("SELECT * FROM users WHERE email = $1", [id.toLowerCase()])
       : await pool.query("SELECT * FROM users WHERE lower(pseudo) = lower($1)", [id]);
     /* deux anciens comptes pourraient porter le même pseudo : on essaie chacun */
-    const user = rows.find(u => verifyPassword(password || "", u.password_hash));
-    if (!user) return res.status(401).json({ error: "Pseudo ou mot de passe incorrect." });
+    let user = null;
+    for (const u of rows) if (await verifyPasswordAsync(password, u.password_hash)) { user = u; break; }
+    if (!user) { cles.forEach(essaiRate); return res.status(401).json({ error: "Pseudo ou mot de passe incorrect." }); }
+    ESSAIS.delete(cles[1]);
     res.json({ token: signToken(pubUser(user)), user: pubUser(user) });
   } catch (e) { console.error(e); res.status(500).json({ error: "Erreur serveur." }); }
 });
@@ -1376,7 +1415,7 @@ app.delete("/examens/:annaleId", auth, async (req, res) => {
    la continuité de l'énoncé (colonnes, encarts, sauts de page), donc on lui
    demande de rétablir la cohérence et d'ajouter les précisions nécessaires,
    en signalant explicitement les renvois aux figures restées dans le PDF. */
-app.post("/problemes/depuis-pdf", auth, async (req, res) => {
+app.post("/problemes/depuis-pdf", auth, requireAdmin, async (req, res) => {
   try {
     const { nom, pdf_base64 } = req.body || {};
     if (!pdf_base64) return res.status(400).json({ error: "Aucun PDF reçu." });
@@ -2843,7 +2882,7 @@ app.get("/admin/diagnostic-matieres", auth, requireAdmin, async (req, res) => {
   }
 });
 
-app.post("/exercises", auth, async (req, res) => {
+app.post("/exercises", auth, requireAdmin, async (req, res) => {
   const { title, content, level, subject, difficulty, solution, classe, chapitre, type,
           image_url, figure_desc, matiere } = req.body;
   // Type d'exercice : fourni, sinon déduit du titre (numéro final retiré).
@@ -2852,6 +2891,8 @@ app.post("/exercises", auth, async (req, res) => {
   if (!title || !content || !level) {
     return res.status(400).json({ error: "Champs obligatoires manquants." });
   }
+  if (image_url && !urlSujetSure(image_url))
+    return res.status(400).json({ error: "Adresse de figure refusée : chemin du site ou lien http(s) uniquement." });
   try {
     // image_url / figure_desc : renseignés pour un problème déposé en PDF, afin que
     // les figures et annexes restent consultables et servent à la correction.
@@ -2972,7 +3013,7 @@ app.patch("/auth/me", auth, async (req, res) => {
       if (String(nouveau_mot_de_passe).length < 6)
         return res.status(400).json({ error: "Mot de passe trop court (6 caractères minimum)." });
       const { rows } = await pool.query("SELECT password_hash FROM users WHERE id = $1", [req.user.id]);
-      const ok = rows.length && verifyPassword(String(mot_de_passe_actuel || ""), rows[0].password_hash);
+      const ok = rows.length && await verifyPasswordAsync(mot_de_passe_actuel, rows[0].password_hash);
       if (!ok) return res.status(403).json({ error: "Mot de passe actuel incorrect." });
       champs.push(`password_hash = $${i++}`);
       vals.push(hashPassword(String(nouveau_mot_de_passe)));
@@ -2996,7 +3037,7 @@ app.delete("/auth/me", auth, async (req, res) => {
   try {
     const { rows } = await pool.query("SELECT password_hash, role FROM users WHERE id = $1", [req.user.id]);
     if (!rows.length) return res.status(404).json({ error: "Compte introuvable." });
-    if (!verifyPassword(String(mot_de_passe || ""), rows[0].password_hash))
+    if (!(await verifyPasswordAsync(mot_de_passe, rows[0].password_hash)))
       return res.status(403).json({ error: "Mot de passe incorrect." });
 
     /* Garde-fou : le dernier administrateur ne peut pas se supprimer, sous

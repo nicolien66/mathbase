@@ -2178,7 +2178,10 @@ async function loadExercises() {
    Pour étendre la règle à une autre matière, ajoute son identifiant ici. */
 const AJOUT_ANNALES_SEULEMENT = ["mathematiques", "physique-chimie"];
 function annalesSeulement() {
-  return AJOUT_ANNALES_SEULEMENT.includes(matiereCourante());
+  /* Seuls les administrateurs ajoutent exercices et problèmes ; un élève ne peut
+     que proposer un sujet, relu par l'équipe avant publication. */
+  const admin = !!(window.MB_AUTH && MB_AUTH.isAdmin && MB_AUTH.isAdmin());
+  return !admin || AJOUT_ANNALES_SEULEMENT.includes(matiereCourante());
 }
 
 let ADD_TYPE = annalesSeulement() ? "annale" : "exercice";
