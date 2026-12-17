@@ -445,7 +445,16 @@ h1 em{font-style:italic;color:var(--accent);}
         `<span class="mat-n">${l.length ? '📚 ' + l.length + ' document' + (l.length > 1 ? 's' : '') : '<span style="color:var(--muted)">Pas encore de sujet</span>'}</span></button>`;
     };
     const sems = uniq(ues.map(m => m.sem).filter(Boolean)).sort((x, y) => +x.slice(1) - +y.slice(1));
-    if (sems.length) {
+    const groupes = uniq(ues.map(m => m.groupe).filter(Boolean));
+    if (groupes.length) {
+      /* rubriques du programme (ex. BTS : enseignements de l'année, puis épreuves de l'examen) */
+      const sansG = ues.filter(m => !m.groupe);
+      if (sansG.length) html += '<div class="grille ues">' + sansG.map(bouton).join('') + '</div>';
+      groupes.forEach(g => {
+        html += `<div class="etape" style="text-align:center">${esc(g)}</div><div class="grille ues" style="margin-top:.4rem">` +
+          ues.filter(m => m.groupe === g).map(bouton).join('') + '</div>';
+      });
+    } else if (sems.length) {
       const sansSem = ues.filter(m => !m.sem);
       if (sansSem.length) html += '<div class="grille ues">' + sansSem.map(bouton).join('') + '</div>';
       sems.forEach(sm => {
