@@ -103,6 +103,8 @@ h1 em{font-style:italic;color:var(--accent);}
 .classes-carrousel .rb-point { width:6px; height:6px; }
 @media (max-width:600px) { .classes-carrousel .rb-fleche { width:30px; height:30px; } }
 #nav:has(.rubriques) + #liste { margin-top:1.6rem; }
+.grille.ues { margin-top:1.1rem; }
+.mat.on { border-color:var(--accent); background:var(--surface2); box-shadow:0 0 0 1px var(--accent) inset; }
 .rb-legende { text-align:center; font-family:var(--mono); font-size:.68rem; color:var(--muted); margin:.45rem 0 0; letter-spacing:.04em; }
 .c-cat { display:inline-block; font-family:var(--mono); font-size:.56rem; letter-spacing:.14em; text-transform:uppercase; padding:.12rem .5rem; border-radius:999px; border:1px solid currentColor; margin-right:.3rem; }
 .cat-medicale { color:#7ac8b4; } .cat-majeure { color:#c8a07a; } .cat-mineure { color:#a07ac8; } .cat-recueil { color:var(--accent); } .cat-autre { color:var(--muted); }
@@ -384,47 +386,63 @@ h1 em{font-style:italic;color:var(--accent);}
         (d ? ` data-tourne="${id}" data-pas="${d}"` : '') + ` title="${esc(libelle(v))}">${esc(libelle(v))}</button>`;
     };
     return `<div class="rubriques${petit ? ' classes-carrousel' : ''}" data-car="${id}">` +
-      `<button type="button" class="rb-fleche" data-tourne="${id}" data-pas="-1" aria-label="Précédent">‹</button>` +
+      `<button type="button" class="rb-fleche" data-tourne="${id}" data-pas="-1" aria-label="Précédent"${n < 2 ? ' style="visibility:hidden"' : ''}>‹</button>` +
       `<div class="rb-fenetre" tabindex="0" role="tablist" data-fenetre="${id}"><div class="rb-piste" id="piste-${id}">${places.map(item).join('')}</div></div>` +
-      `<button type="button" class="rb-fleche" data-tourne="${id}" data-pas="1" aria-label="Suivant">›</button>` +
+      `<button type="button" class="rb-fleche" data-tourne="${id}" data-pas="1" aria-label="Suivant"${n < 2 ? ' style="visibility:hidden"' : ''}>›</button>` +
       `<div class="rb-points">${n > 1 ? liste.map((v, k) => `<button type="button" class="rb-point${k === i ? ' actif' : ''}" aria-label="${esc(libelle(v))}" data-choisit="${id}" data-k="${k}"></button>`).join('') : ''}</div></div>`;
   }
-  let SENS = { annees: 0, ue: 0 };
+  /* deuxième carrousel : tronc commun, mineures, majeures (selon l'année) */
+  const BLOCS = [['tronc', 'Tronc commun'], ['mineure', 'Mineures'], ['majeure', 'Majeures']];
+  const blocDe = nom => { const c = categorie(nom); return c === 'mineure' || c === 'majeure' ? c : 'tronc'; };
+  let SENS = { annees: 0, blocs: 0 };
   function toutCarrousel() {
     const annees = [...RANG.keys()];
     const nAn = a => { const v = new Set(); RANG.get(a).forEach(l => l.forEach(e => v.add(e.id))); return v.size; };
     if (!S.a || !RANG.has(S.a)) S.a = annees[0];
     const A = PROG.annees.find(x => x.annee === S.a) || { matieres: [] };
     const noms = A.matieres.map(m => m.nom);
-    if (RANG.get(S.a).has(AUTRE) && RANG.get(S.a).get(AUTRE).length) noms.push(AUTRE);
     if (RANG.get(S.a).has(RECUEILS)) noms.unshift(RECUEILS);
-    if (!S.m || !noms.includes(S.m)) S.m = noms[0] || '';
+    if (RANG.get(S.a).has(AUTRE) && RANG.get(S.a).get(AUTRE).length) noms.push(AUTRE);
+    const blocs = BLOCS.filter(([id]) => noms.some(n => blocDe(n) === id));
+    const idsBlocs = blocs.map(b => b[0]);
+    if (!idsBlocs.includes(S.o)) S.o = idsBlocs[0] || '';
+    const ues = noms.filter(n => blocDe(n) === S.o);
+    if (S.m && !ues.includes(S.m)) S.m = '';
     const sujetsDe = nom => RANG.get(S.a).get(nom) || [];
-    const nA = nAn(S.a), l0 = sujetsDe(S.m);
+    const nA = nAn(S.a);
+    const nomBloc = id => (BLOCS.find(b => b[0] === id) || [, ''])[1];
     let html = carrouselRb('annees', annees, S.a, a => a, true) +
       `<p class="rb-legende">${A.matieres.length} UE · ${nA ? nA + ' document' + (nA > 1 ? 's' : '') : 'pas encore de sujet'}</p>` +
-      carrouselRb('ue', noms, S.m, court, false) +
-      `<p class="rb-legende"><span class="c-cat cat-${categorie(S.m)}">${esc(CATEGORIES[categorie(S.m)])}</span>` +
-      ` ${l0.length ? '📚 ' + l0.length + ' document' + (l0.length > 1 ? 's' : '') : 'Pas encore de sujet'}` +
-      ` · ${noms.indexOf(S.m) + 1} / ${noms.length}</p>`;
-    if (PROG.source) html += `<p class="sub" style="text-align:center;margin-top:.2rem;font-size:.74rem">Programme : ${esc(PROG.source)}</p>`;
+      carrouselRb('blocs', idsBlocs, S.o, nomBloc, false) +
+      `<p class="rb-legende">${ues.length} UE</p>`;
+    /* les UE du bloc choisi, en boutons */
+    html += '<div class="grille ues">' + ues.map(k => {
+      const l = sujetsDe(k), c = categorie(k);
+      return `<button class="mat${l.length ? '' : ' vide-mat'}${k === S.m ? ' on' : ''}" data-ue="${esc(k)}">` +
+        (c === 'recueil' || c === 'autre' ? `<span class="c-cat cat-${c}" style="align-self:flex-start">${esc(CATEGORIES[c])}</span>` : '') +
+        `<span class="mat-nom">${esc(court(k))}</span>` +
+        `<span class="mat-n">${l.length ? '📚 ' + l.length + ' document' + (l.length > 1 ? 's' : '') : '<span style="color:var(--muted)">Pas encore de sujet</span>'}</span></button>`;
+    }).join('') + '</div>';
+    if (PROG.source) html += `<p class="sub" style="text-align:center;margin-top:.8rem;font-size:.74rem">Programme : ${esc(PROG.source)}</p>`;
     $('nav').innerHTML = html;
-    ['annees', 'ue'].forEach(id => {
-      if (SENS[id]) { const p = $('piste-' + id); void p.offsetWidth; p.classList.add(SENS[id] > 0 ? 'rb-de-droite' : 'rb-de-gauche'); }
+    ['annees', 'blocs'].forEach(id => {
+      const p = $('piste-' + id);
+      if (SENS[id] && p) { void p.offsetWidth; p.classList.add(SENS[id] > 0 ? 'rb-de-droite' : 'rb-de-gauche'); }
       SENS[id] = 0;
     });
     const tourner = (id, pas) => {
-      const liste = id === 'annees' ? annees : noms, cur = id === 'annees' ? S.a : S.m, n = liste.length;
+      const liste = id === 'annees' ? annees : idsBlocs, cur = id === 'annees' ? S.a : S.o, n = liste.length;
+      if (n < 2) return;
       const v = liste[(liste.indexOf(cur) + pas + n) % n];
       SENS[id] = pas;
-      if (id === 'annees') { S.a = v; S.m = ''; } else S.m = v;
-      S.o = S.e = ''; montres = PAGE; pousser(); tout();
+      if (id === 'annees') { S.a = v; S.o = ''; } else S.o = v;
+      S.m = S.e = ''; montres = PAGE; pousser(); tout();
       const f = document.querySelector(`[data-fenetre="${id}"]`); if (f) f.focus({ preventScroll: true });
     };
     const nav = $('nav');
     nav.querySelectorAll('[data-tourne]').forEach(b => b.onclick = () => tourner(b.dataset.tourne, +b.dataset.pas));
     nav.querySelectorAll('[data-choisit]').forEach(b => b.onclick = () => {
-      const id = b.dataset.choisit, liste = id === 'annees' ? annees : noms, cur = id === 'annees' ? S.a : S.m;
+      const id = b.dataset.choisit, liste = id === 'annees' ? annees : idsBlocs, cur = id === 'annees' ? S.a : S.o;
       const k = +b.dataset.k, i = liste.indexOf(cur);
       if (k !== i) tourner(id, k - i);
     });
@@ -441,13 +459,18 @@ h1 em{font-style:italic;color:var(--accent);}
         if (e.key === 'ArrowLeft') { e.preventDefault(); tourner(f.dataset.fenetre, -1); }
       });
     });
-    /* les sujets de l'UE du centre, directement en dessous */
-    const l = l0.slice().sort((a, b) => rangEp(a.epreuve) - rangEp(b.epreuve) || tri(b.session, a.session) || tri(a.titre, b.titre));
+    nav.querySelectorAll('[data-ue]').forEach(b => b.onclick = () => {
+      S.m = S.m === b.dataset.ue ? '' : b.dataset.ue; S.e = ''; montres = PAGE; pousser(); tout();
+      if (S.m) $('liste').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    /* les sujets de l'UE choisie, en dessous des boutons */
+    if (!S.m) { $('liste').innerHTML = '<p class="vide">Choisis une UE pour voir ses sujets.</p>'; return; }
+    const l = sujetsDe(S.m).slice().sort((a, b) => rangEp(a.epreuve) - rangEp(b.epreuve) || tri(b.session, a.session) || tri(a.titre, b.titre));
     if (!l.length) {
       $('liste').innerHTML = `<p class="vide">Pas encore de sujet pour « ${esc(court(S.m))} ».<br>Ils arrivent au fur et à mesure que nous les rassemblons.</p>`;
       return;
     }
-    lister(l, e => e.epreuve);
+    lister(l, e => court(S.m) + ' · ' + e.epreuve);
   }
 
   function toutProg() {
