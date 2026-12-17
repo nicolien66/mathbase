@@ -162,11 +162,11 @@ h1 em{font-style:italic;color:var(--accent);}
   if (G) $('retour').href = 'matieres.html#' + encodeURIComponent(G);
 
   /* état de la navigation, gardé dans l'adresse pour que « retour » du navigateur marche */
-  const S = { f: P.get('f') || '', a: P.get('a') || '', o: P.get('o') || '', m: P.get('m') || '', e: P.get('e') || '' };
+  const S = { f: P.get('f') || '', a: P.get('a') || '', o: P.get('o') || '', s: P.get('s') || '', m: P.get('m') || '', e: P.get('e') || '' };
   let TOUT = [], NOMS = {}, PAGE = 60, montres = PAGE;
   function pousser(remplacer) {
     const u = new URL(location.href);
-    ['f', 'a', 'o', 'm', 'e'].forEach(k => S[k] ? u.searchParams.set(k, S[k]) : u.searchParams.delete(k));
+    ['f', 'a', 'o', 's', 'm', 'e'].forEach(k => S[k] ? u.searchParams.set(k, S[k]) : u.searchParams.delete(k));
     (remplacer ? history.replaceState : history.pushState).call(history, { ...S }, '', u);
   }
   window.addEventListener('popstate', ev => { if (ev.state) { Object.assign(S, ev.state); montres = PAGE; tout(); } });
@@ -274,7 +274,7 @@ h1 em{font-style:italic;color:var(--accent);}
     sel.innerHTML = '<option value="">Tous les cursus de la partie</option>' +
       fs.sort((a, b) => tri(NOMS[a] || a, NOMS[b] || b))
         .map(f => `<option value="${esc(f)}"${f === S.f ? ' selected' : ''}>${esc(NOMS[f] || f)}</option>`).join('');
-    sel.onchange = () => { S.f = sel.value; S.a = S.o = S.m = S.e = ''; montres = PAGE; pousser(); chargerProg().then(tout); };
+    sel.onchange = () => { S.f = sel.value; S.a = S.o = S.s = S.m = S.e = ''; montres = PAGE; pousser(); chargerProg().then(tout); };
   }
 
   function tout() {
@@ -391,59 +391,90 @@ h1 em{font-style:italic;color:var(--accent);}
       `<button type="button" class="rb-fleche" data-tourne="${id}" data-pas="1" aria-label="Suivant"${n < 2 ? ' style="visibility:hidden"' : ''}>›</button>` +
       `<div class="rb-points">${n > 1 ? liste.map((v, k) => `<button type="button" class="rb-point${k === i ? ' actif' : ''}" aria-label="${esc(libelle(v))}" data-choisit="${id}" data-k="${k}"></button>`).join('') : ''}</div></div>`;
   }
-  /* deuxième carrousel : tronc commun, mineures, majeures (selon l'année) */
+  /* deuxième carrousel : les parcours de l'année (licences) ou, à défaut,
+     tronc commun / mineures / majeures (médecine) ; troisième carrousel :
+     les chemins propres à un parcours, s'il y en a */
   const BLOCS = [['tronc', 'Tronc commun'], ['mineure', 'Mineures'], ['majeure', 'Majeures']];
   const blocDe = nom => { const c = categorie(nom); return c === 'mineure' || c === 'majeure' ? c : 'tronc'; };
-  let SENS = { annees: 0, blocs: 0 };
+  const uniq = l => l.filter((x, i) => x && l.indexOf(x) === i);
+  let SENS = { annees: 0, blocs: 0, sous: 0 };
   function toutCarrousel() {
     const annees = [...RANG.keys()];
     const nAn = a => { const v = new Set(); RANG.get(a).forEach(l => l.forEach(e => v.add(e.id))); return v.size; };
     if (!S.a || !RANG.has(S.a)) S.a = annees[0];
     const A = PROG.annees.find(x => x.annee === S.a) || { matieres: [] };
-    const noms = A.matieres.map(m => m.nom);
-    if (RANG.get(S.a).has(RECUEILS)) noms.unshift(RECUEILS);
-    if (RANG.get(S.a).has(AUTRE) && RANG.get(S.a).get(AUTRE).length) noms.push(AUTRE);
-    const blocs = BLOCS.filter(([id]) => noms.some(n => blocDe(n) === id));
-    const idsBlocs = blocs.map(b => b[0]);
+    const extra = [];
+    if (RANG.get(S.a).has(RECUEILS)) extra.push({ nom: RECUEILS });
+    if (RANG.get(S.a).has(AUTRE) && RANG.get(S.a).get(AUTRE).length) extra.push({ nom: AUTRE });
+    const parParcours = A.matieres.some(m => m.bloc);
+    let idsBlocs, nomBloc, dansBloc;
+    if (parParcours) {
+      idsBlocs = (A.blocs && A.blocs.length) ? A.blocs.slice() : uniq(A.matieres.map(m => m.bloc).filter(b => b && b !== '*'));
+      if (!idsBlocs.length) idsBlocs = ['Tronc commun'];
+      nomBloc = id => id;
+      dansBloc = m => !m.bloc || m.bloc === '*' || m.bloc === S.o || idsBlocs.length === 1;
+    } else {
+      idsBlocs = BLOCS.filter(([id]) => A.matieres.concat(extra).some(m => blocDe(m.nom) === id)).map(b => b[0]);
+      nomBloc = id => (BLOCS.find(b => b[0] === id) || [, id])[1];
+      dansBloc = m => blocDe(m.nom) === S.o;
+    }
     if (!idsBlocs.includes(S.o)) S.o = idsBlocs[0] || '';
-    const ues = noms.filter(n => blocDe(n) === S.o);
-    if (S.m && !ues.includes(S.m)) S.m = '';
+    let ues = A.matieres.filter(dansBloc);
+    /* troisième carrousel */
+    const sous = !parParcours ? [] : (A.sous && A.sous[S.o]) ? A.sous[S.o] : uniq(ues.filter(m => m.bloc === S.o).map(m => m.sous).filter(x => x && x !== '*'));
+    if (sous.length) {
+      if (!sous.includes(S.s)) S.s = sous[0];
+      ues = ues.filter(m => !m.sous || m.sous === '*' || m.sous === S.s);
+    } else S.s = '';
+    ues = extra.concat(ues);
+    const nomsUe = uniq(ues.map(m => m.nom));
+    if (S.m && !nomsUe.includes(S.m)) S.m = '';
     const sujetsDe = nom => RANG.get(S.a).get(nom) || [];
     const nA = nAn(S.a);
-    const nomBloc = id => (BLOCS.find(b => b[0] === id) || [, ''])[1];
     let html = carrouselRb('annees', annees, S.a, a => a, true) +
-      `<p class="rb-legende">${A.matieres.length} UE · ${nA ? nA + ' document' + (nA > 1 ? 's' : '') : 'pas encore de sujet'}</p>` +
-      carrouselRb('blocs', idsBlocs, S.o, nomBloc, false) +
-      `<p class="rb-legende">${ues.length} UE</p>`;
-    /* les UE du bloc choisi, en boutons */
-    html += '<div class="grille ues">' + ues.map(k => {
-      const l = sujetsDe(k), c = categorie(k);
+      `<p class="rb-legende">${nA ? nA + ' document' + (nA > 1 ? 's' : '') : 'pas encore de sujet'}</p>` +
+      carrouselRb('blocs', idsBlocs, S.o, nomBloc, false);
+    if (sous.length) html += carrouselRb('sous', sous, S.s, x => x, true);
+    html += `<p class="rb-legende">${ues.filter(m => m.nom !== RECUEILS && m.nom !== AUTRE).length} UE</p>`;
+    /* boutons des UE, groupés par semestre quand le programme le précise */
+    const bouton = m => {
+      const k = m.nom, l = sujetsDe(k), c = categorie(k);
       return `<button class="mat${l.length ? '' : ' vide-mat'}${k === S.m ? ' on' : ''}" data-ue="${esc(k)}">` +
         (c === 'recueil' || c === 'autre' ? `<span class="c-cat cat-${c}" style="align-self:flex-start">${esc(CATEGORIES[c])}</span>` : '') +
-        `<span class="mat-nom">${esc(court(k))}</span>` +
+        `<span class="mat-nom">${esc(parParcours ? k : court(k))}</span>` +
         `<span class="mat-n">${l.length ? '📚 ' + l.length + ' document' + (l.length > 1 ? 's' : '') : '<span style="color:var(--muted)">Pas encore de sujet</span>'}</span></button>`;
-    }).join('') + '</div>';
+    };
+    const sems = uniq(ues.map(m => m.sem).filter(Boolean)).sort((x, y) => +x.slice(1) - +y.slice(1));
+    if (sems.length) {
+      const sansSem = ues.filter(m => !m.sem);
+      if (sansSem.length) html += '<div class="grille ues">' + sansSem.map(bouton).join('') + '</div>';
+      sems.forEach(sm => {
+        html += `<div class="etape" style="text-align:center">Semestre ${esc(sm.slice(1))}</div><div class="grille ues" style="margin-top:.4rem">` +
+          ues.filter(m => m.sem === sm).map(bouton).join('') + '</div>';
+      });
+    } else html += '<div class="grille ues">' + ues.map(bouton).join('') + '</div>';
     if (PROG.source) html += `<p class="sub" style="text-align:center;margin-top:.8rem;font-size:.74rem">Programme : ${esc(PROG.source)}</p>`;
     $('nav').innerHTML = html;
-    ['annees', 'blocs'].forEach(id => {
+    ['annees', 'blocs', 'sous'].forEach(id => {
       const p = $('piste-' + id);
       if (SENS[id] && p) { void p.offsetWidth; p.classList.add(SENS[id] > 0 ? 'rb-de-droite' : 'rb-de-gauche'); }
       SENS[id] = 0;
     });
+    const listes = { annees, blocs: idsBlocs, sous };
+    const courant = id => id === 'annees' ? S.a : id === 'blocs' ? S.o : S.s;
     const tourner = (id, pas) => {
-      const liste = id === 'annees' ? annees : idsBlocs, cur = id === 'annees' ? S.a : S.o, n = liste.length;
+      const liste = listes[id], n = liste.length;
       if (n < 2) return;
-      const v = liste[(liste.indexOf(cur) + pas + n) % n];
+      const v = liste[(liste.indexOf(courant(id)) + pas + n) % n];
       SENS[id] = pas;
-      if (id === 'annees') { S.a = v; S.o = ''; } else S.o = v;
+      if (id === 'annees') { S.a = v; S.o = S.s = ''; } else if (id === 'blocs') { S.o = v; S.s = ''; } else S.s = v;
       S.m = S.e = ''; montres = PAGE; pousser(); tout();
       const f = document.querySelector(`[data-fenetre="${id}"]`); if (f) f.focus({ preventScroll: true });
     };
     const nav = $('nav');
     nav.querySelectorAll('[data-tourne]').forEach(b => b.onclick = () => tourner(b.dataset.tourne, +b.dataset.pas));
     nav.querySelectorAll('[data-choisit]').forEach(b => b.onclick = () => {
-      const id = b.dataset.choisit, liste = id === 'annees' ? annees : idsBlocs, cur = id === 'annees' ? S.a : S.o;
-      const k = +b.dataset.k, i = liste.indexOf(cur);
+      const id = b.dataset.choisit, k = +b.dataset.k, i = listes[id].indexOf(courant(id));
       if (k !== i) tourner(id, k - i);
     });
     nav.querySelectorAll('[data-fenetre]').forEach(f => {
@@ -463,7 +494,6 @@ h1 em{font-style:italic;color:var(--accent);}
       S.m = S.m === b.dataset.ue ? '' : b.dataset.ue; S.e = ''; montres = PAGE; pousser(); tout();
       if (S.m) $('liste').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    /* les sujets de l'UE choisie, en dessous des boutons */
     if (!S.m) { $('liste').innerHTML = '<p class="vide">Choisis une UE pour voir ses sujets.</p>'; return; }
     const l = sujetsDe(S.m).slice().sort((a, b) => rangEp(a.epreuve) - rangEp(b.epreuve) || tri(b.session, a.session) || tri(a.titre, b.titre));
     if (!l.length) {
