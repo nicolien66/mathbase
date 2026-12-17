@@ -189,6 +189,8 @@ h1 em{font-style:italic;color:var(--accent);}
       if (bs) {
         const vus = new Set();
         best.forEach(([a, m]) => { if (vus.has(a.annee)) return; vus.add(a.annee); R.get(a.annee).get(m.nom).push(e); });
+      } else if (e.f === '' && S.f && e.type !== 'recueil') {
+        /* épreuve commune à toute la partie, sans rapport avec ce bouton : on ne l'affiche pas */
       } else {
         /* un recueil couvre toutes les matières de l'année : il a sa propre case */
         const tiroir = e.type === 'recueil' || /recueil|sujets d'examens|sujets de (?:la 2e session|mai|juin|janvier)|annales|épreuves du|sujets de septembre/i.test(e.titre) ? RECUEILS : AUTRE;
