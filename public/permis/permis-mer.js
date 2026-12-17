@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — Permis plaisance, option côtière (« code de la mer »)
+   POLYMATHES — Permis plaisance, option côtière (« code de la mer »)
    Cours et banque de questions : balisage, règles de barre, feux, sécurité,
    météo et marée, réglementation, navigation.
    Références : RIPAM (COLREG 1972), système de balisage AISM région A,

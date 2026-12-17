@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Cybersécurité, informatique et réseaux, électronique (CIEL) — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Cybersécurité, informatique et réseaux, électronique (CIEL) — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-ciel"] = {
  "id": "bp-ciel",

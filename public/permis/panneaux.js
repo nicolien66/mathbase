@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — panneaux.js : signalisation routière dessinée en SVG
+   POLYMATHES — panneaux.js : signalisation routière dessinée en SVG
 
    Chaque entrée : code → { nom, svg }. Les codes suivent la nomenclature
    française (AB4 = stop, B14 = limitation de vitesse…). Une question ou un

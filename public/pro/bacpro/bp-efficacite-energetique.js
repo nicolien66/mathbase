@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Maintenance et efficacité énergétique — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Maintenance et efficacité énergétique — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-efficacite-energetique"] = {
  "id": "bp-efficacite-energetique",

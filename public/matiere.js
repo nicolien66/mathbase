@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   POLYMATES — matiere.js : la matière courante, partagée par tout le site.
+   POLYMATHES — matiere.js : la matière courante, partagée par tout le site.
 
    Le site était entièrement pensé pour les mathématiques. Plutôt que de
    dupliquer chaque page par matière, ce module introduit une dimension

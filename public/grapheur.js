@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   POLYMATES — grapheur.js : traceur de courbes flottant.
+   POLYMATHES — grapheur.js : traceur de courbes flottant.
 
    Un second bouton rond, jumeau de celui de la calculatrice (ui.js), placé
    juste à sa gauche. Il ouvre un petit repère où l'on saisit jusqu'à quatre

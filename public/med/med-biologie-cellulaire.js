@@ -1,4 +1,4 @@
-/* Polymates — Médecine — Biologie cellulaire (PASS / 1re année) */
+/* Polymathes — Médecine — Biologie cellulaire (PASS / 1re année) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["biologie-cellulaire"] = {
   id: "biologie-cellulaire",

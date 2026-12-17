@@ -1,4 +1,4 @@
-/* POLYMATES — generer-exercices-physique-chimie.js
+/* POLYMATHES — generer-exercices-physique-chimie.js
 
    Insère une banque d'exercices d'EXEMPLE en physique-chimie : trois par
    chapitre (un facile, un moyen, un difficile), pour les 23 chapitres des

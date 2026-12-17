@@ -1,4 +1,4 @@
-/* Polymates — generer-pourcentages.js
+/* Polymathes — generer-pourcentages.js
    Porte chaque famille du chapitre « Pourcentages » à 100 exercices.
 
    ── PARTICULARITÉ DE CE CHAPITRE ─────────────────────────────────────────

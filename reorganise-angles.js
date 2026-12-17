@@ -1,4 +1,4 @@
-/* Polymates — reorganise-angles.js
+/* Polymathes — reorganise-angles.js
    Renomme une famille du chapitre « Angles et parallélisme ».
 
         Prouver un parallélisme  →  Angles correspondants

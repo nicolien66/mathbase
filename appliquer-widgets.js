@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — appliquer-widgets.js
+   POLYMATHES — appliquer-widgets.js
 
    Écrit le champ `interactif` sur les questions d'annales qui peuvent être
    traitées dans un widget plutôt que rédigées au clavier.

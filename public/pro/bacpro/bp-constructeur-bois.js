@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Technicien constructeur bois — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Technicien constructeur bois — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-constructeur-bois"] = {
  "id": "bp-constructeur-bois",

@@ -1,4 +1,4 @@
-/* Polymates — Seconde professionnelle — famille Agencement, menuiserie et ameublement (cours de technologie + QCM) */
+/* Polymathes — Seconde professionnelle — famille Agencement, menuiserie et ameublement (cours de technologie + QCM) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["fam-agencement"] = {
  "id": "fam-agencement",

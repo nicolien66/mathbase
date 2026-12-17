@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Maintenance des systèmes de production connectés — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Maintenance des systèmes de production connectés — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-mspc"] = {
  "id": "bp-mspc",

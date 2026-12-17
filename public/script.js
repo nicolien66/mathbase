@@ -44,7 +44,7 @@ function matiereCourante() {
     /* Sans ce module, tout retomberait silencieusement sur les mathématiques
        et l'espace d'une autre matière afficherait du contenu de maths. On le
        signale au lieu de le masquer. */
-    console.error("[Polymates] matiere.js n'est pas chargé : la matière ne peut pas être déterminée.");
+    console.error("[Polymathes] matiere.js n'est pas chargé : la matière ne peut pas être déterminée.");
     if (!window._mbAlerteMatiere) {
       window._mbAlerteMatiere = true;
       setTimeout(() => { try {
@@ -227,13 +227,13 @@ function demoCorrect(ex, answer){
   const hit  = (ex.keys||[]).some(k => norm.includes(normalizeAnswer(k)));
   if (hit) return {
     verdict:"correct",
-    analyse:"Ta réponse contient le bon résultat — bien joué. (Correction automatique locale : lance le serveur Polymates pour une analyse détaillée de ton raisonnement par l'IA.)",
+    analyse:"Ta réponse contient le bon résultat — bien joué. (Correction automatique locale : lance le serveur Polymathes pour une analyse détaillée de ton raisonnement par l'IA.)",
     demarche: ex.solution || "—",
     solution: ex.solution || "—"
   };
   return {
     verdict:"incorrect",
-    analyse:"Je ne retrouve pas le résultat attendu dans ta copie. Compare ton brouillon avec la démarche ci-dessous pour repérer l'étape qui diffère. (Correction automatique locale : lance le serveur Polymates pour une analyse détaillée par l'IA.)",
+    analyse:"Je ne retrouve pas le résultat attendu dans ta copie. Compare ton brouillon avec la démarche ci-dessous pour repérer l'étape qui diffère. (Correction automatique locale : lance le serveur Polymathes pour une analyse détaillée par l'IA.)",
     demarche: ex.solution || "—",
     solution: ex.solution || "—"
   };
@@ -1119,7 +1119,7 @@ function openAnnale(id) {
       </div>
     </div>
     <div class="annale-sheet">
-      <div class="sheet-band"><span>Coll\u00e8ge Polymates</span><span>\u00c9valuation de math\u00e9matiques</span></div>
+      <div class="sheet-band"><span>Coll\u00e8ge Polymathes</span><span>\u00c9valuation de math\u00e9matiques</span></div>
       <div class="sheet-title">${escapeHtml(a.title)}</div>
       <div class="sheet-meta">${meta.join(" \u00b7 ")}</div>
       <div class="sheet-fields">
@@ -1203,7 +1203,7 @@ function renderExamenChoice() {
    même code : deux copies divergeraient au premier correctif. */
 function parseSousQuestions(texte) {
   if (!window.MB_SQ) {
-    console.error("[Polymates] sous-questions.js n'est pas chargé : "
+    console.error("[Polymathes] sous-questions.js n'est pas chargé : "
       + "les exercices d'annale ne seront pas découpés en questions.");
     return null;
   }
@@ -1778,7 +1778,7 @@ async function submitExamAnswer() {
   try {
     if (DEMO_MODE) {
       await new Promise(r => setTimeout(r, 600));
-      result = { verdict: "partial", analyse: "Mode démo : compare ta réponse au corrigé ci-dessous — le serveur Polymates fournira une correction détaillée de ta démarche.", solution: q.solution || "—" };
+      result = { verdict: "partial", analyse: "Mode démo : compare ta réponse au corrigé ci-dessous — le serveur Polymathes fournira une correction détaillée de ta démarche.", solution: q.solution || "—" };
     } else {
       /* sujet au choix : le correcteur doit savoir lequel l'élève a traité */
       const qzc = modeDocuments(q) ? EXAM.zones.q[q._zi] : null;
@@ -3961,7 +3961,7 @@ function dessinerCarrousel(sens) {
 /* Ce que montre la page selon la rubrique. */
 /* Titre de la vue : page principale, ou bibliothèque (titre de la première version). */
 const TITRES_VUE = {
-  principale:   { tag: "Polymates", h1: "<em>Mathématiques.</em>" },
+  principale:   { tag: "Polymathes", h1: "<em>Mathématiques.</em>" },
   bibliotheque: { tag: "Bibliothèque d'exercices", h1: "Exercices de<br><em>mathématiques.</em>",
                   sous: "Explore, filtre et résous des exercices classés par niveau — du primaire à l'université." },
 };
@@ -4633,7 +4633,7 @@ document.querySelectorAll(".modal-overlay, .annale-modal").forEach(m => m.classL
   }
   const tag = document.getElementById("home-tag");
   const nom = document.getElementById("home-matiere");
-  if (tag) tag.textContent = "Polymates · " + MB_MAT.nom;
+  if (tag) tag.textContent = "Polymathes · " + MB_MAT.nom;
   if (nom) nom.textContent = MB_MAT.nom + ".";
   const nomB = document.getElementById("browse-matiere");
   if (nomB) nomB.textContent = MB_MAT.nom + ".";

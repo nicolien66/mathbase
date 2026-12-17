@@ -1,4 +1,4 @@
-/* Polymates — generer-equations.js
+/* Polymathes — generer-equations.js
    Crée et remplit les cinq familles du chapitre « Équations ».
 
    ── PRINCIPE ─────────────────────────────────────────────────────────────

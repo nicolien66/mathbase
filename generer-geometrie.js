@@ -1,4 +1,4 @@
-/* Polymates — generer-geometrie.js
+/* Polymathes — generer-geometrie.js
    Porte à 100 exercices les familles de reconnaissance du chapitre de géométrie.
 
    ── CE QUI EST PRODUIT ───────────────────────────────────────────────────

@@ -1,4 +1,4 @@
-/* Polymates — Seconde professionnelle — famille Aéronautique (cours de technologie + QCM) */
+/* Polymathes — Seconde professionnelle — famille Aéronautique (cours de technologie + QCM) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["fam-aeronautique"] = {
  "id": "fam-aeronautique",

@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Métiers de la couture et de la confection — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Métiers de la couture et de la confection — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-couture"] = {
  "id": "bp-couture",

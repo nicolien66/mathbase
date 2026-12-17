@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   POLYMATES — AXE GRADUÉ INTERACTIF
+   POLYMATHES — AXE GRADUÉ INTERACTIF
    Widget de placement de points sur une droite graduée.
 
    L'élève clique sur l'axe pour poser un point ; il est aimanté à la

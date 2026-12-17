@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   POLYMATES — CONTENU : PHYSIQUE-CHIMIE
+   POLYMATHES — CONTENU : PHYSIQUE-CHIMIE
 
    Même forme que contenu.js (mathématiques) :
      · structure → les chapitres regroupés par thème (filtres, sélecteurs)

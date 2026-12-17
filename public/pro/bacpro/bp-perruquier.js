@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Perruquier posticheur — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Perruquier posticheur — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-perruquier"] = {
  "id": "bp-perruquier",

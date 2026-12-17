@@ -1,4 +1,4 @@
-/* Polymates — Seconde professionnelle — famille Maintenance des matériels et des véhicules (cours de technologie + QCM) */
+/* Polymathes — Seconde professionnelle — famille Maintenance des matériels et des véhicules (cours de technologie + QCM) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["fam-maintenance"] = {
  "id": "fam-maintenance",

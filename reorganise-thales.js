@@ -1,4 +1,4 @@
-/* Polymates — reorganise-thales.js
+/* Polymathes — reorganise-thales.js
    Supprime TOUTES les familles du chapitre « Théorème de Thalès ».
 
    Le chapitre est vidé pour être reconstruit par generer-thales.js autour de

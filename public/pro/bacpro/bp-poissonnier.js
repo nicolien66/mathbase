@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Poissonnier écailler traiteur — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Poissonnier écailler traiteur — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-poissonnier"] = {
  "id": "bp-poissonnier",

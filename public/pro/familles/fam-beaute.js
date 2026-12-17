@@ -1,4 +1,4 @@
-/* Polymates — Seconde professionnelle — famille Beauté et bien-être (cours de technologie + QCM) */
+/* Polymathes — Seconde professionnelle — famille Beauté et bien-être (cours de technologie + QCM) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["fam-beaute"] = {
  "id": "fam-beaute",

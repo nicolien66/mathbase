@@ -1,4 +1,4 @@
-/* Polymates — Seconde professionnelle — famille Industries graphiques et communication (cours de technologie + QCM) */
+/* Polymathes — Seconde professionnelle — famille Industries graphiques et communication (cours de technologie + QCM) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["fam-graphiques"] = {
  "id": "fam-graphiques",

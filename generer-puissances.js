@@ -1,4 +1,4 @@
-/* Polymates — generer-puissances.js
+/* Polymathes — generer-puissances.js
    Porte chaque famille du chapitre « Puissances » à 100 exercices.
 
    ── PRINCIPE ─────────────────────────────────────────────────────────────

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — kholleur.js
+   POLYMATHES — kholleur.js
    La page du Khôlleur : un problème long par chapitre, travaillé en trois
    temps (réfléchir avec le khôlleur → faire valider son plan → rédiger).
 
@@ -38,7 +38,7 @@
     return;
   }
   $("kh-hero-matiere").textContent = M.nom;
-  document.title = "Polymates — Le Khôlleur · " + M.nom;
+  document.title = "Polymathes — Le Khôlleur · " + M.nom;
 
   /* ── Sans serveur (démo) : rien à faire ici ────────────────────────── */
   if (A && A.isDemo && A.isDemo()) {

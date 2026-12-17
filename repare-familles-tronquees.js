@@ -1,4 +1,4 @@
-/* Polymates — repare-familles-tronquees.js
+/* Polymathes — repare-familles-tronquees.js
    Répare les noms de familles amputés de leur nombre final.
 
    ── LA CAUSE ─────────────────────────────────────────────────────────────

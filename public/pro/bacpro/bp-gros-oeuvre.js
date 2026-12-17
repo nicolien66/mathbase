@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Technicien du bâtiment : organisation et réalisation du gros œuvre — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Technicien du bâtiment : organisation et réalisation du gros œuvre — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-gros-oeuvre"] = {
  "id": "bp-gros-oeuvre",

@@ -1,4 +1,4 @@
-/* Polymates — generer-proportionnalite.js
+/* Polymathes — generer-proportionnalite.js
    Porte chaque famille du chapitre « Proportionnalité » à 100 exercices.
 
    ── CE QUI EST PARTICULIER À CE CHAPITRE ─────────────────────────────────

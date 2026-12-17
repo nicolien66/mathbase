@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — curseur.js
+   POLYMATHES — curseur.js
 
    Le curseur personnalisé du site, extrait de script.js pour être réutilisable.
 

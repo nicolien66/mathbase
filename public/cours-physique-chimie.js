@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   POLYMATES — COURS ANIMÉS : PHYSIQUE-CHIMIE, THÈME « MATIÈRE »
+   POLYMATHES — COURS ANIMÉS : PHYSIQUE-CHIMIE, THÈME « MATIÈRE »
 
    Ce fichier fournit à cours.html une banque de leçons animées pour les
    thèmes du programme de cycle 4, chapitre par chapitre.

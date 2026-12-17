@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Organisation de transport de marchandises — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Organisation de transport de marchandises — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-otm"] = {
  "id": "bp-otm",

@@ -1,4 +1,4 @@
-/* Polymates — Seconde professionnelle — famille Réalisation d'ensembles mécaniques et industriels (cours de technologie + QCM) */
+/* Polymathes — Seconde professionnelle — famille Réalisation d'ensembles mécaniques et industriels (cours de technologie + QCM) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["fam-mecanique"] = {
  "id": "fam-mecanique",

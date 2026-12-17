@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   POLYMATES — francais-atelier.js : le mobilier commun des pages.
+   POLYMATHES — francais-atelier.js : le mobilier commun des pages.
 
    Chaque salle de l'atelier appelle MB_ATELIER.installer("dictee") :
    la page reçoit alors ses onglets de reliure, son bandeau, son garde-fou

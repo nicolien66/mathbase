@@ -1,4 +1,4 @@
-/* Polymates — Seconde professionnelle — famille Pilotage et maintenance d'installations automatisées (cours de technologie + QCM) */
+/* Polymathes — Seconde professionnelle — famille Pilotage et maintenance d'installations automatisées (cours de technologie + QCM) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["fam-pilotage"] = {
  "id": "fam-pilotage",

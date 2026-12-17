@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   POLYMATES — francais-exercices.js : la banque d'exercices.
+   POLYMATHES — francais-exercices.js : la banque d'exercices.
 
    Format compact, une ligne par question :
 

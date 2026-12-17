@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Géomètre (ex-Technicien géomètre-topographe) — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Géomètre (ex-Technicien géomètre-topographe) — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-geometre"] = {
  "id": "bp-geometre",

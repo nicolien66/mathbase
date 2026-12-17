@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — medecine.js : plateforme de cours de première année de médecine
+   POLYMATHES — medecine.js : plateforme de cours de première année de médecine
 
    Une seule page (medecine.html) sert les quatre matières. La matière vient de
    l'adresse (?matiere=anatomie) ; son cours est chargé à la demande depuis
@@ -246,7 +246,7 @@
   }
 
   document.documentElement.style.setProperty("--sc", META.couleur);
-  document.title = "Polymates — " + META.nom;
+  document.title = "Polymathes — " + META.nom;
   $("som-icone").textContent = META.icone;
   $("som-nom").textContent = META.nom;
   $("som-sous").textContent = META.sous || "PASS · 1re année";

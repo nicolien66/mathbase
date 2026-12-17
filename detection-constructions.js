@@ -1,4 +1,4 @@
-/* Polymates — detection-constructions.js
+/* Polymathes — detection-constructions.js
    Repère, parmi les questions d'annales, celles qui demandent un TRACÉ.
 
    ── POURQUOI UN MODULE À PART ────────────────────────────────────────────

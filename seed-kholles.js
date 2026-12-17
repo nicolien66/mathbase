@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — seed-kholles.js
+   POLYMATHES — seed-kholles.js
    Remplit la base d'une khôlle par chapitre, pour les mathématiques et la
    physique-chimie, en lisant la liste des chapitres dans public/contenu.js et
    public/contenu-physique-chimie.js (donc toujours à jour avec le site).

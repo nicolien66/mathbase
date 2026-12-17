@@ -1,4 +1,4 @@
-/* Polymates — audit-constructions.js
+/* Polymathes — audit-constructions.js
    Combien de sujets demandent réellement une CONSTRUCTION à l'élève ?
 
    ── LA QUESTION POSÉE ────────────────────────────────────────────────────

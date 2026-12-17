@@ -1,4 +1,4 @@
-/* Polymates — Médecine — Embryologie (PASS / 1re année) */
+/* Polymathes — Médecine — Embryologie (PASS / 1re année) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["embryologie"] = {
   id: "embryologie",

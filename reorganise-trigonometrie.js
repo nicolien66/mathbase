@@ -1,4 +1,4 @@
-/* Polymates — reorganise-trigonometrie.js
+/* Polymathes — reorganise-trigonometrie.js
    Supprime deux familles du chapitre « Trigonométrie ».
 
         La définition du cosinus

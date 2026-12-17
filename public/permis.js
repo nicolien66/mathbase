@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — permis.js : cours et entraînement au permis (voiture, piéton)
+   POLYMATHES — permis.js : cours et entraînement au permis (voiture, piéton)
 
    Une seule page (permis.html?permis=voiture|pieton). Les données viennent de
    permis/permis-<id>*.js (voir permis/FORMAT-PERMIS.md), les panneaux de
@@ -119,7 +119,7 @@
     return;
   }
   document.documentElement.style.setProperty("--sc", CFG.couleur);
-  document.title = "Polymates — " + CFG.nom;
+  document.title = "Polymathes — " + CFG.nom;
   $("som-icone").textContent = CFG.icone;
   $("som-nom").textContent = CFG.nom;
   $("som-sous").textContent = CFG.sous;

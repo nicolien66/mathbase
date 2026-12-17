@@ -1,4 +1,4 @@
-/* Polymates — Habilitation électrique (NF C 18-510) : parcours et thèmes.
+/* Polymathes — Habilitation électrique (NF C 18-510) : parcours et thèmes.
    Les chapitres et questions sont dans permis-elec-1.js, -2.js et -3.js.
 
    Chaque chapitre porte `parcours` : la liste des parcours qui le voient,

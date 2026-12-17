@@ -1,4 +1,4 @@
-/* Polymates — reorganise-equations.js
+/* Polymathes — reorganise-equations.js
    Supprime TOUTES les familles du chapitre « Équations ».
 
    Le chapitre est vidé pour être reconstruit par generer-equations.js autour

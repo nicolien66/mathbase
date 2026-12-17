@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Animation enfance et personnes âgées — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Animation enfance et personnes âgées — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-aepa"] = {
  "id": "bp-aepa",

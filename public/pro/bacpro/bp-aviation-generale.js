@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Aviation générale — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Aviation générale — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-aviation-generale"] = {
  "id": "bp-aviation-generale",

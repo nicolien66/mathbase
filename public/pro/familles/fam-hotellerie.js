@@ -1,4 +1,4 @@
-/* Polymates — Seconde professionnelle — famille Hôtellerie-restauration (cours de technologie + QCM) */
+/* Polymathes — Seconde professionnelle — famille Hôtellerie-restauration (cours de technologie + QCM) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["fam-hotellerie"] = {
  "id": "fam-hotellerie",

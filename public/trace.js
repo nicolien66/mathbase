@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   POLYMATES — TRACÉ ET CONSTRUCTION
+   POLYMATHES — TRACÉ ET CONSTRUCTION
    L'élève construit sur l'annexe du sujet, avec ses instruments.
 
    ── LE PROBLÈME QUE CE WIDGET RÉSOUT ─────────────────────────

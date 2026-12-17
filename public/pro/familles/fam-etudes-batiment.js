@@ -1,4 +1,4 @@
-/* Polymates — Seconde professionnelle — famille Études et modélisation numérique du bâtiment (cours de technologie + QCM) */
+/* Polymathes — Seconde professionnelle — famille Études et modélisation numérique du bâtiment (cours de technologie + QCM) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["fam-etudes-batiment"] = {
  "id": "fam-etudes-batiment",

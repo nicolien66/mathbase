@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Production en industries pharmaceutiques, alimentaires et cosmétiques — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Production en industries pharmaceutiques, alimentaires et cosmétiques — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-pipac"] = {
  "id": "bp-pipac",

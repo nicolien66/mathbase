@@ -1,4 +1,4 @@
-/* POLYMATES — patch-grapheur-familles.js
+/* POLYMATHES — patch-grapheur-familles.js
 
    Deux ajouts, sans réécrire aucun fichier :
 

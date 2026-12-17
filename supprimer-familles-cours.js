@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — supprimer-familles-cours.js
+   POLYMATHES — supprimer-familles-cours.js
 
    Supprime, en mathématiques, les familles d'exercices de type « cours » —
    ces séries d'une trentaine de questions de cours qui se sont glissées dans

@@ -1,4 +1,4 @@
-/* Polymates — reorganise-proportionnalite.js
+/* Polymathes — reorganise-proportionnalite.js
    Supprime six familles du chapitre « Proportionnalité ».
 
    Familles visées :

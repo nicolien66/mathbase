@@ -1,4 +1,4 @@
-/* Polymates — reorganise-geometrie.js
+/* Polymathes — reorganise-geometrie.js
    Renomme une famille du chapitre de géométrie.
 
         Vocabulaire du cercle  →  Vocabulaire des figures

@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Traitements des matériaux — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Traitements des matériaux — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-traitements-materiaux"] = {
  "id": "bp-traitements-materiaux",

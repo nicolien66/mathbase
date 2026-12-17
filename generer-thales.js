@@ -1,4 +1,4 @@
-/* Polymates — generer-thales.js
+/* Polymathes — generer-thales.js
    Crée et remplit les quatre familles du chapitre « Théorème de Thalès ».
 
    ── LES QUATRE FAMILLES ──────────────────────────────────────────────────

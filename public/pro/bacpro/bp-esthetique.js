@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Esthétique cosmétique parfumerie — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Esthétique cosmétique parfumerie — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-esthetique"] = {
  "id": "bp-esthetique",

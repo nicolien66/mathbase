@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Boulanger-pâtissier — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Boulanger-pâtissier — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-boulanger-patissier"] = {
  "id": "bp-boulanger-patissier",

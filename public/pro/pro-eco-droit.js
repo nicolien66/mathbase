@@ -1,4 +1,4 @@
-/* Polymates — Voie professionnelle — Économie-droit (bac pro, secteur tertiaire, programme BO spécial n°5 du 11 avril 2019) */
+/* Polymathes — Voie professionnelle — Économie-droit (bac pro, secteur tertiaire, programme BO spécial n°5 du 11 avril 2019) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["eco-droit"] = {
  "id": "eco-droit",

@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Aéronautique — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Aéronautique — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-aeronautique"] = {
  "id": "bp-aeronautique",

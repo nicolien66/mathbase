@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   POLYMATES — francais-contenu.js
+   POLYMATHES — francais-contenu.js
    Les trois grands thèmes de la langue française, leurs chapitres,
    et le cours de chaque chapitre.
 

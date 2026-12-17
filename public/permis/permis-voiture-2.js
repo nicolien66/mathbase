@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — Permis B (ETG) — fichier 2 : thèmes P, A, M, S, E
+   POLYMATHES — Permis B (ETG) — fichier 2 : thèmes P, A, M, S, E
    Cours et banque de questions du code de la route.
    ═══════════════════════════════════════════════════════════════════════════ */
 window.PERMIS_COURS = window.PERMIS_COURS || {};

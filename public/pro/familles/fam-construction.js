@@ -1,4 +1,4 @@
-/* Polymates — Seconde professionnelle — famille Construction durable, bâtiment et travaux publics (cours de technologie + QCM) */
+/* Polymathes — Seconde professionnelle — famille Construction durable, bâtiment et travaux publics (cours de technologie + QCM) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["fam-construction"] = {
  "id": "fam-construction",

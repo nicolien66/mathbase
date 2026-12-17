@@ -1,4 +1,4 @@
-# Polymates — consignes aux robots d'indexation.
+# Polymathes — consignes aux robots d'indexation.
 # À placer dans public/, à côté de sitemap.xml.
 
 User-agent: *
@@ -41,4 +41,4 @@ Disallow: /progression
 Disallow: /credits
 Disallow: /auth
 
-Sitemap: https://mathbase-production.up.railway.app/sitemap.xml
+Sitemap: https://polymathes.fr/sitemap.xml

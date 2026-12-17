@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   POLYMATES — francais-progres.js
+   POLYMATHES — francais-progres.js
    La mémoire de l'atelier : ce qui a été lu, réussi, manqué.
 
    Tout tient en local (localStorage), par élève. Aucun réseau : l'atelier

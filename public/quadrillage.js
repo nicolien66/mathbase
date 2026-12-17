@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   POLYMATES — ESPACE QUADRILLAGE
+   POLYMATHES — ESPACE QUADRILLAGE
    Widget d'exercices interactifs sur quadrillage.
 
    Deux gestes sur le même plateau :

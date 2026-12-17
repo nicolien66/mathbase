@@ -1,4 +1,4 @@
-/* Polymates — SVT du collège (6e : sciences et technologie, partie SVT ; 5e-3e : cycle 4, BO n° 31 du 30 juillet 2020) */
+/* Polymathes — SVT du collège (6e : sciences et technologie, partie SVT ; 5e-3e : cycle 4, BO n° 31 du 30 juillet 2020) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["svt"] = {
  "id": "svt",

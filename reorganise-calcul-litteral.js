@@ -1,4 +1,4 @@
-/* Polymates — reorganise-calcul-litteral.js
+/* Polymathes — reorganise-calcul-litteral.js
    Réorganise les familles du chapitre « Calcul littéral ».
 
    1. SUPPRIME sept familles :

@@ -1,4 +1,4 @@
-/* Polymates — generer-calcul-litteral.js
+/* Polymathes — generer-calcul-litteral.js
    Porte chaque famille du chapitre « Calcul littéral » à 100 exercices.
 
    ── PRINCIPE ─────────────────────────────────────────────────────────────

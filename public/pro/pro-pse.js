@@ -1,4 +1,4 @@
-/* Polymates — Voie professionnelle — Prévention Santé Environnement (bac pro, seconde à terminale, programme 2019) */
+/* Polymathes — Voie professionnelle — Prévention Santé Environnement (bac pro, seconde à terminale, programme 2019) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["pse"] = {
   id: "pse",

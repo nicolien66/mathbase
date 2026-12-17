@@ -1,4 +1,4 @@
-/* Polymates — Seconde professionnelle — famille Relation client (cours de technologie + QCM) */
+/* Polymathes — Seconde professionnelle — famille Relation client (cours de technologie + QCM) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["fam-relation-client"] = {
  "id": "fam-relation-client",

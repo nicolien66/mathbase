@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Assistance à la gestion des organisations et de leurs activités (AGOrA) — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Assistance à la gestion des organisations et de leurs activités (AGOrA) — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-agora"] = {
  "id": "bp-agora",

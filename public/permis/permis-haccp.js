@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — Formation « hygiène alimentaire adaptée à l'activité des
+   POLYMATHES — Formation « hygiène alimentaire adaptée à l'activité des
    établissements de restauration commerciale » (HACCP, 14 heures)
    Préparation au QCM d'évaluation : cours et banque de questions.
    ═══════════════════════════════════════════════════════════════════════════ */

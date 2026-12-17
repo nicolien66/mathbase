@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — Habilitation électrique (NF C 18-510) — fichier 2
+   POLYMATHES — Habilitation électrique (NF C 18-510) — fichier 2
    Parcours électriciens : basse tension (thème BT), haute tension (thème HT)
    et photovoltaïque (thème PV). Les parcours et les thèmes sont déclarés
    dans permis-elec-0.js ; le tronc commun est dans permis-elec-1.js.

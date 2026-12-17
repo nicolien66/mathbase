@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Cuisine — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Cuisine — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-cuisine"] = {
  "id": "bp-cuisine",

@@ -1,4 +1,4 @@
-/* Polymates — generer-angles.js
+/* Polymathes — generer-angles.js
    Porte à 100 exercices les familles du chapitre « Angles et parallélisme ».
 
    ── CE QUI EST PRODUIT ───────────────────────────────────────────────────

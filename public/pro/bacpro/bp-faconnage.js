@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Façonnage de produits imprimés, routage — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Façonnage de produits imprimés, routage — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-faconnage"] = {
  "id": "bp-faconnage",

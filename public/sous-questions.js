@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — sous-questions.js
+   POLYMATHES — sous-questions.js
 
    Découpe l'énoncé d'un exercice d'annale en sous-questions, pour que chacune
    reçoive son propre espace de réponse.

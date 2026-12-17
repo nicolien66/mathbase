@@ -1,4 +1,4 @@
-/* Polymates — generer-pythagore.js
+/* Polymathes — generer-pythagore.js
    Porte à 100 exercices les familles du chapitre « Théorème de Pythagore ».
 
    ── EXIGENCE PARTICULIÈRE ────────────────────────────────────────────────

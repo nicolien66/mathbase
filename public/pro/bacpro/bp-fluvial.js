@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Transport fluvial — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Transport fluvial — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-fluvial"] = {
  "id": "bp-fluvial",

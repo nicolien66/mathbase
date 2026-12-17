@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Polymates — Choisir une matière</title>
+<title>Polymathes — Choisir une matière</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -225,7 +225,7 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
 
   <div id="groupes"></div>
 
-  <p class="foot-link">Une matière que tu aimerais voir en priorité ? <a href="mailto:contact@polymates.fr">Écris-nous</a>.</p>
+  <p class="foot-link">Une matière que tu aimerais voir en priorité ? <a href="mailto:contact@polymathes.fr">Écris-nous</a>.</p>
 </div>
 
 <div id="toast"></div>
@@ -892,7 +892,7 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
     const pan = el.querySelector('.famille-panneau');
     f.bacs.forEach((m, i) => pan.appendChild(carteBac(m, i)));
     if (!lien) el.querySelector('.famille-btn').onclick = () => nAnnF ? ouvrir(el, !el.classList.contains('ouvert')) :
-      toast((f.horsFamille ? 'Les bacs pros hors famille arrivent' : 'La famille « ' + f.titre + ' » arrive') + ' bientôt sur Polymates.');
+      toast((f.horsFamille ? 'Les bacs pros hors famille arrivent' : 'La famille « ' + f.titre + ' » arrive') + ' bientôt sur Polymathes.');
     el.querySelector('.famille-fleche').onclick = e => { e.stopPropagation(); ouvrir(el, !el.classList.contains('ouvert')); };
     if (SURVOL) {
       let t;
@@ -927,7 +927,7 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
       + (!dispo ? '<span class="bac-badge">À venir</span>'
          : deux ? lienCours(p, 'bac-cours')
          : p.cours ? `<span class="bac-badge"${p.cache ? ' style="color:#e6826e;border-color:rgba(230,130,110,.45)"' : ''}>${p.cache ? '🔒 Cours caché' : 'Cours · QCM'}</span>` : '');
-    if (!dispo) el.onclick = e => { e.stopPropagation(); toast('Les sujets du bac pro ' + m.nom + ' arrivent bientôt sur Polymates.'); };
+    if (!dispo) el.onclick = e => { e.stopPropagation(); toast('Les sujets du bac pro ' + m.nom + ' arrivent bientôt sur Polymathes.'); };
     return el;
   }
 
@@ -951,7 +951,7 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
       (!dispo ? `<div class="subject-badge">À venir</div>`
        : p.ann ? `<div class="subject-ann">${sujets(p.n)} →</div>` + (p.cours ? lienCours(p, 'subject-cours') : '')
        : `<div class="subject-go"${p.cache ? ' style="color:#e6826e;opacity:1;transform:none"' : ''}>${p.cache ? '🔒 Cours caché aux élèves · Entrer →' : 'Cours · QCM →'}</div>`);
-    if (!dispo) el.onclick = () => toast("Les sujets de « " + m.nom + " » arrivent bientôt sur Polymates.");
+    if (!dispo) el.onclick = () => toast("Les sujets de « " + m.nom + " » arrivent bientôt sur Polymathes.");
     return el;
   }
 
@@ -971,7 +971,7 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
       (ouverte ? (ferme ? `<div class="subject-go" style="color:#e6826e">À venir pour les élèves · Entrer →</div>`
                         : `<div class="subject-go">Entrer →</div>`)
                : `<div class="subject-badge">À venir</div>`);
-    if (!ouverte) el.onclick = () => toast(m.nom + " arrive bientôt sur Polymates.");
+    if (!ouverte) el.onclick = () => toast(m.nom + " arrive bientôt sur Polymathes.");
     return el;
   }
 
@@ -1045,7 +1045,7 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
       ouvrirListe.querySelector('span').textContent = parts[i].titre;
       haut.disabled = i === 0;
       bas.disabled = i === parts.length - 1;
-      document.title = 'Polymates — ' + parts[i].titre;
+      document.title = 'Polymathes — ' + parts[i].titre;
       actif = i;
       centrer();
       if (remonter) {

@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Menuiserie aluminium-verre — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Menuiserie aluminium-verre — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-menuiserie-alu-verre"] = {
  "id": "bp-menuiserie-alu-verre",

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   POLYMATES — francais-verbes.js : le moteur de conjugaison.
+   POLYMATHES — francais-verbes.js : le moteur de conjugaison.
 
      MB_VERBES.conjugue("prendre")  → tous les temps du programme
      MB_VERBES.cherche("pren")      → suggestions d'infinitifs

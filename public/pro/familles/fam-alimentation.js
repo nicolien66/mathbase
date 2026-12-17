@@ -1,4 +1,4 @@
-/* Polymates — Seconde professionnelle — famille Alimentation (cours de technologie + QCM) */
+/* Polymathes — Seconde professionnelle — famille Alimentation (cours de technologie + QCM) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["fam-alimentation"] = {
  "id": "fam-alimentation",

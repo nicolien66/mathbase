@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Plastiques et composites — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Plastiques et composites — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-plastiques"] = {
  "id": "bp-plastiques",

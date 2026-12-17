@@ -1,4 +1,4 @@
-/* Polymates — reinitialiser-famille.js
+/* Polymathes — reinitialiser-famille.js
    Retire les exercices GÉNÉRÉS d'une famille, pour que le générateur puisse
    les reconstruire avec ses réglages actuels.
 

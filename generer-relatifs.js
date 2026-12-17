@@ -1,4 +1,4 @@
-/* Polymates — generer-relatifs.js
+/* Polymathes — generer-relatifs.js
    Porte chaque famille du chapitre « Nombres relatifs » à 100 exercices.
 
    ── PRINCIPE ─────────────────────────────────────────────────────────────

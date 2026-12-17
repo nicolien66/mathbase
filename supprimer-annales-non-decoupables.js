@@ -1,4 +1,4 @@
-/* POLYMATES — supprimer-annales-non-decoupables.js
+/* POLYMATHES — supprimer-annales-non-decoupables.js
 
    Supprime les annales contenant au moins un exercice dont les sous-questions
    ne peuvent pas être découpées, et qui n'aurait donc qu'un seul espace de

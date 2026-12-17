@@ -1,4 +1,4 @@
-/* Polymates — generer-triangle.js
+/* Polymathes — generer-triangle.js
    Porte à 100 exercices les familles du chapitre « Géométrie du triangle ».
 
    ── PARTICULARITÉ ────────────────────────────────────────────────────────

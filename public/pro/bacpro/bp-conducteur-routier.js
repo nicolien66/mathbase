@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Conducteur transport routier de marchandises — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Conducteur transport routier de marchandises — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-conducteur-routier"] = {
  "id": "bp-conducteur-routier",

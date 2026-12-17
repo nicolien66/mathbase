@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Installateur en chauffage, climatisation et énergies renouvelables — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Installateur en chauffage, climatisation et énergies renouvelables — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-chauffage-clim"] = {
  "id": "bp-chauffage-clim",

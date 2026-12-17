@@ -1,4 +1,4 @@
-/* Polymates — supprimer-chapitre-triangles-semblables.js
+/* Polymathes — supprimer-chapitre-triangles-semblables.js
    Supprime le CHAPITRE « Triangles semblables » et tous ses exercices.
 
    ⚠ LE PIÈGE DE CE SCRIPT

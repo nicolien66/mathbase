@@ -1,4 +1,4 @@
-/* Polymates — reparer-pages-annales.js
+/* Polymathes — reparer-pages-annales.js
    Rattache chaque question d'une annale à SA page dans le PDF.
 
    ── POURQUOI ─────────────────────────────────────────────────────────────

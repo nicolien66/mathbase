@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   POLYMATES — francais-dictees.js : le recueil de dictées.
+   POLYMATHES — francais-dictees.js : le recueil de dictées.
 
    Les textes sont écrits pour l'atelier, et non empruntés : chacun est
    construit autour de difficultés précises, annoncées dans `vise`, de

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   POLYMATES — TABLEAU INTERACTIF
+   POLYMATHES — TABLEAU INTERACTIF
    Tableau que l'élève complète directement, case par case.
 
    Sert à tous les exercices comportant un tableau : proportionnalité,

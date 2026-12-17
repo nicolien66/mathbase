@@ -1,4 +1,4 @@
-/* Polymates — reorganise-pythagore.js
+/* Polymathes — reorganise-pythagore.js
    Supprime quatre familles du chapitre « Théorème de Pythagore ».
 
         Démontrer avec la réciproque

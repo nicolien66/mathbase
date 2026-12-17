@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Métiers et arts de la pierre — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Métiers et arts de la pierre — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-pierre"] = {
  "id": "bp-pierre",

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — Habilitation électrique (NF C 18-510) — fichier 1
+   POLYMATHES — Habilitation électrique (NF C 18-510) — fichier 1
    Tronc commun (DANGER, ZONES, ORGA, PREV, ACCID), parcours non-électricien (NE)
    et parcours interventions élémentaires (BSBE).
    Le contenu vise uniquement le QCM d'évaluation théorique de fin de formation.

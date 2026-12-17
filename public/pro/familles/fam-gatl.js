@@ -1,4 +1,4 @@
-/* Polymates — Seconde professionnelle — famille Gestion administrative, transport et logistique (cours de technologie + QCM) */
+/* Polymathes — Seconde professionnelle — famille Gestion administrative, transport et logistique (cours de technologie + QCM) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["fam-gatl"] = {
  "id": "fam-gatl",

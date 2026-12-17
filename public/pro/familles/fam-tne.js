@@ -1,4 +1,4 @@
-/* Polymates — Seconde professionnelle — famille Transitions numérique et énergétique (cours de technologie + QCM) */
+/* Polymathes — Seconde professionnelle — famille Transitions numérique et énergétique (cours de technologie + QCM) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["fam-tne"] = {
  "id": "fam-tne",

@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Technicien en réalisation de produits mécaniques — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Technicien en réalisation de produits mécaniques — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-produits-mecaniques"] = {
  "id": "bp-produits-mecaniques",

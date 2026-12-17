@@ -1,4 +1,4 @@
-/* Polymates — Médecine — Histologie (PASS / 1re année) */
+/* Polymathes — Médecine — Histologie (PASS / 1re année) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["histologie"] = {
   id: "histologie",

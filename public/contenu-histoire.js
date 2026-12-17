@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   POLYMATES — contenu-histoire.js
+   POLYMATHES — contenu-histoire.js
 
    Tout le programme d’histoire, du collège au lycée, rangé par période.
    Une période contient ses repères (la frise) et ses chapitres ; un

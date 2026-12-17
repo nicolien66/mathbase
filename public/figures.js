@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   POLYMATES — FIGURES GÉOMÉTRIQUES
+   POLYMATHES — FIGURES GÉOMÉTRIQUES
    Widget de reconnaissance : une figure, une question, des choix.
 
    La figure est décrite par des ÉLÉMENTS, jamais par du SVG brut : le

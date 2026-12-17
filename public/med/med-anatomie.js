@@ -1,4 +1,4 @@
-/* Polymates — Médecine — Anatomie (PASS / 1re année) */
+/* Polymathes — Médecine — Anatomie (PASS / 1re année) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["anatomie"] = {
   id: "anatomie",

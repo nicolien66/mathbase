@@ -1,4 +1,4 @@
-/* Polymates — reorganise-puissances.js
+/* Polymathes — reorganise-puissances.js
    Réorganise les familles du chapitre « Puissances ».
 
    1. SUPPRIME les exercices de sept familles :

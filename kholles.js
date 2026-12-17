@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — kholles.js (côté serveur)
+   POLYMATHES — kholles.js (côté serveur)
    Tout ce que le Khôlleur partage entre server.js et seed-kholles.js :
      · la liste des chapitres, lue dans les fichiers de contenu du site ;
      · la génération d'une khôlle pour un chapitre (appel Mistral) ;

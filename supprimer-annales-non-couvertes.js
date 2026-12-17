@@ -1,4 +1,4 @@
-/* POLYMATES — supprimer-annales-non-couvertes.js
+/* POLYMATHES — supprimer-annales-non-couvertes.js
 
    Supprime les annales contenant au moins un exercice qui exige une
    CONSTRUCTION GÉOMÉTRIQUE LIBRE — reproduire une figure, tracer un cercle et

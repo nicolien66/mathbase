@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Technicien de fabrication bois et matériaux associés — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Technicien de fabrication bois et matériaux associés — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-fabrication-bois"] = {
  "id": "bp-fabrication-bois",

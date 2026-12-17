@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Modélisation et prototypage 3D — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Modélisation et prototypage 3D — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-prototypage-3d"] = {
  "id": "bp-prototypage-3d",

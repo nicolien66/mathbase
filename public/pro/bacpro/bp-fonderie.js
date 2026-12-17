@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Fonderie — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Fonderie — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-fonderie"] = {
  "id": "bp-fonderie",

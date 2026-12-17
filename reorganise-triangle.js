@@ -1,4 +1,4 @@
-/* Polymates — reorganise-triangle.js
+/* Polymathes — reorganise-triangle.js
    Réorganise les familles du chapitre « Géométrie du triangle ».
 
    1. SUPPRIME :

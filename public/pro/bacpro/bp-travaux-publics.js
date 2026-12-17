@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Travaux publics — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Travaux publics — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-travaux-publics"] = {
  "id": "bp-travaux-publics",

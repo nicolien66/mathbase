@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Réalisation de produits imprimés et plurimédia — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Réalisation de produits imprimés et plurimédia — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-rpip"] = {
  "id": "bp-rpip",

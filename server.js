@@ -1938,7 +1938,7 @@ async function initDB() {
    Désormais, quand ADMIN_PASSWORD est défini, le compte correspondant est
    créé OU remis à jour à chaque démarrage : la variable fait foi. */
 async function seedAdmin() {
-  const email = (process.env.ADMIN_EMAIL || "admin@polymates.fr").toLowerCase();
+  const email = (process.env.ADMIN_EMAIL || "admin@polymathes.fr").toLowerCase();
   const pwVar = process.env.ADMIN_PASSWORD;
   const pw    = pwVar || "admin123";
 
@@ -1987,7 +1987,7 @@ app.get("/admin/diagnostic-connexion", async (req, res) => {
   try {
     const { rows } = await pool.query(
       "SELECT email, pseudo, role FROM users WHERE role = 'admin' ORDER BY id");
-    const attendu = (process.env.ADMIN_EMAIL || "admin@polymates.fr").toLowerCase();
+    const attendu = (process.env.ADMIN_EMAIL || "admin@polymathes.fr").toLowerCase();
     res.json({
       version_serveur: SERVEUR_VERSION,
       ADMIN_EMAIL_definie: !!process.env.ADMIN_EMAIL,

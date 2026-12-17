@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Métiers du froid et des énergies renouvelables — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Métiers du froid et des énergies renouvelables — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-froid"] = {
  "id": "bp-froid",

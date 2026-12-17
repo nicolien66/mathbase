@@ -1,4 +1,4 @@
-/* Polymates — reorganise-pourcentages.js
+/* Polymathes — reorganise-pourcentages.js
    Réorganise les familles du chapitre « Pourcentages ».
 
    1. SUPPRIME :

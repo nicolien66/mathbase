@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Commercialisation et services en restauration — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Commercialisation et services en restauration — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-csr"] = {
  "id": "bp-csr",

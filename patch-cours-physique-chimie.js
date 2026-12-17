@@ -1,4 +1,4 @@
-/* POLYMATES — patch-cours-physique-chimie.js
+/* POLYMATHES — patch-cours-physique-chimie.js
    Branche les cours animés de physique-chimie (fichier cours-physique-chimie.js)
    sur la page cours.html.
 

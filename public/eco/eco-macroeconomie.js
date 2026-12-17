@@ -1,4 +1,4 @@
-/* Polymates — Économie — Macroéconomie (licence, L1 à L3) */
+/* Polymathes — Économie — Macroéconomie (licence, L1 à L3) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["macroeconomie"] = {
  "id": "macroeconomie",

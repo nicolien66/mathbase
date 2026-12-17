@@ -1,4 +1,4 @@
-/* Polymates — generer-trigonometrie.js
+/* Polymathes — generer-trigonometrie.js
    Porte à 100 exercices les familles du chapitre « Trigonométrie ».
 
    ── CHAQUE SITUATION A SA FIGURE ─────────────────────────────────────────

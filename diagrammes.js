@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   POLYMATES — DIAGRAMMES
+   POLYMATHES — DIAGRAMMES
    Affiche et fait construire les trois représentations retenues :
    diagramme en bâtons, graphique (courbe) et diagramme circulaire.
 

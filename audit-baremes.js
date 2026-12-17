@@ -1,4 +1,4 @@
-/* Polymates — audit-baremes.js
+/* Polymathes — audit-baremes.js
    Le barème des sujets est-il lisible, et la note sur 20 est-elle fiable ?
 
    ── CE QU'ON MESURE ──────────────────────────────────────────────────────

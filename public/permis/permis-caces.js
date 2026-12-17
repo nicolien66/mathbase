@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — CACES — préparation au test théorique (QCM)
+   POLYMATHES — CACES — préparation au test théorique (QCM)
    Tronc commun (réglementation, sécurité, électricité) et connaissances
    propres aux recommandations R489 (chariots), R486 (PEMP) et R482 (engins).
    Le contenu vise uniquement le QCM d'évaluation théorique.

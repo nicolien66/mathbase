@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Polymates — Géographie</title>
+<title>Polymathes — Géographie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="parchemin.css">
@@ -474,7 +474,7 @@
     const vue = route[0] === "programme" ? rendreProgramme() : rendreCarrousel();
     page.innerHTML = ""; page.appendChild(vue);
     document.body.classList.toggle("accueil", route[0] !== "programme");
-    document.title = "Polymates — Géographie" + (route[0] === "programme" ? " · programme" : "");
+    document.title = "Polymathes — Géographie" + (route[0] === "programme" ? " · programme" : "");
     window.scrollTo({ top: 0 });
   }
   document.addEventListener("keydown", e => {

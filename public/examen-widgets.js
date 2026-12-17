@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — examen-widgets.js
+   POLYMATHES — examen-widgets.js
 
    Installe un widget dans l'espace de réponse de la page EXAMEN (annales).
 

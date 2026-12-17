@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Accompagnement, soins et services à la personne — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Accompagnement, soins et services à la personne — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-assp"] = {
  "id": "bp-assp",

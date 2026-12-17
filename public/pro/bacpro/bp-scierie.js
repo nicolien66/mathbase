@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Technicien de scierie — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Technicien de scierie — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-scierie"] = {
  "id": "bp-scierie",

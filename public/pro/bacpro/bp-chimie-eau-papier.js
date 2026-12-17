@@ -1,4 +1,4 @@
-/* Polymates — Bac pro Procédés de la chimie, de l'eau et des papiers-cartons — cours de 1re et terminale (cours théorique + analyse de documents) */
+/* Polymathes — Bac pro Procédés de la chimie, de l'eau et des papiers-cartons — cours de 1re et terminale (cours théorique + analyse de documents) */
 window.MED_COURS = window.MED_COURS || {};
 window.MED_COURS["bp-chimie-eau-papier"] = {
  "id": "bp-chimie-eau-papier",

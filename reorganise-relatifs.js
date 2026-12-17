@@ -1,4 +1,4 @@
-/* Polymates — reorganise-relatifs.js
+/* Polymathes — reorganise-relatifs.js
    Réorganise les familles du chapitre « Nombres relatifs ».
 
    1. SUPPRIME les exercices de cinq familles :

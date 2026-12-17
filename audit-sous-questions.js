@@ -1,4 +1,4 @@
-/* POLYMATES — audit-sous-questions.js
+/* POLYMATHES — audit-sous-questions.js
    Passe le découpage en sous-questions sur TOUTES les annales en base et dit,
    sujet par sujet, combien de questions chaque exercice produit. Lecture
    seule : ne modifie rien.

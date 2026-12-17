@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATES — Habilitation électrique (NF C 18-510) — fichier 3
+   POLYMATHES — Habilitation électrique (NF C 18-510) — fichier 3
    Parcours électricien basse et haute tension (btht) : compléments du thème HT.
    Ouvrages HT, acteurs et documents, consignation approfondie, voisinage,
    opérations spécifiques HE, équipements, accident et incendie, risques
