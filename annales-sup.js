@@ -14,6 +14,11 @@ const fs = require("fs");
 const path = require("path");
 
 const FICHIER_CATALOGUE = path.join(__dirname, "data", "annales-sup.json");
+/* programmes officiels ou types (années, options, matières ou UE) de chaque bouton */
+const FICHIER_PROGRAMMES = path.join(__dirname, "data", "annales-programmes.json");
+let PROGRAMMES = {};
+try { PROGRAMMES = JSON.parse(fs.readFileSync(FICHIER_PROGRAMMES, "utf8")); }
+catch (e) { if (e.code !== "ENOENT") console.error("annales-sup : programmes illisibles —", e.message); }
 const TAILLE_MAX = 40 * 1024 * 1024;       // au-delà, on renvoie vers l'original
 const DELAI_TELECHARGEMENT = 90 * 1000;
 
@@ -471,6 +476,13 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
   }
 
   /* liste : le catalogue, filtré par partie (?g=) et bouton (?f=) */
+  /* programme d'un bouton : années, options et toutes les matières, même sans sujet */
+  app.get("/annales-sup/programme", (req, res) => {
+    const k = String(req.query.g || "") + "/" + String(req.query.f || "");
+    res.set("Cache-Control", "no-cache");
+    res.json({ programme: PROGRAMMES[k] || null });
+  });
+
   app.get("/annales-sup/catalogue", (req, res) => {
     const g = String(req.query.g || ""), f = String(req.query.f || "");
     let liste = catalogue;
