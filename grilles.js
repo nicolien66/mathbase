@@ -8,8 +8,12 @@
    Le type « construction » se divise selon la nature de la question (champ
    `nature` du découpage) : lecture graphique et tracé dans un repère ont leur
    grille ; la construction géométrique n'est pas encore proposée sur
-   ordinateur. Le type « programme » et les questions d'initiative gardent
-   pour l'instant la correction globale. */
+   ordinateur. Le type « programme » se divise de même : la plupart de ses
+   questions (associer, trouver ce qu'affiche un programme, compléter un
+   script, écrire une formule de tableur) se corrigent en réponse seule ; seules
+   celles qui demandent d'écrire, de modifier ou d'expliquer un script, ou de
+   justifier, prennent la grille « Programme ». Les questions d'initiative
+   gardent pour l'instant la correction globale. */
 
 const GRILLES = {
   reponse: {
@@ -129,10 +133,45 @@ const GRILLES = {
     ],
     plafonds: {},
   },
+  /* Type 7, programme — compléter un script ou écrire une formule de tableur :
+     une réponse seule, avec ses équivalences propres. */
+  completer: {
+    nom: "Réponse seule — script ou tableur",
+    criteres: [
+      { id: "valeur",   libelle: "Valeurs ou formule justes, sous une forme équivalente acceptée", pct: 80, valeur: true,
+        aide: "chaque trou à compléter compte : deux sur trois justes = obtenu 0.5. Formules équivalentes : =3*B2 vaut =B2*3, =B2/C2 vaut =B2*(1/C2), SOMME(B2:B5) vaut B2+B3+B4+B5. Une formule qui donne le bon résultat dans chaque cellule où on l'étire est juste." },
+      { id: "ecriture", libelle: "Écriture valide (signe =, références de cellules, bonne ligne du script)", pct: 20,
+        aide: "formule de tableur : commence par =, références correctes (B2 et pas 2B), sans valeur numérique écrite à la place d'une cellule quand la formule doit être étirée. Script : chaque valeur associée à la bonne ligne, au bon bloc ou à la bonne lettre. Sans_objet si la question ne demande que des nombres." },
+    ],
+    regles: [
+      "Une valeur ou une formule fausse vaut 0 : il n'y a pas de démarche à valoriser.",
+      "Aucune justification n'est attendue : ne la réclame jamais.",
+    ],
+    plafonds: {},
+  },
+  /* Type 7, programme — écrire, modifier ou expliquer un script, ou justifier
+     ce qu'il produit. */
+  programme: {
+    nom: "Programme ou tableur",
+    criteres: [
+      { id: "sortie",   libelle: "Résultat juste : sortie du programme, ou rôle du script bien décrit", pct: 40, valeur: true,
+        aide: "exécute toi-même le programme pas à pas sur l'entrée donnée et compare. Pour un script à écrire : il produit bien ce qui est demandé." },
+      { id: "logique",  libelle: "Logique juste (conditions, boucles, initialisation) ou trace d'exécution correcte", pct: 35,
+        aide: "une boucle d'un tour de trop ou de moins, > à la place de ≥, une variable non initialisée : obtenu 0.5. Pour une justification : les étapes de l'exécution sont données." },
+      { id: "ecriture", libelle: "Écriture valide (blocs Scratch, formule de tableur, références de cellules)", pct: 25,
+        aide: "les noms de blocs n'ont pas à être exacts au mot près s'ils sont sans ambiguïté. Sans_objet si la question ne demande rien à écrire." },
+    ],
+    regles: [
+      "Une formule ou un script équivalent est accepté : =3*B2 vaut =B2*3, deux scripts différents qui produisent le même dessin sont justes.",
+    ],
+    plafonds: {},
+  },
 };
 
 /* Type 6 : la nature de la question choisit la grille. */
 const GRILLE_CONSTRUCTION = { lecture: "lecture", repere: "repere" };
+/* Type 7 : même principe ; sans nature connue, la grille « Programme ». */
+const GRILLE_PROGRAMME = { reponse: "reponse", completer: "completer", script: "programme" };
 
 /* La construction géométrique (règle, compas) n'est pas encore possible sur
    ordinateur : ces questions sont mises de côté, ni corrigées ni comptées. */
@@ -145,8 +184,9 @@ function idGrille(exercise) {
   if (!exercise || exercise.initiative) return null;
   const mat = String(exercise.matiere || "mathematiques");
   if (mat !== "mathematiques" && mat !== "maths") return null;
-  const id = exercise.type === "construction"
-    ? GRILLE_CONSTRUCTION[exercise.nature] : exercise.type;
+  const id = exercise.type === "construction" ? GRILLE_CONSTRUCTION[exercise.nature]
+    : exercise.type === "programme" ? (GRILLE_PROGRAMME[exercise.nature] || "programme")
+    : exercise.type;
   return id && GRILLES[id] ? id : null;
 }
 
@@ -209,7 +249,7 @@ function appliquerGrille(g, parsed, bareme, typeId) {
 
   /* Règles « tout ou rien » propres au type. */
   let regle = null;
-  if (typeId === "reponse" && lignes[0].obtenu === 0) { pct = 0; regle = "Valeur fausse : il n'y a pas de démarche à valoriser."; }
+  if ((typeId === "reponse" || typeId === "completer") && lignes[0].obtenu === 0) { pct = 0; regle = "Valeur fausse : il n'y a pas de démarche à valoriser."; }
   if (typeId === "verification" && lignes[0].obtenu === 0) { pct = 0; regle = "Affirmer sans calculer ne vaut aucun point."; }
   if (regle) lignes.forEach(l => { l.points = 0; });
 

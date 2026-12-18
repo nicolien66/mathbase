@@ -1719,6 +1719,8 @@ function paintExamQuestion() {
       : `<div class="exam-notice" style="margin-top:0">Traite <strong>uniquement</strong> cette question${zone ? "" : " dans le sujet ci-dessus"}, puis r\u00e9dige ta r\u00e9ponse.</div>`
         + (q.type === "construction" && q.nature === "repere"
           ? `<div class="exam-notice" style="margin-top:.4rem">Tu ne peux pas tracer ici : \u00e9cris les <strong>coordonn\u00e9es des points</strong> que tu places, ou les points (tableau de valeurs) qui te servent \u00e0 tracer la droite ou la courbe.</div>`
+          : q.type === "programme" && q.nature === "completer"
+          ? `<div class="exam-notice" style="margin-top:.4rem">\u00c9cris chaque valeur avec la ligne, le bloc ou la lettre qu'elle compl\u00e8te (\u00ab ligne 3 : 4 \u00bb). Une formule de tableur s'\u00e9crit comme tu la taperais, en commen\u00e7ant par =.</div>`
           : q.type === "construction" && q.nature === "lecture"
           ? `<div class="exam-notice" style="margin-top:.4rem">Donne la valeur lue avec son unit\u00e9, et explique en une phrase comment tu l'as lue (\u00ab je pars de\u2026 sur l'axe\u2026 \u00bb) : elle remplace les pointill\u00e9s.</div>`
           : ""));
@@ -1880,12 +1882,15 @@ const GRILLE_EN_COURS = {
   justification: "Justification ou démonstration",
   verification: "Vérification", interpretation: "Interprétation dans un contexte",
   lecture: "Lecture graphique", repere: "Tracé dans un repère",
+  completer: "Réponse seule — script ou tableur", programme: "Programme ou tableur",
 };
 /* La grille d'une question : le type, sauf pour une construction, dont la
    nature choisit la grille (même règle que grilles.js côté serveur). */
 function grilleDe(q) {
   if (!q || q.initiative) return null;
-  const id = q.type === "construction" ? ({ lecture: "lecture", repere: "repere" })[q.nature] : q.type;
+  const id = q.type === "construction" ? ({ lecture: "lecture", repere: "repere" })[q.nature]
+    : q.type === "programme" ? (({ reponse: "reponse", completer: "completer", script: "programme" })[q.nature] || "programme")
+    : q.type;
   return id && GRILLE_EN_COURS[id] ? id : null;
 }
 function nombreFr(n) {
