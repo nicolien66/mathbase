@@ -1782,7 +1782,9 @@ async function submitExamAnswer() {
     figure_desc: q.figure_desc || null,
     // Source principale : le serveur rasterise ces pages du PDF et les joint à
     // l'appel, pour que le correcteur voie réellement la figure.
-    pages: Array.isArray(q.pages) ? q.pages : null,
+    pages: pagesPourCorrection(q).pages,
+    /* page(s) où se trouve la question elle-même, parmi celles envoyées */
+    pages_question: pagesPourCorrection(q).question,
     matiere: EXAM.annale.matiere || (window.MB_MAT ? MB_MAT.id : null),
     annale_url: EXAM.annale.pdf_serveur || EXAM.annale.image_url || null,
     /* Le barème du sujet : le correcteur note dessus plutôt que d'inventer
@@ -1790,7 +1792,7 @@ async function submitExamAnswer() {
     bareme: q._automatisme ? 1 : baremeQuestion(q),
     type: q.type || null,
     initiative: !!q.initiative,
-    question_texte: q.question_texte || null,
+    question_texte: texteDeRepere(q.question_texte),
   };
   const btn = document.getElementById("exam-validate");
   btn.disabled = true;
@@ -1876,6 +1878,43 @@ function afficherGrille(g, typeAttendu) {
   }
   panneau.hidden = false;
   corps.classList.add("avec-grille");
+}
+
+/* ── PAGES ENVOYÉES AU CORRECTEUR ───────────────────────────────────────
+   Le correcteur lit l'énoncé sur l'image des pages du PDF. Les pages
+   enregistrées avec une question sont celles du DÉBUT de son exercice : une
+   question placée plus loin (page suivante) n'était donc jamais montrée.
+   Les zones du sujet donnent la page exacte de chaque question : on envoie
+   d'abord ces pages-là, puis le début de l'exercice (énoncé commun, figures),
+   au plus 3 pages, dans l'ordre du sujet. */
+const PAGES_MAX_CORRECTION = 3;
+/* Texte d'une question, envoyé pour la repérer sur la page : seulement s'il
+   dit quelque chose. « 1. Calculer » ou une formule mal extraite du PDF
+   égarerait le correcteur plus qu'il ne l'aiderait ; il se fie alors au
+   libellé et à la page. */
+function texteDeRepere(t) {
+  const mots = String(t || "").match(/[A-Za-zÀ-ÿ]{4,}/g) || [];
+  return new Set(mots.map(m => m.toLowerCase())).size >= 3 ? String(t) : null;
+}
+function pagesPourCorrection(q) {
+  const base = (Array.isArray(q.pages) ? q.pages : []).map(Number).filter(n => n >= 1);
+  const z = EXAM && EXAM.zones;
+  const zq = z && q._zi != null && Array.isArray(z.q) ? z.q[q._zi] : null;
+  if (!zq) return { pages: base.slice(0, PAGES_MAX_CORRECTION), question: [] };
+  const pagesDe = morceaux => Array.isArray(morceaux) ? [...new Set(morceaux.map(m => Number(m[0]) + 1))] : [];
+  const ex = z.ex && zq.e != null ? z.ex[zq.e] : null;
+  const pagesEx = ex ? pagesDe(ex.z) : [];
+  /* question sans position propre : on se rabat sur les pages de son exercice */
+  /* « pc » : page vérifiée à la main pour la correction, quand la position
+     enregistrée de la question manque ou pointe ailleurs (annexes, QCM). */
+  const pagesQ = Array.isArray(zq.pc) && zq.pc.length ? zq.pc.map(Number)
+    : pagesDe(zq.z).length ? pagesDe(zq.z) : pagesEx;
+  const voulues = [...new Set(pagesQ.concat(pagesEx.slice(0, 1), pagesEx, base))]
+    .filter(n => n >= 1 && (!q.pages_total || n <= q.pages_total))
+    .slice(0, PAGES_MAX_CORRECTION)
+    .sort((a, b) => a - b);
+  return { pages: voulues.length ? voulues : base.slice(0, PAGES_MAX_CORRECTION),
+           question: pagesQ.filter(n => voulues.includes(n)) };
 }
 
 function noteTexte(r) {

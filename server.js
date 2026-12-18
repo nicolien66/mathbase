@@ -839,6 +839,16 @@ async function importerAnnalesFournies() {
 }
 
 /* ═══════════ ROUTES ANNALES ═══════════ */
+/* PDF d'un sujet inutilisable (absent ou vide) : le correcteur ne pourrait
+   corriger aucune question. Ces sujets ne sont plus proposés aux élèves tant
+   que le fichier n'est pas remplacé ; l'administrateur les voit toujours. */
+const PDF_MIN_OCTETS = 5000;
+function pdfInutilisable(imageUrl) {
+  const chemin = _cheminSujet(imageUrl);
+  if (!chemin || !/^\/?annales-pdf\//i.test(String(imageUrl))) return false;   /* lien externe ou dépôt : pas jugé ici */
+  try { return fs.statSync(chemin).size < PDF_MIN_OCTETS; } catch (e) { return true; }
+}
+
 app.get("/annales", auth, async (req, res) => {
   const { level, exam, year, matiere } = req.query;
   let query = "SELECT * FROM annales WHERE 1=1";
@@ -852,7 +862,10 @@ app.get("/annales", auth, async (req, res) => {
   query += " ORDER BY year DESC NULLS LAST, created_at DESC";
   try {
     const result = await pool.query(query, params);
-    res.json(result.rows);
+    const admin = req.user && req.user.role === "admin";
+    res.json(admin
+      ? result.rows.map(a => pdfInutilisable(a.image_url) ? Object.assign({}, a, { pdf_inutilisable: true }) : a)
+      : result.rows.filter(a => !pdfInutilisable(a.image_url)));
   } catch (err) { erreurServeur(req, res, err); }
 });
 
@@ -2675,7 +2688,12 @@ app.post("/exercises/correct", auth, async (req, res) => {
   }
   const images = [];
   let raisonSansFigure = null;
-  const pagesVoulues = Array.isArray(exercise.pages) ? exercise.pages.slice(0, 2) : [];
+  /* Jusqu'à 3 pages : la ou les pages de la question, puis le début de son
+     exercice (énoncé commun, figures). Le client les choisit d'après les
+     zones du sujet. */
+  const pagesVoulues = Array.isArray(exercise.pages)
+    ? [...new Set(exercise.pages.map(Number).filter(n => Number.isInteger(n) && n >= 1))].slice(0, 3) : [];
+  const pagesRendues = [];
 
   if (!exercise.annale_url) {
     raisonSansFigure = "cet exercice n'est rattaché à aucun PDF (champ annale_url vide)";
@@ -2691,17 +2709,26 @@ app.post("/exercises/correct", auth, async (req, res) => {
   } else {
     for (const n of pagesVoulues) {
       const img = await renderPageImage(exercise.annale_url, Number(n));
-      if (img) images.push(img);
+      if (img) { images.push(img); pagesRendues.push(Number(n)); }
     }
     if (!images.length) raisonSansFigure = "le rendu des pages " + pagesVoulues.join(", ") + " a échoué";
   }
   // Garde-fou : au-delà de ~5 Mo cumulés, on renonce aux images plutôt que de
   // risquer un rejet de l'API ; la correction repart alors en mode texte.
+  const LIMITE_IMAGES = 5 * 1024 * 1024;
+  /* Trop lourd : on retire d'abord les pages de contexte, en gardant celle
+     de la question, plutôt que de renoncer à tout. */
+  const pagesDeLaQuestion = (Array.isArray(exercise.pages_question) ? exercise.pages_question : []).map(Number);
+  for (let i = images.length - 1; i >= 0 && images.reduce((n, u) => n + u.length, 0) > LIMITE_IMAGES; i--) {
+    if (images.length > 1 && !pagesDeLaQuestion.includes(pagesRendues[i])) {
+      images.splice(i, 1); pagesRendues.splice(i, 1);
+    }
+  }
   const poids = images.reduce((n, u) => n + u.length, 0);
-  if (poids > 5 * 1024 * 1024) {
+  if (poids > LIMITE_IMAGES) {
     console.warn("[pages] images trop lourdes (" + Math.round(poids / 1024) +
       " Ko) — l'annale ne sera pas corrigée plutôt que corrigée à l'aveugle.");
-    images.length = 0;
+    images.length = 0; pagesRendues.length = 0;
     raisonSansFigure = "images des pages trop lourdes (" + Math.round(poids / 1024) + " Ko)";
   }
   const avecImage = images.length > 0;
@@ -2754,9 +2781,18 @@ app.post("/exercises/correct", auth, async (req, res) => {
      source des données et des figures. */
   const texteQuestion = typeof exercise.question_texte === "string"
     ? exercise.question_texte.replace(/\s+/g, " ").trim().slice(0, 1500) : "";
-  const repereQuestion = texteQuestion
-    ? `\nQUESTION À CORRIGER (pour la repérer sur la page ; en cas d'écart, l'image fait foi) : « ${texteQuestion} »`
+  /* Quelle image est quelle page, et où se trouve la question. */
+  const pagesQ = (Array.isArray(exercise.pages_question) ? exercise.pages_question : [])
+    .map(Number).filter(n => pagesRendues.includes(n));
+  const plan = pagesRendues.length > 1
+    ? "\nORDRE DES IMAGES : " + pagesRendues.map((p, i) => `image ${i + 1} = page ${p}`).join(" ; ") + "."
     : "";
+  const ouEst = pagesQ.length
+    ? `\nLa question à corriger se trouve en page${pagesQ.length > 1 ? "s" : ""} ${pagesQ.join(" et ")}${pagesRendues.length > 1 ? " (" + pagesQ.map(p => "image " + (pagesRendues.indexOf(p) + 1)).join(", ") + ")" : ""}. Les autres pages donnent l'énoncé commun et les figures de l'exercice.`
+    : "";
+  const repereQuestion = plan + ouEst + (texteQuestion
+    ? `\nQUESTION À CORRIGER (pour la repérer sur la page ; en cas d'écart, l'image fait foi) : « ${texteQuestion} »`
+    : "");
 
   const sourceCtx = !avecImage
     ? ""                                   // exercice généré : l'énoncé suffit
