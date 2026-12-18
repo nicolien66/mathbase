@@ -2673,7 +2673,10 @@ app.post("/exercises/correct", auth, async (req, res) => {
     ? `\nBARÈME : cette question vaut ${baremeSujet} points, d'après le sujet officiel. Note sur ${baremeSujet}.`
     : `\nBARÈME : le sujet n'indique pas de barème pour cette question. Note sur 4.`;
 
-  const solutionCtx = exercise.solution ? `\nSOLUTION OFFICIELLE : ${exercise.solution}` : "";
+  const solutionCtx = !exercise.solution ? ""
+    : exercise.solution_verifiee
+      ? `\nRÉPONSE ATTENDUE (vérifiée sur le sujet officiel, elle FAIT FOI) : ${exercise.solution}\nNe la remets jamais en cause : si ton analyse de l'image aboutit à autre chose, c'est ton analyse qui se trompe. Compare la réponse de l'élève à celle-ci (formes équivalentes acceptées) et appuie ton explication sur elle.`
+      : `\nSOLUTION OFFICIELLE : ${exercise.solution}`;
 
   /* ── Source principale : l'IMAGE de la page du sujet ──
      On rasterise la ou les pages où figure l'exercice (champ `pages`, posé par

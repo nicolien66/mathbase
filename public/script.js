@@ -1267,6 +1267,10 @@ function expanserDecoupage(brutes, d) {
       initiative: !!s.initiative,
       question_texte: s.t || null,
       _automatisme: !!s.automatisme,   /* texte relu : aide le correcteur à repérer la question */
+      /* Réponse attendue, vérifiée à la main sur le sujet : elle fait foi pour le
+         correcteur (QCM, figures à main levée…). */
+      solution: s.r || q.solution || null,
+      solution_verifiee: !!s.r,
       enonce_correction: (ctx ? ctx + "\n\n" : "") + (numerote ? "Question " + s.l + " " : "") + s.t,
     });
   });
@@ -1777,6 +1781,7 @@ async function submitExamAnswer() {
     // (il lit le PDF) mais indispensable au correcteur pour comprendre la question.
     content: q.enonce_correction || q.enonce,
     solution: q.solution || null,
+    solution_verifiee: !!q.solution_verifiee,
     // La figure du sujet n'est pas visible par le correcteur : on lui transmet
     // sa description textuelle, en FILET DE SÉCURITÉ seulement.
     figure_desc: q.figure_desc || null,
