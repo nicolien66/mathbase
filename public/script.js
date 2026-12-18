@@ -1261,6 +1261,10 @@ function expanserDecoupage(brutes, d) {
       _label: exo + (s.l ? (numerote ? " · question " : " · ") + s.l : ""),
       _zi: zi,   /* rang dans le découpage : sert à retrouver la question dans le PDF */
       _exercice: exo,
+      /* type de réponse attendu (calcul, justification…) : choisit la grille
+         d'évaluation du correcteur. */
+      type: s.type || null,
+      initiative: !!s.initiative,
       enonce_correction: (ctx ? ctx + "\n\n" : "") + (numerote ? "Question " + s.l + " " : "") + s.t,
     });
   });
@@ -1722,6 +1726,7 @@ function paintExamQuestion() {
     if (!pose && lab) lab.textContent = "Ta réponse (rédige comme sur ta copie)";
   }
   document.getElementById("exam-feedback").innerHTML = (saved && saved.result) ? examFeedbackHTML(saved.result) : "";
+  afficherGrille(saved && saved.result && saved.result.grille);
   document.getElementById("exam-actions").style.display = figee ? "none" : "";
   const next = document.getElementById("exam-next");
   next.style.display = figee ? "" : "none";
@@ -1770,10 +1775,13 @@ async function submitExamAnswer() {
     /* Le barème du sujet : le correcteur note dessus plutôt que d'inventer
        une échelle. */
     bareme: baremeQuestion(q),
+    type: q.type || null,
+    initiative: !!q.initiative,
   };
   const btn = document.getElementById("exam-validate");
   btn.disabled = true;
   document.getElementById("exam-feedback").innerHTML = `<div class="exam-loading">Le correcteur lit ta copie…</div>`;
+  afficherGrille(GRILLE_EN_COURS[q.type] && !q.initiative ? "attente" : null, q.type);
   let result;
   try {
     if (DEMO_MODE) {
@@ -1804,6 +1812,56 @@ async function submitExamAnswer() {
   EXAM.answers[EXAM.index] = { answer, result, skipped: false, widget: plateau || undefined };
   memoriserExamen(true);
   paintExamQuestion();
+}
+
+/* ── PANNEAU DE VÉRIFICATION ────────────────────────────────────────────
+   À droite de la question : une ligne par critère de la grille du type de
+   question, avec sa couleur et les points obtenus. L'explication détaillée
+   reste en dessous, dans #exam-feedback. */
+const GRILLE_EN_COURS = {
+  reponse: "Réponse seule", calcul: "Calcul visible",
+  justification: "Justification ou démonstration",
+  verification: "Vérification", interpretation: "Interprétation dans un contexte",
+};
+function nombreFr(n) {
+  return String(Math.round(n * 100) / 100).replace(".", ",");
+}
+function afficherGrille(g, typeAttendu) {
+  const panneau = document.getElementById("exam-grille");
+  const corps = document.getElementById("exam-run-body");
+  if (!panneau || !corps) return;
+  if (!g) { panneau.hidden = true; panneau.innerHTML = ""; corps.classList.remove("avec-grille"); return; }
+  if (g === "attente") {
+    panneau.innerHTML = `<div class="grille-titre">${escapeHtml(GRILLE_EN_COURS[typeAttendu] || "")}</div>
+      <div class="grille-attente">Vérification en cours…</div>`;
+  } else {
+    const lignes = g.lignes.map((l, i) => `
+      <li class="grille-ligne ${l.sans_objet ? "sans-objet" : l.statut}" style="--i:${i}">
+        <div class="grille-ligne-tete">
+          <span class="grille-icone" aria-hidden="true">${l.sans_objet ? "–" : l.statut === "ok" ? "✓" : l.statut === "partiel" ? "½" : "✗"}</span>
+          <span class="grille-libelle">${escapeHtml(l.libelle)}</span>
+          <span class="grille-points">${nombreFr(l.points)}<small> / ${nombreFr(l.max)}</small></span>
+        </div>
+        ${l.sans_objet ? `<div class="grille-com">Ne s'applique pas à cette question.</div>`
+          : l.commentaire ? `<div class="grille-com">${escapeHtml(l.commentaire)}</div>` : ""}
+      </li>`).join("");
+    const ajust = g.plafond
+      ? `<div class="grille-ajust">Plafond : ${escapeHtml(g.plafond.libelle)} (${g.plafond.pct} % au plus)</div>`
+      : g.regle ? `<div class="grille-ajust">${escapeHtml(g.regle)}</div>` : "";
+    const somme = g.lignes.reduce((s, l) => s + l.points, 0);
+    panneau.innerHTML = `
+      <div class="grille-titre">${escapeHtml(g.nom)}</div>
+      <ol class="grille-liste">${lignes}</ol>
+      ${ajust}
+      <div class="grille-total">
+        <span>Total des critères</span><span>${nombreFr(somme)}</span>
+      </div>
+      <div class="grille-note">
+        <span>Note, arrondie au demi-point</span><strong>${nombreFr(g.note)} / ${nombreFr(g.bareme)}</strong>
+      </div>`;
+  }
+  panneau.hidden = false;
+  corps.classList.add("avec-grille");
 }
 
 function noteTexte(r) {

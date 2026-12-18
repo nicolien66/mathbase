@@ -4,7 +4,8 @@ const bodyParser = require("body-parser");
 const path       = require("path");
 const crypto     = require("crypto");
 const fs         = require("fs");
-const KHOLLES    = require("./kholles");   // le Khôlleur : génération, chat, correction
+const KHOLLES    = require("./kholles");
+const GRILLES    = require("./grilles");   // grilles d'évaluation par type de question   // le Khôlleur : génération, chat, correction
 
 /* ── LECTURE TOLÉRANTE DU JSON RENVOYÉ PAR LE MODÈLE ──────────────────────
    Les modèles insèrent souvent de vrais retours à la ligne à l'intérieur des
@@ -2652,6 +2653,9 @@ app.post("/exercises/correct", auth, async (req, res) => {
      pour que le correcteur ne s'imagine pas une précision qu'il n'a pas. */
   const baremeSujet = Number(exercise.bareme) > 0 ? Number(exercise.bareme) : null;
   const bareme = baremeSujet || 4;
+  /* Question de maths typée (réponse seule, calcul, justification,
+     vérification, interprétation) : notée critère par critère. */
+  const grille = GRILLES.grillePour(exercise);
   const baremeCtx = baremeSujet
     ? `\nBARÈME : cette question vaut ${baremeSujet} points, d'après le sujet officiel. Note sur ${baremeSujet}.`
     : `\nBARÈME : le sujet n'indique pas de barème pour cette question. Note sur 4.`;
@@ -2798,6 +2802,7 @@ NOTATION — tu attribues une note, pas seulement un verdict.
 · Une réponse vide, hors sujet ou recopiée de l'énoncé vaut 0.
 · Sois exigeant mais juste, comme un correcteur de brevet : la moyenne d'une copie honnête doit rester atteignable.
 · La note doit être COHÉRENTE avec le verdict : "correct" ne descend pas sous 80 % du barème, "incorrect" ne dépasse pas 35 %.
+${grille ? GRILLES.consigneGrille(grille) : ""}
 
 CAS DU QCM : si l'élève répond par une lettre ou un numéro d'option (« réponse D », « c'est la B », « 3 »), retrouve dans l'énoncé le CONTENU de cette option et juge ce contenu, rien d'autre. Un QCM ne demande aucune rédaction : ne reproche JAMAIS à l'élève de ne pas avoir détaillé sa démarche, et ne le compte pas comme une erreur. Si tu n'arrives pas à retrouver les options dans l'énoncé, dis-le franchement et mets le verdict à "partial" plutôt que de deviner.
 
@@ -2817,7 +2822,7 @@ Réponds UNIQUEMENT en JSON valide, sans markdown. Les champs sont dans l'ordre 
   "demarche": "La bonne démarche, étape par étape, claire et sobre. Sépare les étapes par des retours à la ligne.",
   "solution": "Le résultat final attendu, en une ou deux lignes.",
   "redaction": "Ce que vaut la RÉDACTION de l'élève : justifications, étapes apparentes, théorème cité quand il le faut, unités, phrase de conclusion. Dis ce qui manque, en une ou deux phrases.",
-  "note": nombre — la note attribuée, entre 0 et le barème indiqué. Utilise les demi-points. Voir les règles de notation ci-dessus.,
+${grille ? GRILLES.formatGrille(grille) + "\n" : ""}  "note": nombre — la note attribuée, entre 0 et le barème indiqué. Utilise les demi-points. Voir les règles de notation ci-dessus.${grille ? " Elle doit correspondre à ta grille : c'est la grille qui fait foi." : ""},
   "verdict": "correct" | "partial" | "incorrect"
 }`;
 
@@ -2882,6 +2887,11 @@ Réponds UNIQUEMENT en JSON valide, sans markdown. Les champs sont dans l'ordre 
     if (verdictIncoherent(parsed)) {
       console.warn("[correction] incohérence persistante — verdict forcé à correct.");
       parsed.verdict = "correct";
+      /* La valeur est exacte : les critères qui portent sur elle sont acquis. */
+      if (grille && Array.isArray(parsed.criteres)) {
+        const ids = grille.criteres.filter(c => c.valeur).map(c => c.id);
+        parsed.criteres.forEach(c => { if (c && ids.includes(c.id)) c.obtenu = 1; });
+      }
       parsed.analyse = "Ta réponse est exacte : " + (parsed.valeur_eleve || "").trim() +
         " correspond bien au résultat attendu. La démarche ci-dessous te permet de vérifier chaque étape.";
     }
@@ -2897,6 +2907,14 @@ Réponds UNIQUEMENT en JSON valide, sans markdown. Les champs sont dans l'ordre 
     parsed.note = Number.isFinite(brute)
       ? Math.max(0, Math.min(bareme, Math.round(brute * 2) / 2))
       : null;
+    /* Avec une grille, la note se déduit des critères : le correcteur juge,
+       le serveur compte. Sans critères exploitables, on garde sa note. */
+    if (grille && Array.isArray(parsed.criteres) && parsed.criteres.length) {
+      const g = GRILLES.appliquerGrille(grille, parsed, bareme, exercise.type);
+      parsed.note = g.note;
+      parsed.grille = g.grille;
+    }
+    delete parsed.criteres;
     parsed.bareme = bareme;
     parsed.bareme_du_sujet = !!baremeSujet;
 

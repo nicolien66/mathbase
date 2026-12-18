@@ -313,6 +313,8 @@
           </div>
           <div class="exam-chrono-box">⏱ <span id="exam-chrono">00:00</span></div>
         </div>
+        <div class="exam-run-body" id="exam-run-body">
+        <div class="exam-run-main">
         <div class="annale-paper exam-enonce" id="exam-enonce"></div>
         <label class="exam-label" id="exam-answer-label">Ta réponse (rédige comme sur ta copie)</label>
         <!-- Le widget éventuel de la question s'insère en tête de cette zone,
@@ -323,6 +325,10 @@
         <div class="exam-actions" id="exam-actions">
           <button class="annale-btn primary" id="exam-validate" onclick="submitExamAnswer()">Valider ma réponse</button>
           <button class="annale-btn" onclick="skipExamQuestion()">Passer cette question →</button>
+        </div>
+        </div>
+        <!-- Panneau de vérification : une ligne par critère de la grille. -->
+        <aside id="exam-grille" class="exam-grille" hidden aria-live="polite" aria-label="Étapes de vérification"></aside>
         </div>
         <div id="exam-feedback" class="exam-feedback"></div>
         <button class="annale-btn primary" id="exam-next" style="display:none" onclick="nextExamQuestion()">Question suivante →</button>
