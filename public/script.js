@@ -1265,7 +1265,8 @@ function expanserDecoupage(brutes, d) {
          d'évaluation du correcteur. */
       type: s.type || null,
       initiative: !!s.initiative,
-      question_texte: s.t || null,   /* texte relu : aide le correcteur à repérer la question */
+      question_texte: s.t || null,
+      _automatisme: !!s.automatisme,   /* texte relu : aide le correcteur à repérer la question */
       enonce_correction: (ctx ? ctx + "\n\n" : "") + (numerote ? "Question " + s.l + " " : "") + s.t,
     });
   });
@@ -1438,7 +1439,15 @@ function paintExamPdf() {
 
 /* Le barème est écrit dans le sujet lui-même : « Exercice 3 (5 points) ».
    On le lit une fois par question ; à défaut, le serveur notera sur 4. */
+/* Automatismes (brevet 2026) : la partie vaut 6 points, répartis à parts
+   égales entre ses questions. Chacune est corrigée sur 1, en tout ou rien,
+   et pèse 6/n dans le bilan. */
+const POINTS_AUTOMATISMES = 6;
 function baremeQuestion(q) {
+  if (q && q._automatisme) {
+    const n = (EXAM && EXAM.qs || []).filter(x => x._automatisme).length;
+    return n ? POINTS_AUTOMATISMES / n : null;
+  }
   const txt = (q.enonce_correction || "") + " " + (q.enonce || "");
   const m = txt.match(/\((\s*\d+(?:[.,]\d+)?)\s*points?\s*\)/i);
   if (!m) return null;
@@ -1684,7 +1693,10 @@ function paintExamQuestion() {
       ? `<div class="exam-notice" style="margin-top:0">\u00c9cris le texte dict\u00e9 dans la zone ci-dessous, puis valide : ta copie sera compar\u00e9e au texte officiel.</div>`
       : `<div class="exam-notice" style="margin-top:0">Traite <strong>uniquement</strong> cette question${zone ? "" : " dans le sujet ci-dessus"}, puis r\u00e9dige ta r\u00e9ponse.</div>`);
   const bar = baremeQuestion(q);
-  const baremeHTML = bar
+  const nAuto = q._automatisme ? EXAM.qs.filter(x => x._automatisme).length : 0;
+  const baremeHTML = nAuto
+    ? `<div class="exam-bareme">Automatismes : la partie vaut <strong>${POINTS_AUTOMATISMES} points</strong>, répartis sur ${nAuto} questions. Une réponse juste et complète, ou rien.</div>`
+    : bar
     ? `<div class="exam-bareme">Cette question vaut <strong>${String(bar).replace(".", ",")} point${bar > 1 ? "s" : ""}</strong> au barème du sujet.</div>`
     : "";
   document.getElementById("exam-enonce").innerHTML = examNavHTML() + (EXAM.pdf
@@ -1775,7 +1787,7 @@ async function submitExamAnswer() {
     annale_url: EXAM.annale.pdf_serveur || EXAM.annale.image_url || null,
     /* Le barème du sujet : le correcteur note dessus plutôt que d'inventer
        une échelle. */
-    bareme: baremeQuestion(q),
+    bareme: q._automatisme ? 1 : baremeQuestion(q),
     type: q.type || null,
     initiative: !!q.initiative,
     question_texte: q.question_texte || null,

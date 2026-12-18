@@ -2818,7 +2818,9 @@ CAS DU QCM : si l'élève répond par une lettre ou un numéro d'option (« rép
 
 FORMES ÉQUIVALENTES : un même nombre écrit autrement reste juste. (20 + 3)/4, 23/4, 5,75 et 5.75 sont la MÊME réponse et valent toutes "correct". Idem pour une fraction non simplifiée, un calcul non effectué, ou un ordre de termes différent. Ne sanctionne jamais la forme quand la valeur est bonne.
 
-COHÉRENCE OBLIGATOIRE : ton verdict${grille ? ", et chaque critère de la grille," : ""} doit découler de ta propre analyse. Une analyse qui dit que la réponse ne correspond pas à la question ne peut pas donner « valeur juste ». S'il est "incorrect" ou "partial", ton analyse doit nommer une erreur réelle et précise. Si, en rédigeant, tu constates que la réponse de l'élève coïncide avec la solution attendue, le verdict est "correct" — il est interdit de décrire la méthode de l'élève comme étant la bonne tout en la déclarant fausse.
+${discipline === "mathématiques" ? `FIGURES : une figure tracée à main levée, ou « qui n'est pas en vraie grandeur », ne se MESURE JAMAIS. Seuls comptent les codages (traits de même longueur, angles droits) et les données écrites. Avant de rejeter la réponse de l'élève, vérifie si les codages la justifient ; ne lui conseille jamais de mesurer sur une telle figure.
+
+` : ""}COHÉRENCE OBLIGATOIRE : ton verdict${grille ? ", et chaque critère de la grille," : ""} doit découler de ta propre analyse. Une analyse qui dit que la réponse ne correspond pas à la question ne peut pas donner « valeur juste ». Le champ "solution" désigne la même bonne réponse que ton analyse, sans se contredire. S'il est "incorrect" ou "partial", ton analyse doit nommer une erreur réelle et précise. Si, en rédigeant, tu constates que la réponse de l'élève coïncide avec la solution attendue, le verdict est "correct" — il est interdit de décrire la méthode de l'élève comme étant la bonne tout en la déclarant fausse.
 
 Utilise des maths lisibles en texte simple (ex : x^2, sqrt(2), 3/4, x = -b/2a). Pas de LaTeX, pas de markdown.
 
