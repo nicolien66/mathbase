@@ -2646,6 +2646,14 @@ app.get("/admin/diagnostic-figures", auth, requireAdmin, async (req, res) => {
 
 app.post("/exercises/correct", auth, async (req, res) => {
   const { exercise, answer } = req.body;
+
+  /* Construction géométrique : pas encore faisable sur ordinateur. La page la
+     fait passer ; si elle arrive tout de même, on ne corrige ni ne facture. */
+  if (GRILLES.constructionBloquee(exercise)) return res.json({
+    verdict: "partial", non_corrige: true, note: null, score: null,
+    analyse: "Les constructions géométriques ne peuvent pas encore se faire sur ordinateur : cette question n'est pas corrigée et ne compte pas dans ta note.",
+    demarche: "", solution: "", raison_technique: "construction géométrique",
+  });
   const key = process.env.MISTRAL_KEY;
   if (!key) return res.status(500).json({ error: "Clé MISTRAL_KEY manquante." });
 
@@ -2976,7 +2984,7 @@ ${grille ? GRILLES.formatGrille(grille) + "\n" : ""}  "note": nombre — la note
     /* Avec une grille, la note se déduit des critères : le correcteur juge,
        le serveur compte. Sans critères exploitables, on garde sa note. */
     if (grille && Array.isArray(parsed.criteres) && parsed.criteres.length) {
-      const g = GRILLES.appliquerGrille(grille, parsed, bareme, exercise.type);
+      const g = GRILLES.appliquerGrille(grille, parsed, bareme, GRILLES.idGrille(exercise));
       parsed.note = g.note;
       parsed.grille = g.grille;
     }

@@ -5,8 +5,11 @@
    Ainsi la note est la même pour deux copies jugées de la même façon, et l'élève
    voit d'où vient chaque point.
 
-   Les types « construction », « programme » et les questions d'initiative
-   gardent pour l'instant la correction globale. */
+   Le type « construction » se divise selon la nature de la question (champ
+   `nature` du découpage) : lecture graphique et tracé dans un repère ont leur
+   grille ; la construction géométrique n'est pas encore proposée sur
+   ordinateur. Le type « programme » et les questions d'initiative gardent
+   pour l'instant la correction globale. */
 
 const GRILLES = {
   reponse: {
@@ -93,14 +96,64 @@ const GRILLES = {
     ],
     plafonds: {},
   },
+  /* Type 6, construction — deux natures notées ici. */
+  lecture: {
+    nom: "Lecture graphique",
+    criteres: [
+      { id: "valeur", libelle: "Valeur lue dans la tolérance (une demi-graduation)", pct: 60, valeur: true,
+        aide: "lis toi-même le graphique sur l'image. Une valeur à une demi-graduation près de la tienne est juste : une lecture graphique est approchée." },
+      { id: "sens",   libelle: "Image et antécédent bien distingués (bon sens de lecture)", pct: 20,
+        aide: "l'élève part du bon axe : abscisse donnée → on lit l'ordonnée, et inversement. Sans_objet si la lecture ne porte ni sur une fonction ni sur deux grandeurs liées." },
+      { id: "unite",  libelle: "Unité, et lecture expliquée si l'énoncé demande les tracés", pct: 20,
+        aide: "sur ordinateur, l'élève ne peut pas tracer les pointillés : une phrase qui décrit sa lecture (« je pars de 3 sur l'axe horizontal… ») les remplace. Sans_objet s'il n'y a ni unité ni tracé demandés." },
+    ],
+    regles: [
+      "S'il y a plusieurs valeurs à lire (toutes les heures où…), chacune compte : une valeur sur deux = obtenu 0.5 sur « valeur ».",
+      "Ne reproche jamais l'absence de pointillés sur la copie : l'élève répond sur ordinateur.",
+    ],
+    plafonds: {},
+  },
+  repere: {
+    nom: "Tracé dans un repère",
+    criteres: [
+      { id: "placement", libelle: "Points ou tracé aux bonnes coordonnées", pct: 50, valeur: true,
+        aide: "l'élève ne peut pas dessiner ici : il donne les coordonnées des points placés, les points qui définissent sa droite ou sa courbe, ou les valeurs de son diagramme. Vérifie-les par le calcul." },
+      { id: "methode",   libelle: "Méthode de tracé justifiée", pct: 30,
+        aide: "tableau de valeurs ou images calculées pour une fonction ; deux points pour une droite (l'origine compte pour une fonction linéaire) ; unités et échelle de l'énoncé respectées quand il les impose. Sans_objet s'il s'agit seulement de placer des points donnés." },
+      { id: "complet",   libelle: "Tracé complet, éléments nommés", pct: 20,
+        aide: "tous les points, droites ou barres demandés ; noms des points et des droites ((d1), A…) ; titre ou légende d'un diagramme s'il en faut." },
+    ],
+    regles: [
+      "Une description vague (« j'ai tracé la droite ») sans coordonnées ni points vaut 0 sur « placement » : on ne peut rien vérifier.",
+      "Ne reproche jamais l'absence de dessin : l'élève répond sur ordinateur, sa description EST son tracé.",
+    ],
+    plafonds: {},
+  },
 };
 
-/* La grille qui s'applique à une question, ou null (correction globale). */
-function grillePour(exercise) {
+/* Type 6 : la nature de la question choisit la grille. */
+const GRILLE_CONSTRUCTION = { lecture: "lecture", repere: "repere" };
+
+/* La construction géométrique (règle, compas) n'est pas encore possible sur
+   ordinateur : ces questions sont mises de côté, ni corrigées ni comptées. */
+function constructionBloquee(exercise) {
+  return !!(exercise && exercise.type === "construction" && exercise.nature === "geo");
+}
+
+/* L'identifiant de la grille qui s'applique, ou null (correction globale). */
+function idGrille(exercise) {
   if (!exercise || exercise.initiative) return null;
   const mat = String(exercise.matiere || "mathematiques");
   if (mat !== "mathematiques" && mat !== "maths") return null;
-  return GRILLES[exercise.type] || null;
+  const id = exercise.type === "construction"
+    ? GRILLE_CONSTRUCTION[exercise.nature] : exercise.type;
+  return id && GRILLES[id] ? id : null;
+}
+
+/* La grille qui s'applique à une question, ou null (correction globale). */
+function grillePour(exercise) {
+  const id = idGrille(exercise);
+  return id ? GRILLES[id] : null;
 }
 
 /* Le passage de la consigne envoyée au correcteur qui décrit la grille. */
@@ -182,4 +235,4 @@ function appliquerGrille(g, parsed, bareme, typeId) {
   };
 }
 
-module.exports = { GRILLES, grillePour, consigneGrille, formatGrille, appliquerGrille };
+module.exports = { GRILLES, grillePour, idGrille, constructionBloquee, consigneGrille, formatGrille, appliquerGrille };

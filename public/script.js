@@ -1264,6 +1264,9 @@ function expanserDecoupage(brutes, d) {
       /* type de réponse attendu (calcul, justification…) : choisit la grille
          d'évaluation du correcteur. */
       type: s.type || null,
+      /* construction : « geo » (règle et compas), « repere » (tracé dans un
+         repère) ou « lecture » (lecture graphique) */
+      nature: s.n || null,
       initiative: !!s.initiative,
       question_texte: s.t || null,
       _automatisme: !!s.automatisme,   /* texte relu : aide le correcteur à repérer la question */
@@ -1447,6 +1450,21 @@ function paintExamPdf() {
    égales entre ses questions. Chacune est corrigée sur 1, en tout ou rien,
    et pèse 6/n dans le bilan. */
 const POINTS_AUTOMATISMES = 6;
+
+/* Construction géométrique (règle, compas) : pas encore faisable sur
+   ordinateur. La question s'affiche, mais l'élève la passe : elle n'est ni
+   corrigée ni comptée dans la note. Un widget de tracé, s'il en a un, la
+   rendrait faisable. */
+function constructionBloquee(q) {
+  return !!(q && q.type === "construction" && q.nature === "geo" && !q.interactif);
+}
+/* Questions qui restent à traiter, sans les constructions mises de côté. */
+function questionsRestantes() {
+  return EXAM.qs.filter((q, i) => {
+    const a = EXAM.answers[i];
+    return (!a || a.skipped) && !constructionBloquee(q);
+  }).length;
+}
 function baremeQuestion(q) {
   if (q && q._automatisme) {
     const n = (EXAM && EXAM.qs || []).filter(x => x._automatisme).length;
@@ -1499,13 +1517,14 @@ function poidsParParties(qs) {
 function examNavHTML() {
   const cases = EXAM.qs.map((q, i) => {
     const a = EXAM.answers[i];
-    const etat = !a ? "vierge" : a.skipped ? "passee" : "faite";
-    const titre = !a ? "pas encore traitée" : a.skipped ? "passée — à reprendre" : "déjà validée";
+    const horsNote = constructionBloquee(q);
+    const etat = horsNote ? "passee" : !a ? "vierge" : a.skipped ? "passee" : "faite";
+    const titre = horsNote ? "construction — hors note" : !a ? "pas encore traitée" : a.skipped ? "passée — à reprendre" : "déjà validée";
     const ici = i === EXAM.index ? " ici" : "";
     return `<button type="button" class="exam-nav-case ${etat}${ici}" data-go="${i}"
       title="Question ${i + 1} — ${titre}">${i + 1}</button>`;
   }).join("");
-  const restantes = EXAM.answers.filter(a => !a || a.skipped).length;
+  const restantes = questionsRestantes();
   return `<div class="exam-nav">
       <div class="exam-nav-cases">${cases}</div>
       ${restantes ? `<div class="exam-nav-info">${restantes} question${restantes > 1 ? "s" : ""}
@@ -1695,7 +1714,14 @@ function paintExamQuestion() {
     + `font-size:1.35rem;margin:.9rem 0 .3rem">${escapeHtml(label)}</div>`
     + (dictee
       ? `<div class="exam-notice" style="margin-top:0">\u00c9cris le texte dict\u00e9 dans la zone ci-dessous, puis valide : ta copie sera compar\u00e9e au texte officiel.</div>`
-      : `<div class="exam-notice" style="margin-top:0">Traite <strong>uniquement</strong> cette question${zone ? "" : " dans le sujet ci-dessus"}, puis r\u00e9dige ta r\u00e9ponse.</div>`);
+      : constructionBloquee(q)
+      ? `<div class="exam-notice exam-bloquee" style="margin-top:0">\ud83d\udcd0 Cette question demande une <strong>construction \u00e0 la r\u00e8gle et au compas</strong>, qui ne peut pas encore se faire sur ordinateur. <strong>Passe cette question</strong> : elle n'est pas corrig\u00e9e et ne compte pas dans ta note.</div>`
+      : `<div class="exam-notice" style="margin-top:0">Traite <strong>uniquement</strong> cette question${zone ? "" : " dans le sujet ci-dessus"}, puis r\u00e9dige ta r\u00e9ponse.</div>`
+        + (q.type === "construction" && q.nature === "repere"
+          ? `<div class="exam-notice" style="margin-top:.4rem">Tu ne peux pas tracer ici : \u00e9cris les <strong>coordonn\u00e9es des points</strong> que tu places, ou les points (tableau de valeurs) qui te servent \u00e0 tracer la droite ou la courbe.</div>`
+          : q.type === "construction" && q.nature === "lecture"
+          ? `<div class="exam-notice" style="margin-top:.4rem">Donne la valeur lue avec son unit\u00e9, et explique en une phrase comment tu l'as lue (\u00ab je pars de\u2026 sur l'axe\u2026 \u00bb) : elle remplace les pointill\u00e9s.</div>`
+          : ""));
   const bar = baremeQuestion(q);
   const nAuto = q._automatisme ? EXAM.qs.filter(x => x._automatisme).length : 0;
   const baremeHTML = nAuto
@@ -1744,10 +1770,18 @@ function paintExamQuestion() {
   }
   document.getElementById("exam-feedback").innerHTML = (saved && saved.result) ? examFeedbackHTML(saved.result) : "";
   afficherGrille(saved && saved.result && saved.result.grille);
+  /* Construction mise de côté : ni zone de réponse ni validation, seulement
+     le passage à la suite. */
+  const bloquee = constructionBloquee(q);
+  ta.style.display = bloquee ? "none" : "";
+  const labRep = document.getElementById("exam-answer-label");
+  if (labRep) labRep.style.display = bloquee ? "none" : "";
+  cpt.hidden = cpt.hidden || bloquee;
+  document.getElementById("exam-validate").style.display = bloquee ? "none" : "";
   document.getElementById("exam-actions").style.display = figee ? "none" : "";
   const next = document.getElementById("exam-next");
   next.style.display = figee ? "" : "none";
-  const restantes = EXAM.answers.filter(a => !a || a.skipped).length;
+  const restantes = questionsRestantes();
   const derniere = EXAM.index >= EXAM.qs.length - 1;
   next.textContent = derniere
     ? (restantes ? "Terminer malgré " + restantes + " question(s) non traitée(s) →" : "Terminer l'épreuve →")
@@ -1761,6 +1795,7 @@ async function submitExamAnswer() {
      qui ne demande aucune rédaction. */
   const plateau = window.MB_EXAM_WIDGET ? MB_EXAM_WIDGET.lire() : null;
   const answer = ta.value.trim();
+  if (constructionBloquee(EXAM.qs[EXAM.index])) { skipExamQuestion(); return; }
   if (!answer && !plateau) { showToast("Rédige ta réponse avant de valider.", "error"); return; }
   const q = EXAM.qs[EXAM.index];
   /* Dictée : notée ici, par comparaison avec le texte officiel. */
@@ -1796,13 +1831,14 @@ async function submitExamAnswer() {
        une échelle. */
     bareme: q._automatisme ? 1 : baremeQuestion(q),
     type: q.type || null,
+    nature: q.nature || null,
     initiative: !!q.initiative,
     question_texte: texteDeRepere(q.question_texte),
   };
   const btn = document.getElementById("exam-validate");
   btn.disabled = true;
   document.getElementById("exam-feedback").innerHTML = `<div class="exam-loading">Le correcteur lit ta copie…</div>`;
-  afficherGrille(GRILLE_EN_COURS[q.type] && !q.initiative ? "attente" : null, q.type);
+  afficherGrille(grilleDe(q) ? "attente" : null, grilleDe(q));
   let result;
   try {
     if (DEMO_MODE) {
@@ -1843,7 +1879,15 @@ const GRILLE_EN_COURS = {
   reponse: "Réponse seule", calcul: "Calcul visible",
   justification: "Justification ou démonstration",
   verification: "Vérification", interpretation: "Interprétation dans un contexte",
+  lecture: "Lecture graphique", repere: "Tracé dans un repère",
 };
+/* La grille d'une question : le type, sauf pour une construction, dont la
+   nature choisit la grille (même règle que grilles.js côté serveur). */
+function grilleDe(q) {
+  if (!q || q.initiative) return null;
+  const id = q.type === "construction" ? ({ lecture: "lecture", repere: "repere" })[q.nature] : q.type;
+  return id && GRILLE_EN_COURS[id] ? id : null;
+}
 function nombreFr(n) {
   return String(Math.round(n * 100) / 100).replace(".", ",");
 }
@@ -2010,11 +2054,12 @@ function finishExam() {
      autant qu'un de 4. On estime donc les manquants par la MOYENNE des
      barèmes réellement lus. Si aucun n'est lisible, tous valent 4 : la
      pondération est alors uniforme, ce qui est neutre et honnête. */
-  const barsLus = EXAM.qs.map(baremeQuestion).filter(b => b !== null);
+  const barsLus = EXAM.qs.filter(q => !constructionBloquee(q)).map(baremeQuestion).filter(b => b !== null);
   const barDefaut = barsLus.length
     ? Math.round(barsLus.reduce((x, y) => x + y, 0) / barsLus.length * 2) / 2
     : 4;
-  const barEstimes = EXAM.qs.length - barsLus.length;
+  const nHorsNote = EXAM.qs.filter(constructionBloquee).length;
+  const barEstimes = EXAM.qs.length - nHorsNote - barsLus.length;
 
   /* Aucun barème lisible : si le sujet se divise en questions et problèmes,
      chaque partie pèse 10 points sur 20. Sinon, pondération uniforme. */
@@ -2025,6 +2070,12 @@ function finishExam() {
   let obtenu = 0, total = 0, notees = 0;
   const lignes = EXAM.qs.map((q, i) => {
     const a = EXAM.answers[i];
+    /* Construction mise de côté : listée, mais hors du total. */
+    if (constructionBloquee(q)) return `<div class="exam-bilan-ligne skip">
+        <div class="exam-bilan-tete">
+          <span class="exam-bilan-q">${escapeHtml(qLabel(q, i))}</span>
+          <span class="exam-bilan-note skip">construction — hors note</span>
+        </div></div>`;
     const bar = baremeQuestion(q)
       || (poidsParties ? poidsParties[i]
           : (a && a.result && a.result.bareme_du_sujet ? a.result.bareme : barDefaut));
@@ -2065,7 +2116,7 @@ function finishExam() {
   const sur20 = total ? Math.round(obtenu / total * 20 * 2) / 2 : null;
   EXAM.bilan = { note: sur20, points: Math.round(obtenu * 100) / 100, total: Math.round(total * 100) / 100,
     temps_sec: EXAM.start ? Math.round((Date.now() - EXAM.start) / 1000) : null };
-  const nonTraitees = EXAM.answers.filter(a => !a || a.skipped).length;
+  const nonTraitees = questionsRestantes();
 
   document.getElementById("examen-done-body").innerHTML = `
     <div class="annale-paper-head">
@@ -2077,7 +2128,8 @@ function finishExam() {
       ${sur20 !== null ? `<div class="exam-bilan-sur20">soit ${String(sur20).replace(".", ",")} / 20</div>` : ""}
     </div>
     ${nonTraitees ? `<div class="exam-notice">${nonTraitees} question${nonTraitees > 1 ? "s n'ont" : " n'a"} pas été traitée${nonTraitees > 1 ? "s" : ""} : elle${nonTraitees > 1 ? "s comptent" : " compte"} pour zéro, comme sur une vraie copie.</div>` : ""}
-    ${notees < EXAM.qs.length - nonTraitees ? `<div class="exam-notice">Certaines questions n'ont pas pu être notées : la note globale ne porte que sur celles qui l'ont été.</div>` : ""}
+    ${nHorsNote ? `<div class="exam-notice">${nHorsNote} question${nHorsNote > 1 ? "s" : ""} de construction à la règle et au compas ${nHorsNote > 1 ? "ne sont" : "n'est"} pas encore faisable${nHorsNote > 1 ? "s" : ""} sur ordinateur : ${nHorsNote > 1 ? "elles ne comptent" : "elle ne compte"} pas dans la note.</div>` : ""}
+    ${notees < EXAM.qs.length - nonTraitees - nHorsNote ? `<div class="exam-notice">Certaines questions n'ont pas pu être notées : la note globale ne porte que sur celles qui l'ont été.</div>` : ""}
     ${poidsParties
       ? `<div class="exam-notice">Le sujet n'indique pas de barème. Il a été découpé en deux parties comptant chacune pour 10 points sur 20 : ${EXAM.qs.length - nbProblemes} question${EXAM.qs.length - nbProblemes > 1 ? "s" : ""} d'un côté, ${nbProblemes} problème${nbProblemes > 1 ? "s" : ""} de l'autre.</div>`
       : barEstimes ? `<div class="exam-notice">Le sujet n'indique pas de barème pour ${barEstimes} question${barEstimes > 1 ? "s" : ""} : ${barEstimes > 1 ? "elles ont été comptées" : "elle a été comptée"} sur ${String(barDefaut).replace(".", ",")} point${barDefaut > 1 ? "s" : ""}${barsLus.length ? ", la moyenne des barèmes du sujet" : ""}. La note sur 20 en dépend.</div>` : ""}
