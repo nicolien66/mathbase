@@ -2530,7 +2530,10 @@ tr.cpx-partiel td:nth-child(4){color:#e6c26e;}
 .exam-run-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; align-items: start; }
 .exam-run-body.avec-grille { grid-template-columns: minmax(0, 1fr) 320px; }
 .exam-grille {
-  position: sticky; top: 1rem;
+  /* collé sous la barre de navigation (64 px, elle aussi collante) ; s'il est
+     plus haut que l'écran, il défile en interne au lieu d'être coupé */
+  position: sticky; top: calc(64px + 1rem);
+  max-height: calc(100vh - 64px - 2rem); overflow-y: auto;
   background: var(--surface2); border: 1px solid var(--border2); border-radius: 12px;
   padding: 1rem 1rem 0.9rem; font-size: 0.86rem; color: var(--text);
   animation: grille-entree .35s ease-out both;
