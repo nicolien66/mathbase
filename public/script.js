@@ -1887,11 +1887,18 @@ const GRILLE_EN_COURS = {
 /* La grille d'une question : le type, sauf pour une construction, dont la
    nature choisit la grille (même règle que grilles.js côté serveur). */
 function grilleDe(q) {
-  if (!q || q.initiative) return null;
+  if (!q) return null;
   const id = q.type === "construction" ? ({ lecture: "lecture", repere: "repere" })[q.nature]
     : q.type === "programme" ? (({ reponse: "reponse", completer: "completer", script: "programme" })[q.nature] || "programme")
     : q.type;
+  if (q.initiative) return (id && GRILLE_EN_COURS[id] ? id : "probleme") + "+initiative";
   return id && GRILLE_EN_COURS[id] ? id : null;
+}
+/* Titre du panneau pendant la vérification. */
+function titreGrille(id) {
+  if (!id) return "";
+  const m = /^(.*)\+initiative$/.exec(id);
+  return m ? (GRILLE_EN_COURS[m[1]] || "Problème") + " · prise d'initiative" : (GRILLE_EN_COURS[id] || "");
 }
 function nombreFr(n) {
   return String(Math.round(n * 100) / 100).replace(".", ",");
@@ -1902,10 +1909,12 @@ function afficherGrille(g, typeAttendu) {
   if (!panneau || !corps) return;
   if (!g) { panneau.hidden = true; panneau.innerHTML = ""; corps.classList.remove("avec-grille"); return; }
   if (g === "attente") {
-    panneau.innerHTML = `<div class="grille-titre">${escapeHtml(GRILLE_EN_COURS[typeAttendu] || "")}</div>
+    panneau.innerHTML = `<div class="grille-titre">${escapeHtml(titreGrille(typeAttendu))}</div>
       <div class="grille-attente">Vérification en cours…</div>`;
   } else {
-    const lignes = g.lignes.map((l, i) => `
+    const premiereInit = g.lignes.findIndex(l => l.initiative);
+    const lignes = g.lignes.map((l, i) => (i === premiereInit
+      ? `<li class="grille-section">Prise d'initiative · ${nombreFr(g.lignes.filter(x => x.initiative).reduce((s, x) => s + x.pct, 0))} %</li>` : "") + `
       <li class="grille-ligne ${l.sans_objet ? "sans-objet" : l.statut}" style="--i:${i}">
         <div class="grille-ligne-tete">
           <span class="grille-icone" aria-hidden="true">${l.sans_objet ? "–" : l.statut === "ok" ? "✓" : l.statut === "partiel" ? "½" : "✗"}</span>

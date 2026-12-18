@@ -2545,6 +2545,11 @@ tr.cpx-partiel td:nth-child(4){color:#e6c26e;}
 }
 .grille-attente { color: var(--muted); font-style: italic; text-align: center; padding: 1.2rem 0; }
 .grille-liste { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+/* Prise d'initiative : titre de la seconde partie de la grille (25 %). */
+.grille-section {
+  margin-top: 0.4rem; padding-top: 0.6rem; border-top: 1px dashed rgba(200,185,122,.35);
+  font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75;
+}
 .grille-ligne {
   border: 1px solid; border-left-width: 4px; border-radius: 8px; padding: 0.55rem 0.65rem;
   animation: grille-entree .3s ease-out both; animation-delay: calc(var(--i) * 90ms);
