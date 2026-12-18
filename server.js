@@ -2748,12 +2748,22 @@ app.post("/exercises/correct", auth, async (req, res) => {
      dessin — et c'est précisément ce qui poussait le correcteur à inventer. */
   const figureCtx = "";   // aucune description reconstituée, jamais
 
+  /* Texte de la question, relu à la main lors du découpage du sujet : il sert
+     seulement à REPÉRER la question sur la page (« Question 2 » des
+     automatismes n'a pas de numéro visible au même format). L'image reste la
+     source des données et des figures. */
+  const texteQuestion = typeof exercise.question_texte === "string"
+    ? exercise.question_texte.replace(/\s+/g, " ").trim().slice(0, 1500) : "";
+  const repereQuestion = texteQuestion
+    ? `\nQUESTION À CORRIGER (pour la repérer sur la page ; en cas d'écart, l'image fait foi) : « ${texteQuestion} »`
+    : "";
+
   const sourceCtx = !avecImage
     ? ""                                   // exercice généré : l'énoncé suffit
     : `\n\nSOURCE UNIQUE : ${images.length === 1 ? "l'image jointe est la page" : "les images jointes sont les pages"} du sujet officiel où se trouve cet exercice. C'est exactement ce que l'élève a sous les yeux, et c'est ta SEULE source pour l'énoncé et la figure.
 Lis-y l'énoncé exact, les figures, les codages (angles droits, égalités de longueurs), les valeurs portées sur les dessins et les tableaux.
 INTERDICTION : aucun texte d'énoncé ne t'est fourni à côté. Ne suppose donc RIEN qui ne se lise sur l'image — pas de point supplémentaire, pas de parallélisme deviné, pas de mesure reconstituée. Si un élément nécessaire est illisible ou hors cadre, dis-le franchement à l'élève et mets le verdict à "partial" plutôt que de deviner.
-La page peut contenir d'autres exercices : ne corrige que celui indiqué par le titre.`;
+La page peut contenir d'autres exercices : ne corrige que celui indiqué par le titre.${repereQuestion}`;
 
   const discipline = ({ "physique-chimie": "physique-chimie", svt: "SVT", technologie: "technologie",
     francais: "français", histoire: "histoire-géographie et EMC", geographie: "histoire-géographie et EMC" })[String(exercise.matiere || "")] || "mathématiques";
@@ -2808,12 +2818,13 @@ CAS DU QCM : si l'élève répond par une lettre ou un numéro d'option (« rép
 
 FORMES ÉQUIVALENTES : un même nombre écrit autrement reste juste. (20 + 3)/4, 23/4, 5,75 et 5.75 sont la MÊME réponse et valent toutes "correct". Idem pour une fraction non simplifiée, un calcul non effectué, ou un ordre de termes différent. Ne sanctionne jamais la forme quand la valeur est bonne.
 
-COHÉRENCE OBLIGATOIRE : ton verdict doit découler de ta propre analyse. S'il est "incorrect" ou "partial", ton analyse doit nommer une erreur réelle et précise. Si, en rédigeant, tu constates que la réponse de l'élève coïncide avec la solution attendue, le verdict est "correct" — il est interdit de décrire la méthode de l'élève comme étant la bonne tout en la déclarant fausse.
+COHÉRENCE OBLIGATOIRE : ton verdict${grille ? ", et chaque critère de la grille," : ""} doit découler de ta propre analyse. Une analyse qui dit que la réponse ne correspond pas à la question ne peut pas donner « valeur juste ». S'il est "incorrect" ou "partial", ton analyse doit nommer une erreur réelle et précise. Si, en rédigeant, tu constates que la réponse de l'élève coïncide avec la solution attendue, le verdict est "correct" — il est interdit de décrire la méthode de l'élève comme étant la bonne tout en la déclarant fausse.
 
 Utilise des maths lisibles en texte simple (ex : x^2, sqrt(2), 3/4, x = -b/2a). Pas de LaTeX, pas de markdown.
 
 Réponds UNIQUEMENT en JSON valide, sans markdown. Les champs sont dans l'ordre où tu dois RÉFLÉCHIR : remplis-les un par un, dans cet ordre exact, et ne conclus qu'à la fin.
 {
+  "question_trouvee": true | false — as-tu trouvé, sur la page ou dans l'énoncé, la question à corriger ? false si tu ne la vois pas ; tu n'as alors rien d'autre à juger.,
   "lecture_reponse": "Ce que l'élève a réellement répondu, reformulé. Pour un QCM : la lettre choisie ET le contenu de cette option, recopié depuis l'énoncé.",
   "valeur_eleve": "La valeur finale donnée par l'élève, sous forme d'expression arithmétique brute, par exemple (20+3)/4 ou 5,75. Chaîne vide si sa réponse n'est pas numérique.",
   "valeur_attendue": "La valeur finale attendue, même format. Chaîne vide si non numérique.",
@@ -2899,6 +2910,20 @@ ${grille ? GRILLES.formatGrille(grille) + "\n" : ""}  "note": nombre — la note
     /* On dit honnêtement à l'élève si la correction a été faite sans la figure. */
     parsed.figure_vue = avecImage;
     if (!avecImage) parsed.figure_diagnostic = raisonSansFigure;
+
+    /* Question introuvable sur la page : on ne note pas et on ne facture pas.
+       Juger quand même donnait une analyse qui contredisait sa propre note. */
+    if (parsed.question_trouvee === false) {
+      console.warn("[correction] « " + (exercise.title || "?") + " » : question introuvable sur la page.");
+      return res.json({
+        verdict: "partial",
+        analyse: "Je n'ai pas réussi à repérer cette question sur la page du sujet : " +
+          "je préfère ne pas juger ta réponse plutôt que de me tromper. Elle a bien été enregistrée, " +
+          "et cette vérification ne t'a coûté aucun crédit.",
+        demarche: "", solution: exercise.solution || "",
+        note: null, non_corrige: true, raison_technique: "question introuvable sur la page",
+      });
+    }
 
     /* La note est bornée au barème : un correcteur généreux ne doit pas
        inventer des points qui n'existent pas, ni en retirer sous zéro.

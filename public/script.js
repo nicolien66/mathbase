@@ -1265,6 +1265,7 @@ function expanserDecoupage(brutes, d) {
          d'évaluation du correcteur. */
       type: s.type || null,
       initiative: !!s.initiative,
+      question_texte: s.t || null,   /* texte relu : aide le correcteur à repérer la question */
       enonce_correction: (ctx ? ctx + "\n\n" : "") + (numerote ? "Question " + s.l + " " : "") + s.t,
     });
   });
@@ -1777,6 +1778,7 @@ async function submitExamAnswer() {
     bareme: baremeQuestion(q),
     type: q.type || null,
     initiative: !!q.initiative,
+    question_texte: q.question_texte || null,
   };
   const btn = document.getElementById("exam-validate");
   btn.disabled = true;
