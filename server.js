@@ -2765,7 +2765,7 @@ app.post("/exercises/correct", auth, async (req, res) => {
      l'énoncé n'attend aucune justification. On ne note alors que la valeur,
      quelle que soit la façon dont l'élève la formule. */
   const idG = GRILLES.idGrille(exercise);
-  const sansRedaction = !!(exercise && (exercise.automatisme || idG === "reponse" || idG === "completer" || idG === "pc_reponse" || idG === "svt_reponse" || idG === "techno_reponse"));
+  const sansRedaction = !!(exercise && (exercise.automatisme || idG === "reponse" || idG === "completer" || idG === "pc_reponse" || idG === "svt_reponse" || idG === "techno_reponse" || idG === "hg_releve"));
   const baremeCtx = baremeSujet
     ? `\nBARÈME : cette question vaut ${baremeSujet} points, d'après le sujet officiel. Note sur ${baremeSujet}.`
     : `\nBARÈME : le sujet n'indique pas de barème pour cette question. Note sur 4.`;
@@ -2776,7 +2776,7 @@ app.post("/exercises/correct", auth, async (req, res) => {
      résultats ; le correcteur compare au lieu de résoudre. */
   /* Questions ouvertes (démarche libre) : le corrigé donne une démarche
      possible, pas la seule ; toute démarche pertinente est valorisée. */
-  const QUESTIONS_OUVERTES = ["pc_ouverte", "pc_experience", "svt_synthese", "svt_argumentation", "svt_demarche", "techno_argumentation"];
+  const QUESTIONS_OUVERTES = ["pc_ouverte", "pc_experience", "svt_synthese", "svt_argumentation", "svt_demarche", "techno_argumentation", "hg_synthese", "hg_developpement", "emc_redaction"];
   const corrigeCtx = formatCorrige(exercise.corrige, grille, exercise.initiative ? "initiative" : QUESTIONS_OUVERTES.includes(idG) ? "ouverte" : null);
   const solutionCtx = corrigeCtx ? corrigeCtx
     : !exercise.solution ? ""
@@ -2965,10 +2965,15 @@ CONSIGNES PROPRES À LA TECHNOLOGIE (brevet)
 · La maîtrise de la langue n'est pas notée question par question : ne retire pas de points pour l'orthographe.`,
     "histoire-géographie et EMC": `
 CONSIGNES PROPRES À L'HISTOIRE-GÉOGRAPHIE ET À L'EMC (brevet) — elles priment sur les remarques de démarche, de théorème et d'unités ci-dessous, qui ne concernent pas cette épreuve.
-· Questions sur documents : la réponse doit prélever les bonnes informations et, quand la consigne le demande, les expliquer avec des connaissances.
-· Développement construit : attends une introduction, un développement organisé appuyé sur des connaissances précises (dates, acteurs, lieux, notions) et des exemples, une conclusion ; un texte trop court ou sans connaissances ne peut pas avoir la moyenne.
-· Repères (carte, frise) : vérifie l'exactitude de chaque repère cité ; l'élève ne peut que le décrire par écrit, ne le pénalise pas pour l'absence de dessin.
-· EMC : juge la justesse des notions (valeurs, institutions, droits) et l'argumentation de la tâche finale.
+· Documents : ils sont joints en images. Une information que l'élève attribue à un document doit y figurer ; « relevez » exige un élément tiré du document (citation exacte ou reformulation fidèle), « recopiez » exige le passage exact.
+· Réponse courte : quand la consigne dit « réponse courte », aucune phrase n'est exigée.
+· Exactitude : une date approchée est acceptée si la période est juste (« fin 1989 » pour la chute du mur) ; une erreur de siècle, de régime ou d'acteur est une faute de fond.
+· Vocabulaire : attends les notions du programme (guerre totale, génocide, régime autoritaire ou totalitaire, espace de faible densité, métropolisation, mondialisation, valeurs de la République) ; une confusion entre notions proches coûte le critère concerné.
+· Connaissances personnelles : ce sont des dates, acteurs, exemples et notions qui ne figurent pas dans les documents ; recopier les documents n'en apporte pas.
+· Développement construit : attends un texte rédigé avec une introduction, des paragraphes organisés appuyés sur des connaissances précises et une conclusion ; un plan ou une liste n'est pas un développement.
+· Repères (frise, carte) : les zones complétées par l'élève et les repères qu'il a placés te sont recopiés, avec leur position sur la page ; l'image montre le document vierge. Vérifie chaque repère.
+· EMC : juge la justesse des notions (valeurs, symboles, institutions, droits, formes d'engagement) ; dans la production écrite finale, toute idée pertinente est acceptée.
+· L'orthographe n'est pas notée question par question ; dans le développement construit, elle ne compte que si elle gêne la compréhension.
 · Les champs valeur_eleve, valeur_attendue et comparaison restent vides (chaînes vides).`,
   })[discipline] || "";
   const prompt = `Tu es un professeur de ${discipline} qui corrige la copie d'un élève, comme dans la marge d'un cahier. Tu es précis, bienveillant et tu tutoies l'élève.

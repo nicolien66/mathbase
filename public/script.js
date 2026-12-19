@@ -1936,6 +1936,12 @@ const GRILLE_EN_COURS = {
   techno_programme: "Programme à compléter", techno_erreur: "Erreur de programme à corriger",
   techno_choix_justifie: "Choix justifié", techno_codage: "Codage numérique",
   techno_argumentation: "Enjeux, usagers, besoin",
+  /* histoire-géographie et EMC */
+  hg_releve: "Relever, citer, nommer", hg_presentation: "Présentation d'un document",
+  hg_description: "Description d'une image", hg_explication: "Expliquer, montrer, justifier",
+  hg_synthese: "Synthèse : documents et connaissances", hg_developpement: "Développement construit",
+  hg_reperes: "Repères sur une frise ou une carte", emc_valeur: "Valeur ou symbole justifié",
+  emc_redaction: "Production écrite (EMC)",
 };
 /* La grille d'une question : le type, sauf pour une construction, dont la
    nature choisit la grille (même règle que grilles.js côté serveur). */
@@ -1944,7 +1950,7 @@ function grilleDe(q) {
   const id = q.type === "construction" ? ({ lecture: "lecture", repere: "repere" })[q.nature]
     : q.type === "programme" ? (({ reponse: "reponse", completer: "completer", script: "programme" })[q.nature] || "programme")
     : q.type;
-  if (q.initiative && !/^(pc|svt|techno)_/.test(id || "")) return (id && GRILLE_EN_COURS[id] ? id : "probleme") + "+initiative";
+  if (q.initiative && !/^(pc|svt|techno|hg|emc)_/.test(id || "")) return (id && GRILLE_EN_COURS[id] ? id : "probleme") + "+initiative";
   return id && GRILLE_EN_COURS[id] ? id : null;
 }
 /* Titre du panneau pendant la vérification. */

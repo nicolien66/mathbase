@@ -143,7 +143,7 @@
         (e.zones_remplies || []).forEach(x => out.push("- " + x));
         if ((e.cases_cochees || []).length) out.push("QCM — une ligne par item ; juge chaque item séparément (une seule bonne réponse par item, sauf si la consigne dit « la ou les ») :");
         (e.cases_cochees || []).forEach(x => out.push("- " + x));
-        (e.reperes || []).forEach(r => out.push("- repère " + r.n + " « " + (r.nom || "sans nom") + " » placé à " + r.position + " de la carte"));
+        (e.reperes || []).forEach(r => out.push("- repère " + r.n + " « " + (r.nom || "sans nom") + " » placé " + r.position + " (sur la carte de l'image jointe : vérifie que ce point correspond bien au lieu nommé, à quelques pour cent près)"));
         if (!(e.zones_remplies || []).length && !(e.cases_cochees || []).length && !(e.reperes || []).length) out.push("(rien)");
         return out.join("\n");
       }

@@ -60,6 +60,8 @@
         const g = cv.getContext("2d");
         g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
         g.drawImage(src, x0 * e, a * e, (x1 - x0) * e, (b - a) * e, 0, 0, cv.width, cv.height);
+        /* taille de la page, pour situer les repères sur la page entière que voit le correcteur */
+        blocs[mi].pw = src.width / e; blocs[mi].ph = src.height / e;
       }).catch(() => { f.innerHTML = `<div class="az-charge">Le document n'a pas pu être affiché.</div>`; });
       const calque = f.querySelector(".ann-calque");
       champs.forEach((c, i) => {
@@ -198,8 +200,17 @@
         });
         const out = { consigne: params.enonce || "", texte_document: params.texte_doc || "",
           zones_remplies: reponses, cases_cochees: cochees };
-        if (params.marqueurs) out.reperes = reperes.map((r, k) => ({
-          n: k + 1, nom: r.texte, position: Math.round(r.x * 100) + " % depuis la gauche, " + Math.round(r.y * 100) + " % depuis le haut" }));
+        /* Le correcteur voit la page entière du sujet : la position du repère
+           y est donnée en pourcentage de la page (et non du cadre affiché). */
+        if (params.marqueurs) out.reperes = reperes.map((r, k) => {
+          const bl = blocs[r.m] || {}, m = bl.m || [];
+          const [p, a, b, x0, x1] = m;
+          if (bl.pw && bl.ph && m.length >= 5) {
+            const px = (x0 + r.x * (x1 - x0)) / bl.pw, py = (a + r.y * (b - a)) / bl.ph;
+            return { n: k + 1, nom: r.texte, position: "page " + p + " du sujet, à " + Math.round(px * 100) + " % de la largeur depuis la gauche et " + Math.round(py * 100) + " % de la hauteur depuis le haut de la page" };
+          }
+          return { n: k + 1, nom: r.texte, position: Math.round(r.x * 100) + " % depuis la gauche, " + Math.round(r.y * 100) + " % depuis le haut du document à compléter" };
+        });
         out._valeurs = valeurs.slice();
         out._reperes = reperes.map(r => Object.assign({}, r));
         return out;

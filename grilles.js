@@ -182,8 +182,8 @@ const GRILLES_PC = {
   pc_reponse: {
     nom: "Réponse courte",
     criteres: [
-      { id: "valeur", libelle: "Réponse juste (bon choix, bon nom, bon élément)", pct: 100, valeur: true,
-        aide: "toute formulation qui désigne clairement la bonne réponse est acceptée. Si l'énoncé demande plusieurs éléments (« citer deux… », « nommer m et g et leur unité »), obtenu = part des éléments justes (1 = tous, 0.5 = environ la moitié, 0 = aucun)." },
+      { id: "valeur", libelle: "Réponse juste (bon choix, bon nom, bon élément)", pct: 100, valeur: true, part: true,
+        aide: "toute formulation qui désigne clairement la bonne réponse est acceptée. Si l'énoncé demande plusieurs éléments (« citer deux… », « nommer m et g et leur unité »), obtenu = part des éléments justes (1 = tous, 2 sur 3 = 0.67, 0 = aucun)." },
     ],
     regles: [
       "Aucune justification n'est exigée, sauf si l'énoncé en demande une.",
@@ -320,8 +320,8 @@ const GRILLES_SVT = {
   svt_reponse: {
     nom: "Réponse courte ou QCM",
     criteres: [
-      { id: "valeur", libelle: "Réponse juste (bonne proposition, bon nom, bonne association)", pct: 100, valeur: true,
-        aide: "plusieurs éléments demandés (QCM de l'annexe, associations, « les deux réponses correctes », « nommer… et… ») : obtenu = part des éléments justes (1 = tous, 0.5 = environ la moitié, 0 = aucun)." },
+      { id: "valeur", libelle: "Réponse juste (bonne proposition, bon nom, bonne association)", pct: 100, valeur: true, part: true,
+        aide: "plusieurs éléments demandés (QCM de l'annexe, associations, « les deux réponses correctes », « nommer… et… ») : obtenu = part des éléments justes (1 = tous, 2 sur 3 = 0.67, 0 = aucun)." },
     ],
     regles: [
       "Aucune justification n'est exigée, sauf si l'énoncé en demande une.",
@@ -438,7 +438,7 @@ const GRILLES_TECHNO = {
   techno_reponse: {
     nom: "Réponse courte ou association",
     criteres: [
-      { id: "valeur", libelle: "Réponse juste (bonne association, bonne valeur, bon élément)", pct: 100, valeur: true,
+      { id: "valeur", libelle: "Réponse juste (bonne association, bonne valeur, bon élément)", pct: 100, valeur: true, part: true,
         aide: "plusieurs éléments demandés (associations, « l'autonomie puis les mesures de sécurité ») : obtenu = part des éléments justes." },
     ],
     regles: ["Aucune justification n'est exigée, sauf si l'énoncé en demande une."],
@@ -542,7 +542,127 @@ const GRILLES_TECHNO = {
   },
 };
 Object.assign(GRILLES, GRILLES_TECHNO);
-const PROPRE_MATIERE = id => !!(GRILLES_PC[id] || GRILLES_SVT[id] || GRILLES_TECHNO[id]);
+/* ── GRILLES D'HISTOIRE-GÉOGRAPHIE ET D'EMC (brevet) ──────────────── */
+const GRILLES_HG = {
+  hg_releve: {
+    nom: "Relever, citer, nommer",
+    criteres: [
+      { id: "valeur", libelle: "Éléments justes (relevés, cités, nommés ou identifiés)", pct: 100, valeur: true, part: true,
+        aide: "plusieurs éléments demandés : obtenu = part des éléments justes (1 sur 2 = 0.5). Avec « relevez », l'élément doit venir du document : citation exacte ou reformulation fidèle ; avec « recopiez », le passage exact est exigé." },
+    ],
+    regles: [
+      "Une réponse courte suffit : aucune phrase n'est exigée.",
+      "Des éléments en trop qui sont faux annulent autant d'éléments justes.",
+    ],
+    plafonds: {},
+  },
+  hg_presentation: {
+    nom: "Présentation d'un document",
+    criteres: [
+      { id: "identification", libelle: "Identification : nature, auteur, date (ou source)", pct: 60, valeur: true,
+        aide: "chacun des éléments demandés compte pour une part." },
+      { id: "contexte", libelle: "Contexte historique ou géographique en une phrase", pct: 40,
+        aide: "« la guerre froide », « l'après-guerre en Europe », « la crise des années 1930 ». Une paraphrase du contenu ne remplace pas le contexte. Sans_objet si l'énoncé ne demande pas le contexte." },
+    ],
+    regles: [],
+    plafonds: {},
+  },
+  hg_description: {
+    nom: "Description d'une image",
+    criteres: [
+      { id: "elements", libelle: "Éléments visibles décrits : personnages, lieu, objets, texte de l'affiche", pct: 60, valeur: true },
+      { id: "sens",     libelle: "Sens du document : message, ce qui est dénoncé, montré ou mis en valeur", pct: 40,
+        aide: "sans_objet si la question demande seulement d'identifier ou de décrire." },
+    ],
+    regles: [],
+    plafonds: {
+      sans_interpretation: { pct: 60, libelle: "Description sans interprétation alors que la question en demande une" },
+    },
+  },
+  hg_explication: {
+    nom: "Expliquer, montrer, justifier",
+    criteres: [
+      { id: "idee",   libelle: "Idée juste qui répond à la question", pct: 40, valeur: true },
+      { id: "appui",  libelle: "Appui sur le document : citation ou information précise", pct: 40,
+        aide: "s'il faut deux éléments, chacun compte pour moitié. Une information qui ne figure pas dans le document ne compte pas ici." },
+      { id: "connaissance", libelle: "Connaissance du cours ou mise en relation explicite avec la question", pct: 20,
+        aide: "notion, date, acteur, valeur. Sans_objet si l'énoncé dit seulement « à partir du document » et que l'appui suffit." },
+    ],
+    regles: [],
+    plafonds: {
+      paraphrase:     { pct: 40, libelle: "Document paraphrasé sans explication" },
+      sans_document:  { pct: 50, libelle: "Réponse de cours sans le document demandé" },
+    },
+  },
+  hg_synthese: {
+    nom: "Synthèse : documents et connaissances",
+    criteres: [
+      { id: "idees",         libelle: "Idées principales qui répondent à la consigne, tous ses aspects traités", pct: 40, valeur: true },
+      { id: "documents",     libelle: "Documents exploités (informations tirées de chacun, sans recopier)", pct: 30 },
+      { id: "connaissances", libelle: "Connaissances personnelles : dates, acteurs, exemples, notions absents des documents", pct: 30 },
+    ],
+    regles: [],
+    plafonds: {
+      sans_connaissances: { pct: 60, libelle: "Aucune connaissance personnelle" },
+      sans_documents:     { pct: 60, libelle: "Les documents ne sont pas utilisés" },
+    },
+  },
+  hg_developpement: {
+    nom: "Développement construit",
+    criteres: [
+      { id: "sujet",         libelle: "Sujet compris et toutes ses parties traitées", pct: 25 },
+      { id: "connaissances", libelle: "Connaissances exactes et précises : dates, lieux, acteurs, exemples, notions", pct: 40, valeur: true, quarts: true,
+        aide: "une erreur de fait grave (anachronisme, confusion d'acteurs ou de régimes) coûte une part de ce critère." },
+      { id: "organisation",  libelle: "Organisation : introduction, paragraphes, connecteurs, conclusion", pct: 25 },
+      { id: "redaction",     libelle: "Texte entièrement rédigé, en phrases, à la longueur demandée", pct: 10 },
+    ],
+    regles: [
+      "L'orthographe ne compte que dans « rédaction », et seulement si elle gêne la compréhension.",
+    ],
+    plafonds: {
+      non_redige: { pct: 50, libelle: "Plan, liste ou notes non rédigés" },
+      hors_sujet: { pct: 25, libelle: "Développement largement hors sujet" },
+    },
+  },
+  hg_reperes: {
+    nom: "Repères sur une frise ou une carte",
+    criteres: [
+      { id: "reperes", libelle: "Repères justes : dates, périodes, lieux, espaces, éléments de légende", pct: 100, valeur: true, part: true,
+        aide: "obtenu = part des repères demandés qui sont justes et bien placés. Un nom propre mal orthographié mais reconnaissable est accepté. Un repère placé sur la carte compte s'il est à peu près au bon endroit." },
+    ],
+    regles: [],
+    plafonds: {},
+  },
+  emc_valeur: {
+    nom: "Valeur ou symbole justifié",
+    criteres: [
+      { id: "valeur",        libelle: "Valeur ou symbole pertinent", pct: 40, valeur: true },
+      { id: "justification", libelle: "Justification appuyée sur le document ou la situation", pct: 60,
+        aide: "sans_objet si l'énoncé ne demande aucune justification." },
+    ],
+    regles: [],
+    plafonds: {
+      sans_justification: { pct: 40, libelle: "Valeur sans justification alors qu'elle est demandée" },
+    },
+  },
+  emc_redaction: {
+    nom: "Production écrite (EMC)",
+    criteres: [
+      { id: "consigne",     libelle: "Consigne traitée en entier (tous les éléments demandés)", pct: 30 },
+      { id: "arguments",    libelle: "Arguments et notions de l'EMC : valeurs, droits, institutions, engagement", pct: 40, valeur: true, quarts: true },
+      { id: "forme",        libelle: "Forme demandée respectée : lettre, discours, article, présentation", pct: 15 },
+      { id: "organisation", libelle: "Organisation et longueur demandée", pct: 15 },
+    ],
+    regles: [
+      "La production est personnelle : toute idée pertinente est acceptée, même absente du corrigé.",
+    ],
+    plafonds: {
+      hors_sujet: { pct: 25, libelle: "Production sans rapport avec la consigne" },
+    },
+  },
+};
+Object.assign(GRILLES, GRILLES_HG);
+const PROPRE_MATIERE = id => !!(GRILLES_PC[id] || GRILLES_SVT[id] || GRILLES_TECHNO[id] || GRILLES_HG[id]);
 
 const GRILLE_CONSTRUCTION = { lecture: "lecture", repere: "repere" };
 /* Type 7 : même principe ; sans nature connue, la grille « Programme ». */
@@ -593,6 +713,7 @@ function idGrille(exercise) {
   if (mat === "physique-chimie") return GRILLES_PC[exercise.type] ? exercise.type : null;
   if (mat === "svt") return GRILLES_SVT[exercise.type] ? exercise.type : null;
   if (mat === "technologie") return GRILLES_TECHNO[exercise.type] ? exercise.type : null;
+  if (mat === "histoire" || mat === "geographie") return GRILLES_HG[exercise.type] ? exercise.type : null;
   if (mat !== "mathematiques" && mat !== "maths") return null;
   if (PROPRE_MATIERE(exercise.type)) return null;
   const id = exercise.type === "construction" ? GRILLE_CONSTRUCTION[exercise.nature]
@@ -633,7 +754,7 @@ Une réponse vide, hors sujet ou recopiée de l'énoncé : tous les critères à
 
 /* Le fragment de format JSON à ajouter à la réponse attendue. */
 function formatGrille(g) {
-  return `  "criteres": [${g.criteres.map(c => `{"id": "${c.id}", "obtenu": ${c.quarts ? "1 | 0.75 | 0.5 | 0.25 | 0" : '1 | 0.5 | 0 | "sans_objet"'}, "commentaire": "une phrase courte, adressée à l'élève"}`).join(", ")}],
+  return `  "criteres": [${g.criteres.map(c => `{"id": "${c.id}", "obtenu": ${c.part ? "part des éléments justes, de 0 à 1 (2 sur 3 = 0.67)" : c.quarts ? "1 | 0.75 | 0.5 | 0.25 | 0" : '1 | 0.5 | 0 | "sans_objet"'}, "commentaire": "une phrase courte, adressée à l'élève"}`).join(", ")}],
   "plafond": ${Object.keys(g.plafonds).length ? Object.keys(g.plafonds).map(k => `"${k}"`).join(" | ") + " | null" : "null"},`;
 }
 
@@ -660,7 +781,8 @@ function appliquerGrille(g, parsed, bareme, typeId, opts) {
     const sansObjet = r.obtenu === "sans_objet";
     let obtenu = sansObjet ? 1 : Number(r.obtenu);
     if (!Number.isFinite(obtenu)) obtenu = 0;
-    obtenu = Math.max(0, Math.min(1, c.quarts ? Math.round(obtenu * 4) / 4 : Math.round(obtenu * 2) / 2));
+    /* « part » : part exacte des éléments justes (2 sur 3 = 0.67) ; « quarts » : au quart près ; sinon au demi. */
+    obtenu = Math.max(0, Math.min(1, c.part ? Math.round(obtenu * 100) / 100 : c.quarts ? Math.round(obtenu * 4) / 4 : Math.round(obtenu * 2) / 2));
     const max = bareme * c.pct / 100;
     return {
       id: c.id, libelle: c.libelle, pct: c.pct,
@@ -732,4 +854,4 @@ function appliquerGrille(g, parsed, bareme, typeId, opts) {
   };
 }
 
-module.exports = { GRILLES, GRILLES_PC, GRILLES_SVT, GRILLES_TECHNO, grillePour, idGrille, constructionBloquee, consigneGrille, formatGrille, appliquerGrille };
+module.exports = { GRILLES, GRILLES_PC, GRILLES_SVT, GRILLES_TECHNO, GRILLES_HG, grillePour, idGrille, constructionBloquee, consigneGrille, formatGrille, appliquerGrille };
