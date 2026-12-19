@@ -2730,6 +2730,11 @@ app.post("/exercises/correct", auth, async (req, res) => {
      fait passer ; si elle arrive tout de même, on ne corrige ni ne facture. */
   if (GRILLES.constructionBloquee(exercise)) {
     const schema = exercise.type === "pc_schema";
+    if (exercise.type === "fr_dictee") return res.json({
+      verdict: "partial", non_corrige: true, note: null, score: null,
+      analyse: "La dictée est indisponible pour le moment : cette question n'est pas corrigée et ne compte pas dans ta note.",
+      demarche: "", solution: "", raison_technique: "dictée indisponible",
+    });
     return res.json({
       verdict: "partial", non_corrige: true, note: null, score: null,
       analyse: schema
@@ -2776,7 +2781,7 @@ app.post("/exercises/correct", auth, async (req, res) => {
      résultats ; le correcteur compare au lieu de résoudre. */
   /* Questions ouvertes (démarche libre) : le corrigé donne une démarche
      possible, pas la seule ; toute démarche pertinente est valorisée. */
-  const QUESTIONS_OUVERTES = ["pc_ouverte", "pc_experience", "svt_synthese", "svt_argumentation", "svt_demarche", "techno_argumentation", "hg_synthese", "hg_developpement", "emc_redaction"];
+  const QUESTIONS_OUVERTES = ["pc_ouverte", "pc_experience", "svt_synthese", "svt_argumentation", "svt_demarche", "techno_argumentation", "hg_synthese", "hg_developpement", "emc_redaction", "fr_interpretation", "fr_texte_image", "fr_redaction"];
   const corrigeCtx = formatCorrige(exercise.corrige, grille, exercise.initiative ? "initiative" : QUESTIONS_OUVERTES.includes(idG) ? "ouverte" : null);
   const solutionCtx = corrigeCtx ? corrigeCtx
     : !exercise.solution ? ""
@@ -2928,11 +2933,15 @@ La page peut contenir d'autres exercices : ne corrige que celui indiqué par le 
   /* Lettres et histoire : la grille « démarche / théorème / unités » ne s'applique pas. */
   const consignesDisc = ({
     "français": `
-CONSIGNES PROPRES AU FRANÇAIS (brevet) — elles priment sur les remarques de démarche, de théorème et d'unités ci-dessous, qui ne concernent pas cette épreuve.
-· Compréhension : juge la justesse de l'interprétation et son appui sur le texte (citations, lignes, procédés nommés). Une réponse juste mais non justifiée quand la consigne demande de justifier ne vaut pas tous les points.
-· Grammaire : la terminologie doit être exacte (classe, fonction, temps, mode, propositions).
-· Réécriture : compte les transformations attendues ; chaque mot mal transformé ou mal orthographié retire une part des points.
-· Rédaction (sujet d'imagination ou de réflexion, 40 points) : évalue le respect du sujet et de sa forme, la cohérence et l'organisation, la richesse des idées ou du récit, puis la langue (syntaxe, orthographe, vocabulaire, ponctuation). Une copie très courte ne peut pas obtenir la moyenne. Dans "demarche", propose un plan ou des pistes plutôt qu'un texte complet.
+CONSIGNES PROPRES AU FRANÇAIS (brevet) — elles priment sur les remarques de démarche, de théorème, d'unités, de QCM et de formes numériques ci-dessous, qui ne concernent pas cette épreuve.
+· Texte et image : le texte support (avec ses numéros de ligne) et l'image sont joints. Vérifie sur eux chaque citation et chaque élément que l'élève dit y trouver : une citation inventée ou mal située ne compte pas. Les numéros de ligne figurent dans la marge du texte.
+· Compréhension : juge la justesse de la compréhension et son appui sur le texte. Toute interprétation juste et défendable est acceptée, même formulée autrement que le corrigé. Une réponse juste sans la justification demandée ne vaut pas tous les points.
+· Citations : une citation est recopiée entre guillemets ou désignée par ses lignes ; une paraphrase vague (« dans le texte il dit qu'il a peur ») n'est pas une citation.
+· Procédés : attends le terme exact (comparaison, métaphore, personnification, énumération, gradation, répétition, anaphore, antithèse, hyperbole, champ lexical, ponctuation expressive, discours direct ou indirect, point de vue) et l'effet produit, relié au sens.
+· Grammaire et lexique : le vocabulaire grammatical doit être exact (classe, fonction, temps, mode, valeur, proposition indépendante, principale, subordonnée relative ou conjonctive, juxtaposition, coordination). Les équivalents usuels sont acceptés (« nature » pour « classe », « COD »).
+· Réécriture : compare mot à mot avec la réécriture du corrigé, qui fait foi ; compte une à une les transformations qu'il liste. Un mot transformé mais mal orthographié est une transformation fausse.
+· Rédaction (sujet au choix, 40 points) : repère d'abord quel sujet l'élève a traité (imagination ou réflexion) et juge-le avec les attendus de CE sujet. Pour chaque point du critère « contenu » que tu accordes, cite dans le commentaire le passage de la copie qui le prouve. Dans "demarche", propose les pistes d'amélioration les plus utiles (deux ou trois), pas un texte complet ; dans "solution", résume en deux lignes ce qu'une très bonne copie aurait fait.
+· Orthographe : elle n'est notée que dans la réécriture et dans la rédaction (critère « langue »). Ailleurs, ne retire pas de points pour une faute, sauf si elle rend la réponse fausse (terme grammatical mal écrit au point d'être méconnaissable).
 · Les champs valeur_eleve, valeur_attendue et comparaison restent vides (chaînes vides).`,
     "physique-chimie": `
 CONSIGNES PROPRES À LA PHYSIQUE-CHIMIE (brevet)
@@ -3054,7 +3063,9 @@ ${grille ? GRILLES.formatGrille(grille) + "\n" : ""}  "note": nombre — la note
         messages: [{ role: "user", content: contenu }],
         response_format: { type: "json_object" },   // garantit un JSON valide
         temperature: 0.1,
-        max_tokens: 1400                            // marge : une réponse tronquée casse le JSON
+        /* marge : une réponse tronquée casse le JSON ; la rédaction de français
+           (quatre critères commentés avec citations de la copie) en demande plus */
+        max_tokens: idG === "fr_redaction" ? 2400 : 1400
       })
     });
     if (!mistralRes.ok) {

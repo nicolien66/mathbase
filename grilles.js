@@ -662,7 +662,151 @@ const GRILLES_HG = {
   },
 };
 Object.assign(GRILLES, GRILLES_HG);
-const PROPRE_MATIERE = id => !!(GRILLES_PC[id] || GRILLES_SVT[id] || GRILLES_TECHNO[id] || GRILLES_HG[id]);
+/* ── GRILLES DE FRANÇAIS (brevet) ──────────────────────────────────
+   La dictée (fr_dictee) n'a pas de grille : elle est indisponible pour
+   l'instant, ni corrigée ni comptée. */
+const GRILLES_FR = {
+  fr_reperage: {
+    nom: "Repérer, identifier, relever",
+    criteres: [
+      { id: "valeur", libelle: "Éléments justes (titres, mots relevés, personnages, lieux, réponses identifiées)", pct: 100, valeur: true, part: true,
+        aide: "obtenu = part des éléments attendus qui sont justes (3 titres justes sur 4 = 0.75). Quand le sujet donne les points de chaque sous-question, pondère par ces points. Un titre ou une reformulation juste, même formulé autrement que le corrigé, est accepté." },
+    ],
+    regles: [
+      "Toute formulation qui montre la bonne compréhension est acceptée : le corrigé n'est pas la seule réponse possible.",
+      "Une citation demandée doit être exacte et venir du passage indiqué (lignes).",
+    ],
+    plafonds: {},
+  },
+  fr_justification: {
+    nom: "Réponse justifiée par le texte",
+    criteres: [
+      { id: "reponse",   libelle: "Réponse juste à la question posée", pct: 50,
+        aide: "plusieurs éléments demandés : 1 si tous sont justes, 0.5 si une partie." },
+      { id: "citations", libelle: "Citations ou références au texte qui justifient la réponse", pct: 50, part: true,
+        aide: "obtenu = part des citations demandées qui sont exactes ET pertinentes (1 sur 2 = 0.5). Une citation doit être recopiée entre guillemets ou désignée précisément (lignes) ; une paraphrase vague ne compte pas." },
+    ],
+    regles: [
+      "Si la réponse est fausse, les citations ne rapportent rien.",
+      "Une citation qui ne prouve pas la réponse (hors sujet, mal choisie) ne compte pas.",
+    ],
+    plafonds: {
+      sans_citation: { pct: 50, libelle: "Aucune citation alors que la consigne en demande" },
+    },
+  },
+  fr_procede: {
+    nom: "Procédé d'écriture",
+    criteres: [
+      { id: "identification", libelle: "Procédé nommé avec le terme exact (comparaison, métaphore, énumération, gradation, répétition, anaphore, champ lexical, ponctuation expressive, discours direct, point de vue…)", pct: 35 },
+      { id: "citation",       libelle: "Citation qui illustre précisément ce procédé", pct: 30 },
+      { id: "effet",          libelle: "Effet produit expliqué et relié à la question", pct: 35,
+        aide: "1 si l'effet est précis et relié au sens (« la gradation montre que la peur grandit ») ; 0.5 si l'effet est vague (« ça rend le texte vivant »)." },
+    ],
+    regles: [
+      "Plusieurs procédés demandés : juge chaque critère sur l'ensemble (2 procédés sur 2 nommés = 1, 1 sur 2 = 0.5).",
+      "Un procédé mal nommé mais dont l'élève décrit correctement le fonctionnement : identification 0.5.",
+    ],
+    plafonds: {
+      sans_effet: { pct: 60, libelle: "Procédé nommé et cité, mais aucun effet expliqué" },
+    },
+  },
+  fr_interpretation: {
+    nom: "Interprétation développée",
+    criteres: [
+      { id: "idees",       libelle: "Idées pertinentes qui répondent à la question", pct: 40, valeur: true, quarts: true,
+        aide: "au plus près de la part des éléments attendus présents (2 éléments sur 2 = 1 ; 1 sur 2 = 0.5). Toute interprétation juste et défendable est acceptée, même absente du corrigé." },
+      { id: "appui",       libelle: "Appui précis sur le texte : citations, lignes, procédés", pct: 40,
+        aide: "1 si chaque idée est appuyée sur le texte ; 0.5 si une partie seulement." },
+      { id: "redaction",   libelle: "Réponse rédigée et organisée (phrases complètes, liens logiques)", pct: 20 },
+    ],
+    regles: [
+      "Une réponse personnelle (« selon vous ») est acceptée dès qu'elle est justifiée par le texte.",
+    ],
+    plafonds: {
+      paraphrase:  { pct: 40, libelle: "Réponse qui raconte ou recopie le texte sans l'interpréter" },
+      sans_appui:  { pct: 50, libelle: "Aucun appui sur le texte" },
+    },
+  },
+  fr_texte_image: {
+    nom: "Texte et image",
+    criteres: [
+      { id: "image", libelle: "Analyse précise de l'image : éléments visibles, composition, cadrage, couleurs, lumière, personnages, expressions", pct: 40 },
+      { id: "lien",  libelle: "Lien explicite avec le texte : ressemblances ou différences, appuyées sur le texte", pct: 40, valeur: true,
+        aide: "plusieurs éléments de comparaison demandés : 1 si tous, 0.5 si une partie." },
+      { id: "justification", libelle: "Réponse justifiée et rédigée (avis argumenté quand la question le demande)", pct: 20 },
+    ],
+    regles: [
+      "L'image est jointe : vérifie que chaque élément que l'élève y voit y figure vraiment.",
+      "Un avis (« bonne illustration ou non ») est libre : seule sa justification est notée.",
+    ],
+    plafonds: {
+      sans_lien:   { pct: 50, libelle: "Image décrite sans lien avec le texte" },
+      sans_image:  { pct: 50, libelle: "Réponse qui ne s'appuie pas sur l'image" },
+    },
+  },
+  fr_grammaire: {
+    nom: "Grammaire",
+    criteres: [
+      { id: "valeur", libelle: "Réponses grammaticales justes (classe, fonction, temps, mode, valeur, propositions, accord, manipulation)", pct: 100, valeur: true, part: true,
+        aide: "obtenu = part des éléments attendus qui sont justes, pondérée par les points de chaque sous-question quand le sujet les donne (a) 1 point juste et b) 2 points faux sur 3 = 0.33). Une justification ou une manipulation demandée est un élément à part entière." },
+    ],
+    regles: [
+      "Le vocabulaire grammatical doit être exact. Les équivalents usuels sont acceptés : « nature » pour « classe », « COD » pour « complément d'objet direct », « CC de temps » pour « complément circonstanciel de temps ».",
+      "Une identification juste avec une justification fausse : seule l'identification compte.",
+      "Recopier une phrase ou un passage demandé : une faute de copie qui change la grammaire fait perdre l'élément concerné.",
+    ],
+    plafonds: {},
+  },
+  fr_lexique: {
+    nom: "Lexique : formation, sens, famille de mots",
+    criteres: [
+      { id: "valeur", libelle: "Éléments justes : préfixe, radical, suffixe, sens en contexte, mots de la même famille, synonyme", pct: 100, valeur: true, part: true,
+        aide: "obtenu = part des éléments attendus qui sont justes, pondérée par les points de chaque sous-question quand le sujet les donne. Un sens juste formulé autrement que le corrigé est accepté ; un mot de la même famille doit partager le radical (pas un synonyme)." },
+    ],
+    regles: [
+      "Le sens demandé est celui du mot dans le texte : un sens juste dans l'absolu mais faux dans le contexte ne compte pas.",
+    ],
+    plafonds: {},
+  },
+  fr_reecriture: {
+    nom: "Réécriture",
+    criteres: [
+      { id: "transformations", libelle: "Transformations attendues réussies (pronoms, verbes, accords, déterminants)", pct: 85, valeur: true, part: true,
+        aide: "compte une à une les transformations listées dans le corrigé : obtenu = part de celles qui sont justes et bien orthographiées (9 sur 12 = 0.75)." },
+      { id: "copie", libelle: "Reste du passage recopié sans erreur", pct: 15,
+        aide: "1 sans erreur nouvelle ; 0.5 pour une ou deux erreurs de copie (mot oublié, faute d'orthographe sur un mot inchangé) ; 0 au-delà." },
+    ],
+    regles: [
+      "Une transformation en trop qui est fausse (mot qui ne devait pas changer et qui a changé) annule une transformation juste.",
+      "Un passage incomplet : les transformations du morceau manquant comptent fausses.",
+    ],
+    plafonds: {},
+  },
+  fr_redaction: {
+    nom: "Rédaction (sujet au choix)",
+    criteres: [
+      { id: "consigne", libelle: "Sujet choisi traité et respecté : forme imposée, point de vue, éléments demandés, question posée", pct: 20,
+        aide: "identifie d'abord le sujet choisi (imagination ou réflexion) et juge-le seul. 1 si toutes les contraintes sont respectées, 0.5 si une manque." },
+      { id: "contenu", libelle: "Contenu : richesse du récit (imagination) ou qualité des arguments (réflexion)", pct: 30, quarts: true,
+        aide: "quatre points vérifiables, 0.25 chacun, à prouver par une citation de la copie dans le commentaire (sans citation, le point n'est pas accordé). IMAGINATION : 1) cadre installé (qui, où, quand) et cohérent avec le texte étudié ; 2) une histoire qui avance (départ, événement ou tension, péripétie, vraie fin) ; 3) un récit développé : au moins deux parmi description avec sensations, sentiments ou pensées du personnage, dialogue ou paroles rapportées ; 4) une écriture travaillée : vocabulaire précis et varié et au moins un effet (comparaison, gradation, suspense, procédé du texte étudié). RÉFLEXION : 1) un argument clair qui répond à la question ; 2) un deuxième argument distinct ; 3) des exemples précis, dont au moins une référence à une lecture, une œuvre ou un fait ; 4) une réflexion nuancée (autre point de vue, limite) ou une prise de position justifiée." },
+      { id: "organisation", libelle: "Organisation et cohérence : paragraphes, enchaînements, introduction et conclusion (réflexion), progression claire (récit)", pct: 15 },
+      { id: "langue", libelle: "Maîtrise de la langue", pct: 35, quarts: true,
+        aide: "quatre points, 0.25 chacun : 1) phrases correctement construites ; 2) orthographe grammaticale (accords, conjugaison) ; 3) orthographe lexicale et vocabulaire juste ; 4) ponctuation et temps du récit ou du discours maîtrisés. Un point est acquis si les erreurs sont rares (au plus une environ toutes les cinquante mots) ; il ne l'est pas si elles sont fréquentes." },
+    ],
+    regles: [
+      "La rédaction est personnelle : la copie modèle n'en est qu'une possibilité. Ne pénalise ni l'originalité ni un choix d'histoire ou d'arguments différent.",
+      "Un même défaut n'est pénalisé qu'une fois : la forme imposée relève de « consigne », les fautes de « langue », la richesse de « contenu ».",
+      "Longueur : 35 lignes manuscrites demandées représentent environ 300 mots au clavier.",
+    ],
+    plafonds: {
+      hors_sujet:      { pct: 25, libelle: "Texte sans rapport avec les deux sujets proposés" },
+      trop_court:      { pct: 50, libelle: "Texte de moins de la moitié de la longueur demandée (moins d'environ 150 mots)" },
+      un_seul_argument:{ pct: 60, libelle: "Sujet de réflexion traité avec un seul argument" },
+    },
+  },
+};
+Object.assign(GRILLES, GRILLES_FR);
+const PROPRE_MATIERE = id => !!(GRILLES_PC[id] || GRILLES_SVT[id] || GRILLES_TECHNO[id] || GRILLES_HG[id] || GRILLES_FR[id] || id === "fr_dictee");
 
 const GRILLE_CONSTRUCTION = { lecture: "lecture", repere: "repere" };
 /* Type 7 : même principe ; sans nature connue, la grille « Programme ». */
@@ -703,7 +847,7 @@ function grilleInitiative(id) {
 /* La construction géométrique (règle, compas) n'est pas encore possible sur
    ordinateur : ces questions sont mises de côté, ni corrigées ni comptées. */
 function constructionBloquee(exercise) {
-  return !!(exercise && ((exercise.type === "construction" && exercise.nature === "geo") || exercise.type === "pc_schema"));
+  return !!(exercise && ((exercise.type === "construction" && exercise.nature === "geo") || exercise.type === "pc_schema" || exercise.type === "fr_dictee"));
 }
 
 /* L'identifiant de la grille qui s'applique, ou null (correction globale). */
@@ -714,6 +858,7 @@ function idGrille(exercise) {
   if (mat === "svt") return GRILLES_SVT[exercise.type] ? exercise.type : null;
   if (mat === "technologie") return GRILLES_TECHNO[exercise.type] ? exercise.type : null;
   if (mat === "histoire" || mat === "geographie") return GRILLES_HG[exercise.type] ? exercise.type : null;
+  if (mat === "francais") return GRILLES_FR[exercise.type] ? exercise.type : null;
   if (mat !== "mathematiques" && mat !== "maths") return null;
   if (PROPRE_MATIERE(exercise.type)) return null;
   const id = exercise.type === "construction" ? GRILLE_CONSTRUCTION[exercise.nature]
@@ -819,6 +964,12 @@ function appliquerGrille(g, parsed, bareme, typeId, opts) {
     pct = 0;
     regle = "Information prise dans la mauvaise source : elle ne compte pas.";
   }
+  /* Réponse justifiée (français) : des citations n'appuient pas une réponse fausse. */
+  if (typeId === "fr_justification" && lignes[0].obtenu === 0 && !vides) {
+    lignes.forEach(l => { if (!l.sans_objet) { l.obtenu = 0; l.statut = "non"; } l.points = 0; });
+    pct = 0;
+    regle = "Réponse fausse : les citations ne peuvent pas la justifier.";
+  }
   /* Choix justifié : un mauvais choix ne se rattrape pas par la justification. */
   if (typeId === "svt_choix_justifie" && lignes[0].obtenu === 0 && !vides) {
     lignes.forEach(l => { if (!l.sans_objet) { l.obtenu = 0; l.statut = "non"; } l.points = 0; });
@@ -854,4 +1005,4 @@ function appliquerGrille(g, parsed, bareme, typeId, opts) {
   };
 }
 
-module.exports = { GRILLES, GRILLES_PC, GRILLES_SVT, GRILLES_TECHNO, GRILLES_HG, grillePour, idGrille, constructionBloquee, consigneGrille, formatGrille, appliquerGrille };
+module.exports = { GRILLES, GRILLES_PC, GRILLES_SVT, GRILLES_TECHNO, GRILLES_HG, GRILLES_FR, grillePour, idGrille, constructionBloquee, consigneGrille, formatGrille, appliquerGrille };

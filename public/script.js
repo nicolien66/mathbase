@@ -1487,7 +1487,11 @@ const POINTS_AUTOMATISMES = 6;
    corrigée ni comptée dans la note. Un widget de tracé, s'il en a un, la
    rendrait faisable. */
 function constructionBloquee(q) {
-  return !!(q && ((q.type === "construction" && q.nature === "geo") || q.type === "pc_schema") && !q.interactif);
+  return !!(q && ((q.type === "construction" && q.nature === "geo") || q.type === "pc_schema" || q.type === "fr_dictee") && !q.interactif);
+}
+/* Ce qui est mis de côté, pour le dire à l'élève. */
+function natureBloquee(q) {
+  return q.type === "fr_dictee" ? "dictée" : q.type === "pc_schema" ? "schéma" : "construction";
 }
 /* Questions qui restent à traiter, sans les constructions mises de côté. */
 function questionsRestantes() {
@@ -1550,7 +1554,7 @@ function examNavHTML() {
     const a = EXAM.answers[i];
     const horsNote = constructionBloquee(q);
     const etat = horsNote ? "passee" : !a ? "vierge" : a.skipped ? "passee" : "faite";
-    const titre = horsNote ? (q.type === "pc_schema" ? "schéma — hors note" : "construction — hors note") : !a ? "pas encore traitée" : a.skipped ? "passée — à reprendre" : "déjà validée";
+    const titre = horsNote ? (q.type === "fr_dictee" ? "dictée — indisponible" : natureBloquee(q) + " — hors note") : !a ? "pas encore traitée" : a.skipped ? "passée — à reprendre" : "déjà validée";
     const ici = i === EXAM.index ? " ici" : "";
     return `<button type="button" class="exam-nav-case ${etat}${ici}" data-go="${i}"
       title="Question ${i + 1} — ${titre}">${i + 1}</button>`;
@@ -1713,7 +1717,7 @@ function paintExamQuestion() {
      complet reste accessible, replié. */
   if (window.MB_DICTEE) MB_DICTEE.arreter();
   /* Dictée du brevet : pas d'énoncé dans le PDF, le texte est lu à voix haute. */
-  const dictee = !!(q.dictee && q.dictee.texte && window.MB_DICTEE);
+  const dictee = !!(q.dictee && q.dictee.texte && window.MB_DICTEE) && q.type !== "fr_dictee";
   const docs = !dictee && modeDocuments(q);
   const qzDocs = docs ? EXAM.zones.q[q._zi] : null;
   const longue = !!(qzDocs && qzDocs.long);
@@ -1745,6 +1749,8 @@ function paintExamQuestion() {
     + `font-size:1.35rem;margin:.9rem 0 .3rem">${escapeHtml(label)}</div>`
     + (dictee
       ? `<div class="exam-notice" style="margin-top:0">\u00c9cris le texte dict\u00e9 dans la zone ci-dessous, puis valide : ta copie sera compar\u00e9e au texte officiel.</div>`
+      : q.type === "fr_dictee"
+      ? `<div class="exam-notice exam-bloquee" style="margin-top:0">\ud83d\udd07 La <strong>dict\u00e9e est indisponible</strong> pour le moment. <strong>Passe cette question</strong> : elle n'est pas corrig\u00e9e et ne compte pas dans ta note.</div>`
       : constructionBloquee(q)
       ? `<div class="exam-notice exam-bloquee" style="margin-top:0">\ud83d\udcd0 Cette question demande ${q.type === "pc_schema" ? "un <strong>sch\u00e9ma</strong> (circuit ou force repr\u00e9sent\u00e9e)" : "une <strong>construction \u00e0 la r\u00e8gle et au compas</strong>"}, qui ne peut pas encore se faire sur ordinateur. <strong>Passe cette question</strong> : elle n'est pas corrig\u00e9e et ne compte pas dans ta note.</div>`
       : `<div class="exam-notice" style="margin-top:0">Traite <strong>uniquement</strong> cette question${zone ? "" : " dans le sujet ci-dessus"}, puis r\u00e9dige ta r\u00e9ponse.</div>`
@@ -1937,6 +1943,10 @@ const GRILLE_EN_COURS = {
   techno_choix_justifie: "Choix justifié", techno_codage: "Codage numérique",
   techno_argumentation: "Enjeux, usagers, besoin",
   /* histoire-géographie et EMC */
+  fr_reperage: "Repérer, identifier, relever", fr_justification: "Réponse justifiée par le texte",
+  fr_procede: "Procédé d'écriture", fr_interpretation: "Interprétation développée",
+  fr_texte_image: "Texte et image", fr_grammaire: "Grammaire", fr_lexique: "Lexique",
+  fr_reecriture: "Réécriture", fr_redaction: "Rédaction (sujet au choix)",
   hg_releve: "Relever, citer, nommer", hg_presentation: "Présentation d'un document",
   hg_description: "Description d'une image", hg_explication: "Expliquer, montrer, justifier",
   hg_synthese: "Synthèse : documents et connaissances", hg_developpement: "Développement construit",
@@ -1950,7 +1960,7 @@ function grilleDe(q) {
   const id = q.type === "construction" ? ({ lecture: "lecture", repere: "repere" })[q.nature]
     : q.type === "programme" ? (({ reponse: "reponse", completer: "completer", script: "programme" })[q.nature] || "programme")
     : q.type;
-  if (q.initiative && !/^(pc|svt|techno|hg|emc)_/.test(id || "")) return (id && GRILLE_EN_COURS[id] ? id : "probleme") + "+initiative";
+  if (q.initiative && !/^(pc|svt|techno|hg|emc|fr)_/.test(id || "")) return (id && GRILLE_EN_COURS[id] ? id : "probleme") + "+initiative";
   return id && GRILLE_EN_COURS[id] ? id : null;
 }
 /* Titre du panneau pendant la vérification. */
@@ -2087,8 +2097,12 @@ function pagesPourCorrection(q) {
   /* l'annexe est déjà là quand l'élève y répond dans le widget */
   const docs = documentsCites(q, z, zq).filter(d => !(pagesWidget.length && /annexe|document[- ]r[ée]ponses?/i.test(d.t)));
   const pagesDocs = [].concat(...docs.map(d => pagesDoc(d.z)));
+  /* « pt » : pages du texte support et de l'image (français), posées à la
+     main. Les questions sont imprimées après le texte : sans elles, le
+     correcteur ne pourrait vérifier ni les citations ni les lignes. */
+  const pagesTexte = Array.isArray(zq.pt) ? zq.pt.map(Number) : [];
   const dansSujet = n => n >= 1 && (!q.pages_total || n <= q.pages_total);
-  const utiles = [...new Set(pagesQ.concat(pagesWidget, pagesDocs))].filter(dansSujet);
+  const utiles = [...new Set(pagesQ.concat(pagesWidget, pagesDocs, pagesTexte))].filter(dansSujet);
   const max = Math.max(PAGES_MAX_CORRECTION, Math.min(PAGES_MAX_DOCUMENTS, utiles.length));
   const voulues = [...new Set(utiles.concat(pagesEx.slice(0, 1), pagesEx, base))]
     .filter(dansSujet)
@@ -2211,7 +2225,7 @@ function finishExam() {
     if (constructionBloquee(q)) return `<div class="exam-bilan-ligne skip">
         <div class="exam-bilan-tete">
           <span class="exam-bilan-q">${escapeHtml(qLabel(q, i))}</span>
-          <span class="exam-bilan-note skip">${q.type === "pc_schema" ? "schéma" : "construction"} — hors note</span>
+          <span class="exam-bilan-note skip">${q.type === "fr_dictee" ? "dictée — indisponible" : natureBloquee(q) + " — hors note"}</span>
         </div></div>`;
     const bar = baremeQuestion(q)
       || (poidsParties ? poidsParties[i]
@@ -2265,7 +2279,9 @@ function finishExam() {
       ${sur20 !== null ? `<div class="exam-bilan-sur20">soit ${String(sur20).replace(".", ",")} / 20</div>` : ""}
     </div>
     ${nonTraitees ? `<div class="exam-notice">${nonTraitees} question${nonTraitees > 1 ? "s n'ont" : " n'a"} pas été traitée${nonTraitees > 1 ? "s" : ""} : elle${nonTraitees > 1 ? "s comptent" : " compte"} pour zéro, comme sur une vraie copie.</div>` : ""}
-    ${nHorsNote ? `<div class="exam-notice">${nHorsNote} question${nHorsNote > 1 ? "s" : ""} ${EXAM.qs.some(x => x.type === "pc_schema") ? "de schéma" : "de construction à la règle et au compas"} ${nHorsNote > 1 ? "ne sont" : "n'est"} pas encore faisable${nHorsNote > 1 ? "s" : ""} sur ordinateur : ${nHorsNote > 1 ? "elles ne comptent" : "elle ne compte"} pas dans la note.</div>` : ""}
+    ${nHorsNote ? `<div class="exam-notice">${EXAM.qs.every(x => !constructionBloquee(x) || x.type === "fr_dictee")
+      ? `La dictée est indisponible pour le moment : elle ne compte pas dans la note.`
+      : `${nHorsNote} question${nHorsNote > 1 ? "s" : ""} ${EXAM.qs.some(x => x.type === "pc_schema") ? "de schéma" : "de construction à la règle et au compas"} ${nHorsNote > 1 ? "ne sont" : "n'est"} pas encore faisable${nHorsNote > 1 ? "s" : ""} sur ordinateur : ${nHorsNote > 1 ? "elles ne comptent" : "elle ne compte"} pas dans la note.`}</div>` : ""}
     ${notees < EXAM.qs.length - nonTraitees - nHorsNote ? `<div class="exam-notice">Certaines questions n'ont pas pu être notées : la note globale ne porte que sur celles qui l'ont été.</div>` : ""}
     ${poidsParties
       ? `<div class="exam-notice">Le sujet n'indique pas de barème. Il a été découpé en deux parties comptant chacune pour 10 points sur 20 : ${EXAM.qs.length - nbProblemes} question${EXAM.qs.length - nbProblemes > 1 ? "s" : ""} d'un côté, ${nbProblemes} problème${nbProblemes > 1 ? "s" : ""} de l'autre.</div>`
