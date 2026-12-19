@@ -172,6 +172,147 @@ const GRILLES = {
 };
 
 /* Type 6 : la nature de la question choisit la grille. */
+/* ── GRILLES DE PHYSIQUE-CHIMIE (brevet) ───────────────────────────────
+   Même principe qu'en maths : chaque question du découpage porte un type
+   « pc_… », le correcteur juge les critères, le serveur compte. Les
+   pourcentages s'appliquent aux points de la question indiqués dans le sujet.
+   Le type « pc_schema » (schéma de circuit, force à représenter) n'est pas
+   faisable au clavier : il est mis de côté comme la construction en maths. */
+const GRILLES_PC = {
+  pc_reponse: {
+    nom: "Réponse courte",
+    criteres: [
+      { id: "valeur", libelle: "Réponse juste (bon choix, bon nom, bon élément)", pct: 100, valeur: true,
+        aide: "toute formulation qui désigne clairement la bonne réponse est acceptée. Si l'énoncé demande plusieurs éléments (« citer deux… », « nommer m et g et leur unité »), obtenu = part des éléments justes (1 = tous, 0.5 = environ la moitié, 0 = aucun)." },
+    ],
+    regles: [
+      "Aucune justification n'est exigée, sauf si l'énoncé en demande une.",
+      "QCM : plusieurs réponses données quand une seule est demandée, obtenu 0. Si l'énoncé demande d'identifier TOUTES les propositions exactes, obtenu 1 seulement si la liste est exacte, 0.5 s'il manque ou s'ajoute une seule proposition.",
+    ],
+    plafonds: {},
+  },
+  pc_lecture: {
+    nom: "Lecture d'un document",
+    criteres: [
+      { id: "source", libelle: "Bonne source : bonne courbe, bonne ligne ou bonne colonne, bon document", pct: 30 },
+      { id: "valeur", libelle: "Valeur ou information juste, à une demi-graduation près", pct: 50, valeur: true },
+      { id: "unite",  libelle: "Unité présente et juste", pct: 20,
+        aide: "sans_objet si l'information lue n'a pas d'unité (un nom, un gaz, un domaine)." },
+    ],
+    regles: [
+      "Une valeur prise dans la mauvaise source vaut 0 sur « source » et sur « valeur ».",
+      "Si la question demande en plus un petit calcul (écart, comparaison), il compte dans « valeur ».",
+    ],
+    plafonds: {},
+  },
+  pc_calcul: {
+    nom: "Calcul avec une relation",
+    criteres: [
+      { id: "relation",    libelle: "Relation adaptée, écrite en lettres ou visible dans le calcul", pct: 30,
+        aide: "v = d/t, P = m × g, ρ = m/V, E = P × t, Ec = ½ m v²… Une relation inversée (t = v/d) : 0." },
+      { id: "grandeurs",   libelle: "Grandeurs bien identifiées et converties", pct: 20,
+        aide: "min en h ou en s, g en kg, km en m, kWh, ms en s… sans_objet si aucune conversion n'est nécessaire." },
+      { id: "application", libelle: "Application numérique juste", pct: 25 },
+      { id: "resultat",    libelle: "Résultat avec son unité, et phrase de réponse si elle est demandée", pct: 25, valeur: true,
+        aide: "toute unité juste est acceptée (km/h, m/s, kWh, Wh, J). Un arrondi raisonnable suffit : les chiffres significatifs ne sont pas exigés au collège." },
+    ],
+    regles: [
+      "Erreur reportée : une conversion fausse reprise correctement ensuite n'est pénalisée qu'une fois, dans « grandeurs ».",
+      "Un calcul juste dont la relation est visible dans l'application numérique n'est pas pénalisé pour l'absence de la forme littérale.",
+    ],
+    plafonds: {
+      relation_fausse: { pct: 25, libelle: "Relation fausse ou inversée" },
+      sans_calcul:     { pct: 30, libelle: "Résultat donné sans aucun calcul alors que la question demande un calcul" },
+    },
+  },
+  pc_qualitatif: {
+    nom: "Justification qualitative",
+    criteres: [
+      { id: "reponse",  libelle: "Réponse juste (physique ou chimique, acide ou basique, série ou dérivation…)", pct: 40, valeur: true },
+      { id: "argument", libelle: "Argument scientifique : critère du cours ou donnée du document", pct: 60,
+        aide: "par exemple l'apparition d'une nouvelle espèce chimique, un pH comparé à 7, une fréquence comparée aux limites d'audition. Un argument qui reformule la question ne compte pas. Changement de couleur, d'aspect ou de température seul : pas une preuve de transformation chimique." },
+    ],
+    regles: [
+      "Si la question ne demande qu'une explication (« expliquer pourquoi… », « montrer que… »), « reponse » juge la conclusion et « argument » l'explication.",
+    ],
+    plafonds: {
+      sans_argument:     { pct: 40, libelle: "Réponse juste sans argument alors qu'une justification est demandée" },
+      conclusion_fausse: { pct: 25, libelle: "Argument juste mais conclusion fausse" },
+    },
+  },
+  pc_chimie: {
+    nom: "Atomes, molécules, ions, équations",
+    criteres: [
+      { id: "ecriture",  libelle: "Écriture exacte : symboles (bonne casse), indices, charges", pct: 50, valeur: true,
+        aide: "Co n'est pas CO ; Cu²⁺ et non Cu ou Cu+. Sans_objet si aucune formule n'est à écrire : la note porte alors sur les deux autres critères." },
+      { id: "comptage",  libelle: "Nombre d'atomes, de protons, d'électrons exact, ou conservation dans l'équation", pct: 30,
+        aide: "un atome est neutre : autant d'électrons que de protons ; un ion a gagné ou perdu des électrons. Sans_objet si rien n'est à compter." },
+      { id: "vocabulaire", libelle: "Vocabulaire juste : atome, molécule, ion, réactif, produit, élément", pct: 20,
+        aide: "sans_objet s'il n'est pas demandé." },
+    ],
+    regles: [
+      "Confusion entre indice et coefficient : faute sur « comptage ».",
+      "Quand l'énoncé demande de justifier, la justification compte dans le critère qu'elle soutient.",
+    ],
+    plafonds: {},
+  },
+  pc_mouvement: {
+    nom: "Description d'un mouvement",
+    criteres: [
+      { id: "trajectoire",   libelle: "Trajectoire nommée : rectiligne, circulaire, curviligne", pct: 35 },
+      { id: "vitesse",       libelle: "Évolution de la vitesse : uniforme, accéléré, ralenti", pct: 35, valeur: true,
+        aide: "« rapide » ou « lent » ne remplace pas « accéléré » ou « ralenti »." },
+      { id: "justification", libelle: "Justification par le document : écarts entre positions, durées égales, forme de la trajectoire", pct: 30,
+        aide: "sans_objet si l'énoncé précise qu'aucune justification n'est attendue." },
+    ],
+    regles: [
+      "Confondre trajectoire et vitesse (« mouvement accéléré » pour décrire la forme) coûte les deux critères concernés.",
+    ],
+    plafonds: {},
+  },
+  pc_energie: {
+    nom: "Énergie et conversions",
+    criteres: [
+      { id: "formes",     libelle: "Formes d'énergie justes : électrique, thermique, cinétique, potentielle, lumineuse, chimique…", pct: 50, valeur: true },
+      { id: "chaine",     libelle: "Chaîne cohérente : convertisseur, énergie reçue, utile, perdue, dans le bon sens", pct: 30,
+        aide: "sans_objet si la question ne porte que sur le nom d'une forme d'énergie." },
+      { id: "vocabulaire", libelle: "Vocabulaire précis : énergie et puissance, convertir et non créer", pct: 20 },
+    ],
+    regles: [
+      "Un calcul d'énergie ou de rendement relève de « Calcul avec une relation » ; s'il fait partie de la question, il compte dans « formes ».",
+    ],
+    plafonds: {},
+  },
+  pc_experience: {
+    nom: "Démarche expérimentale",
+    criteres: [
+      { id: "grandeurs",  libelle: "Grandeur étudiée et grandeur mesurée identifiées", pct: 25 },
+      { id: "variable",   libelle: "Un seul paramètre change, les autres restent identiques", pct: 30,
+        aide: "sans_objet pour un test d'identification (ion, gaz) ou une mesure simple." },
+      { id: "protocole",  libelle: "Matériel, étapes et mesures cohérents avec l'objectif", pct: 25,
+        aide: "l'élève ne peut pas dessiner : un protocole décrit par écrit vaut un schéma légendé." },
+      { id: "conclusion", libelle: "Observation ou conclusion attendue, justifiée par les résultats sans les dépasser", pct: 20 },
+    ],
+    regles: [
+      "Les aspects de sécurité ne sont exigés que si l'énoncé les demande.",
+    ],
+    plafonds: {},
+  },
+  pc_ouverte: {
+    nom: "Question ouverte",
+    criteres: [
+      { id: "niveau", libelle: "Niveau de maîtrise de la démarche", pct: 100, valeur: true, quarts: true,
+        aide: "0 = rien d'exploitable ; 0.25 = insuffisant (une donnée utile repérée) ; 0.5 = fragile (démarche amorcée, non aboutie) ; 0.75 = satisfaisant (démarche complète, une erreur ou une conclusion manquante) ; 1 = très satisfaisant (démarche complète et juste, calculs justes, conclusion rédigée qui répond à la question)." },
+    ],
+    regles: [
+      "Évalue ensemble : problème compris et données utiles triées, stratégie pertinente (plusieurs méthodes valides possibles), calculs justes, conclusion avec le vocabulaire scientifique. Dans le commentaire, dis ce qui a été réussi et ce qui manque pour le niveau suivant.",
+      "Toute démarche, même partielle, est prise en compte : une recherche juste mais inachevée vaut au moins 0.5.",
+    ],
+    plafonds: {},
+  },
+};
+Object.assign(GRILLES, GRILLES_PC);
+
 const GRILLE_CONSTRUCTION = { lecture: "lecture", repere: "repere" };
 /* Type 7 : même principe ; sans nature connue, la grille « Programme ». */
 const GRILLE_PROGRAMME = { reponse: "reponse", completer: "completer", script: "programme" };
@@ -211,14 +352,16 @@ function grilleInitiative(id) {
 /* La construction géométrique (règle, compas) n'est pas encore possible sur
    ordinateur : ces questions sont mises de côté, ni corrigées ni comptées. */
 function constructionBloquee(exercise) {
-  return !!(exercise && exercise.type === "construction" && exercise.nature === "geo");
+  return !!(exercise && ((exercise.type === "construction" && exercise.nature === "geo") || exercise.type === "pc_schema"));
 }
 
 /* L'identifiant de la grille qui s'applique, ou null (correction globale). */
 function idGrille(exercise) {
   if (!exercise) return null;
   const mat = String(exercise.matiere || "mathematiques");
+  if (mat === "physique-chimie") return GRILLES_PC[exercise.type] ? exercise.type : null;
   if (mat !== "mathematiques" && mat !== "maths") return null;
+  if (GRILLES_PC[exercise.type]) return null;
   const id = exercise.type === "construction" ? GRILLE_CONSTRUCTION[exercise.nature]
     : exercise.type === "programme" ? (GRILLE_PROGRAMME[exercise.nature] || "programme")
     : exercise.type;
@@ -228,7 +371,7 @@ function idGrille(exercise) {
 /* La grille qui s'applique à une question, ou null (correction globale). */
 function grillePour(exercise) {
   const id = idGrille(exercise);
-  if (exercise && exercise.initiative) {
+  if (exercise && exercise.initiative && !GRILLES_PC[exercise.type]) {
     const mat = String(exercise.matiere || "mathematiques");
     if (mat !== "mathematiques" && mat !== "maths") return null;
     return grilleInitiative(id);
@@ -248,7 +391,7 @@ Critères (dans cet ordre) :
 ${lignes}
 Pour chaque critère, donne "obtenu" :
   1 = pleinement satisfait ; 0.5 = en partie ; 0 = absent ou faux ;
-  "sans_objet" = le critère ne s'applique pas à cette question (il est alors compté comme acquis).
+  "sans_objet" = le critère ne s'applique pas à cette question (il est alors compté comme acquis).${g.criteres.some(c => c.quarts) ? "\n  Pour « niveau », utilise l'échelle 0, 0.25, 0.5, 0.75, 1 décrite ci-dessus." : ""}
 ${g.regles.map(r => "· " + r).join("\n")}${plaf ? `
 Plafonds (au plus UN, le plus sévère qui s'applique ; null sinon) :
 ${plaf}` : ""}
@@ -257,7 +400,7 @@ Une réponse vide, hors sujet ou recopiée de l'énoncé : tous les critères à
 
 /* Le fragment de format JSON à ajouter à la réponse attendue. */
 function formatGrille(g) {
-  return `  "criteres": [${g.criteres.map(c => `{"id": "${c.id}", "obtenu": 1 | 0.5 | 0 | "sans_objet", "commentaire": "une phrase courte, adressée à l'élève"}`).join(", ")}],
+  return `  "criteres": [${g.criteres.map(c => `{"id": "${c.id}", "obtenu": ${c.quarts ? "1 | 0.75 | 0.5 | 0.25 | 0" : '1 | 0.5 | 0 | "sans_objet"'}, "commentaire": "une phrase courte, adressée à l'élève"}`).join(", ")}],
   "plafond": ${Object.keys(g.plafonds).length ? Object.keys(g.plafonds).map(k => `"${k}"`).join(" | ") + " | null" : "null"},`;
 }
 
@@ -284,7 +427,7 @@ function appliquerGrille(g, parsed, bareme, typeId, opts) {
     const sansObjet = r.obtenu === "sans_objet";
     let obtenu = sansObjet ? 1 : Number(r.obtenu);
     if (!Number.isFinite(obtenu)) obtenu = 0;
-    obtenu = Math.max(0, Math.min(1, Math.round(obtenu * 2) / 2));
+    obtenu = Math.max(0, Math.min(1, c.quarts ? Math.round(obtenu * 4) / 4 : Math.round(obtenu * 2) / 2));
     const max = bareme * c.pct / 100;
     return {
       id: c.id, libelle: c.libelle, pct: c.pct,
@@ -315,12 +458,25 @@ function appliquerGrille(g, parsed, bareme, typeId, opts) {
     regle = "Réponse fausse : seule la démarche de recherche rapporte des points.";
   }
 
+  /* Lecture de document : une valeur prise dans la mauvaise source ne vaut rien. */
+  if (typeId === "pc_lecture" && lignes[0].obtenu === 0 && !vides) {
+    lignes.forEach(l => { if (!l.sans_objet) { l.obtenu = 0; l.statut = "non"; } l.points = 0; });
+    pct = 0;
+    regle = "Information prise dans la mauvaise source : elle ne compte pas.";
+  }
+
   /* Plafond éventuel. */
   let plafond = null;
   const p = parsed.plafond && g.plafonds[parsed.plafond];
   if (p && pct > p.pct) { plafond = { id: parsed.plafond, libelle: p.libelle, pct: p.pct }; pct = p.pct; }
 
-  const brute = bareme * pct / 100;
+  let brute = bareme * pct / 100;
+  /* Calcul de physique-chimie sur 1 point ou moins : deux blocs, la démarche
+     (relation, grandeurs, calcul) puis le résultat avec son unité. */
+  if (typeId === "pc_calcul" && bareme <= 1 && !plafond) {
+    const dem = (lignes[0].obtenu * 30 + lignes[1].obtenu * 20 + lignes[2].obtenu * 25) / 75;
+    brute = bareme * ((dem >= 0.75 ? 0.5 : 0) + (lignes[3].obtenu >= 1 ? 0.5 : 0));
+  }
   let note = Math.max(0, Math.min(bareme, Math.round(brute * 2) / 2));
   /* Une valeur finale juste ne descend jamais à 0. */
   if (note === 0 && valeurJuste && !vides && pct > 0) note = Math.min(0.5, bareme);
@@ -337,4 +493,4 @@ function appliquerGrille(g, parsed, bareme, typeId, opts) {
   };
 }
 
-module.exports = { GRILLES, grillePour, idGrille, constructionBloquee, consigneGrille, formatGrille, appliquerGrille };
+module.exports = { GRILLES, GRILLES_PC, grillePour, idGrille, constructionBloquee, consigneGrille, formatGrille, appliquerGrille };

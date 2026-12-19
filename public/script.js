@@ -1487,7 +1487,7 @@ const POINTS_AUTOMATISMES = 6;
    corrigée ni comptée dans la note. Un widget de tracé, s'il en a un, la
    rendrait faisable. */
 function constructionBloquee(q) {
-  return !!(q && q.type === "construction" && q.nature === "geo" && !q.interactif);
+  return !!(q && ((q.type === "construction" && q.nature === "geo") || q.type === "pc_schema") && !q.interactif);
 }
 /* Questions qui restent à traiter, sans les constructions mises de côté. */
 function questionsRestantes() {
@@ -1550,7 +1550,7 @@ function examNavHTML() {
     const a = EXAM.answers[i];
     const horsNote = constructionBloquee(q);
     const etat = horsNote ? "passee" : !a ? "vierge" : a.skipped ? "passee" : "faite";
-    const titre = horsNote ? "construction — hors note" : !a ? "pas encore traitée" : a.skipped ? "passée — à reprendre" : "déjà validée";
+    const titre = horsNote ? (q.type === "pc_schema" ? "schéma — hors note" : "construction — hors note") : !a ? "pas encore traitée" : a.skipped ? "passée — à reprendre" : "déjà validée";
     const ici = i === EXAM.index ? " ici" : "";
     return `<button type="button" class="exam-nav-case ${etat}${ici}" data-go="${i}"
       title="Question ${i + 1} — ${titre}">${i + 1}</button>`;
@@ -1746,7 +1746,7 @@ function paintExamQuestion() {
     + (dictee
       ? `<div class="exam-notice" style="margin-top:0">\u00c9cris le texte dict\u00e9 dans la zone ci-dessous, puis valide : ta copie sera compar\u00e9e au texte officiel.</div>`
       : constructionBloquee(q)
-      ? `<div class="exam-notice exam-bloquee" style="margin-top:0">\ud83d\udcd0 Cette question demande une <strong>construction \u00e0 la r\u00e8gle et au compas</strong>, qui ne peut pas encore se faire sur ordinateur. <strong>Passe cette question</strong> : elle n'est pas corrig\u00e9e et ne compte pas dans ta note.</div>`
+      ? `<div class="exam-notice exam-bloquee" style="margin-top:0">\ud83d\udcd0 Cette question demande ${q.type === "pc_schema" ? "un <strong>sch\u00e9ma</strong> (circuit ou force repr\u00e9sent\u00e9e)" : "une <strong>construction \u00e0 la r\u00e8gle et au compas</strong>"}, qui ne peut pas encore se faire sur ordinateur. <strong>Passe cette question</strong> : elle n'est pas corrig\u00e9e et ne compte pas dans ta note.</div>`
       : `<div class="exam-notice" style="margin-top:0">Traite <strong>uniquement</strong> cette question${zone ? "" : " dans le sujet ci-dessus"}, puis r\u00e9dige ta r\u00e9ponse.</div>`
         + (q.type === "construction" && q.nature === "repere"
           ? `<div class="exam-notice" style="margin-top:.4rem">Tu ne peux pas tracer ici : \u00e9cris les <strong>coordonn\u00e9es des points</strong> que tu places, ou les points (tableau de valeurs) qui te servent \u00e0 tracer la droite ou la courbe.</div>`
@@ -1917,6 +1917,12 @@ const GRILLE_EN_COURS = {
   verification: "Vérification", interpretation: "Interprétation dans un contexte",
   lecture: "Lecture graphique", repere: "Tracé dans un repère",
   completer: "Réponse seule — script ou tableur", programme: "Programme ou tableur",
+  /* physique-chimie */
+  pc_reponse: "Réponse courte", pc_lecture: "Lecture d'un document",
+  pc_calcul: "Calcul avec une relation", pc_qualitatif: "Justification qualitative",
+  pc_chimie: "Atomes, molécules, ions, équations", pc_mouvement: "Description d'un mouvement",
+  pc_energie: "Énergie et conversions", pc_experience: "Démarche expérimentale",
+  pc_ouverte: "Question ouverte",
 };
 /* La grille d'une question : le type, sauf pour une construction, dont la
    nature choisit la grille (même règle que grilles.js côté serveur). */
@@ -1925,7 +1931,7 @@ function grilleDe(q) {
   const id = q.type === "construction" ? ({ lecture: "lecture", repere: "repere" })[q.nature]
     : q.type === "programme" ? (({ reponse: "reponse", completer: "completer", script: "programme" })[q.nature] || "programme")
     : q.type;
-  if (q.initiative) return (id && GRILLE_EN_COURS[id] ? id : "probleme") + "+initiative";
+  if (q.initiative && !/^pc_/.test(id || "")) return (id && GRILLE_EN_COURS[id] ? id : "probleme") + "+initiative";
   return id && GRILLE_EN_COURS[id] ? id : null;
 }
 /* Titre du panneau pendant la vérification. */
@@ -2122,7 +2128,7 @@ function finishExam() {
     if (constructionBloquee(q)) return `<div class="exam-bilan-ligne skip">
         <div class="exam-bilan-tete">
           <span class="exam-bilan-q">${escapeHtml(qLabel(q, i))}</span>
-          <span class="exam-bilan-note skip">construction — hors note</span>
+          <span class="exam-bilan-note skip">${q.type === "pc_schema" ? "schéma" : "construction"} — hors note</span>
         </div></div>`;
     const bar = baremeQuestion(q)
       || (poidsParties ? poidsParties[i]
@@ -2176,7 +2182,7 @@ function finishExam() {
       ${sur20 !== null ? `<div class="exam-bilan-sur20">soit ${String(sur20).replace(".", ",")} / 20</div>` : ""}
     </div>
     ${nonTraitees ? `<div class="exam-notice">${nonTraitees} question${nonTraitees > 1 ? "s n'ont" : " n'a"} pas été traitée${nonTraitees > 1 ? "s" : ""} : elle${nonTraitees > 1 ? "s comptent" : " compte"} pour zéro, comme sur une vraie copie.</div>` : ""}
-    ${nHorsNote ? `<div class="exam-notice">${nHorsNote} question${nHorsNote > 1 ? "s" : ""} de construction à la règle et au compas ${nHorsNote > 1 ? "ne sont" : "n'est"} pas encore faisable${nHorsNote > 1 ? "s" : ""} sur ordinateur : ${nHorsNote > 1 ? "elles ne comptent" : "elle ne compte"} pas dans la note.</div>` : ""}
+    ${nHorsNote ? `<div class="exam-notice">${nHorsNote} question${nHorsNote > 1 ? "s" : ""} ${EXAM.qs.some(x => x.type === "pc_schema") ? "de schéma" : "de construction à la règle et au compas"} ${nHorsNote > 1 ? "ne sont" : "n'est"} pas encore faisable${nHorsNote > 1 ? "s" : ""} sur ordinateur : ${nHorsNote > 1 ? "elles ne comptent" : "elle ne compte"} pas dans la note.</div>` : ""}
     ${notees < EXAM.qs.length - nonTraitees - nHorsNote ? `<div class="exam-notice">Certaines questions n'ont pas pu être notées : la note globale ne porte que sur celles qui l'ont été.</div>` : ""}
     ${poidsParties
       ? `<div class="exam-notice">Le sujet n'indique pas de barème. Il a été découpé en deux parties comptant chacune pour 10 points sur 20 : ${EXAM.qs.length - nbProblemes} question${EXAM.qs.length - nbProblemes > 1 ? "s" : ""} d'un côté, ${nbProblemes} problème${nbProblemes > 1 ? "s" : ""} de l'autre.</div>`

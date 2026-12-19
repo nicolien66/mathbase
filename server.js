@@ -2728,11 +2728,16 @@ app.post("/exercises/correct", auth, async (req, res) => {
 
   /* Construction géométrique : pas encore faisable sur ordinateur. La page la
      fait passer ; si elle arrive tout de même, on ne corrige ni ne facture. */
-  if (GRILLES.constructionBloquee(exercise)) return res.json({
-    verdict: "partial", non_corrige: true, note: null, score: null,
-    analyse: "Les constructions géométriques ne peuvent pas encore se faire sur ordinateur : cette question n'est pas corrigée et ne compte pas dans ta note.",
-    demarche: "", solution: "", raison_technique: "construction géométrique",
-  });
+  if (GRILLES.constructionBloquee(exercise)) {
+    const schema = exercise.type === "pc_schema";
+    return res.json({
+      verdict: "partial", non_corrige: true, note: null, score: null,
+      analyse: schema
+        ? "Les schémas (circuit, force représentée par un segment fléché) ne peuvent pas encore se faire sur ordinateur : cette question n'est pas corrigée et ne compte pas dans ta note."
+        : "Les constructions géométriques ne peuvent pas encore se faire sur ordinateur : cette question n'est pas corrigée et ne compte pas dans ta note.",
+      demarche: "", solution: "", raison_technique: schema ? "schéma" : "construction géométrique",
+    });
+  }
   const key = process.env.MISTRAL_KEY;
   if (!key) return res.status(500).json({ error: "Clé MISTRAL_KEY manquante." });
 
@@ -2760,7 +2765,7 @@ app.post("/exercises/correct", auth, async (req, res) => {
      l'énoncé n'attend aucune justification. On ne note alors que la valeur,
      quelle que soit la façon dont l'élève la formule. */
   const idG = GRILLES.idGrille(exercise);
-  const sansRedaction = !!(exercise && (exercise.automatisme || idG === "reponse" || idG === "completer"));
+  const sansRedaction = !!(exercise && (exercise.automatisme || idG === "reponse" || idG === "completer" || idG === "pc_reponse"));
   const baremeCtx = baremeSujet
     ? `\nBARÈME : cette question vaut ${baremeSujet} points, d'après le sujet officiel. Note sur ${baremeSujet}.`
     : `\nBARÈME : le sujet n'indique pas de barème pour cette question. Note sur 4.`;
@@ -2913,6 +2918,16 @@ CONSIGNES PROPRES AU FRANÇAIS (brevet) — elles priment sur les remarques de d
 · Réécriture : compte les transformations attendues ; chaque mot mal transformé ou mal orthographié retire une part des points.
 · Rédaction (sujet d'imagination ou de réflexion, 40 points) : évalue le respect du sujet et de sa forme, la cohérence et l'organisation, la richesse des idées ou du récit, puis la langue (syntaxe, orthographe, vocabulaire, ponctuation). Une copie très courte ne peut pas obtenir la moyenne. Dans "demarche", propose un plan ou des pistes plutôt qu'un texte complet.
 · Les champs valeur_eleve, valeur_attendue et comparaison restent vides (chaînes vides).`,
+    "physique-chimie": `
+CONSIGNES PROPRES À LA PHYSIQUE-CHIMIE (brevet)
+· Unités : toute unité juste et cohérente est acceptée (km/h ou m/s, kWh, Wh ou J, g/L, g/cm³), pas seulement celles du système international. Une unité absente ou fausse est une faute.
+· Arrondi : un arrondi raisonnable suffit. Les chiffres significatifs ne sont pas exigés au collège : ne les reproche jamais.
+· Vocabulaire : sanctionne les confusions masse et poids, tension et intensité, atome et molécule, énergie et puissance, trajectoire et vitesse.
+· Relation : une relation inversée (t = v/d, ρ = V/m) est une erreur de fond, pas une étourderie.
+· Transformation chimique : seule l'apparition de nouvelles espèces chimiques la prouve ; un changement d'état est une transformation physique.
+· Documents : vérifie que l'élève a pris la valeur sur la bonne courbe, la bonne ligne du tableau ou le bon document.
+· L'élève répond au clavier : il ne peut pas dessiner. Un schéma ou un protocole décrit par écrit vaut un schéma légendé.
+· La maîtrise de la langue n'est pas notée question par question : ne retire pas de points pour l'orthographe.`,
     "histoire-géographie et EMC": `
 CONSIGNES PROPRES À L'HISTOIRE-GÉOGRAPHIE ET À L'EMC (brevet) — elles priment sur les remarques de démarche, de théorème et d'unités ci-dessous, qui ne concernent pas cette épreuve.
 · Questions sur documents : la réponse doit prélever les bonnes informations et, quand la consigne le demande, les expliquer avec des connaissances.
