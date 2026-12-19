@@ -69,6 +69,9 @@
     if (!q || !z.ex[q.e]) return null;
     const ex = z.ex[q.e];
     const intro = ex.intro || [];
+    /* question à sous-parties (5. a., 5. b.) : toute la question (énoncé
+       commun, figure), la sous-question demandée surlignée */
+    if (ex.mode === "q" && q.z && q.g) return { morceaux: reunir(intro.concat(q.g)), surligne: q.z, seule: true };
     if (ex.mode === "q" && q.z) {
       const i = intro;   /* consigne et documents communs, même longs */
       return { morceaux: reunir(i.concat(q.z)), surligne: i.length ? q.z : null, seule: true };
