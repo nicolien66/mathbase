@@ -1330,6 +1330,10 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.6; }
   border-radius: 999px; padding: 0.15rem 0.55rem;
 }
 .annale-badge.exam { color: var(--accent); border-color: rgba(200,185,122,0.45); }
+.annale-badge.a-venir { color: var(--muted); border-style: dashed; }
+.annale-card.a-venir { opacity: 0.55; cursor: default; }
+.annale-card.a-venir:hover { transform: none; background: rgba(255,255,255,0.015); border-color: var(--border); }
+.annale-a-venir { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
 .annale-title {
   font-family: var(--serif); font-size: 1.2rem;
   color: var(--text); line-height: 1.3; overflow-wrap: break-word;

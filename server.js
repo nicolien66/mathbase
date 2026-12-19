@@ -838,6 +838,58 @@ async function importerAnnalesFournies() {
   }
 }
 
+/* ═══════════ SUJETS DE BREVET ILLISIBLES ═══════════
+   Ces sept sujets n'ont jamais eu de PDF valable (le fichier téléchargé était
+   une page d'erreur de 583 octets) : ils sont retirés de la base au démarrage,
+   et notés dans annales_retirees pour ne pas revenir. Sans effet une fois faits. */
+const ANNALES_ILLISIBLES = [
+  "annales-pdf/Brevet_Nouvelle_Caledonie_decembre_2021.pdf",
+  "annales-pdf/Brevet_Nouvelle_Caledonie_decembre_2023.pdf",
+  "annales-pdf/Brevet_Polynesie_23_juin_2023.pdf",
+  "annales-pdf/Brevet_Nouvelle_Caledonie_9_decembre_2014.pdf",
+  "annales-pdf/Brevet_Nouvelle_Caledonie_mars_2015.pdf",
+  "annales-pdf/Brevet_Asie_20_juin_2022.pdf",
+  "annales-pdf/Brevet_Polynesie_23_juin_2022.pdf",
+];
+async function retirerAnnalesIllisibles() {
+  try {
+    await pool.query(`CREATE TABLE IF NOT EXISTS annales_retirees (image_url TEXT PRIMARY KEY)`);
+    const r = await pool.query("DELETE FROM annales WHERE image_url = ANY($1) RETURNING id", [ANNALES_ILLISIBLES]);
+    for (const url of ANNALES_ILLISIBLES)
+      await pool.query("INSERT INTO annales_retirees (image_url) VALUES ($1) ON CONFLICT DO NOTHING", [url]);
+    if (r.rowCount) {
+      const ids = r.rows.map(x => x.id);
+      await pool.query("DELETE FROM examen_sessions WHERE annale_id = ANY($1)", [ids]).catch(() => {});
+      console.log("[annales] sujets illisibles retirés : " + ids.join(", "));
+    }
+  } catch (e) {
+    console.error("[annales] retrait des sujets illisibles impossible :", e.message);
+  }
+}
+
+/* ═══════════ SUJETS « À VENIR » ═══════════
+   Un sujet de brevet de mathématiques n'est proposé aux élèves que si son
+   découpage (public/annales-decoupage/<id>.json) porte des corrigés de
+   référence : sans eux, la correction serait moins fiable. Les autres restent
+   listés, marqués « à venir », et ne s'ouvrent pas ; l'administrateur y garde
+   accès. Les fichiers ne changent qu'au déploiement : le résultat est mis en cache. */
+const _corrigesPresents = new Map();
+function annaleAVenir(a) {
+  if ((a.matiere || "mathematiques") !== "mathematiques") return false;
+  if (!/brevet/i.test(String(a.exam || ""))) return false;
+  if (!/^\/?annales-pdf\//i.test(String(a.image_url || ""))) return false;
+  const id = Number(a.id);
+  if (!_corrigesPresents.has(id)) {
+    let ok = false;
+    try {
+      const d = JSON.parse(fs.readFileSync(path.join(__dirname, "public", "annales-decoupage", id + ".json"), "utf8"));
+      ok = Array.isArray(d.q) && d.q.some(e => e && e.k);
+    } catch (e) { ok = false; }
+    _corrigesPresents.set(id, ok);
+  }
+  return !_corrigesPresents.get(id);
+}
+
 /* ═══════════ ROUTES ANNALES ═══════════ */
 /* PDF d'un sujet inutilisable (absent ou vide) : le correcteur ne pourrait
    corriger aucune question. Ces sujets ne sont plus proposés aux élèves tant
@@ -863,9 +915,14 @@ app.get("/annales", auth, async (req, res) => {
   try {
     const result = await pool.query(query, params);
     const admin = req.user && req.user.role === "admin";
-    res.json(admin
-      ? result.rows.map(a => pdfInutilisable(a.image_url) ? Object.assign({}, a, { pdf_inutilisable: true }) : a)
-      : result.rows.filter(a => !pdfInutilisable(a.image_url)));
+    const rows = (admin ? result.rows : result.rows.filter(a => !pdfInutilisable(a.image_url)))
+      .map(a => {
+        const extra = {};
+        if (admin && pdfInutilisable(a.image_url)) extra.pdf_inutilisable = true;
+        if (annaleAVenir(a)) extra.a_venir = true;
+        return Object.keys(extra).length ? Object.assign({}, a, extra) : a;
+      });
+    res.json(rows);
   } catch (err) { erreurServeur(req, res, err); }
 });
 
@@ -2053,6 +2110,7 @@ async function initDB() {
   await pool.query(`UPDATE annales SET matiere = 'mathematiques' WHERE matiere IS NULL`);
   await pool.query(`CREATE INDEX IF NOT EXISTS idx_annales_matiere ON annales (matiere)`);
   await importerAnnalesFournies();
+  await retirerAnnalesIllisibles();
   /* ── SIGNALEMENTS ──
      Ce que l'élève remonte après une épreuve : un énoncé illisible, une
      correction qui lui paraît fausse, une figure absente. C'est la seule
@@ -2644,6 +2702,27 @@ app.get("/admin/diagnostic-figures", auth, requireAdmin, async (req, res) => {
   }
 });
 
+/* Le corrigé de référence, mis en forme pour la consigne du correcteur. Les
+   textes viennent du navigateur : on ne garde que des chaînes, raccourcies. */
+function formatCorrige(k, grille, initiative) {
+  if (!k || typeof k !== "object") return "";
+  const txt = (v, max) => typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "";
+  const modele = txt(k.reponse, 2500);
+  if (!modele) return "";
+  const libelles = {};
+  (grille ? grille.criteres : []).forEach(c => { libelles[c.id] = c.libelle; });
+  const attendus = k.criteres && typeof k.criteres === "object"
+    ? Object.keys(k.criteres).slice(0, 12)
+        .filter(id => !grille || libelles[id])
+        .map(id => `  · "${id}"${libelles[id] ? " (" + libelles[id] + ")" : ""} : ${txt(k.criteres[id], 600)}`)
+        .filter(l => !/: $/.test(l))
+    : [];
+  const accepte = txt(k.accepte, 800), erreurs = txt(k.erreurs, 800);
+  return `\n\nCORRIGÉ DE RÉFÉRENCE (rédigé et vérifié sur le sujet officiel : ses RÉSULTATS FONT FOI) :
+Copie modèle : ${modele}${attendus.length ? "\nCe qu'attend chaque critère de la grille :\n" + attendus.join("\n") : ""}${accepte ? "\nFormes et méthodes acceptées : " + accepte : ""}${erreurs ? "\nErreurs fréquentes à repérer : " + erreurs : ""}
+Utilise ce corrigé ainsi : compare la copie de l'élève au corrigé, critère par critère, au lieu de refaire le problème. Ne contredis jamais ses résultats : si ta propre lecture de l'image aboutit à autre chose, c'est ta lecture qui se trompe. Une autre méthode correcte est acceptée si elle aboutit au même résultat${initiative ? " — et pour cette question d'initiative, toute démarche pertinente est valorisée même si elle diffère du corrigé" : ""}. Appuie ton explication et ton corrigé (« solution ») sur lui.`;
+}
+
 app.post("/exercises/correct", auth, async (req, res) => {
   const { exercise, answer } = req.body;
 
@@ -2681,7 +2760,13 @@ app.post("/exercises/correct", auth, async (req, res) => {
     ? `\nBARÈME : cette question vaut ${baremeSujet} points, d'après le sujet officiel. Note sur ${baremeSujet}.`
     : `\nBARÈME : le sujet n'indique pas de barème pour cette question. Note sur 4.`;
 
-  const solutionCtx = !exercise.solution ? ""
+  /* Corrigé de référence d'une annale (champ `k` du découpage) : copie modèle,
+     attendus de chaque critère de la grille, formes acceptées, erreurs
+     fréquentes. Rédigé et vérifié sur le sujet officiel, il fait foi pour les
+     résultats ; le correcteur compare au lieu de résoudre. */
+  const corrigeCtx = formatCorrige(exercise.corrige, grille, exercise.initiative);
+  const solutionCtx = corrigeCtx ? corrigeCtx
+    : !exercise.solution ? ""
     : exercise.solution_verifiee
       ? `\nRÉPONSE ATTENDUE (vérifiée sur le sujet officiel, elle FAIT FOI) : ${exercise.solution}\nNe la remets jamais en cause : si ton analyse de l'image aboutit à autre chose, c'est ton analyse qui se trompe. Compare la réponse de l'élève à celle-ci (formes équivalentes acceptées) et appuie ton explication sur elle.`
       : `\nSOLUTION OFFICIELLE : ${exercise.solution}`;

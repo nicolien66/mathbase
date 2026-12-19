@@ -1013,6 +1013,11 @@ function annaleQuestions(a) {
   try { return JSON.parse(q || "[]"); } catch { return []; }
 }
 
+/* Sujet sans corrigé de référence (marqué par le serveur) : affiché « à venir »,
+   fermé aux élèves ; l'administrateur peut toujours l'ouvrir pour le vérifier. */
+function annaleFermee(a) { return !!(a && a.a_venir) && !estAdmin(); }
+const MSG_A_VENIR = "Ce sujet arrive bientôt : son corrigé est en préparation.";
+
 async function loadAnnales() {
   try {
     const res = await MB_AUTH.apiFetch(avecMatiere("/annales"));
@@ -1029,6 +1034,7 @@ async function loadAnnales() {
 function annaleBadges(a) {
   return `<div class="annale-badges">
     <span class="annale-badge exam">${escapeHtml(a.exam || "Sujet")}</span>
+    ${a.a_venir ? `<span class="annale-badge a-venir">À venir</span>` : ""}
     ${a.year ? `<span class="annale-badge">${a.year}</span>` : ""}
     ${a.classe ? `<span class="annale-badge">${escapeHtml(a.classe)}</span>` : ""}
   </div>`;
@@ -1067,6 +1073,16 @@ function renderAnnales() {
   list.forEach(a => {
     const card = document.createElement("div");
     card.className = "annale-card";
+    if (annaleFermee(a)) {
+      card.classList.add("a-venir");
+      card.innerHTML = `
+      ${annaleBadges(a)}
+      <div class="annale-title">${escapeHtml(a.title)}</div>
+      <div class="annale-meta">${annaleMeta(a)}</div>
+      <div class="annale-actions"><span class="annale-a-venir">Corrigé en préparation</span></div>`;
+      grid.appendChild(card);
+      return;
+    }
     card.innerHTML = `
       ${annaleBadges(a)}
       <div class="annale-title">${escapeHtml(a.title)}</div>
@@ -1086,6 +1102,7 @@ function renderAnnales() {
 function openAnnale(id) {
   const a = LOADED_ANNALES.find(x => x.id === id);
   if (!a) return;
+  if (annaleFermee(a)) { showToast(MSG_A_VENIR, "info"); return; }
   const qs = annaleQuestions(a);
   const isPdf = !!(a.image_url && /\.pdf(\?|$)/i.test(a.image_url));
 
@@ -1182,6 +1199,16 @@ function renderExamenChoice() {
   LOADED_ANNALES.forEach(a => {
     const card = document.createElement("div");
     card.className = "annale-card";
+    if (annaleFermee(a)) {
+      card.classList.add("a-venir");
+      card.innerHTML = `
+      ${annaleBadges(a)}
+      <div class="annale-title">${escapeHtml(a.title)}</div>
+      <div class="annale-meta">${annaleMeta(a)}</div>
+      <div class="annale-actions"><span class="annale-a-venir">Corrigé en préparation</span></div>`;
+      grid.appendChild(card);
+      return;
+    }
     card.innerHTML = `
       ${annaleBadges(a)}
       <div class="annale-title">${escapeHtml(a.title)}</div>
@@ -1272,8 +1299,10 @@ function expanserDecoupage(brutes, d) {
       _automatisme: !!s.automatisme,   /* texte relu : aide le correcteur à repérer la question */
       /* Réponse attendue, vérifiée à la main sur le sujet : elle fait foi pour le
          correcteur (QCM, figures à main levée…). */
-      solution: s.r || q.solution || null,
-      solution_verifiee: !!s.r,
+      solution: s.r || (s.k && s.k.reponse) || q.solution || null,
+      solution_verifiee: !!(s.r || s.k),
+      /* Corrigé de référence : copie modèle et attendus de chaque critère. */
+      corrige: s.k || null,
       enonce_correction: (ctx ? ctx + "\n\n" : "") + (numerote ? "Question " + s.l + " " : "") + s.t,
     });
   });
@@ -1329,6 +1358,7 @@ async function ouvrirAnnaleDirecte(id) {
   if (!LOADED_ANNALES.length) await loadAnnales();
   const a = LOADED_ANNALES.find(x => Number(x.id) === Number(id));
   if (!a) { finOuvertureDirecte(); showToast("Ce sujet n'est plus disponible.", "error"); showView("annales"); return; }
+  if (annaleFermee(a)) { finOuvertureDirecte(); showToast(MSG_A_VENIR, "info"); retourAnnales(); return; }
   await lancerExamen(a);
   finOuvertureDirecte();
 }
@@ -1345,6 +1375,7 @@ function retourAnnales() {
 function startExamen(id) {
   const a = LOADED_ANNALES.find(x => x.id === id);
   if (!a) return;
+  if (annaleFermee(a)) { showToast(MSG_A_VENIR, "info"); return; }
   lancerExamen(a);
 }
 /* Recommencer le sujet en cours (annale publiée ou sujet en test). */
@@ -1819,6 +1850,7 @@ async function submitExamAnswer() {
     content: q.enonce_correction || q.enonce,
     solution: q.solution || null,
     solution_verifiee: !!q.solution_verifiee,
+    corrige: q.corrige || null,
     // La figure du sujet n'est pas visible par le correcteur : on lui transmet
     // sa description textuelle, en FILET DE SÉCURITÉ seulement.
     figure_desc: q.figure_desc || null,

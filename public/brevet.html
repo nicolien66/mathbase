@@ -70,6 +70,9 @@ h1 em{font-style:italic;color:var(--accent);}
 .sujet-nom{font-size:.95rem;line-height:1.35;}
 .sujet-meta{font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;color:var(--muted);}
 .sujet-go{flex:none;font-size:.78rem;color:var(--accent);white-space:nowrap;}
+.sujet.soon{opacity:.5;cursor:default;}
+.sujet.soon:hover{transform:none;border-color:var(--border2);background:var(--surface);}
+.sujet.soon .sujet-go{color:var(--muted);}
 /* onglets Banque / En cours / Terminés (même dessin que les annales) */
 .onglets{display:flex;gap:.4rem;margin:0 0 1.6rem;border-bottom:1px solid var(--border);}
 .onglets button{background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font:inherit;font-size:.92rem;
@@ -228,6 +231,10 @@ h1 em{font-style:italic;color:var(--accent);}
     });
   }
 
+  function estAdminB() {
+    try { return !!(window.MB_AUTH && MB_AUTH.isAdmin() && !MB_AUTH.isDemo()); } catch (_) { return false; }
+  }
+
   function dessinerSujets() {
     const e = EPREUVES.find(x => x.id === courante);
     const hote = document.getElementById("sujets"), outils = document.getElementById("outils");
@@ -255,6 +262,10 @@ h1 em{font-style:italic;color:var(--accent);}
           const meta = [n.date, a.duration ? a.duration + " min" : "", a.classe || ""].filter(Boolean).join(" · ");
           const href = "app.html?matiere=" + encodeURIComponent(e.matiere) + "&annale=" + encodeURIComponent(a.id) + "&depuis=brevet";
           const st = (HISTO || []).find(x => Number(x.annale_id) === Number(a.id) && x.etat === "en_cours");
+          /* Sujet sans corrigé de référence : listé « à venir », pas encore ouvert aux élèves
+             (une épreuve déjà commencée reste reprenable). */
+          if (a.a_venir && !st && !estAdminB()) return `<div class="sujet soon" aria-disabled="true"><span class="sujet-txt"><span class="sujet-nom">${esc(n.nom)}</span>
+            <span class="sujet-meta">${esc(meta)}</span></span><span class="sujet-go">À venir</span></div>`;
           return `<a class="sujet" href="${st ? href + "&reprendre=1" : href}"><span class="sujet-txt"><span class="sujet-nom">${esc(n.nom)}${etatSujet(a.id)}</span>
             <span class="sujet-meta">${esc(meta)}</span></span><span class="sujet-go">${st ? "Reprendre →" : "Commencer →"}</span></a>`;
         }).join("")}</div></section>`).join("") || `<p class="vide">Aucun sujet pour cette année.</p>`;
