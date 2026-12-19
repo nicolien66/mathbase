@@ -263,8 +263,22 @@ function formatGrille(g) {
 
 /* Calcule la note à partir des critères jugés. Renvoie l'objet affiché à
    l'élève (une ligne par critère, avec ses points) et la note finale. */
-function appliquerGrille(g, parsed, bareme, typeId) {
+function appliquerGrille(g, parsed, bareme, typeId, opts) {
   const recus = Array.isArray(parsed.criteres) ? parsed.criteres : [];
+  /* Automatismes : tout ou rien. Seule la valeur est jugée ; un « en partie »
+     sur la valeur ne peut venir que de la formulation (aucune n'est exigée),
+     il compte donc comme juste. Forme et unité ne s'appliquent pas. */
+  const toutOuRien = !!(opts && opts.toutOuRien) && !g.initiative && (typeId === "reponse" || typeId === "completer");
+  if (toutOuRien) {
+    const vId = (g.criteres.find(c => c.valeur) || g.criteres[0]).id;
+    const rv = recus.find(x => x && x.id === vId);
+    const ok = rv && Number(rv.obtenu) >= 0.5;
+    g.criteres.forEach(c => {
+      const r = recus.find(x => x && x.id === c.id);
+      if (c.id === vId) { if (r) r.obtenu = ok ? 1 : 0; }
+      else if (r) r.obtenu = ok ? "sans_objet" : 0;
+    });
+  }
   const lignes = g.criteres.map(c => {
     const r = recus.find(x => x && x.id === c.id) || {};
     const sansObjet = r.obtenu === "sans_objet";

@@ -2756,6 +2756,11 @@ app.post("/exercises/correct", auth, async (req, res) => {
   /* Question de maths typée (réponse seule, calcul, justification,
      vérification, interprétation) : notée critère par critère. */
   const grille = GRILLES.grillePour(exercise);
+  /* Réponse seule (automatisme, QCM, valeur à donner, cellule à compléter) :
+     l'énoncé n'attend aucune justification. On ne note alors que la valeur,
+     quelle que soit la façon dont l'élève la formule. */
+  const idG = GRILLES.idGrille(exercise);
+  const sansRedaction = !!(exercise && (exercise.automatisme || idG === "reponse" || idG === "completer"));
   const baremeCtx = baremeSujet
     ? `\nBARÈME : cette question vaut ${baremeSujet} points, d'après le sujet officiel. Note sur ${baremeSujet}.`
     : `\nBARÈME : le sujet n'indique pas de barème pour cette question. Note sur 4.`;
@@ -2939,14 +2944,18 @@ ${consignesDisc}
 
 NOTATION — tu attribues une note, pas seulement un verdict.
 · La note va de 0 au barème indiqué, par demi-points.
-· Un résultat juste SANS justification ne vaut pas tous les points : au brevet, la démarche compte. Compte environ deux tiers des points pour le raisonnement et le résultat, un tiers pour la rédaction (étapes visibles, théorème cité quand il est nécessaire, unités, phrase de réponse).
+${sansRedaction
+  ? "· Cette question attend une RÉPONSE SEULE : aucune justification, aucune phrase, aucune rédaction n'est demandée. Seule la valeur compte."
+  : "· Un résultat juste SANS justification ne vaut pas tous les points : au brevet, la démarche compte. Compte environ deux tiers des points pour le raisonnement et le résultat, un tiers pour la rédaction (étapes visibles, théorème cité quand il est nécessaire, unités, phrase de réponse)."}
 · Un résultat faux mais une démarche correcte mérite une part substantielle des points : ne mets pas 0 pour une erreur de calcul isolée.
 · Une réponse vide, hors sujet ou recopiée de l'énoncé vaut 0.
 · Sois exigeant mais juste, comme un correcteur de brevet : la moyenne d'une copie honnête doit rester atteignable.
 · La note doit être COHÉRENTE avec le verdict : "correct" ne descend pas sous 80 % du barème, "incorrect" ne dépasse pas 35 %.
 ${grille ? GRILLES.consigneGrille(grille) : ""}
 
-CAS DU QCM : si l'élève répond par une lettre ou un numéro d'option (« réponse D », « c'est la B », « 3 »), retrouve dans l'énoncé le CONTENU de cette option et juge ce contenu, rien d'autre. Un QCM ne demande aucune rédaction : ne reproche JAMAIS à l'élève de ne pas avoir détaillé sa démarche, et ne le compte pas comme une erreur. Si tu n'arrives pas à retrouver les options dans l'énoncé, dis-le franchement et mets le verdict à "partial" plutôt que de deviner.
+${sansRedaction ? `RÉPONSE SEULE${exercise.automatisme ? " (question d'automatismes)" : ""} : l'élève peut donner la valeur sous N'IMPORTE QUELLE formulation, du moment qu'elle désigne sans ambiguïté la bonne réponse. Exemples : à « Donner un diviseur de 387 », les réponses « 3 », « 387 est divisible par 3 », « c'est divisible par 3 » ou « 387 = 3 × 129 » sont toutes JUSTES et valent tous les points. Ne lui reproche jamais de ne pas avoir fait de phrase, de ne pas avoir conclu ou de ne pas avoir détaillé. Le critère de valeur vaut 1 si la réponse est juste, 0 si elle est fausse : jamais 0.5. Le champ "redaction" est une chaîne vide.
+
+` : ""}CAS DU QCM : si l'élève répond par une lettre ou un numéro d'option (« réponse D », « c'est la B », « 3 »), retrouve dans l'énoncé le CONTENU de cette option et juge ce contenu, rien d'autre. Un QCM ne demande aucune rédaction : ne reproche JAMAIS à l'élève de ne pas avoir détaillé sa démarche, et ne le compte pas comme une erreur. Si tu n'arrives pas à retrouver les options dans l'énoncé, dis-le franchement et mets le verdict à "partial" plutôt que de deviner.
 
 FORMES ÉQUIVALENTES : un même nombre écrit autrement reste juste. (20 + 3)/4, 23/4, 5,75 et 5.75 sont la MÊME réponse et valent toutes "correct". Idem pour une fraction non simplifiée, un calcul non effectué, ou un ordre de termes différent. Ne sanctionne jamais la forme quand la valeur est bonne.
 
@@ -3069,11 +3078,13 @@ ${grille ? GRILLES.formatGrille(grille) + "\n" : ""}  "note": nombre — la note
     /* Avec une grille, la note se déduit des critères : le correcteur juge,
        le serveur compte. Sans critères exploitables, on garde sa note. */
     if (grille && Array.isArray(parsed.criteres) && parsed.criteres.length) {
-      const g = GRILLES.appliquerGrille(grille, parsed, bareme, GRILLES.idGrille(exercise));
+      const g = GRILLES.appliquerGrille(grille, parsed, bareme, GRILLES.idGrille(exercise), { toutOuRien: !!exercise.automatisme });
       parsed.note = g.note;
       parsed.grille = g.grille;
     }
     delete parsed.criteres;
+    /* Aucune rédaction attendue : pas de remarque de rédaction à l'élève. */
+    if (sansRedaction) parsed.redaction = "";
     parsed.bareme = bareme;
     parsed.bareme_du_sujet = !!baremeSujet;
 

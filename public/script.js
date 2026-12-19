@@ -1867,6 +1867,8 @@ async function submitExamAnswer() {
     type: q.type || null,
     nature: q.nature || null,
     initiative: !!q.initiative,
+    /* question d'automatismes : réponse seule, notée tout ou rien */
+    automatisme: !!q._automatisme,
     question_texte: texteDeRepere(q.question_texte),
   };
   const btn = document.getElementById("exam-validate");
