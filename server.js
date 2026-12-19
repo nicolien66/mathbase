@@ -2714,13 +2714,13 @@ function formatCorrige(k, grille, initiative) {
   const attendus = k.criteres && typeof k.criteres === "object"
     ? Object.keys(k.criteres).slice(0, 12)
         .filter(id => !grille || libelles[id])
-        .map(id => `  · "${id}"${libelles[id] ? " (" + libelles[id] + ")" : ""} : ${txt(k.criteres[id], 600)}`)
+        .map(id => `  · "${id}"${libelles[id] ? " (" + libelles[id] + ")" : ""} : ${txt(k.criteres[id], 900)}`)
         .filter(l => !/: $/.test(l))
     : [];
   const accepte = txt(k.accepte, 800), erreurs = txt(k.erreurs, 800);
   return `\n\nCORRIGÉ DE RÉFÉRENCE (rédigé et vérifié sur le sujet officiel : ses RÉSULTATS FONT FOI) :
 Copie modèle : ${modele}${attendus.length ? "\nCe qu'attend chaque critère de la grille :\n" + attendus.join("\n") : ""}${accepte ? "\nFormes et méthodes acceptées : " + accepte : ""}${erreurs ? "\nErreurs fréquentes à repérer : " + erreurs : ""}
-Utilise ce corrigé ainsi : compare la copie de l'élève au corrigé, critère par critère, au lieu de refaire le problème. Ne contredis jamais ses résultats : si ta propre lecture de l'image aboutit à autre chose, c'est ta lecture qui se trompe. Une autre méthode correcte est acceptée si elle aboutit au même résultat${initiative ? " — et pour cette question d'initiative, toute démarche pertinente est valorisée même si elle diffère du corrigé" : ""}. Appuie ton explication et ton corrigé (« solution ») sur lui.`;
+Utilise ce corrigé ainsi : compare la copie de l'élève au corrigé, critère par critère, au lieu de refaire le problème. Ne contredis jamais ses résultats : si ta propre lecture de l'image aboutit à autre chose, c'est ta lecture qui se trompe. Une autre méthode correcte est acceptée si elle aboutit au même résultat${initiative === "ouverte" ? " — et pour cette question ouverte, la copie modèle n'est qu'une réponse possible : tout raisonnement juste et appuyé sur les documents est valorisé, même s'il est formulé ou organisé autrement, et les attendus du critère servent à situer le niveau de la copie" : initiative ? " — et pour cette question d'initiative, toute démarche pertinente est valorisée même si elle diffère du corrigé" : ""}. Appuie ton explication et ton corrigé (« solution ») sur lui.`;
 }
 
 app.post("/exercises/correct", auth, async (req, res) => {
@@ -2774,7 +2774,10 @@ app.post("/exercises/correct", auth, async (req, res) => {
      attendus de chaque critère de la grille, formes acceptées, erreurs
      fréquentes. Rédigé et vérifié sur le sujet officiel, il fait foi pour les
      résultats ; le correcteur compare au lieu de résoudre. */
-  const corrigeCtx = formatCorrige(exercise.corrige, grille, exercise.initiative);
+  /* Questions ouvertes (démarche libre) : le corrigé donne une démarche
+     possible, pas la seule ; toute démarche pertinente est valorisée. */
+  const QUESTIONS_OUVERTES = ["pc_ouverte", "pc_experience", "svt_synthese", "svt_argumentation", "svt_demarche", "techno_argumentation"];
+  const corrigeCtx = formatCorrige(exercise.corrige, grille, exercise.initiative ? "initiative" : QUESTIONS_OUVERTES.includes(idG) ? "ouverte" : null);
   const solutionCtx = corrigeCtx ? corrigeCtx
     : !exercise.solution ? ""
     : exercise.solution_verifiee
