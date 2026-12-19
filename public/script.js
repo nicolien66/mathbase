@@ -1859,6 +1859,8 @@ async function submitExamAnswer() {
     pages: pagesPourCorrection(q).pages,
     /* page(s) où se trouve la question elle-même, parmi celles envoyées */
     pages_question: pagesPourCorrection(q).question,
+    /* documents cités par la question et page où chacun se trouve */
+    documents: pagesPourCorrection(q).documents,
     matiere: EXAM.annale.matiere || (window.MB_MAT ? MB_MAT.id : null),
     annale_url: EXAM.annale.pdf_serveur || EXAM.annale.image_url || null,
     /* Le barème du sujet : le correcteur note dessus plutôt que d'inventer
@@ -1923,6 +1925,11 @@ const GRILLE_EN_COURS = {
   pc_chimie: "Atomes, molécules, ions, équations", pc_mouvement: "Description d'un mouvement",
   pc_energie: "Énergie et conversions", pc_experience: "Démarche expérimentale",
   pc_ouverte: "Question ouverte",
+  /* SVT */
+  svt_reponse: "Réponse courte ou QCM", svt_choix_justifie: "Choix justifié",
+  svt_extraction: "Relevé d'informations", svt_comparaison: "Comparaison",
+  svt_explication: "Explication à partir de documents", svt_synthese: "Synthèse de l'ensemble des documents",
+  svt_demarche: "Démarche expérimentale", svt_argumentation: "Argumentation, propositions",
 };
 /* La grille d'une question : le type, sauf pour une construction, dont la
    nature choisit la grille (même règle que grilles.js côté serveur). */
@@ -1931,7 +1938,7 @@ function grilleDe(q) {
   const id = q.type === "construction" ? ({ lecture: "lecture", repere: "repere" })[q.nature]
     : q.type === "programme" ? (({ reponse: "reponse", completer: "completer", script: "programme" })[q.nature] || "programme")
     : q.type;
-  if (q.initiative && !/^pc_/.test(id || "")) return (id && GRILLE_EN_COURS[id] ? id : "probleme") + "+initiative";
+  if (q.initiative && !/^(pc|svt)_/.test(id || "")) return (id && GRILLE_EN_COURS[id] ? id : "probleme") + "+initiative";
   return id && GRILLE_EN_COURS[id] ? id : null;
 }
 /* Titre du panneau pendant la vérification. */
@@ -1991,6 +1998,8 @@ function afficherGrille(g, typeAttendu) {
    d'abord ces pages-là, puis le début de l'exercice (énoncé commun, figures),
    au plus 3 pages, dans l'ordre du sujet. */
 const PAGES_MAX_CORRECTION = 3;
+/* plafond quand la question s'appuie sur des documents répartis sur plus de pages */
+const PAGES_MAX_DOCUMENTS = 5;
 /* Texte d'une question, envoyé pour la repérer sur la page : seulement s'il
    dit quelque chose. « 1. Calculer » ou une formule mal extraite du PDF
    égarerait le correcteur plus qu'il ne l'aiderait ; il se fie alors au
@@ -1999,12 +2008,53 @@ function texteDeRepere(t) {
   const mots = String(t || "").match(/[A-Za-zÀ-ÿ]{4,}/g) || [];
   return new Set(mots.map(m => m.toLowerCase())).size >= 3 ? String(t) : null;
 }
+/* Documents du sujet cités par la question : « document 2 », « documents 1
+   et 3 », « doc. 2A », « l'ensemble des documents », « l'annexe ». Les zones
+   du sujet (champ docs) disent où chacun se trouve. Sans leurs pages, le
+   correcteur jugerait une explication appuyée sur des documents qu'il ne
+   voit pas. */
+function documentsCites(q, z, zq) {
+  /* un morceau sans titre qui suit un document (sa figure, son tableau) lui
+     appartient ; celui d'avant le premier document est l'introduction */
+  const docs = [];
+  (z && Array.isArray(z.docs) ? z.docs : []).forEach(d => {
+    if (!d || !Array.isArray(d.z) || (zq.e != null && d.e != null && d.e !== zq.e)) return;
+    if (d.t) docs.push({ t: d.t, z: d.z.slice() });
+    else if (docs.length) docs[docs.length - 1].z.push(...d.z);
+  });
+  if (!docs.length) return [];
+  const t = String(q.question_texte || q.enonce_correction || q.enonce || "");
+  const tous = /ensemble des (documents|informations|donn[ée]es)|tous les documents|ensemble du dossier/i.test(t);
+  const nums = [];
+  (t.match(/\bdoc(?:ument)?s?\.?\s*(?:\d+[A-D]?(?![a-z])(?:\s*,\s*|\s+et\s+|\s*-\s*)?)+/gi) || [])
+    .forEach(m => (m.replace(/^\D+/, "").match(/\d+[A-D]?(?![a-z])/gi) || []).forEach(n => nums.push(n.toUpperCase())));
+  const annexe = /annexe|document[- ]r[ée]ponse/i.test(t);
+  return docs.filter(d => {
+    if (/^\s*(annexe|document[- ]r[ée]ponse)/i.test(d.t)) return annexe;
+    const m = d.t.match(/\bdoc(?:ument)?\.?\s*(\d+)\s*([A-D])?\b/i);
+    if (!m) return false;
+    const id = m[1] + (m[2] || "").toUpperCase();
+    return tous || nums.includes(id) || nums.includes(m[1]);
+  });
+}
+
+/* Pages envoyées au correcteur, par ordre d'importance : la question, le
+   document à compléter (annexe), les documents cités, puis le début de
+   l'exercice. 3 pages d'ordinaire ; jusqu'à 5 quand la question s'appuie sur
+   des documents répartis sur plus de pages. */
 function pagesPourCorrection(q) {
   const base = (Array.isArray(q.pages) ? q.pages : []).map(Number).filter(n => n >= 1);
   const z = EXAM && EXAM.zones;
   const zq = z && q._zi != null && Array.isArray(z.q) ? z.q[q._zi] : null;
   if (!zq) return { pages: base.slice(0, PAGES_MAX_CORRECTION), question: [] };
   const pagesDe = morceaux => Array.isArray(morceaux) ? [...new Set(morceaux.map(m => Number(m[0]) + 1))] : [];
+  /* un document qui déborde de quelques lignes (sa source) sur la page
+     suivante : seule la page où il se trouve vraiment compte */
+  const pagesDoc = morceaux => {
+    const m = (morceaux || []).filter(x => Array.isArray(x) && x.length >= 3);
+    const pleins = m.filter(x => Number(x[2]) - Number(x[1]) >= 60);
+    return pagesDe(pleins.length ? pleins : m);
+  };
   const ex = z.ex && zq.e != null ? z.ex[zq.e] : null;
   const pagesEx = ex ? pagesDe(ex.z) : [];
   /* question sans position propre : on se rabat sur les pages de son exercice */
@@ -2012,12 +2062,25 @@ function pagesPourCorrection(q) {
      enregistrée de la question manque ou pointe ailleurs (annexes, QCM). */
   const pagesQ = Array.isArray(zq.pc) && zq.pc.length ? zq.pc.map(Number)
     : pagesDe(zq.z).length ? pagesDe(zq.z) : pagesEx;
-  const voulues = [...new Set(pagesQ.concat(pagesEx.slice(0, 1), pagesEx, base))]
-    .filter(n => n >= 1 && (!q.pages_total || n <= q.pages_total))
-    .slice(0, PAGES_MAX_CORRECTION)
+  /* document à compléter (annexe) : l'élève y répond, le correcteur doit le voir */
+  const pagesWidget = q.interactif && Array.isArray(q.interactif.morceaux) ? pagesDe(q.interactif.morceaux) : [];
+  /* l'annexe est déjà là quand l'élève y répond dans le widget */
+  const docs = documentsCites(q, z, zq).filter(d => !(pagesWidget.length && /^\s*(annexe|document[- ]r[ée]ponse)/i.test(d.t)));
+  const pagesDocs = [].concat(...docs.map(d => pagesDoc(d.z)));
+  const dansSujet = n => n >= 1 && (!q.pages_total || n <= q.pages_total);
+  const utiles = [...new Set(pagesQ.concat(pagesWidget, pagesDocs))].filter(dansSujet);
+  const max = Math.max(PAGES_MAX_CORRECTION, Math.min(PAGES_MAX_DOCUMENTS, utiles.length));
+  const voulues = [...new Set(utiles.concat(pagesEx.slice(0, 1), pagesEx, base))]
+    .filter(dansSujet)
+    .slice(0, max)
     .sort((a, b) => a - b);
-  return { pages: voulues.length ? voulues : base.slice(0, PAGES_MAX_CORRECTION),
-           question: pagesQ.filter(n => voulues.includes(n)) };
+  const pages = voulues.length ? voulues : base.slice(0, PAGES_MAX_CORRECTION);
+  return { pages,
+           question: pagesQ.filter(n => voulues.includes(n)),
+           /* où se trouve chaque document cité, pour le dire au correcteur */
+           documents: docs.map(d => ({ titre: String(d.t).replace(/\s+/g, " ").trim().slice(0, 120),
+                                       pages: pagesDoc(d.z).filter(n => pages.includes(n)) }))
+                          .filter(d => d.pages.length) };
 }
 
 function noteTexte(r) {

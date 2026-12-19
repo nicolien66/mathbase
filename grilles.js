@@ -313,6 +313,128 @@ const GRILLES_PC = {
 };
 Object.assign(GRILLES, GRILLES_PC);
 
+/* ── GRILLES DE SVT (brevet) ──────────────────────────────────────────
+   Presque toutes les questions s'appuient sur des documents : le correcteur
+   reçoit leurs pages et vérifie que chaque information citée y figure. */
+const GRILLES_SVT = {
+  svt_reponse: {
+    nom: "Réponse courte ou QCM",
+    criteres: [
+      { id: "valeur", libelle: "Réponse juste (bonne proposition, bon nom, bonne association)", pct: 100, valeur: true,
+        aide: "plusieurs éléments demandés (QCM de l'annexe, associations, « les deux réponses correctes », « nommer… et… ») : obtenu = part des éléments justes (1 = tous, 0.5 = environ la moitié, 0 = aucun)." },
+    ],
+    regles: [
+      "Aucune justification n'est exigée, sauf si l'énoncé en demande une.",
+      "Pour un item de QCM, plusieurs cases cochées quand une seule est attendue : cet item est faux. Plus de propositions recopiées que demandé : seules les justes comptent, et chaque proposition fausse annule une proposition juste.",
+    ],
+    plafonds: {},
+  },
+  svt_choix_justifie: {
+    nom: "Choix justifié",
+    criteres: [
+      { id: "choix", libelle: "Bon choix (proposition, schéma, courbe, hypothèse, période)", pct: 40, valeur: true },
+      { id: "informations", libelle: "Informations prélevées dans le document, chiffrées si le document l'est", pct: 35,
+        aide: "s'il en faut deux, chacune compte pour moitié. Une information qui ne figure pas dans le document ne compte pas. Sans_objet si l'énoncé ne demande aucune justification." },
+      { id: "lien", libelle: "Lien explicite entre ces informations et le choix", pct: 25,
+        aide: "sans_objet si l'énoncé ne demande aucune justification." },
+    ],
+    regles: [
+      "Un mauvais choix vaut 0 sur toute la question : une justification ne rattrape pas une conclusion fausse.",
+    ],
+    plafonds: {
+      sans_justification: { pct: 40, libelle: "Bon choix sans justification alors qu'elle est demandée" },
+    },
+  },
+  svt_extraction: {
+    nom: "Relevé d'informations",
+    criteres: [
+      { id: "information", libelle: "Bonne information, prise au bon endroit du document", pct: 50, valeur: true,
+        aide: "plusieurs informations demandées (« pour chacune des pratiques ») : obtenu = part des justes." },
+      { id: "chiffres",    libelle: "Valeurs chiffrées exactes, avec leur unité", pct: 30,
+        aide: "lecture à une demi-graduation près. Sans_objet si l'énoncé ne demande pas de chiffres et que le document n'en donne pas." },
+      { id: "reponse",     libelle: "Phrase qui répond à la question posée", pct: 20 },
+    ],
+    regles: [
+      "Une information prise dans le mauvais document ou sur la mauvaise courbe ne compte pas : toute la question vaut alors 0.",
+    ],
+    plafonds: {},
+  },
+  svt_comparaison: {
+    nom: "Comparaison",
+    criteres: [
+      { id: "situations", libelle: "Les deux situations sont décrites", pct: 30 },
+      { id: "chiffres",   libelle: "Données chiffrées du document, avec leur unité", pct: 30,
+        aide: "sans_objet si le document ne donne aucune valeur." },
+      { id: "comparaison", libelle: "Comparaison explicite : « plus que », « moins que », « 3 fois plus », écart calculé", pct: 40, valeur: true,
+        aide: "si l'énoncé demande aussi d'en tirer une conséquence (« afin d'indiquer les effets… »), elle compte ici pour moitié." },
+    ],
+    regles: [],
+    plafonds: {
+      juxtaposition: { pct: 50, libelle: "Deux descriptions côte à côte, sans mot de comparaison" },
+    },
+  },
+  svt_explication: {
+    nom: "Explication à partir de documents",
+    criteres: [
+      { id: "informations", libelle: "Informations utiles prélevées dans le ou les documents cités", pct: 30,
+        aide: "chaque document cité par l'énoncé doit être exploité ; un document oublié : obtenu 0.5 au plus." },
+      { id: "connaissances", libelle: "Connaissances du cours mobilisées", pct: 20,
+        aide: "sans_objet si l'énoncé ne demande pas les connaissances." },
+      { id: "raisonnement", libelle: "Enchaînement des causes et des conséquences (« donc », « ce qui entraîne »)", pct: 40, valeur: true },
+      { id: "conclusion",  libelle: "Conclusion qui répond à la question posée", pct: 10 },
+    ],
+    regles: [
+      "Une information recopiée mot pour mot sans être interprétée compte dans « informations », pas dans « raisonnement ».",
+    ],
+    plafonds: {
+      paraphrase:     { pct: 40, libelle: "Documents paraphrasés sans aucun lien logique" },
+      sans_documents: { pct: 40, libelle: "Réponse de cours seule, sans exploiter les documents demandés" },
+    },
+  },
+  svt_synthese: {
+    nom: "Synthèse de l'ensemble des documents",
+    criteres: [
+      { id: "niveau", libelle: "Niveau de maîtrise de la synthèse", pct: 100, valeur: true, quarts: true,
+        aide: "0 = rien d'exploitable ; 0.25 = insuffisant (quelques informations relevées, sans lien) ; 0.5 = fragile (une partie des documents exploitée, explication amorcée) ; 0.75 = satisfaisant (presque tous les documents exploités, enchaînement logique, un manque ou une imprécision) ; 1 = très satisfaisant (tous les documents utiles exploités, connaissances ajoutées si demandées, enchaînement complet, conclusion qui répond au problème)." },
+    ],
+    regles: [
+      "Un document utile oublié interdit le niveau 1. Une information qui ne figure pas dans les documents ni dans le cours ne compte pas.",
+      "Dans le commentaire, dis quels documents ont été bien exploités et ce qui manque pour le niveau suivant.",
+      "Toute démarche juste, même incomplète, vaut au moins 0.5.",
+    ],
+    plafonds: {},
+  },
+  svt_demarche: {
+    nom: "Démarche expérimentale",
+    criteres: [
+      { id: "facteur",   libelle: "Facteur testé bien identifié", pct: 30 },
+      { id: "variable",  libelle: "Un seul facteur varie, avec un témoin ; répétition des mesures si demandée", pct: 30,
+        aide: "l'intérêt de plusieurs individus ou lots : limiter l'effet des variations individuelles, rendre le résultat fiable." },
+      { id: "choix",     libelle: "Bonne expérience choisie ou protocole cohérent", pct: 20, valeur: true },
+      { id: "resultat",  libelle: "Résultat attendu si l'hypothèse est juste", pct: 20,
+        aide: "sans_objet si l'énoncé ne le demande pas." },
+    ],
+    regles: [],
+    plafonds: {},
+  },
+  svt_argumentation: {
+    nom: "Argumentation, propositions",
+    criteres: [
+      { id: "propositions",   libelle: "Propositions ou position pertinentes", pct: 40, valeur: true,
+        aide: "s'il en faut plusieurs, chacune compte pour une part." },
+      { id: "justifications", libelle: "Chacune justifiée par un document ou une connaissance", pct: 40 },
+      { id: "aspects",        libelle: "Tous les aspects demandés traités (avantages et inconvénients, « à la fois… et… »)", pct: 20,
+        aide: "si l'énoncé ne demande qu'un aspect, ce critère juge la clarté de la conclusion." },
+    ],
+    regles: [],
+    plafonds: {
+      sans_justification: { pct: 40, libelle: "Propositions sans aucune justification" },
+    },
+  },
+};
+Object.assign(GRILLES, GRILLES_SVT);
+const PROPRE_MATIERE = id => !!(GRILLES_PC[id] || GRILLES_SVT[id]);
+
 const GRILLE_CONSTRUCTION = { lecture: "lecture", repere: "repere" };
 /* Type 7 : même principe ; sans nature connue, la grille « Programme ». */
 const GRILLE_PROGRAMME = { reponse: "reponse", completer: "completer", script: "programme" };
@@ -360,8 +482,9 @@ function idGrille(exercise) {
   if (!exercise) return null;
   const mat = String(exercise.matiere || "mathematiques");
   if (mat === "physique-chimie") return GRILLES_PC[exercise.type] ? exercise.type : null;
+  if (mat === "svt") return GRILLES_SVT[exercise.type] ? exercise.type : null;
   if (mat !== "mathematiques" && mat !== "maths") return null;
-  if (GRILLES_PC[exercise.type]) return null;
+  if (PROPRE_MATIERE(exercise.type)) return null;
   const id = exercise.type === "construction" ? GRILLE_CONSTRUCTION[exercise.nature]
     : exercise.type === "programme" ? (GRILLE_PROGRAMME[exercise.nature] || "programme")
     : exercise.type;
@@ -371,7 +494,7 @@ function idGrille(exercise) {
 /* La grille qui s'applique à une question, ou null (correction globale). */
 function grillePour(exercise) {
   const id = idGrille(exercise);
-  if (exercise && exercise.initiative && !GRILLES_PC[exercise.type]) {
+  if (exercise && exercise.initiative && !PROPRE_MATIERE(exercise.type)) {
     const mat = String(exercise.matiere || "mathematiques");
     if (mat !== "mathematiques" && mat !== "maths") return null;
     return grilleInitiative(id);
@@ -459,10 +582,16 @@ function appliquerGrille(g, parsed, bareme, typeId, opts) {
   }
 
   /* Lecture de document : une valeur prise dans la mauvaise source ne vaut rien. */
-  if (typeId === "pc_lecture" && lignes[0].obtenu === 0 && !vides) {
+  if ((typeId === "pc_lecture" || typeId === "svt_extraction") && lignes[0].obtenu === 0 && !vides) {
     lignes.forEach(l => { if (!l.sans_objet) { l.obtenu = 0; l.statut = "non"; } l.points = 0; });
     pct = 0;
     regle = "Information prise dans la mauvaise source : elle ne compte pas.";
+  }
+  /* Choix justifié : un mauvais choix ne se rattrape pas par la justification. */
+  if (typeId === "svt_choix_justifie" && lignes[0].obtenu === 0 && !vides) {
+    lignes.forEach(l => { if (!l.sans_objet) { l.obtenu = 0; l.statut = "non"; } l.points = 0; });
+    pct = 0;
+    regle = "Mauvais choix : la justification ne peut pas le rattraper.";
   }
 
   /* Plafond éventuel. */
@@ -493,4 +622,4 @@ function appliquerGrille(g, parsed, bareme, typeId, opts) {
   };
 }
 
-module.exports = { GRILLES, GRILLES_PC, grillePour, idGrille, constructionBloquee, consigneGrille, formatGrille, appliquerGrille };
+module.exports = { GRILLES, GRILLES_PC, GRILLES_SVT, grillePour, idGrille, constructionBloquee, consigneGrille, formatGrille, appliquerGrille };

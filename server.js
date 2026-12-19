@@ -2765,7 +2765,7 @@ app.post("/exercises/correct", auth, async (req, res) => {
      l'énoncé n'attend aucune justification. On ne note alors que la valeur,
      quelle que soit la façon dont l'élève la formule. */
   const idG = GRILLES.idGrille(exercise);
-  const sansRedaction = !!(exercise && (exercise.automatisme || idG === "reponse" || idG === "completer" || idG === "pc_reponse"));
+  const sansRedaction = !!(exercise && (exercise.automatisme || idG === "reponse" || idG === "completer" || idG === "pc_reponse" || idG === "svt_reponse"));
   const baremeCtx = baremeSujet
     ? `\nBARÈME : cette question vaut ${baremeSujet} points, d'après le sujet officiel. Note sur ${baremeSujet}.`
     : `\nBARÈME : le sujet n'indique pas de barème pour cette question. Note sur 4.`;
@@ -2796,9 +2796,10 @@ app.post("/exercises/correct", auth, async (req, res) => {
   let raisonSansFigure = null;
   /* Jusqu'à 3 pages : la ou les pages de la question, puis le début de son
      exercice (énoncé commun, figures). Le client les choisit d'après les
-     zones du sujet. */
+     zones du sujet. Jusqu'à 5 quand la question s'appuie sur des documents
+     (ou une annexe) répartis sur plus de pages. */
   const pagesVoulues = Array.isArray(exercise.pages)
-    ? [...new Set(exercise.pages.map(Number).filter(n => Number.isInteger(n) && n >= 1))].slice(0, 3) : [];
+    ? [...new Set(exercise.pages.map(Number).filter(n => Number.isInteger(n) && n >= 1))].slice(0, 5) : [];
   const pagesRendues = [];
 
   if (!exercise.annale_url) {
@@ -2896,7 +2897,19 @@ app.post("/exercises/correct", auth, async (req, res) => {
   const ouEst = pagesQ.length
     ? `\nLa question à corriger se trouve en page${pagesQ.length > 1 ? "s" : ""} ${pagesQ.join(" et ")}${pagesRendues.length > 1 ? " (" + pagesQ.map(p => "image " + (pagesRendues.indexOf(p) + 1)).join(", ") + ")" : ""}. Les autres pages donnent l'énoncé commun et les figures de l'exercice.`
     : "";
-  const repereQuestion = plan + ouEst + (texteQuestion
+  /* Documents cités par la question et image où chacun se trouve : le
+     correcteur juge alors l'exploitation des documents sur pièces. */
+  const docsCites = (Array.isArray(exercise.documents) ? exercise.documents : [])
+    .slice(0, 12)
+    .map(d => ({ titre: String((d && d.titre) || "").replace(/\s+/g, " ").trim().slice(0, 120),
+                 pages: (Array.isArray(d && d.pages) ? d.pages : []).map(Number).filter(n => pagesRendues.includes(n)) }))
+    .filter(d => d.titre && d.pages.length);
+  const ouDocs = docsCites.length
+    ? "\nDOCUMENTS UTILES À LA QUESTION (tous joints) : " + docsCites.map(d => d.titre + " → " +
+        d.pages.map(p => "page " + p + (pagesRendues.length > 1 ? " (image " + (pagesRendues.indexOf(p) + 1) + ")" : "")).join(", ")).join(" ; ") +
+      ". Vérifie sur ces images chaque information que l'élève dit en tirer ; une donnée qui n'y figure pas ne compte pas."
+    : "";
+  const repereQuestion = plan + ouEst + ouDocs + (texteQuestion
     ? `\nQUESTION À CORRIGER (pour la repérer sur la page ; en cas d'écart, l'image fait foi) : « ${texteQuestion} »`
     : "");
 
@@ -2928,6 +2941,16 @@ CONSIGNES PROPRES À LA PHYSIQUE-CHIMIE (brevet)
 · Documents : vérifie que l'élève a pris la valeur sur la bonne courbe, la bonne ligne du tableau ou le bon document.
 · L'élève répond au clavier : il ne peut pas dessiner. Un schéma ou un protocole décrit par écrit vaut un schéma légendé.
 · La maîtrise de la langue n'est pas notée question par question : ne retire pas de points pour l'orthographe.`,
+    "SVT": `
+CONSIGNES PROPRES AUX SVT (brevet)
+· Documents : presque toutes les questions s'appuient sur des documents, joints en images. Vérifie que chaque information que l'élève dit tirer d'un document y figure vraiment, et qu'il a utilisé les documents que l'énoncé désigne. Une information inventée ou prise dans un autre document ne compte pas.
+· Données chiffrées : quand l'énoncé les demande (« des valeurs chiffrées sont attendues »), une réponse sans chiffre ne peut pas avoir tous les points. Une lecture à une demi-graduation près est acceptée ; l'unité doit être présente.
+· Raisonnement : on attend un lien logique entre les informations et la conclusion (« donc », « ce qui entraîne »). Recopier un document sans l'interpréter n'est pas expliquer.
+· Vocabulaire : sanctionne les confusions organe et cellule, gène et allèle, météo et climat, séisme et volcan, plaque et faille, prédateur et parasite, espèce et individu.
+· Erreur reportée : une erreur n'est pénalisée qu'une fois ; la suite logique qui en découle est créditée.
+· Annexe : quand l'élève répond sur le document à compléter, ses réponses te sont recopiées mot pour mot ; l'image de l'annexe est vierge.
+· La maîtrise de la langue n'est pas notée question par question : ne retire pas de points pour l'orthographe.
+· Les champs valeur_eleve, valeur_attendue et comparaison restent vides (chaînes vides) sauf pour une valeur chiffrée lue dans un document.`,
     "histoire-géographie et EMC": `
 CONSIGNES PROPRES À L'HISTOIRE-GÉOGRAPHIE ET À L'EMC (brevet) — elles priment sur les remarques de démarche, de théorème et d'unités ci-dessous, qui ne concernent pas cette épreuve.
 · Questions sur documents : la réponse doit prélever les bonnes informations et, quand la consigne le demande, les expliquer avec des connaissances.
