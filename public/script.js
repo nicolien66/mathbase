@@ -1930,6 +1930,12 @@ const GRILLE_EN_COURS = {
   svt_extraction: "Relevé d'informations", svt_comparaison: "Comparaison",
   svt_explication: "Explication à partir de documents", svt_synthese: "Synthèse de l'ensemble des documents",
   svt_demarche: "Démarche expérimentale", svt_argumentation: "Argumentation, propositions",
+  /* technologie */
+  techno_reponse: "Réponse courte ou association", techno_fonctionnel: "Analyse fonctionnelle",
+  techno_chaine: "Chaîne d'énergie ou d'information", techno_calcul: "Calcul et vérification d'une exigence",
+  techno_programme: "Programme à compléter", techno_erreur: "Erreur de programme à corriger",
+  techno_choix_justifie: "Choix justifié", techno_codage: "Codage numérique",
+  techno_argumentation: "Enjeux, usagers, besoin",
 };
 /* La grille d'une question : le type, sauf pour une construction, dont la
    nature choisit la grille (même règle que grilles.js côté serveur). */
@@ -1938,7 +1944,7 @@ function grilleDe(q) {
   const id = q.type === "construction" ? ({ lecture: "lecture", repere: "repere" })[q.nature]
     : q.type === "programme" ? (({ reponse: "reponse", completer: "completer", script: "programme" })[q.nature] || "programme")
     : q.type;
-  if (q.initiative && !/^(pc|svt)_/.test(id || "")) return (id && GRILLE_EN_COURS[id] ? id : "probleme") + "+initiative";
+  if (q.initiative && !/^(pc|svt|techno)_/.test(id || "")) return (id && GRILLE_EN_COURS[id] ? id : "probleme") + "+initiative";
   return id && GRILLE_EN_COURS[id] ? id : null;
 }
 /* Titre du panneau pendant la vérification. */
@@ -2028,9 +2034,15 @@ function documentsCites(q, z, zq) {
   const nums = [];
   (t.match(/\bdoc(?:ument)?s?\.?\s*(?:\d+[A-D]?(?![a-z])(?:\s*,\s*|\s+et\s+|\s*-\s*)?)+/gi) || [])
     .forEach(m => (m.replace(/^\D+/, "").match(/\d+[A-D]?(?![a-z])/gi) || []).forEach(n => nums.push(n.toUpperCase())));
-  const annexe = /annexe|document[- ]r[ée]ponse/i.test(t);
+  /* annexe ou document réponse : « annexe 1 », « document réponses N°2 »,
+     « document annexe réponse 1 ». Si la question et l'annexe portent un
+     numéro, il doit correspondre. */
+  const RX_ANNEXE = /annexe|document[- ]r[ée]ponses?/i;
+  const numAnnexe = x => { const m = String(x).match(/(?:annexe(?:\s+r[ée]ponses?)?|r[ée]ponses?)\s*(?:n\s*°|n°|°)?\s*(\d+)/i); return m ? m[1] : null; };
+  const annexe = RX_ANNEXE.test(t);
+  const nAnnexe = numAnnexe(t);
   return docs.filter(d => {
-    if (/^\s*(annexe|document[- ]r[ée]ponse)/i.test(d.t)) return annexe;
+    if (RX_ANNEXE.test(d.t)) { const n = numAnnexe(d.t); return annexe && (!nAnnexe || !n || n === nAnnexe); }
     const m = d.t.match(/\bdoc(?:ument)?\.?\s*(\d+)\s*([A-D])?\b/i);
     if (!m) return false;
     const id = m[1] + (m[2] || "").toUpperCase();
@@ -2052,7 +2064,9 @@ function pagesPourCorrection(q) {
      suivante : seule la page où il se trouve vraiment compte */
   const pagesDoc = morceaux => {
     const m = (morceaux || []).filter(x => Array.isArray(x) && x.length >= 3);
-    const pleins = m.filter(x => Number(x[2]) - Number(x[1]) >= 60);
+    /* ni la source qui déborde (moins de 60 pt), ni le haut de la page
+       blanche qui suit une annexe (morceau commençant à 0) */
+    const pleins = m.filter(x => Number(x[2]) - Number(x[1]) >= 60 && !(Number(x[1]) === 0 && Number(x[2]) < 150));
     return pagesDe(pleins.length ? pleins : m);
   };
   const ex = z.ex && zq.e != null ? z.ex[zq.e] : null;
@@ -2065,7 +2079,7 @@ function pagesPourCorrection(q) {
   /* document à compléter (annexe) : l'élève y répond, le correcteur doit le voir */
   const pagesWidget = q.interactif && Array.isArray(q.interactif.morceaux) ? pagesDe(q.interactif.morceaux) : [];
   /* l'annexe est déjà là quand l'élève y répond dans le widget */
-  const docs = documentsCites(q, z, zq).filter(d => !(pagesWidget.length && /^\s*(annexe|document[- ]r[ée]ponse)/i.test(d.t)));
+  const docs = documentsCites(q, z, zq).filter(d => !(pagesWidget.length && /annexe|document[- ]r[ée]ponses?/i.test(d.t)));
   const pagesDocs = [].concat(...docs.map(d => pagesDoc(d.z)));
   const dansSujet = n => n >= 1 && (!q.pages_total || n <= q.pages_total);
   const utiles = [...new Set(pagesQ.concat(pagesWidget, pagesDocs))].filter(dansSujet);

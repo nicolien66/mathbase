@@ -433,7 +433,116 @@ const GRILLES_SVT = {
   },
 };
 Object.assign(GRILLES, GRILLES_SVT);
-const PROPRE_MATIERE = id => !!(GRILLES_PC[id] || GRILLES_SVT[id]);
+/* ── GRILLES DE TECHNOLOGIE (brevet) ──────────────────────────────── */
+const GRILLES_TECHNO = {
+  techno_reponse: {
+    nom: "Réponse courte ou association",
+    criteres: [
+      { id: "valeur", libelle: "Réponse juste (bonne association, bonne valeur, bon élément)", pct: 100, valeur: true,
+        aide: "plusieurs éléments demandés (associations, « l'autonomie puis les mesures de sécurité ») : obtenu = part des éléments justes." },
+    ],
+    regles: ["Aucune justification n'est exigée, sauf si l'énoncé en demande une."],
+    plafonds: {},
+  },
+  techno_fonctionnel: {
+    nom: "Analyse fonctionnelle",
+    criteres: [
+      { id: "elements", libelle: "Éléments justes : besoin, fonctions, solutions techniques, blocs, flux", pct: 70, valeur: true, quarts: true,
+        aide: "obtenu = part des cases bien remplies, au quart près. Le besoin dit à qui le produit rend service, sur quoi il agit et dans quel but ; un besoin qui décrit le produit (« c'est un robot ») ne compte pas." },
+      { id: "vocabulaire", libelle: "Vocabulaire juste : fonction = verbe à l'infinitif, solution technique = composant", pct: 30,
+        aide: "« capter la luminosité » est une fonction, « capteur de luminosité » une solution. Inverser les deux coûte ce critère." },
+    ],
+    regles: [],
+    plafonds: {},
+  },
+  techno_chaine: {
+    nom: "Chaîne d'énergie ou d'information",
+    criteres: [
+      { id: "fonctions",  libelle: "Fonctions des blocs : alimenter, distribuer, convertir, transmettre / acquérir, traiter, communiquer", pct: 40 },
+      { id: "composants", libelle: "Composants à la bonne place dans la chaîne", pct: 40, valeur: true },
+      { id: "flux",       libelle: "Formes d'énergie ou flux justes (électrique, mécanique, lumineuse ; ordre, information)", pct: 20,
+        aide: "sans_objet si la question ne les demande pas." },
+    ],
+    regles: ["Confondre chaîne d'énergie et chaîne d'information coûte le critère concerné. Obtenu de chaque critère = part des éléments justes."],
+    plafonds: {},
+  },
+  techno_calcul: {
+    nom: "Calcul et vérification d'une exigence",
+    criteres: [
+      { id: "relation",    libelle: "Relation adaptée (E = P × t, capacité = I × t, Wh = Ah × V, t = d / v…)", pct: 25 },
+      { id: "conversions", libelle: "Conversions (min en h, mAh en Ah, Wh et Ah…)", pct: 20,
+        aide: "sans_objet si aucune conversion n'est utile." },
+      { id: "application", libelle: "Application numérique juste", pct: 25 },
+      { id: "resultat",    libelle: "Résultat avec son unité", pct: 15, valeur: true },
+      { id: "conclusion",  libelle: "Conclusion par rapport à l'exigence ou au choix demandé", pct: 15,
+        aide: "« la batterie B suffit », « l'autonomie de 12 h est respectée ». Sans_objet si l'énoncé ne demande qu'une valeur." },
+    ],
+    regles: ["Erreur reportée : une erreur n'est pénalisée qu'une fois ; une conclusion cohérente avec un calcul faux est créditée."],
+    plafonds: {
+      relation_fausse: { pct: 25, libelle: "Relation fausse ou inversée" },
+      sans_calcul:     { pct: 30, libelle: "Résultat ou choix donné sans aucun calcul alors qu'un calcul est demandé" },
+    },
+  },
+  techno_programme: {
+    nom: "Programme à compléter",
+    criteres: [
+      { id: "elements",  libelle: "Éléments attendus justes (blocs, conditions, valeurs)", pct: 70, valeur: true, quarts: true,
+        aide: "obtenu = part des éléments justes, au quart près : 4 sur 5 = 0.75, 3 sur 5 = 0.5. Un bloc équivalent (même effet) est accepté." },
+      { id: "coherence", libelle: "Programme cohérent avec le fonctionnement décrit (ordre, boucle, temps, seuils)", pct: 30,
+        aide: "si la question demande aussi un calcul (une durée à mettre dans le programme), il compte ici." },
+    ],
+    regles: ["Un programme différent du corrigé qui produit le même fonctionnement est juste."],
+    plafonds: {},
+  },
+  techno_erreur: {
+    nom: "Erreur de programme à corriger",
+    criteres: [
+      { id: "repere",     libelle: "Erreur repérée (bon bloc, bonne ligne)", pct: 50 },
+      { id: "correction", libelle: "Correction juste, qui donne le fonctionnement attendu", pct: 50, valeur: true },
+    ],
+    regles: [],
+    plafonds: {},
+  },
+  techno_choix_justifie: {
+    nom: "Choix justifié",
+    criteres: [
+      { id: "choix",    libelle: "Bon choix (matériau, matériels, solution)", pct: 40, valeur: true,
+        aide: "plusieurs éléments à choisir (« trois matériels ») : obtenu = part des bons choix." },
+      { id: "criteres", libelle: "Critères tirés du document, chiffrés s'il y a des valeurs", pct: 40,
+        aide: "masse, résistance, coût, portée… Une caractéristique absente du document ne compte pas. S'il faut « trois caractéristiques », chacune compte pour un tiers." },
+      { id: "lien",     libelle: "Lien entre ces critères et le besoin ou le cahier des charges", pct: 20 },
+    ],
+    regles: [],
+    plafonds: {
+      sans_justification: { pct: 40, libelle: "Bon choix sans justification" },
+    },
+  },
+  techno_codage: {
+    nom: "Codage numérique",
+    criteres: [
+      { id: "valeur",  libelle: "Valeur juste (binaire ou décimale)", pct: 60, valeur: true,
+        aide: "plusieurs valeurs demandées : obtenu = part des justes. Si l'énoncé demande aussi d'en déduire une conclusion (une alerte est-elle donnée ?), elle compte comme une valeur de plus, et doit être argumentée par la comparaison des valeurs." },
+      { id: "methode", libelle: "Méthode visible : poids des bits (128, 64, 32…) ou divisions successives", pct: 40,
+        aide: "sans_objet si la valeur se lit directement dans un tableau de correspondance." },
+    ],
+    regles: [],
+    plafonds: {},
+  },
+  techno_argumentation: {
+    nom: "Enjeux, usagers, besoin",
+    criteres: [
+      { id: "arguments", libelle: "Arguments pertinents, un par enjeu ou par élément demandé", pct: 40, valeur: true },
+      { id: "appui",     libelle: "Appui sur le document, chiffré s'il y a des valeurs (calcul de coût compris)", pct: 40 },
+      { id: "aspects",   libelle: "Tous les aspects demandés traités (économique et écologique, utilisateur et besoin)", pct: 20 },
+    ],
+    regles: [],
+    plafonds: {
+      sans_appui: { pct: 40, libelle: "Arguments sans aucun appui sur le document" },
+    },
+  },
+};
+Object.assign(GRILLES, GRILLES_TECHNO);
+const PROPRE_MATIERE = id => !!(GRILLES_PC[id] || GRILLES_SVT[id] || GRILLES_TECHNO[id]);
 
 const GRILLE_CONSTRUCTION = { lecture: "lecture", repere: "repere" };
 /* Type 7 : même principe ; sans nature connue, la grille « Programme ». */
@@ -483,6 +592,7 @@ function idGrille(exercise) {
   const mat = String(exercise.matiere || "mathematiques");
   if (mat === "physique-chimie") return GRILLES_PC[exercise.type] ? exercise.type : null;
   if (mat === "svt") return GRILLES_SVT[exercise.type] ? exercise.type : null;
+  if (mat === "technologie") return GRILLES_TECHNO[exercise.type] ? exercise.type : null;
   if (mat !== "mathematiques" && mat !== "maths") return null;
   if (PROPRE_MATIERE(exercise.type)) return null;
   const id = exercise.type === "construction" ? GRILLE_CONSTRUCTION[exercise.nature]
@@ -514,7 +624,7 @@ Critères (dans cet ordre) :
 ${lignes}
 Pour chaque critère, donne "obtenu" :
   1 = pleinement satisfait ; 0.5 = en partie ; 0 = absent ou faux ;
-  "sans_objet" = le critère ne s'applique pas à cette question (il est alors compté comme acquis).${g.criteres.some(c => c.quarts) ? "\n  Pour « niveau », utilise l'échelle 0, 0.25, 0.5, 0.75, 1 décrite ci-dessus." : ""}
+  "sans_objet" = le critère ne s'applique pas à cette question (il est alors compté comme acquis).${g.criteres.some(c => c.quarts) ? "\n  Pour " + g.criteres.filter(c => c.quarts).map(c => "« " + c.id + " »").join(" et ") + ", utilise l'échelle 0, 0.25, 0.5, 0.75, 1 (au plus près de la part réussie)." : ""}
 ${g.regles.map(r => "· " + r).join("\n")}${plaf ? `
 Plafonds (au plus UN, le plus sévère qui s'applique ; null sinon) :
 ${plaf}` : ""}
@@ -622,4 +732,4 @@ function appliquerGrille(g, parsed, bareme, typeId, opts) {
   };
 }
 
-module.exports = { GRILLES, GRILLES_PC, GRILLES_SVT, grillePour, idGrille, constructionBloquee, consigneGrille, formatGrille, appliquerGrille };
+module.exports = { GRILLES, GRILLES_PC, GRILLES_SVT, GRILLES_TECHNO, grillePour, idGrille, constructionBloquee, consigneGrille, formatGrille, appliquerGrille };

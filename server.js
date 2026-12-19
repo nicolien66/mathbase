@@ -2765,7 +2765,7 @@ app.post("/exercises/correct", auth, async (req, res) => {
      l'énoncé n'attend aucune justification. On ne note alors que la valeur,
      quelle que soit la façon dont l'élève la formule. */
   const idG = GRILLES.idGrille(exercise);
-  const sansRedaction = !!(exercise && (exercise.automatisme || idG === "reponse" || idG === "completer" || idG === "pc_reponse" || idG === "svt_reponse"));
+  const sansRedaction = !!(exercise && (exercise.automatisme || idG === "reponse" || idG === "completer" || idG === "pc_reponse" || idG === "svt_reponse" || idG === "techno_reponse"));
   const baremeCtx = baremeSujet
     ? `\nBARÈME : cette question vaut ${baremeSujet} points, d'après le sujet officiel. Note sur ${baremeSujet}.`
     : `\nBARÈME : le sujet n'indique pas de barème pour cette question. Note sur 4.`;
@@ -2951,6 +2951,15 @@ CONSIGNES PROPRES AUX SVT (brevet)
 · Annexe : quand l'élève répond sur le document à compléter, ses réponses te sont recopiées mot pour mot ; l'image de l'annexe est vierge.
 · La maîtrise de la langue n'est pas notée question par question : ne retire pas de points pour l'orthographe.
 · Les champs valeur_eleve, valeur_attendue et comparaison restent vides (chaînes vides) sauf pour une valeur chiffrée lue dans un document.`,
+    "technologie": `
+CONSIGNES PROPRES À LA TECHNOLOGIE (brevet)
+· Documents : les questions s'appuient sur les documents joints en images. Une valeur ou une caractéristique qui ne figure pas dans le document cité ne compte pas.
+· Unités : toute unité juste est acceptée (Ah, mAh, Wh, kWh, W, V, A, h, min, €). Une unité absente ou fausse est une faute.
+· Vocabulaire : sanctionne les confusions fonction et solution technique, énergie et information, puissance et énergie, capacité (Ah) et énergie (Wh).
+· Programmes (Scratch, blocs) : un programme différent du corrigé qui produit le même fonctionnement est juste. Juge chaque élément attendu.
+· Annexe ou document réponse : quand l'élève le complète à l'écran, ses réponses te sont recopiées mot pour mot et l'image est vierge. Quand aucune zone n'est proposée à l'écran, ce que l'élève écrit dans sa réponse vaut réponse sur l'annexe.
+· Calcul : une erreur n'est pénalisée qu'une fois ; une conclusion cohérente avec un calcul faux est créditée.
+· La maîtrise de la langue n'est pas notée question par question : ne retire pas de points pour l'orthographe.`,
     "histoire-géographie et EMC": `
 CONSIGNES PROPRES À L'HISTOIRE-GÉOGRAPHIE ET À L'EMC (brevet) — elles priment sur les remarques de démarche, de théorème et d'unités ci-dessous, qui ne concernent pas cette épreuve.
 · Questions sur documents : la réponse doit prélever les bonnes informations et, quand la consigne le demande, les expliquer avec des connaissances.
