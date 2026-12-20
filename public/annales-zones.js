@@ -59,7 +59,8 @@
     const out = [];
     ms.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(m => {
       const d = out[out.length - 1];
-      if (d && d[0] === m[0] && m[1] <= d[2] + 6) d[2] = Math.max(d[2], m[2]); else out.push(m.slice());
+      const memeLargeur = d && (d.length >= 5) === (m.length >= 5) && (m.length < 5 || (d[3] === m[3] && d[4] === m[4]));
+      if (d && d[0] === m[0] && memeLargeur && m[1] <= d[2] + 6) d[2] = Math.max(d[2], m[2]); else out.push(m.slice());
     });
     return out;
   }
@@ -96,12 +97,16 @@
     const url = "/" + z.pdf.replace(/^\//, "");
     hote.innerHTML = `<div class="az-charge">Chargement de l'énoncé…</div>`;
     try {
-      const largeurs = c.morceaux.map(m => { const x = z.x[String(m[0])]; return x[1] - x[0]; });
-      const W = Math.max.apply(null, largeurs);
+      /* un morceau peut préciser sa largeur ([page, haut, bas, gauche, droite]) :
+         question placée à côté de la figure d'une autre question */
+      const bornesX = m => m.length >= 5 ? [m[3], m[4]] : z.x[String(m[0])];
+      /* repère horizontal commun : un morceau étroit garde sa place sur la page */
+      const X0 = Math.min.apply(null, c.morceaux.map(m => bornesX(m)[0]));
+      const W = Math.max.apply(null, c.morceaux.map(m => bornesX(m)[1])) - X0;
       const toiles = [];
       for (const m of c.morceaux) {
         const [p, y0, y1] = m;
-        const [x0, x1] = z.x[String(p)];
+        const [x0, x1] = bornesX(m);
         const src = await page(url, p);
         const cv = document.createElement("canvas");
         cv.width = Math.round(W * ECHELLE);
@@ -109,7 +114,7 @@
         const g = cv.getContext("2d");
         g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
         g.drawImage(src, x0 * ECHELLE, y0 * ECHELLE, (x1 - x0) * ECHELLE, (y1 - y0) * ECHELLE,
-          0, 0, (x1 - x0) * ECHELLE, (y1 - y0) * ECHELLE);
+          (x0 - X0) * ECHELLE, 0, (x1 - x0) * ECHELLE, (y1 - y0) * ECHELLE);
         /* la question à traiter, surlignée */
         let premier = null;
         (c.surligne || []).forEach(([sp, sy0, sy1]) => {

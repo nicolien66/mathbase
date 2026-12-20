@@ -1,0 +1,161 @@
+diff --git a/grilles.js b/grilles.js
+index abdd379..ed25f58 100644
+--- a/grilles.js
++++ b/grilles.js
+@@ -12,8 +12,11 @@
+    questions (associer, trouver ce qu'affiche un programme, compléter un
+    script, écrire une formule de tableur) se corrigent en réponse seule ; seules
+    celles qui demandent d'écrire, de modifier ou d'expliquer un script, ou de
+-   justifier, prennent la grille « Programme ». Les questions d'initiative
+-   gardent pour l'instant la correction globale. */
++   justifier, prennent la grille « Programme ».
++
++   Prise d'initiative : une question marquée « initiative » garde la grille de
++   son type, ramenée à 75 % des points ; les 25 % restants récompensent la
++   démarche (voir INITIATIVE), même quand la réponse n'est pas trouvée. */
+ 
+ const GRILLES = {
+   reponse: {
+@@ -173,6 +176,38 @@ const GRILLE_CONSTRUCTION = { lecture: "lecture", repere: "repere" };
+ /* Type 7 : même principe ; sans nature connue, la grille « Programme ». */
+ const GRILLE_PROGRAMME = { reponse: "reponse", completer: "completer", script: "programme" };
+ 
++/* Prise d'initiative : 25 % des points, en plus de la grille du type. */
++const PART_INITIATIVE = 25;
++const INITIATIVE = [
++  { id: "init_demarche", libelle: "Démarche pertinente engagée (toute méthode correcte acceptée)", pct: 10,
++    aide: "il n'y a pas de corrigé unique. Valorise les essais, les pistes et les étapes intermédiaires, même si la réponse finale n'est pas trouvée." },
++  { id: "init_modele", libelle: "Problème modélisé, bons outils mobilisés", pct: 8,
++    aide: "la situation est traduite en mathématiques (schéma, calcul, équation, tableau, propriété) avec des outils adaptés." },
++  { id: "init_communication", libelle: "Démarche communiquée clairement jusqu'à une conclusion", pct: 7,
++    aide: "on peut suivre le raisonnement. Une démarche inachevée mais expliquée : obtenu 0.5." },
++];
++
++/* La grille d'une question d'initiative : celle de son type à 75 %, puis les
++   critères d'initiative. Les règles « tout ou rien » du type ne s'y appliquent
++   pas : une recherche juste mais inachevée doit rapporter des points. */
++function grilleInitiative(id) {
++  const base = id ? GRILLES[id] : null;
++  const k = base ? (100 - PART_INITIATIVE) / 100 : 0;
++  const echelle = base ? 1 : 100 / PART_INITIATIVE;
++  return {
++    nom: (base ? base.nom : "Problème") + " · prise d'initiative",
++    initiative: true,
++    criteres: (base ? base.criteres.map(c => Object.assign({}, c, { pct: Math.round(c.pct * k * 100) / 100 })) : [])
++      .concat(INITIATIVE.map(c => Object.assign({}, c, { pct: c.pct * echelle, initiative: true }))),
++    regles: (base ? base.regles.filter(r => !/vaut 0|ne vaut aucun/i.test(r)) : []).concat([
++      `Question de prise d'initiative : les ${PART_INITIATIVE} % des critères « init_ » récompensent la recherche, même si le résultat n'est pas trouvé. Une démarche juste mais inachevée vaut plus qu'un résultat isolé.`,
++    ]),
++    plafonds: Object.assign({}, base ? base.plafonds : {}, {
++      resultat_seul: { pct: 50, libelle: "Résultat donné sans aucune démarche" },
++    }),
++  };
++}
++
+ /* La construction géométrique (règle, compas) n'est pas encore possible sur
+    ordinateur : ces questions sont mises de côté, ni corrigées ni comptées. */
+ function constructionBloquee(exercise) {
+@@ -181,7 +216,7 @@ function constructionBloquee(exercise) {
+ 
+ /* L'identifiant de la grille qui s'applique, ou null (correction globale). */
+ function idGrille(exercise) {
+-  if (!exercise || exercise.initiative) return null;
++  if (!exercise) return null;
+   const mat = String(exercise.matiere || "mathematiques");
+   if (mat !== "mathematiques" && mat !== "maths") return null;
+   const id = exercise.type === "construction" ? GRILLE_CONSTRUCTION[exercise.nature]
+@@ -193,6 +228,11 @@ function idGrille(exercise) {
+ /* La grille qui s'applique à une question, ou null (correction globale). */
+ function grillePour(exercise) {
+   const id = idGrille(exercise);
++  if (exercise && exercise.initiative) {
++    const mat = String(exercise.matiere || "mathematiques");
++    if (mat !== "mathematiques" && mat !== "maths") return null;
++    return grilleInitiative(id);
++  }
+   return id ? GRILLES[id] : null;
+ }
+ 
+@@ -240,6 +280,7 @@ function appliquerGrille(g, parsed, bareme, typeId) {
+       statut: obtenu >= 1 ? "ok" : obtenu > 0 ? "partiel" : "non",
+       commentaire: String(r.commentaire || "").trim(),
+       valeur: !!c.valeur,
++      initiative: !!c.initiative,
+     };
+   });
+ 
+@@ -249,9 +290,16 @@ function appliquerGrille(g, parsed, bareme, typeId) {
+ 
+   /* Règles « tout ou rien » propres au type. */
+   let regle = null;
+-  if ((typeId === "reponse" || typeId === "completer") && lignes[0].obtenu === 0) { pct = 0; regle = "Valeur fausse : il n'y a pas de démarche à valoriser."; }
+-  if (typeId === "verification" && lignes[0].obtenu === 0) { pct = 0; regle = "Affirmer sans calculer ne vaut aucun point."; }
++  if (!g.initiative && (typeId === "reponse" || typeId === "completer") && lignes[0].obtenu === 0) { pct = 0; regle = "Valeur fausse : il n'y a pas de démarche à valoriser."; }
++  if (!g.initiative && typeId === "verification" && lignes[0].obtenu === 0) { pct = 0; regle = "Affirmer sans calculer ne vaut aucun point."; }
+   if (regle) lignes.forEach(l => { l.points = 0; });
++  /* Initiative sur une réponse seule : une valeur fausse annule la partie
++     « réponse », mais la recherche garde ses points. */
++  if (g.initiative && (typeId === "reponse" || typeId === "completer") && lignes[0].obtenu === 0) {
++    lignes.forEach(l => { if (!l.initiative) { l.points = 0; l.obtenu = 0; l.statut = "non"; } });
++    pct = lignes.reduce((s, l) => s + l.pct * l.obtenu, 0);
++    regle = "Réponse fausse : seule la démarche de recherche rapporte des points.";
++  }
+ 
+   /* Plafond éventuel. */
+   let plafond = null;
+diff --git a/public/script.js b/public/script.js
+index 272da55..b10d807 100644
+--- a/public/script.js
++++ b/public/script.js
+@@ -1887,12 +1887,19 @@ const GRILLE_EN_COURS = {
+ /* La grille d'une question : le type, sauf pour une construction, dont la
+    nature choisit la grille (même règle que grilles.js côté serveur). */
+ function grilleDe(q) {
+-  if (!q || q.initiative) return null;
++  if (!q) return null;
+   const id = q.type === "construction" ? ({ lecture: "lecture", repere: "repere" })[q.nature]
+     : q.type === "programme" ? (({ reponse: "reponse", completer: "completer", script: "programme" })[q.nature] || "programme")
+     : q.type;
++  if (q.initiative) return (id && GRILLE_EN_COURS[id] ? id : "probleme") + "+initiative";
+   return id && GRILLE_EN_COURS[id] ? id : null;
+ }
++/* Titre du panneau pendant la vérification. */
++function titreGrille(id) {
++  if (!id) return "";
++  const m = /^(.*)\+initiative$/.exec(id);
++  return m ? (GRILLE_EN_COURS[m[1]] || "Problème") + " · prise d'initiative" : (GRILLE_EN_COURS[id] || "");
++}
+ function nombreFr(n) {
+   return String(Math.round(n * 100) / 100).replace(".", ",");
+ }
+@@ -1902,10 +1909,12 @@ function afficherGrille(g, typeAttendu) {
+   if (!panneau || !corps) return;
+   if (!g) { panneau.hidden = true; panneau.innerHTML = ""; corps.classList.remove("avec-grille"); return; }
+   if (g === "attente") {
+-    panneau.innerHTML = `<div class="grille-titre">${escapeHtml(GRILLE_EN_COURS[typeAttendu] || "")}</div>
++    panneau.innerHTML = `<div class="grille-titre">${escapeHtml(titreGrille(typeAttendu))}</div>
+       <div class="grille-attente">Vérification en cours…</div>`;
+   } else {
+-    const lignes = g.lignes.map((l, i) => `
++    const premiereInit = g.lignes.findIndex(l => l.initiative);
++    const lignes = g.lignes.map((l, i) => (i === premiereInit
++      ? `<li class="grille-section">Prise d'initiative · ${nombreFr(g.lignes.filter(x => x.initiative).reduce((s, x) => s + x.pct, 0))} %</li>` : "") + `
+       <li class="grille-ligne ${l.sans_objet ? "sans-objet" : l.statut}" style="--i:${i}">
+         <div class="grille-ligne-tete">
+           <span class="grille-icone" aria-hidden="true">${l.sans_objet ? "–" : l.statut === "ok" ? "✓" : l.statut === "partiel" ? "½" : "✗"}</span>
+diff --git a/public/style.css b/public/style.css
+index 0a869f8..3dfbf63 100644
+--- a/public/style.css
++++ b/public/style.css
+@@ -2545,6 +2545,11 @@ tr.cpx-partiel td:nth-child(4){color:#e6c26e;}
+ }
+ .grille-attente { color: var(--muted); font-style: italic; text-align: center; padding: 1.2rem 0; }
+ .grille-liste { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
++/* Prise d'initiative : titre de la seconde partie de la grille (25 %). */
++.grille-section {
++  margin-top: 0.4rem; padding-top: 0.6rem; border-top: 1px dashed rgba(200,185,122,.35);
++  font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75;
++}
+ .grille-ligne {
+   border: 1px solid; border-left-width: 4px; border-radius: 8px; padding: 0.55rem 0.65rem;
+   animation: grille-entree .3s ease-out both; animation-delay: calc(var(--i) * 90ms);

@@ -1,0 +1,505 @@
+diff --git a/grilles.js b/grilles.js
+index aa5a58e..97f99a5 100644
+--- a/grilles.js
++++ b/grilles.js
+@@ -313,6 +313,128 @@ const GRILLES_PC = {
+ };
+ Object.assign(GRILLES, GRILLES_PC);
+ 
++/* ── GRILLES DE SVT (brevet) ──────────────────────────────────────────
++   Presque toutes les questions s'appuient sur des documents : le correcteur
++   reçoit leurs pages et vérifie que chaque information citée y figure. */
++const GRILLES_SVT = {
++  svt_reponse: {
++    nom: "Réponse courte ou QCM",
++    criteres: [
++      { id: "valeur", libelle: "Réponse juste (bonne proposition, bon nom, bonne association)", pct: 100, valeur: true,
++        aide: "plusieurs éléments demandés (QCM de l'annexe, associations, « les deux réponses correctes », « nommer… et… ») : obtenu = part des éléments justes (1 = tous, 0.5 = environ la moitié, 0 = aucun)." },
++    ],
++    regles: [
++      "Aucune justification n'est exigée, sauf si l'énoncé en demande une.",
++      "Pour un item de QCM, plusieurs cases cochées quand une seule est attendue : cet item est faux. Plus de propositions recopiées que demandé : seules les justes comptent, et chaque proposition fausse annule une proposition juste.",
++    ],
++    plafonds: {},
++  },
++  svt_choix_justifie: {
++    nom: "Choix justifié",
++    criteres: [
++      { id: "choix", libelle: "Bon choix (proposition, schéma, courbe, hypothèse, période)", pct: 40, valeur: true },
++      { id: "informations", libelle: "Informations prélevées dans le document, chiffrées si le document l'est", pct: 35,
++        aide: "s'il en faut deux, chacune compte pour moitié. Une information qui ne figure pas dans le document ne compte pas. Sans_objet si l'énoncé ne demande aucune justification." },
++      { id: "lien", libelle: "Lien explicite entre ces informations et le choix", pct: 25,
++        aide: "sans_objet si l'énoncé ne demande aucune justification." },
++    ],
++    regles: [
++      "Un mauvais choix vaut 0 sur toute la question : une justification ne rattrape pas une conclusion fausse.",
++    ],
++    plafonds: {
++      sans_justification: { pct: 40, libelle: "Bon choix sans justification alors qu'elle est demandée" },
++    },
++  },
++  svt_extraction: {
++    nom: "Relevé d'informations",
++    criteres: [
++      { id: "information", libelle: "Bonne information, prise au bon endroit du document", pct: 50, valeur: true,
++        aide: "plusieurs informations demandées (« pour chacune des pratiques ») : obtenu = part des justes." },
++      { id: "chiffres",    libelle: "Valeurs chiffrées exactes, avec leur unité", pct: 30,
++        aide: "lecture à une demi-graduation près. Sans_objet si l'énoncé ne demande pas de chiffres et que le document n'en donne pas." },
++      { id: "reponse",     libelle: "Phrase qui répond à la question posée", pct: 20 },
++    ],
++    regles: [
++      "Une information prise dans le mauvais document ou sur la mauvaise courbe ne compte pas : toute la question vaut alors 0.",
++    ],
++    plafonds: {},
++  },
++  svt_comparaison: {
++    nom: "Comparaison",
++    criteres: [
++      { id: "situations", libelle: "Les deux situations sont décrites", pct: 30 },
++      { id: "chiffres",   libelle: "Données chiffrées du document, avec leur unité", pct: 30,
++        aide: "sans_objet si le document ne donne aucune valeur." },
++      { id: "comparaison", libelle: "Comparaison explicite : « plus que », « moins que », « 3 fois plus », écart calculé", pct: 40, valeur: true,
++        aide: "si l'énoncé demande aussi d'en tirer une conséquence (« afin d'indiquer les effets… »), elle compte ici pour moitié." },
++    ],
++    regles: [],
++    plafonds: {
++      juxtaposition: { pct: 50, libelle: "Deux descriptions côte à côte, sans mot de comparaison" },
++    },
++  },
++  svt_explication: {
++    nom: "Explication à partir de documents",
++    criteres: [
++      { id: "informations", libelle: "Informations utiles prélevées dans le ou les documents cités", pct: 30,
++        aide: "chaque document cité par l'énoncé doit être exploité ; un document oublié : obtenu 0.5 au plus." },
++      { id: "connaissances", libelle: "Connaissances du cours mobilisées", pct: 20,
++        aide: "sans_objet si l'énoncé ne demande pas les connaissances." },
++      { id: "raisonnement", libelle: "Enchaînement des causes et des conséquences (« donc », « ce qui entraîne »)", pct: 40, valeur: true },
++      { id: "conclusion",  libelle: "Conclusion qui répond à la question posée", pct: 10 },
++    ],
++    regles: [
++      "Une information recopiée mot pour mot sans être interprétée compte dans « informations », pas dans « raisonnement ».",
++    ],
++    plafonds: {
++      paraphrase:     { pct: 40, libelle: "Documents paraphrasés sans aucun lien logique" },
++      sans_documents: { pct: 40, libelle: "Réponse de cours seule, sans exploiter les documents demandés" },
++    },
++  },
++  svt_synthese: {
++    nom: "Synthèse de l'ensemble des documents",
++    criteres: [
++      { id: "niveau", libelle: "Niveau de maîtrise de la synthèse", pct: 100, valeur: true, quarts: true,
++        aide: "0 = rien d'exploitable ; 0.25 = insuffisant (quelques informations relevées, sans lien) ; 0.5 = fragile (une partie des documents exploitée, explication amorcée) ; 0.75 = satisfaisant (presque tous les documents exploités, enchaînement logique, un manque ou une imprécision) ; 1 = très satisfaisant (tous les documents utiles exploités, connaissances ajoutées si demandées, enchaînement complet, conclusion qui répond au problème)." },
++    ],
++    regles: [
++      "Un document utile oublié interdit le niveau 1. Une information qui ne figure pas dans les documents ni dans le cours ne compte pas.",
++      "Dans le commentaire, dis quels documents ont été bien exploités et ce qui manque pour le niveau suivant.",
++      "Toute démarche juste, même incomplète, vaut au moins 0.5.",
++    ],
++    plafonds: {},
++  },
++  svt_demarche: {
++    nom: "Démarche expérimentale",
++    criteres: [
++      { id: "facteur",   libelle: "Facteur testé bien identifié", pct: 30 },
++      { id: "variable",  libelle: "Un seul facteur varie, avec un témoin ; répétition des mesures si demandée", pct: 30,
++        aide: "l'intérêt de plusieurs individus ou lots : limiter l'effet des variations individuelles, rendre le résultat fiable." },
++      { id: "choix",     libelle: "Bonne expérience choisie ou protocole cohérent", pct: 20, valeur: true },
++      { id: "resultat",  libelle: "Résultat attendu si l'hypothèse est juste", pct: 20,
++        aide: "sans_objet si l'énoncé ne le demande pas." },
++    ],
++    regles: [],
++    plafonds: {},
++  },
++  svt_argumentation: {
++    nom: "Argumentation, propositions",
++    criteres: [
++      { id: "propositions",   libelle: "Propositions ou position pertinentes", pct: 40, valeur: true,
++        aide: "s'il en faut plusieurs, chacune compte pour une part." },
++      { id: "justifications", libelle: "Chacune justifiée par un document ou une connaissance", pct: 40 },
++      { id: "aspects",        libelle: "Tous les aspects demandés traités (avantages et inconvénients, « à la fois… et… »)", pct: 20,
++        aide: "si l'énoncé ne demande qu'un aspect, ce critère juge la clarté de la conclusion." },
++    ],
++    regles: [],
++    plafonds: {
++      sans_justification: { pct: 40, libelle: "Propositions sans aucune justification" },
++    },
++  },
++};
++Object.assign(GRILLES, GRILLES_SVT);
++const PROPRE_MATIERE = id => !!(GRILLES_PC[id] || GRILLES_SVT[id]);
++
+ const GRILLE_CONSTRUCTION = { lecture: "lecture", repere: "repere" };
+ /* Type 7 : même principe ; sans nature connue, la grille « Programme ». */
+ const GRILLE_PROGRAMME = { reponse: "reponse", completer: "completer", script: "programme" };
+@@ -360,8 +482,9 @@ function idGrille(exercise) {
+   if (!exercise) return null;
+   const mat = String(exercise.matiere || "mathematiques");
+   if (mat === "physique-chimie") return GRILLES_PC[exercise.type] ? exercise.type : null;
++  if (mat === "svt") return GRILLES_SVT[exercise.type] ? exercise.type : null;
+   if (mat !== "mathematiques" && mat !== "maths") return null;
+-  if (GRILLES_PC[exercise.type]) return null;
++  if (PROPRE_MATIERE(exercise.type)) return null;
+   const id = exercise.type === "construction" ? GRILLE_CONSTRUCTION[exercise.nature]
+     : exercise.type === "programme" ? (GRILLE_PROGRAMME[exercise.nature] || "programme")
+     : exercise.type;
+@@ -371,7 +494,7 @@ function idGrille(exercise) {
+ /* La grille qui s'applique à une question, ou null (correction globale). */
+ function grillePour(exercise) {
+   const id = idGrille(exercise);
+-  if (exercise && exercise.initiative && !GRILLES_PC[exercise.type]) {
++  if (exercise && exercise.initiative && !PROPRE_MATIERE(exercise.type)) {
+     const mat = String(exercise.matiere || "mathematiques");
+     if (mat !== "mathematiques" && mat !== "maths") return null;
+     return grilleInitiative(id);
+@@ -459,11 +582,17 @@ function appliquerGrille(g, parsed, bareme, typeId, opts) {
+   }
+ 
+   /* Lecture de document : une valeur prise dans la mauvaise source ne vaut rien. */
+-  if (typeId === "pc_lecture" && lignes[0].obtenu === 0 && !vides) {
++  if ((typeId === "pc_lecture" || typeId === "svt_extraction") && lignes[0].obtenu === 0 && !vides) {
+     lignes.forEach(l => { if (!l.sans_objet) { l.obtenu = 0; l.statut = "non"; } l.points = 0; });
+     pct = 0;
+     regle = "Information prise dans la mauvaise source : elle ne compte pas.";
+   }
++  /* Choix justifié : un mauvais choix ne se rattrape pas par la justification. */
++  if (typeId === "svt_choix_justifie" && lignes[0].obtenu === 0 && !vides) {
++    lignes.forEach(l => { if (!l.sans_objet) { l.obtenu = 0; l.statut = "non"; } l.points = 0; });
++    pct = 0;
++    regle = "Mauvais choix : la justification ne peut pas le rattraper.";
++  }
+ 
+   /* Plafond éventuel. */
+   let plafond = null;
+@@ -493,4 +622,4 @@ function appliquerGrille(g, parsed, bareme, typeId, opts) {
+   };
+ }
+ 
+-module.exports = { GRILLES, GRILLES_PC, grillePour, idGrille, constructionBloquee, consigneGrille, formatGrille, appliquerGrille };
++module.exports = { GRILLES, GRILLES_PC, GRILLES_SVT, grillePour, idGrille, constructionBloquee, consigneGrille, formatGrille, appliquerGrille };
+diff --git a/public/annales-decoupage/svt-brevet-2023-amerique-du-nord.json b/public/annales-decoupage/svt-brevet-2023-amerique-du-nord.json
+index 4ad7000..a5e6000 100644
+--- a/public/annales-decoupage/svt-brevet-2023-amerique-du-nord.json
++++ b/public/annales-decoupage/svt-brevet-2023-amerique-du-nord.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/svt-brevet-2023-amerique-du-nord.pdf","h":["14rni0q","5b04ch","oy6hx2","zydfzz","1aqnye2"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"voir annexe 1 page 7, à rendre avec la copie. (5 points)","c":0},{"s":1,"e":"SVT","l":"Question 2","t":"à partir du document 2, indiquer la relation entre le passage des engins agricoles et la compaction du sol, en justifiant à l’aide de données chiffrées. (3 points)","c":0},{"s":2,"e":"SVT","l":"Question 3a","t":"a (3 points) : comparer la surface totale des racines dans les deux sols au 9ème jour. (3 points)","c":0},{"s":3,"e":"SVT","l":"Question 3b","t":"b (6 points) : à l’aide des documents 1 et 3, expliquer comment un sol compacté gêne l’absorption d’eau par la plante. (6 points)","c":0},{"s":4,"e":"SVT","l":"Question 4","t":"à l’aide de l’ensemble des documents, expliquer les différences observées au niveau de la récolte de maïs dans les zones 1 et 2 du champ étudié. (8 points)","c":0}],"c":["SVT"]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/svt-brevet-2023-amerique-du-nord.pdf","h":["14rni0q","5b04ch","oy6hx2","zydfzz","1aqnye2"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"Sur l’annexe 1 : à l’aide du document 1 et de vos connaissances, cocher la bonne réponse pour chaque proposition. (5 points)","c":0,"type":"svt_reponse"},{"s":1,"e":"SVT","l":"Question 2","t":"à partir du document 2, indiquer la relation entre le passage des engins agricoles et la compaction du sol, en justifiant à l’aide de données chiffrées. (3 points)","c":0,"type":"svt_extraction"},{"s":2,"e":"SVT","l":"Question 3a","t":"a (3 points) : comparer la surface totale des racines dans les deux sols au 9ème jour. (3 points)","c":0,"type":"svt_comparaison"},{"s":3,"e":"SVT","l":"Question 3b","t":"b (6 points) : à l’aide des documents 1 et 3, expliquer comment un sol compacté gêne l’absorption d’eau par la plante. (6 points)","c":0,"type":"svt_explication"},{"s":4,"e":"SVT","l":"Question 4","t":"à l’aide de l’ensemble des documents, expliquer les différences observées au niveau de la récolte de maïs dans les zones 1 et 2 du champ étudié. (8 points)","c":0,"type":"svt_synthese"}],"c":["SVT"]}
+\ No newline at end of file
+diff --git a/public/annales-decoupage/svt-brevet-2023-asie.json b/public/annales-decoupage/svt-brevet-2023-asie.json
+index 79bca0f..176557c 100644
+--- a/public/annales-decoupage/svt-brevet-2023-asie.json
++++ b/public/annales-decoupage/svt-brevet-2023-asie.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/svt-brevet-2023-asie.pdf","h":["bnbr4h","11frtlf","1cdvkoy"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"à partir du document 2 et des connaissances, expliquer pourquoi il existe de nombreux séismes dans la région de Coquimbo. (6 points)","c":0},{"s":1,"e":"SVT","l":"Question 2","t":"répondre à la question sur l’annexe page 4 (à rendre avec la copie). (9 points)","c":0},{"s":2,"e":"SVT","l":"Question 3","t":"à l’aide de l’ensemble des documents, expliquer l’enchaînement des évènements à l’origine des séismes dans la région de Coquimbo. (10 points)","c":0}],"c":["SVT"]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/svt-brevet-2023-asie.pdf","h":["bnbr4h","11frtlf","1cdvkoy"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"à partir du document 2 et des connaissances, expliquer pourquoi il existe de nombreux séismes dans la région de Coquimbo. (6 points)","c":0,"type":"svt_explication"},{"s":1,"e":"SVT","l":"Question 2","t":"Sur l’annexe : en utilisant les documents 3 et 4, cocher la bonne réponse pour chaque proposition. (9 points)","c":0,"type":"svt_reponse"},{"s":2,"e":"SVT","l":"Question 3","t":"à l’aide de l’ensemble des documents, expliquer l’enchaînement des évènements à l’origine des séismes dans la région de Coquimbo. (10 points)","c":0,"type":"svt_synthese"}],"c":["SVT"]}
+\ No newline at end of file
+diff --git a/public/annales-decoupage/svt-brevet-2023-centres-etrangers.json b/public/annales-decoupage/svt-brevet-2023-centres-etrangers.json
+index 6516f64..0285557 100644
+--- a/public/annales-decoupage/svt-brevet-2023-centres-etrangers.json
++++ b/public/annales-decoupage/svt-brevet-2023-centres-etrangers.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/svt-brevet-2023-centres-etrangers.pdf","h":["7u9lqi","q5qcgt","1eks67r","l5cogm"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"À partir du document 1, comparer les précipitations au Pérou et en Australie avec et sans le phénomène El Niño. (4 points)","c":0},{"s":1,"e":"SVT","l":"Question 2","t":"À l’aide des documents 1 et 2, expliquer quelle image satellite, 2a ou 2b, correspond au phénomène El Niño. (6 points)","c":0},{"s":2,"e":"SVT","l":"Question 3","t":"D’après les graphiques du document 3, reporter sur la copie la bonne proposition. (6 points)","c":0},{"s":3,"e":"SVT","l":"Question 4","t":"À partir des documents 4 et 5, expliquer comment le phénomène El Niño entraîne une diminution des captures d’anchois. (9 points)","c":0}],"c":["SVT"]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/svt-brevet-2023-centres-etrangers.pdf","h":["7u9lqi","q5qcgt","1eks67r","l5cogm"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"À partir du document 1, comparer les précipitations au Pérou et en Australie avec et sans le phénomène El Niño. (4 points)","c":0,"type":"svt_comparaison"},{"s":1,"e":"SVT","l":"Question 2","t":"À l’aide des documents 1 et 2, expliquer quelle image satellite, 2a ou 2b, correspond au phénomène El Niño. (6 points)","c":0,"type":"svt_choix_justifie"},{"s":2,"e":"SVT","l":"Question 3","t":"D’après les graphiques du document 3, reporter sur la copie la bonne proposition. (6 points)","c":0,"type":"svt_reponse"},{"s":3,"e":"SVT","l":"Question 4","t":"À partir des documents 4 et 5, expliquer comment le phénomène El Niño entraîne une diminution des captures d’anchois. (9 points)","c":0,"type":"svt_explication"}],"c":["SVT"]}
+\ No newline at end of file
+diff --git a/public/annales-decoupage/svt-brevet-2023-metropole.json b/public/annales-decoupage/svt-brevet-2023-metropole.json
+index 417f3f5..ae0c26f 100644
+--- a/public/annales-decoupage/svt-brevet-2023-metropole.json
++++ b/public/annales-decoupage/svt-brevet-2023-metropole.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/svt-brevet-2023-metropole.pdf","h":["10mk3qk","1paqq05","gbpm0c","1jiq664"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"A partir des informations du document 1, indiquer, sur votre copie, quel schéma (A ou B) correspond à la rencontre des cellules sexuelles chez l’algue rouge. (3 points)","c":0},{"s":1,"e":"SVT","l":"Question 2","t":"Parmi les 3 propositions ci-dessous, recopier sur votre copie, l’hypothèse choisie par les chercheurs. Justifier votre choix en prélevant deux informations des documents 1 et 2. (7 points)","c":0},{"s":2,"e":"SVT","l":"Question 3","t":"Parmi les 3 propositions ci-dessous, choisir la conclusion des chercheurs puis recopier celle- ci sur votre copie. Justifier votre réponse, à partir du document 3, en citant des valeurs chiffrées. (9 points)","c":0},{"s":3,"e":"SVT","l":"Question 4","t":"En vous appuyant sur l’ensemble des documents, expliquer pourquoi les chercheurs qualifient l’idotée d’« abeille des mers ». (6 points)","c":0}],"c":["SVT"]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/svt-brevet-2023-metropole.pdf","h":["10mk3qk","1paqq05","gbpm0c","1jiq664"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"A partir des informations du document 1, indiquer, sur votre copie, quel schéma (A ou B) correspond à la rencontre des cellules sexuelles chez l’algue rouge. (3 points)","c":0,"type":"svt_choix_justifie"},{"s":1,"e":"SVT","l":"Question 2","t":"Parmi les 3 propositions ci-dessous, recopier sur votre copie, l’hypothèse choisie par les chercheurs. Justifier votre choix en prélevant deux informations des documents 1 et 2. (7 points)","c":0,"type":"svt_choix_justifie"},{"s":2,"e":"SVT","l":"Question 3","t":"Parmi les 3 propositions ci-dessous, choisir la conclusion des chercheurs puis recopier celle- ci sur votre copie. Justifier votre réponse, à partir du document 3, en citant des valeurs chiffrées. (9 points)","c":0,"type":"svt_choix_justifie"},{"s":3,"e":"SVT","l":"Question 4","t":"En vous appuyant sur l’ensemble des documents, expliquer pourquoi les chercheurs qualifient l’idotée d’« abeille des mers ». (6 points)","c":0,"type":"svt_synthese"}],"c":["SVT"]}
+\ No newline at end of file
+diff --git a/public/annales-decoupage/svt-brevet-2023-polynesie.json b/public/annales-decoupage/svt-brevet-2023-polynesie.json
+index f9bee18..d904964 100644
+--- a/public/annales-decoupage/svt-brevet-2023-polynesie.json
++++ b/public/annales-decoupage/svt-brevet-2023-polynesie.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/svt-brevet-2023-polynesie.pdf","h":["1agaz4t","s8txne","1s7kgpl"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"D’après les documents 1 et 2, les parties qui ont été enlevées lors de l’expérience sont :  Proposition 1 : Seulement l’écorce  Proposition 2 : L’écorce, le phloème et le cambium  Proposition 3 : L’écorce, le phloème, le cambium et le xylème (3 points)","c":0},{"s":1,"e":"SVT","l":"Question 2","t":"À partir du document 2, expliquer comment les deux chercheurs ont pu montrer qu’il existe un (6 points)","c":0},{"s":2,"e":"SVT","l":"Question 3","t":"À partir des documents 2 et 3, expliquer la mort des arbres sous l’action des scolytes. (6 points)","c":0}],"c":["SVT — DES INSECTES DESTRUCTEURS DE FORÊTS"]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/svt-brevet-2023-polynesie.pdf","h":["1agaz4t","s8txne","1s7kgpl"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"D’après les documents 1 et 2, les parties qui ont été enlevées lors de l’expérience sont : Proposition 1 : Seulement l’écorce ; Proposition 2 : L’écorce, le phloème et le cambium ; Proposition 3 : L’écorce, le phloème, le cambium et le xylème. Recopier la bonne proposition. (3 points)","c":0,"type":"svt_reponse"},{"s":1,"e":"SVT","l":"Question 2","t":"À partir du document 2, expliquer comment les deux chercheurs ont pu montrer qu’il existe un transport de la sève, des feuilles vers les racines. (6 points)","c":0,"type":"svt_explication"},{"s":2,"e":"SVT","l":"Question 3","t":"À partir des documents 2 et 3, expliquer la mort des arbres sous l’action des scolytes. (6 points)","c":0,"type":"svt_explication"},{"s":-1,"e":"SVT","l":"Question 4","t":"Les scientifiques affirment que le réchauffement climatique a un impact sur les forêts. À partir des documents 3, 4 et 5, justifier cette affirmation. Des valeurs chiffrées sont attendues. (10 points)","c":0,"p":[6,5],"type":"svt_synthese"}],"c":["SVT — DES INSECTES DESTRUCTEURS DE FORÊTS"]}
+\ No newline at end of file
+diff --git a/public/annales-decoupage/svt-brevet-2024-amerique-du-nord.json b/public/annales-decoupage/svt-brevet-2024-amerique-du-nord.json
+index d0ddf80..373fccc 100644
+--- a/public/annales-decoupage/svt-brevet-2024-amerique-du-nord.json
++++ b/public/annales-decoupage/svt-brevet-2024-amerique-du-nord.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/svt-brevet-2024-amerique-du-nord.pdf","h":["10wwnn3","8yh2i7","14tbwko","1si25bo"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"grâce aux informations fournies par le document 1, répondre aux questions sur l’annexe (à rendre avec la copie). (6 points)","c":0},{"s":1,"e":"SVT","l":"Question 2","t":"en utilisant les documents 1 et 2, indiquer, en justifiant la réponse, à quelle époque et à quelle période géologique a eu lieu la divergence entre les genres Æpyornis et Mullerornis. (4 points)","c":0},{"s":2,"e":"SVT","l":"Question 3","t":"grâce au document 3, expliquer l’origine de la modification des courants océaniques dans l’hémisphère Sud, entre -41 Ma et -32 Ma. (6 points)","c":0},{"s":3,"e":"SVT","l":"Question 4","t":"à l’aide du document 4, expliquer en quoi l’ouverture du passage du Drake peut être à l’origine de la divergence entre les genres Æpyornis et Mullerornis. (9 points)","c":0}],"c":["SVT"]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/svt-brevet-2024-amerique-du-nord.pdf","h":["10wwnn3","8yh2i7","14tbwko","1si25bo"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"grâce aux informations fournies par le document 1, répondre aux questions sur l’annexe (à rendre avec la copie). (6 points)","c":0,"type":"svt_reponse"},{"s":1,"e":"SVT","l":"Question 2","t":"en utilisant les documents 1 et 2, indiquer, en justifiant la réponse, à quelle époque et à quelle période géologique a eu lieu la divergence entre les genres Æpyornis et Mullerornis. (4 points)","c":0,"type":"svt_choix_justifie"},{"s":2,"e":"SVT","l":"Question 3","t":"grâce au document 3, expliquer l’origine de la modification des courants océaniques dans l’hémisphère Sud, entre -41 Ma et -32 Ma. (6 points)","c":0,"type":"svt_explication"},{"s":3,"e":"SVT","l":"Question 4","t":"à l’aide du document 4, expliquer en quoi l’ouverture du passage du Drake peut être à l’origine de la divergence entre les genres Æpyornis et Mullerornis. (9 points)","c":0,"type":"svt_explication"}],"c":["SVT"]}
+\ No newline at end of file
+diff --git a/public/annales-decoupage/svt-brevet-2024-centres-etrangers.json b/public/annales-decoupage/svt-brevet-2024-centres-etrangers.json
+index 533af75..0c28010 100644
+--- a/public/annales-decoupage/svt-brevet-2024-centres-etrangers.json
++++ b/public/annales-decoupage/svt-brevet-2024-centres-etrangers.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/svt-brevet-2024-centres-etrangers.pdf","h":["1wy1nv1","2jz56b","1nto3lw","psi37i"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"À partir du document 1, indiquer le nom de l’organisme vivant responsable de la maladie et de l’organisme vivant qui en assure la transmission d’un individu à l’autre. (3 points)","c":0},{"s":1,"e":"SVT","l":"Question 2","t":"À partir du document 2, identifier et recopier sur votre copie les deux réponses correctes parmi les propositions ci-dessous : a. Le nombre de cas de paludisme était plus élevé en 2005 qu’en 1980 au Panama (6 points)","c":0},{"s":2,"e":"SVT","l":"Question 3","t":"À partir des documents 1 et 3, expliquer comment la disparition des amphibiens peut entrainer une augmentation des cas de paludisme. (7 points)","c":0},{"s":3,"e":"SVT","l":"Question 4","t":"En vous appuyant sur l’ensemble des documents, montrer à partir de l’exemple de l’augmentation des cas de paludisme au Costa Rica et au Panama, qu’une bonne santé humaine est liée à la préservation des écosystèmes. (9 points)","c":0}],"c":["SVT"]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/svt-brevet-2024-centres-etrangers.pdf","h":["1wy1nv1","2jz56b","1nto3lw","psi37i"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"À partir du document 1, indiquer le nom de l’organisme vivant responsable de la maladie et de l’organisme vivant qui en assure la transmission d’un individu à l’autre. (3 points)","c":0,"type":"svt_reponse"},{"s":1,"e":"SVT","l":"Question 2","t":"À partir du document 2, identifier et recopier sur votre copie les deux réponses correctes parmi les propositions ci-dessous : a. Le nombre de cas de paludisme était plus élevé en 2005 qu’en 1980 au Panama (6 points)","c":0,"type":"svt_reponse"},{"s":2,"e":"SVT","l":"Question 3","t":"À partir des documents 1 et 3, expliquer comment la disparition des amphibiens peut entrainer une augmentation des cas de paludisme. (7 points)","c":0,"type":"svt_explication"},{"s":3,"e":"SVT","l":"Question 4","t":"En vous appuyant sur l’ensemble des documents, montrer à partir de l’exemple de l’augmentation des cas de paludisme au Costa Rica et au Panama, qu’une bonne santé humaine est liée à la préservation des écosystèmes. (9 points)","c":0,"type":"svt_synthese"}],"c":["SVT"]}
+\ No newline at end of file
+diff --git a/public/annales-decoupage/svt-brevet-2025-amerique-du-nord.json b/public/annales-decoupage/svt-brevet-2025-amerique-du-nord.json
+index 617dd09..052bf4a 100644
+--- a/public/annales-decoupage/svt-brevet-2025-amerique-du-nord.json
++++ b/public/annales-decoupage/svt-brevet-2025-amerique-du-nord.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/svt-brevet-2025-amerique-du-nord.pdf","h":["1ikqr55","irmpsh","1rfhmzm","pyfds0"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"à l'aide de l'ensemble des informations du document 1A, expliquer les différences observées entre les deux photographies. (6 points)","c":0},{"s":1,"e":"SVT","l":"Question 2","t":"à l’aide des documents 1A et 1B, répondre au questionnaire directement sur l’annexe 1. (4 points)","c":0},{"s":2,"e":"SVT","l":"Question 3","t":"à l’aide du document 2, identifier l'impact positif ou négatif des trois pratiques agricoles suivantes sur le nombre de vers de terre : le labour, le type de fertilisant et l’usage de pesticides. Une justification chiffrée pour chacune des pratiques est attendue. (8 points)","c":0},{"s":3,"e":"SVT","l":"Question 4","t":"à l’aide de l’ensemble des documents et de vos connaissances, expliquer en quoi la préservation des vers de terre est un enjeu important pour nourrir l'humanité. Préciser les pratiques agricoles à encourager ou à limiter pour y parvenir. (7 points)","c":0}],"c":["SVT"]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/svt-brevet-2025-amerique-du-nord.pdf","h":["1ikqr55","irmpsh","1rfhmzm","pyfds0"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"à l'aide de l'ensemble des informations du document 1A, expliquer les différences observées entre les deux photographies. (6 points)","c":0,"type":"svt_explication"},{"s":1,"e":"SVT","l":"Question 2","t":"à l’aide des documents 1A et 1B, répondre au questionnaire directement sur l’annexe 1. (4 points)","c":0,"type":"svt_reponse"},{"s":2,"e":"SVT","l":"Question 3","t":"à l’aide du document 2, identifier l'impact positif ou négatif des trois pratiques agricoles suivantes sur le nombre de vers de terre : le labour, le type de fertilisant et l’usage de pesticides. Une justification chiffrée pour chacune des pratiques est attendue. (8 points)","c":0,"type":"svt_extraction"},{"s":3,"e":"SVT","l":"Question 4","t":"à l’aide de l’ensemble des documents et de vos connaissances, expliquer en quoi la préservation des vers de terre est un enjeu important pour nourrir l'humanité. Préciser les pratiques agricoles à encourager ou à limiter pour y parvenir. (7 points)","c":0,"type":"svt_synthese"}],"c":["SVT"]}
+\ No newline at end of file
+diff --git a/public/annales-decoupage/svt-brevet-2025-metropole.json b/public/annales-decoupage/svt-brevet-2025-metropole.json
+index 3aa2039..cb5dde6 100644
+--- a/public/annales-decoupage/svt-brevet-2025-metropole.json
++++ b/public/annales-decoupage/svt-brevet-2025-metropole.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/svt-brevet-2025-metropole.pdf","h":["bbf4nq","8nfdzx","ha6r77"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"À l’aide du document 1, recopier le numéro de la proposition exacte sur votre copie. (4 points)","c":0},{"s":1,"e":"SVT","l":"Question 2","t":"2a- Parmi les 3 expériences A, B ou C proposées dans le tableau, indiquer l’expérience qui permet de tester l’hypothèse : « plus la surface totale des feuilles est petite, plus la masse moyenne des tubercules est faible ». Expliquer votre choix. 2b- Chaque expérience a été réalisée avec des lots de 10 plants de pommes de terre. Expliquer l’intérêt d’avoir utilisé plusieurs plants. (12 points)","c":0},{"s":2,"e":"SVT","l":"Question 3","t":"À l’aide des documents 1, 2 et 3, expliquer pourquoi la présence d’un grand nombre de doryphores sur les plants de pommes de terre cultivés modifie la masse moyenne des tubercules récoltés par des agriculteurs. (9 points)","c":0}],"c":["SVT"]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/svt-brevet-2025-metropole.pdf","h":["bbf4nq","8nfdzx","ha6r77"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"À l’aide du document 1, recopier le numéro de la proposition exacte sur votre copie. (4 points)","c":0,"type":"svt_reponse"},{"s":1,"e":"SVT","l":"Question 2","t":"2a- Parmi les 3 expériences A, B ou C proposées dans le tableau, indiquer l’expérience qui permet de tester l’hypothèse : « plus la surface totale des feuilles est petite, plus la masse moyenne des tubercules est faible ». Expliquer votre choix. 2b- Chaque expérience a été réalisée avec des lots de 10 plants de pommes de terre. Expliquer l’intérêt d’avoir utilisé plusieurs plants. (12 points)","c":0,"type":"svt_demarche"},{"s":2,"e":"SVT","l":"Question 3","t":"À l’aide des documents 1, 2 et 3, expliquer pourquoi la présence d’un grand nombre de doryphores sur les plants de pommes de terre cultivés modifie la masse moyenne des tubercules récoltés par des agriculteurs. (9 points)","c":0,"type":"svt_synthese"}],"c":["SVT"]}
+\ No newline at end of file
+diff --git a/public/annales-decoupage/svt-brevet-2026-amerique-du-nord.json b/public/annales-decoupage/svt-brevet-2026-amerique-du-nord.json
+index 8f1f567..3914911 100644
+--- a/public/annales-decoupage/svt-brevet-2026-amerique-du-nord.json
++++ b/public/annales-decoupage/svt-brevet-2026-amerique-du-nord.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/svt-brevet-2026-amerique-du-nord.pdf","h":["r2ol33","1jdx53z","1w94h09","1in4idh"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"à l’aide du document 1, compléter le QCM sur l’annexe. (2 points)","c":0},{"s":1,"e":"SVT","l":"Question 2","t":"à l’aide du graphique du document 2, compléter le tableau sur l’annexe. (2 points)","c":0},{"s":2,"e":"SVT","l":"Question 3","t":"comparer les informations des documents 2 et 3 afin d’indiquer les effets du champignon P. destructans sur l’organisme des chauves-souris qui hibernent et s’épuisent par manque d’énergie ce qui entraine leur mort. Des valeurs chiffrées sont attendues. (2 points)","c":0},{"s":3,"e":"SVT","l":"Question 4","t":"à partir de l’ensemble des documents, expliquer comment ce traitement expérimental pourrait permettre de limiter la disparition massive des chauves- souris atteintes du SMB en Amérique du Nord. La réponse sera rédigée en 20 lignes maximum. (4 points)","c":0}],"c":["SVT"]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/svt-brevet-2026-amerique-du-nord.pdf","h":["r2ol33","1jdx53z","1w94h09","1in4idh"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"à l’aide du document 1, compléter le QCM sur l’annexe. (2 points)","c":0,"type":"svt_reponse"},{"s":1,"e":"SVT","l":"Question 2","t":"à l’aide du graphique du document 2, compléter le tableau sur l’annexe. (2 points)","c":0,"type":"svt_reponse"},{"s":2,"e":"SVT","l":"Question 3","t":"comparer les informations des documents 2 et 3 afin d’indiquer les effets du champignon P. destructans sur l’organisme des chauves-souris qui hibernent et s’épuisent par manque d’énergie ce qui entraine leur mort. Des valeurs chiffrées sont attendues. (2 points)","c":0,"type":"svt_comparaison"},{"s":3,"e":"SVT","l":"Question 4","t":"à partir de l’ensemble des documents, expliquer comment ce traitement expérimental pourrait permettre de limiter la disparition massive des chauves- souris atteintes du SMB en Amérique du Nord. La réponse sera rédigée en 20 lignes maximum. (4 points)","c":0,"type":"svt_synthese"}],"c":["SVT"]}
+\ No newline at end of file
+diff --git a/public/annales-decoupage/svt-brevet-2026-asie.json b/public/annales-decoupage/svt-brevet-2026-asie.json
+index 7d3dea2..5680ae6 100644
+--- a/public/annales-decoupage/svt-brevet-2026-asie.json
++++ b/public/annales-decoupage/svt-brevet-2026-asie.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/svt-brevet-2026-asie.pdf","h":["1e24er3","s03vv8","1hpb6hr","sz19nj"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"à partir du document 1, comparer l’effet îlot de chaleur urbain (ICU) en hypercentre dense et dans un parc urbain. Des valeurs chiffrées sont attendues. (2 points)","c":0},{"s":1,"e":"SVT","l":"Question 2","t":"à l’aide du document 2, expliquer en quoi la présence d'arbres permet de réduire l'effet îlot de chaleur urbain. (2 points)","c":0},{"s":2,"e":"SVT","l":"Question 3","t":"à l’aide du document 3, indiquer quel est l'avantage de la mycorhization pour les arbres urbains. Des données chiffrées sont attendues. (2 points)","c":0},{"s":3,"e":"SVT","l":"Question 4","t":"en argumentant votre réponse et à l’aide de l’ensemble des documents, proposer des solutions d'aménagement des zones urbaines pour lutter efficacement, contre l'effet ICU. La réponse sera rédigée en 20 lignes maximum. (4 points)","c":0}],"c":["SVT"]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/svt-brevet-2026-asie.pdf","h":["1e24er3","s03vv8","1hpb6hr","sz19nj"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"à partir du document 1, comparer l’effet îlot de chaleur urbain (ICU) en hypercentre dense et dans un parc urbain. Des valeurs chiffrées sont attendues. (2 points)","c":0,"type":"svt_comparaison"},{"s":1,"e":"SVT","l":"Question 2","t":"à l’aide du document 2, expliquer en quoi la présence d'arbres permet de réduire l'effet îlot de chaleur urbain. (2 points)","c":0,"type":"svt_explication"},{"s":2,"e":"SVT","l":"Question 3","t":"à l’aide du document 3, indiquer quel est l'avantage de la mycorhization pour les arbres urbains. Des données chiffrées sont attendues. (2 points)","c":0,"type":"svt_extraction"},{"s":3,"e":"SVT","l":"Question 4","t":"en argumentant votre réponse et à l’aide de l’ensemble des documents, proposer des solutions d'aménagement des zones urbaines pour lutter efficacement, contre l'effet ICU. La réponse sera rédigée en 20 lignes maximum. (4 points)","c":0,"type":"svt_argumentation"}],"c":["SVT"]}
+\ No newline at end of file
+diff --git a/public/annales-decoupage/svt-brevet-2026-centres-etrangers.json b/public/annales-decoupage/svt-brevet-2026-centres-etrangers.json
+index 8a9af10..a904b8f 100644
+--- a/public/annales-decoupage/svt-brevet-2026-centres-etrangers.json
++++ b/public/annales-decoupage/svt-brevet-2026-centres-etrangers.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/svt-brevet-2026-centres-etrangers.pdf","h":["3r0lm8","s2wmle","140nvfj","11q16n6"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"À l’aide du document 1, expliquer pourquoi les homards de couleur jaune ne sont pas fréquents dans leur milieu de vie en Bretagne. (3 points)","c":0},{"s":1,"e":"SVT","l":"Question 2","t":"À partir du document 2, choisir la courbe à laquelle correspond la croissance du homard en justifiant votre réponse. (3 points)","c":0},{"s":2,"e":"SVT","l":"Question 3","t":"À partir du document 3, indiquer la température qui permet la croissance la plus importante des homards. (1 point)","c":0},{"s":3,"e":"SVT","l":"Question 4","t":"En utilisant les documents 3 et 4, expliquer en quoi le réchauffement climatique pourrait être à la fois bénéfique et néfaste aux pêcheurs de homards. (3 points)","c":0}],"c":["SVT"]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/svt-brevet-2026-centres-etrangers.pdf","h":["3r0lm8","s2wmle","140nvfj","11q16n6"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"À l’aide du document 1, expliquer pourquoi les homards de couleur jaune ne sont pas fréquents dans leur milieu de vie en Bretagne. (3 points)","c":0,"type":"svt_explication"},{"s":1,"e":"SVT","l":"Question 2","t":"À partir du document 2, choisir la courbe à laquelle correspond la croissance du homard en justifiant votre réponse. (3 points)","c":0,"type":"svt_choix_justifie"},{"s":2,"e":"SVT","l":"Question 3","t":"À partir du document 3, indiquer la température qui permet la croissance la plus importante des homards. (1 point)","c":0,"type":"svt_extraction"},{"s":3,"e":"SVT","l":"Question 4","t":"En utilisant les documents 3 et 4, expliquer en quoi le réchauffement climatique pourrait être à la fois bénéfique et néfaste aux pêcheurs de homards. (3 points)","c":0,"type":"svt_argumentation"}],"c":["SVT"]}
+\ No newline at end of file
+diff --git a/public/annales-decoupage/svt-brevet-2026-metropole.json b/public/annales-decoupage/svt-brevet-2026-metropole.json
+index fb6f238..d8f1459 100644
+--- a/public/annales-decoupage/svt-brevet-2026-metropole.json
++++ b/public/annales-decoupage/svt-brevet-2026-metropole.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/svt-brevet-2026-metropole.pdf","h":["73qt09","pek6k8","3zmno8","7em4tv"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"À l’aide de l’introduction et du document 1, indiquer si l’épisode du 21 septembre 2025 relève de la météo ou du climat. Justifier la réponse. (2 points)","c":0},{"s":1,"e":"SVT","l":"Question 2a","t":"a (2 points) (2 points)","c":0},{"s":2,"e":"SVT","l":"Question 2b","t":"b (2 points) (2 points)","c":0},{"s":3,"e":"SVT","l":"Question 3","t":"En utilisant les documents 2A, 2B et 3, montrer que le réchauffement climatique peut augmenter l’importance des pluies des épisodes méditerranéens et favoriser la survenue des inondations. (4 points)","c":0}],"c":["SVT"]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/svt-brevet-2026-metropole.pdf","h":["73qt09","pek6k8","3zmno8","7em4tv"],"q":[{"s":0,"e":"SVT","l":"Question 1","t":"À l’aide de l’introduction et du document 1, indiquer si l’épisode du 21 septembre 2025 relève de la météo ou du climat. Justifier la réponse. (2 points)","c":0,"type":"svt_choix_justifie"},{"s":1,"e":"SVT","l":"Question 2a","t":"Associer les différentes parties du modèle (document 2B) à la réalité (document 2A) en recopiant sur votre copie chaque lettre et le chiffre qui lui correspond. A. l’eau salée contenue dans le cristallisoir ; B. l’eau douce récupérée dans le bécher ; C. les glaçons — 1. la pluie tombée au sol ; 2. l’air froid ; 3. la mer. (2 points)","c":0,"type":"svt_reponse"},{"s":2,"e":"SVT","l":"Question 2b","t":"En utilisant les résultats du document 2B, recopier les lettres des deux propositions exactes sur votre copie. A : le volume d’eau V1 du bécher est égal au volume d’eau V2 ; B : V1 est inférieur à V2 ; C : V1 est supérieur à V2 ; D : l’hypothèse « plus la mer est chaude, plus il y a d’évaporation » est correcte ; E : cette hypothèse est fausse. (2 points)","c":0,"type":"svt_reponse"},{"s":3,"e":"SVT","l":"Question 3","t":"En utilisant les documents 2A, 2B et 3, montrer que le réchauffement climatique peut augmenter l’importance des pluies des épisodes méditerranéens et favoriser la survenue des inondations. (4 points)","c":0,"type":"svt_explication"}],"c":["SVT"]}
+\ No newline at end of file
+diff --git a/public/annales-zones/svt-brevet-2023-asie.json b/public/annales-zones/svt-brevet-2023-asie.json
+index 65afda9..4ac2ad9 100644
+--- a/public/annales-zones/svt-brevet-2023-asie.json
++++ b/public/annales-zones/svt-brevet-2023-asie.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/svt-brevet-2023-asie.pdf","w":[595.3,595.3,595.3,595.3,595.3,595.3,595.3,595.3,595.3,595.3],"x":{"0":[61.7,529.4],"1":[46.5,548.8],"2":[57.2,541.5],"3":[57.2,541.5],"4":[43.1,555.6],"5":[43.1,564.8],"6":[43.0,555.7],"7":[30,565.3],"8":[43.1,555.7],"9":[0,595.3]},"ex":[{"z":[[4,59.4,691.2],[5,56.8,723.9],[6,56.8,749.0],[8,72.7,509.5],[9,0,126.5]],"mode":"e"}],"q":[{"e":0,"z":[[4,573.6,608.9]],"v":[[4,59.4,691.2],[5,56.8,723.9],[6,56.8,273.5]],"zp":[[4,572.6,610.9]]},{"e":0,"z":[[6,274.5,293.8]],"v":[[4,59.4,691.2],[5,56.8,723.9],[6,56.8,709.8]],"zp":[[6,273.5,295.8]]},{"e":0,"z":[[6,710.8,746.0]],"v":[[4,59.4,691.2],[5,56.8,723.9],[6,56.8,749.0],[8,72.7,509.5],[9,0,126.5]],"zp":[[6,709.8,748.0]]}],"docs":[{"e":0,"t":"","z":[[4,59.4,236.4]]},{"e":0,"t":"Document 1 : carte de la répartition des séismes","z":[[4,236.4,571.6]]},{"e":0,"t":"","z":[[4,611.9,691.2]]},{"e":0,"t":"Document 3 : mouvement des plaques","z":[[5,56.8,327.9]]},{"e":0,"t":"Document 4 : un modèle pour comprendre l’origine d’un séisme","z":[[5,327.9,723.9],[6,56.8,272.5]]},{"e":0,"t":"Document 5 : schéma de la tectonique des plaques dans la région de Coquimbo","z":[[6,323.1,708.8]]},{"e":0,"t":"ANNEXE (à rendre avec la copie)","z":[[8,76.7,509.5],[9,0,126.5]]}]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/svt-brevet-2023-asie.pdf","w":[595.3,595.3,595.3,595.3,595.3,595.3,595.3,595.3,595.3,595.3],"x":{"0":[61.7,529.4],"1":[46.5,548.8],"2":[57.2,541.5],"3":[57.2,541.5],"4":[43.1,555.6],"5":[43.1,564.8],"6":[43.0,555.7],"7":[30,565.3],"8":[43.1,555.7],"9":[0,595.3]},"ex":[{"z":[[4,59.4,691.2],[5,56.8,723.9],[6,56.8,749.0],[8,72.7,509.5],[9,0,126.5]],"mode":"e"}],"q":[{"e":0,"z":[[4,573.6,608.9]],"v":[[4,59.4,691.2],[5,56.8,723.9],[6,56.8,273.5]],"zp":[[4,572.6,610.9]]},{"e":0,"z":[[6,274.5,293.8]],"v":[[4,59.4,691.2],[5,56.8,723.9],[6,56.8,709.8]],"zp":[[6,273.5,295.8]]},{"e":0,"z":[[6,710.8,746.0]],"v":[[4,59.4,691.2],[5,56.8,723.9],[6,56.8,749.0],[8,72.7,509.5],[9,0,126.5]],"zp":[[6,709.8,748.0]]}],"docs":[{"e":0,"t":"","z":[[4,59.4,236.4]]},{"e":0,"t":"Document 1 : carte de la répartition des séismes","z":[[4,236.4,571.6]]},{"e":0,"t":"Document 2 : carte des limites de plaques","z":[[4,611.9,691.2]]},{"e":0,"t":"Document 3 : mouvement des plaques","z":[[5,56.8,327.9]]},{"e":0,"t":"Document 4 : un modèle pour comprendre l’origine d’un séisme","z":[[5,327.9,723.9],[6,56.8,272.5]]},{"e":0,"t":"Document 5 : schéma de la tectonique des plaques dans la région de Coquimbo","z":[[6,323.1,708.8]]},{"e":0,"t":"ANNEXE (à rendre avec la copie)","z":[[8,76.7,509.5],[9,0,126.5]]}]}
+\ No newline at end of file
+diff --git a/public/annales-zones/svt-brevet-2023-polynesie.json b/public/annales-zones/svt-brevet-2023-polynesie.json
+index 0afc572..b75520e 100644
+--- a/public/annales-zones/svt-brevet-2023-polynesie.json
++++ b/public/annales-zones/svt-brevet-2023-polynesie.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/svt-brevet-2023-polynesie.pdf","w":[595.3,595.3,595.3,595.3,595.3,595.3],"x":{"0":[24.8,570.5],"1":[18.3,577.2],"2":[22.1,573.3],"3":[27.7,579.2],"4":[17.4,578.0],"5":[28.0,567.5]},"ex":[{"z":[[4,40.4,784.4],[5,39.2,797.5]],"mode":"e"}],"q":[{"e":0,"z":[[4,629.7,714.9]],"v":[[4,40.4,743.3]],"zp":[[4,628.7,739.6]]},{"e":0,"z":[[4,744.3,781.4]],"v":[[4,40.4,784.4],[5,39.2,226.8]],"zp":[[4,743.3,783.4],[5,24.0,38.9]]},{"e":0,"z":[[5,227.8,267.0]],"v":[[4,40.4,784.4],[5,39.2,797.5]],"zp":[[5,226.8,269.0]]}],"docs":[{"e":0,"t":"","z":[[4,40.4,143.9]]},{"e":0,"t":"Document 1 : Coupe transversale d’un tronc d’arbre","z":[[4,143.9,344.2]]},{"e":0,"t":"Document 2 : Expérience historique de T.G Mason et E.J Maskell (d’après SVT cycle 4 Bordas","z":[[4,344.2,627.7]]},{"e":0,"t":"Document 3 : Action du scolyte dans l’Est de la France","z":[[5,44.4,225.8]]},{"e":0,"t":"Document 4 : Cycle de vie du scolyte","z":[[5,283.5,596.2]]},{"e":0,"t":"Document 5 : Taux de fécondité du","z":[[5,596.2,797.5]]}]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/svt-brevet-2023-polynesie.pdf","w":[595.3,595.3,595.3,595.3,595.3,595.3],"x":{"0":[24.8,570.5],"1":[18.3,577.2],"2":[22.1,573.3],"3":[27.7,579.2],"4":[17.4,578.0],"5":[28.0,567.5]},"ex":[{"z":[[4,40.4,794.2],[5,39.2,797.5]],"mode":"e"}],"q":[{"e":0,"z":[[4,629.7,714.9]],"v":[[4,40.4,743.3]],"zp":[[4,628.7,739.6]]},{"e":0,"z":[[4,744.3,794.2]],"v":[[4,40.4,794.2],[5,39.2,226.8]],"zp":[[4,743.3,795.2],[5,24.0,38.9]]},{"e":0,"z":[[5,227.8,267.0]],"v":[[4,40.4,794.2],[5,39.2,797.5]],"zp":[[5,226.8,269.0]]},{"e":0,"z":[[5,611.1,737.6]],"v":[[4,40.4,794.2],[5,39.2,797.5]],"zp":[[5,610.1,739.6]]}],"docs":[{"e":0,"t":"","z":[[4,40.4,143.9]]},{"e":0,"t":"Document 1 : Coupe transversale d’un tronc d’arbre","z":[[4,143.9,344.2]]},{"e":0,"t":"Document 2 : Expérience historique de T.G Mason et E.J Maskell (d’après SVT cycle 4 Bordas","z":[[4,344.2,627.7]]},{"e":0,"t":"Document 3 : Action du scolyte dans l’Est de la France","z":[[5,44.4,225.8]]},{"e":0,"t":"Document 4 : Cycle de vie du scolyte","z":[[5,283.5,596.2]]},{"e":0,"t":"Document 5 : Taux de fécondité du","z":[[5,596.2,797.5]]}]}
+\ No newline at end of file
+diff --git a/public/script.js b/public/script.js
+index 860b095..13a4525 100644
+--- a/public/script.js
++++ b/public/script.js
+@@ -1859,6 +1859,8 @@ async function submitExamAnswer() {
+     pages: pagesPourCorrection(q).pages,
+     /* page(s) où se trouve la question elle-même, parmi celles envoyées */
+     pages_question: pagesPourCorrection(q).question,
++    /* documents cités par la question et page où chacun se trouve */
++    documents: pagesPourCorrection(q).documents,
+     matiere: EXAM.annale.matiere || (window.MB_MAT ? MB_MAT.id : null),
+     annale_url: EXAM.annale.pdf_serveur || EXAM.annale.image_url || null,
+     /* Le barème du sujet : le correcteur note dessus plutôt que d'inventer
+@@ -1923,6 +1925,11 @@ const GRILLE_EN_COURS = {
+   pc_chimie: "Atomes, molécules, ions, équations", pc_mouvement: "Description d'un mouvement",
+   pc_energie: "Énergie et conversions", pc_experience: "Démarche expérimentale",
+   pc_ouverte: "Question ouverte",
++  /* SVT */
++  svt_reponse: "Réponse courte ou QCM", svt_choix_justifie: "Choix justifié",
++  svt_extraction: "Relevé d'informations", svt_comparaison: "Comparaison",
++  svt_explication: "Explication à partir de documents", svt_synthese: "Synthèse de l'ensemble des documents",
++  svt_demarche: "Démarche expérimentale", svt_argumentation: "Argumentation, propositions",
+ };
+ /* La grille d'une question : le type, sauf pour une construction, dont la
+    nature choisit la grille (même règle que grilles.js côté serveur). */
+@@ -1931,7 +1938,7 @@ function grilleDe(q) {
+   const id = q.type === "construction" ? ({ lecture: "lecture", repere: "repere" })[q.nature]
+     : q.type === "programme" ? (({ reponse: "reponse", completer: "completer", script: "programme" })[q.nature] || "programme")
+     : q.type;
+-  if (q.initiative && !/^pc_/.test(id || "")) return (id && GRILLE_EN_COURS[id] ? id : "probleme") + "+initiative";
++  if (q.initiative && !/^(pc|svt)_/.test(id || "")) return (id && GRILLE_EN_COURS[id] ? id : "probleme") + "+initiative";
+   return id && GRILLE_EN_COURS[id] ? id : null;
+ }
+ /* Titre du panneau pendant la vérification. */
+@@ -1991,6 +1998,8 @@ function afficherGrille(g, typeAttendu) {
+    d'abord ces pages-là, puis le début de l'exercice (énoncé commun, figures),
+    au plus 3 pages, dans l'ordre du sujet. */
+ const PAGES_MAX_CORRECTION = 3;
++/* plafond quand la question s'appuie sur des documents répartis sur plus de pages */
++const PAGES_MAX_DOCUMENTS = 5;
+ /* Texte d'une question, envoyé pour la repérer sur la page : seulement s'il
+    dit quelque chose. « 1. Calculer » ou une formule mal extraite du PDF
+    égarerait le correcteur plus qu'il ne l'aiderait ; il se fie alors au
+@@ -1999,12 +2008,53 @@ function texteDeRepere(t) {
+   const mots = String(t || "").match(/[A-Za-zÀ-ÿ]{4,}/g) || [];
+   return new Set(mots.map(m => m.toLowerCase())).size >= 3 ? String(t) : null;
+ }
++/* Documents du sujet cités par la question : « document 2 », « documents 1
++   et 3 », « doc. 2A », « l'ensemble des documents », « l'annexe ». Les zones
++   du sujet (champ docs) disent où chacun se trouve. Sans leurs pages, le
++   correcteur jugerait une explication appuyée sur des documents qu'il ne
++   voit pas. */
++function documentsCites(q, z, zq) {
++  /* un morceau sans titre qui suit un document (sa figure, son tableau) lui
++     appartient ; celui d'avant le premier document est l'introduction */
++  const docs = [];
++  (z && Array.isArray(z.docs) ? z.docs : []).forEach(d => {
++    if (!d || !Array.isArray(d.z) || (zq.e != null && d.e != null && d.e !== zq.e)) return;
++    if (d.t) docs.push({ t: d.t, z: d.z.slice() });
++    else if (docs.length) docs[docs.length - 1].z.push(...d.z);
++  });
++  if (!docs.length) return [];
++  const t = String(q.question_texte || q.enonce_correction || q.enonce || "");
++  const tous = /ensemble des (documents|informations|donn[ée]es)|tous les documents|ensemble du dossier/i.test(t);
++  const nums = [];
++  (t.match(/\bdoc(?:ument)?s?\.?\s*(?:\d+[A-D]?(?![a-z])(?:\s*,\s*|\s+et\s+|\s*-\s*)?)+/gi) || [])
++    .forEach(m => (m.replace(/^\D+/, "").match(/\d+[A-D]?(?![a-z])/gi) || []).forEach(n => nums.push(n.toUpperCase())));
++  const annexe = /annexe|document[- ]r[ée]ponse/i.test(t);
++  return docs.filter(d => {
++    if (/^\s*(annexe|document[- ]r[ée]ponse)/i.test(d.t)) return annexe;
++    const m = d.t.match(/\bdoc(?:ument)?\.?\s*(\d+)\s*([A-D])?\b/i);
++    if (!m) return false;
++    const id = m[1] + (m[2] || "").toUpperCase();
++    return tous || nums.includes(id) || nums.includes(m[1]);
++  });
++}
++
++/* Pages envoyées au correcteur, par ordre d'importance : la question, le
++   document à compléter (annexe), les documents cités, puis le début de
++   l'exercice. 3 pages d'ordinaire ; jusqu'à 5 quand la question s'appuie sur
++   des documents répartis sur plus de pages. */
+ function pagesPourCorrection(q) {
+   const base = (Array.isArray(q.pages) ? q.pages : []).map(Number).filter(n => n >= 1);
+   const z = EXAM && EXAM.zones;
+   const zq = z && q._zi != null && Array.isArray(z.q) ? z.q[q._zi] : null;
+   if (!zq) return { pages: base.slice(0, PAGES_MAX_CORRECTION), question: [] };
+   const pagesDe = morceaux => Array.isArray(morceaux) ? [...new Set(morceaux.map(m => Number(m[0]) + 1))] : [];
++  /* un document qui déborde de quelques lignes (sa source) sur la page
++     suivante : seule la page où il se trouve vraiment compte */
++  const pagesDoc = morceaux => {
++    const m = (morceaux || []).filter(x => Array.isArray(x) && x.length >= 3);
++    const pleins = m.filter(x => Number(x[2]) - Number(x[1]) >= 60);
++    return pagesDe(pleins.length ? pleins : m);
++  };
+   const ex = z.ex && zq.e != null ? z.ex[zq.e] : null;
+   const pagesEx = ex ? pagesDe(ex.z) : [];
+   /* question sans position propre : on se rabat sur les pages de son exercice */
+@@ -2012,12 +2062,25 @@ function pagesPourCorrection(q) {
+      enregistrée de la question manque ou pointe ailleurs (annexes, QCM). */
+   const pagesQ = Array.isArray(zq.pc) && zq.pc.length ? zq.pc.map(Number)
+     : pagesDe(zq.z).length ? pagesDe(zq.z) : pagesEx;
+-  const voulues = [...new Set(pagesQ.concat(pagesEx.slice(0, 1), pagesEx, base))]
+-    .filter(n => n >= 1 && (!q.pages_total || n <= q.pages_total))
+-    .slice(0, PAGES_MAX_CORRECTION)
++  /* document à compléter (annexe) : l'élève y répond, le correcteur doit le voir */
++  const pagesWidget = q.interactif && Array.isArray(q.interactif.morceaux) ? pagesDe(q.interactif.morceaux) : [];
++  /* l'annexe est déjà là quand l'élève y répond dans le widget */
++  const docs = documentsCites(q, z, zq).filter(d => !(pagesWidget.length && /^\s*(annexe|document[- ]r[ée]ponse)/i.test(d.t)));
++  const pagesDocs = [].concat(...docs.map(d => pagesDoc(d.z)));
++  const dansSujet = n => n >= 1 && (!q.pages_total || n <= q.pages_total);
++  const utiles = [...new Set(pagesQ.concat(pagesWidget, pagesDocs))].filter(dansSujet);
++  const max = Math.max(PAGES_MAX_CORRECTION, Math.min(PAGES_MAX_DOCUMENTS, utiles.length));
++  const voulues = [...new Set(utiles.concat(pagesEx.slice(0, 1), pagesEx, base))]
++    .filter(dansSujet)
++    .slice(0, max)
+     .sort((a, b) => a - b);
+-  return { pages: voulues.length ? voulues : base.slice(0, PAGES_MAX_CORRECTION),
+-           question: pagesQ.filter(n => voulues.includes(n)) };
++  const pages = voulues.length ? voulues : base.slice(0, PAGES_MAX_CORRECTION);
++  return { pages,
++           question: pagesQ.filter(n => voulues.includes(n)),
++           /* où se trouve chaque document cité, pour le dire au correcteur */
++           documents: docs.map(d => ({ titre: String(d.t).replace(/\s+/g, " ").trim().slice(0, 120),
++                                       pages: pagesDoc(d.z).filter(n => pages.includes(n)) }))
++                          .filter(d => d.pages.length) };
+ }
+ 
+ function noteTexte(r) {
+diff --git a/server.js b/server.js
+index a6bbb05..1be5d59 100644
+--- a/server.js
++++ b/server.js
+@@ -2765,7 +2765,7 @@ app.post("/exercises/correct", auth, async (req, res) => {
+      l'énoncé n'attend aucune justification. On ne note alors que la valeur,
+      quelle que soit la façon dont l'élève la formule. */
+   const idG = GRILLES.idGrille(exercise);
+-  const sansRedaction = !!(exercise && (exercise.automatisme || idG === "reponse" || idG === "completer" || idG === "pc_reponse"));
++  const sansRedaction = !!(exercise && (exercise.automatisme || idG === "reponse" || idG === "completer" || idG === "pc_reponse" || idG === "svt_reponse"));
+   const baremeCtx = baremeSujet
+     ? `\nBARÈME : cette question vaut ${baremeSujet} points, d'après le sujet officiel. Note sur ${baremeSujet}.`
+     : `\nBARÈME : le sujet n'indique pas de barème pour cette question. Note sur 4.`;
+@@ -2796,9 +2796,10 @@ app.post("/exercises/correct", auth, async (req, res) => {
+   let raisonSansFigure = null;
+   /* Jusqu'à 3 pages : la ou les pages de la question, puis le début de son
+      exercice (énoncé commun, figures). Le client les choisit d'après les
+-     zones du sujet. */
++     zones du sujet. Jusqu'à 5 quand la question s'appuie sur des documents
++     (ou une annexe) répartis sur plus de pages. */
+   const pagesVoulues = Array.isArray(exercise.pages)
+-    ? [...new Set(exercise.pages.map(Number).filter(n => Number.isInteger(n) && n >= 1))].slice(0, 3) : [];
++    ? [...new Set(exercise.pages.map(Number).filter(n => Number.isInteger(n) && n >= 1))].slice(0, 5) : [];
+   const pagesRendues = [];
+ 
+   if (!exercise.annale_url) {
+@@ -2896,7 +2897,19 @@ app.post("/exercises/correct", auth, async (req, res) => {
+   const ouEst = pagesQ.length
+     ? `\nLa question à corriger se trouve en page${pagesQ.length > 1 ? "s" : ""} ${pagesQ.join(" et ")}${pagesRendues.length > 1 ? " (" + pagesQ.map(p => "image " + (pagesRendues.indexOf(p) + 1)).join(", ") + ")" : ""}. Les autres pages donnent l'énoncé commun et les figures de l'exercice.`
+     : "";
+-  const repereQuestion = plan + ouEst + (texteQuestion
++  /* Documents cités par la question et image où chacun se trouve : le
++     correcteur juge alors l'exploitation des documents sur pièces. */
++  const docsCites = (Array.isArray(exercise.documents) ? exercise.documents : [])
++    .slice(0, 12)
++    .map(d => ({ titre: String((d && d.titre) || "").replace(/\s+/g, " ").trim().slice(0, 120),
++                 pages: (Array.isArray(d && d.pages) ? d.pages : []).map(Number).filter(n => pagesRendues.includes(n)) }))
++    .filter(d => d.titre && d.pages.length);
++  const ouDocs = docsCites.length
++    ? "\nDOCUMENTS UTILES À LA QUESTION (tous joints) : " + docsCites.map(d => d.titre + " → " +
++        d.pages.map(p => "page " + p + (pagesRendues.length > 1 ? " (image " + (pagesRendues.indexOf(p) + 1) + ")" : "")).join(", ")).join(" ; ") +
++      ". Vérifie sur ces images chaque information que l'élève dit en tirer ; une donnée qui n'y figure pas ne compte pas."
++    : "";
++  const repereQuestion = plan + ouEst + ouDocs + (texteQuestion
+     ? `\nQUESTION À CORRIGER (pour la repérer sur la page ; en cas d'écart, l'image fait foi) : « ${texteQuestion} »`
+     : "");
+ 
+@@ -2928,6 +2941,16 @@ CONSIGNES PROPRES À LA PHYSIQUE-CHIMIE (brevet)
+ · Documents : vérifie que l'élève a pris la valeur sur la bonne courbe, la bonne ligne du tableau ou le bon document.
+ · L'élève répond au clavier : il ne peut pas dessiner. Un schéma ou un protocole décrit par écrit vaut un schéma légendé.
+ · La maîtrise de la langue n'est pas notée question par question : ne retire pas de points pour l'orthographe.`,
++    "SVT": `
++CONSIGNES PROPRES AUX SVT (brevet)
++· Documents : presque toutes les questions s'appuient sur des documents, joints en images. Vérifie que chaque information que l'élève dit tirer d'un document y figure vraiment, et qu'il a utilisé les documents que l'énoncé désigne. Une information inventée ou prise dans un autre document ne compte pas.
++· Données chiffrées : quand l'énoncé les demande (« des valeurs chiffrées sont attendues »), une réponse sans chiffre ne peut pas avoir tous les points. Une lecture à une demi-graduation près est acceptée ; l'unité doit être présente.
++· Raisonnement : on attend un lien logique entre les informations et la conclusion (« donc », « ce qui entraîne »). Recopier un document sans l'interpréter n'est pas expliquer.
++· Vocabulaire : sanctionne les confusions organe et cellule, gène et allèle, météo et climat, séisme et volcan, plaque et faille, prédateur et parasite, espèce et individu.
++· Erreur reportée : une erreur n'est pénalisée qu'une fois ; la suite logique qui en découle est créditée.
++· Annexe : quand l'élève répond sur le document à compléter, ses réponses te sont recopiées mot pour mot ; l'image de l'annexe est vierge.
++· La maîtrise de la langue n'est pas notée question par question : ne retire pas de points pour l'orthographe.
++· Les champs valeur_eleve, valeur_attendue et comparaison restent vides (chaînes vides) sauf pour une valeur chiffrée lue dans un document.`,
+     "histoire-géographie et EMC": `
+ CONSIGNES PROPRES À L'HISTOIRE-GÉOGRAPHIE ET À L'EMC (brevet) — elles priment sur les remarques de démarche, de théorème et d'unités ci-dessous, qui ne concernent pas cette épreuve.
+ · Questions sur documents : la réponse doit prélever les bonnes informations et, quand la consigne le demande, les expliquer avec des connaissances.

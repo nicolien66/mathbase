@@ -1,0 +1,102 @@
+diff --git a/grilles.js b/grilles.js
+index ed25f58..21c4150 100644
+--- a/grilles.js
++++ b/grilles.js
+@@ -263,8 +263,22 @@ function formatGrille(g) {
+ 
+ /* Calcule la note à partir des critères jugés. Renvoie l'objet affiché à
+    l'élève (une ligne par critère, avec ses points) et la note finale. */
+-function appliquerGrille(g, parsed, bareme, typeId) {
++function appliquerGrille(g, parsed, bareme, typeId, opts) {
+   const recus = Array.isArray(parsed.criteres) ? parsed.criteres : [];
++  /* Automatismes : tout ou rien. Seule la valeur est jugée ; un « en partie »
++     sur la valeur ne peut venir que de la formulation (aucune n'est exigée),
++     il compte donc comme juste. Forme et unité ne s'appliquent pas. */
++  const toutOuRien = !!(opts && opts.toutOuRien) && !g.initiative && (typeId === "reponse" || typeId === "completer");
++  if (toutOuRien) {
++    const vId = (g.criteres.find(c => c.valeur) || g.criteres[0]).id;
++    const rv = recus.find(x => x && x.id === vId);
++    const ok = rv && Number(rv.obtenu) >= 0.5;
++    g.criteres.forEach(c => {
++      const r = recus.find(x => x && x.id === c.id);
++      if (c.id === vId) { if (r) r.obtenu = ok ? 1 : 0; }
++      else if (r) r.obtenu = ok ? "sans_objet" : 0;
++    });
++  }
+   const lignes = g.criteres.map(c => {
+     const r = recus.find(x => x && x.id === c.id) || {};
+     const sansObjet = r.obtenu === "sans_objet";
+diff --git a/public/annales-zones/91.json b/public/annales-zones/91.json
+index 949a762..44611cc 100644
+--- a/public/annales-zones/91.json
++++ b/public/annales-zones/91.json
+@@ -1 +1 @@
+-{"v":1,"id":91,"pdf":"annales-pdf/Brevet_Ameri_Nord_3_06_2026_DV.pdf","w":[612.0,612.0,612.0,612.0,612.0,612.0,612.0],"x":{"0":[87.2,544.0],"1":[87.2,517.0],"2":[87.2,524.8],"3":[87.2,524.7],"4":[87.2,527.1],"5":[87.2,524.9],"6":[135.7,489.7]},"ex":[{"z":[[0,132.9,726.9],[1,62.9,615.8]],"mode":"q","intro":[[0,132.9,433.5]]},{"z":[[2,221.2,575.1]],"mode":"e"},{"z":[[3,62.1,648.5]],"mode":"e"},{"z":[[4,62.1,743.5]],"mode":"p","intro":[[4,62.1,140.1]]},{"z":[[5,62.1,683.7],[6,61.5,216.9]],"mode":"e"}],"q":[{"e":0,"z":[[0,432.5,469.5]]},{"e":0,"z":[[0,468.5,503.1]]},{"e":0,"z":[[0,502.1,726.9]]},{"e":0,"z":[[1,62.9,172.5]]},{"e":0,"z":[[1,171.5,189.9]]},{"e":0,"z":[[1,188.9,279.0]]},{"e":0,"z":[[1,278.0,329.6]]},{"e":0,"z":[[1,328.6,552.8]]},{"e":0,"z":[[1,551.8,615.8]]},{"e":1,"z":[[2,487.0,505.4]],"v":[[2,221.2,505.4]]},{"e":1,"z":[[2,504.4,522.8]],"v":[[2,221.2,488.0],[2,504.4,522.8]]},{"e":1,"z":[[2,521.8,540.2]],"v":[[2,221.2,488.0],[2,521.8,540.2]]},{"e":1,"z":[[2,539.2,555.2]],"v":[[2,221.2,488.0],[2,539.2,555.2]]},{"e":1,"z":[[2,554.2,575.1]],"v":[[2,221.2,488.0],[2,554.2,575.1]]},{"e":2,"z":[[3,102.8,121.4]],"v":[[3,62.1,121.4]]},{"e":2,"z":[[3,120.4,138.8]],"v":[[3,62.1,103.8],[3,120.4,138.8]]},{"e":2,"z":[[3,137.8,292.5]],"v":[[3,62.1,103.8],[3,137.8,327.4]]},{"e":2,"z":[[3,291.5,327.4]],"v":[[3,62.1,103.8],[3,137.8,327.4]]},{"e":2,"z":[[3,295.7,647.5]],"v":[[3,62.1,103.8],[3,295.7,647.5]]},{"e":2,"z":[[3,295.7,647.5]],"v":[[3,62.1,103.8],[3,295.7,647.5]]},{"e":2,"z":[[3,610.6,642.8]],"v":[[3,62.1,103.8],[3,610.6,642.8]]},{"e":3,"z":[[4,308.9,325.8]],"g":[[4,139.1,482.8]],"v":[[4,62.1,325.8]]},{"e":3,"z":[[4,324.8,369.9]],"g":[[4,139.1,482.8]],"v":[[4,62.1,309.9],[4,324.8,369.9]]},{"e":3,"z":[[4,368.9,414.0]],"g":[[4,139.1,482.8]],"v":[[4,62.1,309.9],[4,368.9,414.0]]},{"e":3,"z":[[4,413.0,624.2]],"g":[[4,139.1,482.8]],"v":[[4,62.1,309.9],[4,413.0,482.8]]},{"e":3,"z":[[4,623.2,654.7]],"g":[[4,481.8,743.5]],"v":[[4,62.1,140.1],[4,481.8,654.7]]},{"e":3,"z":[[4,653.7,684.1]],"g":[[4,481.8,743.5]],"v":[[4,62.1,140.1],[4,481.8,624.2],[4,653.7,684.1]]},{"e":3,"z":[[4,683.1,743.5]],"g":[[4,481.8,743.5]],"v":[[4,62.1,140.1],[4,481.8,624.2],[4,683.1,743.5]]},{"e":4,"z":[[5,338.6,357.0]],"v":[[5,62.1,357.0]]},{"e":4,"z":[[5,356.0,389.7]],"v":[[5,62.1,339.6],[5,356.0,389.7]]},{"e":4,"z":[[5,388.7,683.7],[6,61.5,216.9]],"v":[[5,62.1,339.6],[5,388.7,683.7],[6,61.5,216.9]]}]}
+\ No newline at end of file
++{"v":1,"id":91,"pdf":"annales-pdf/Brevet_Ameri_Nord_3_06_2026_DV.pdf","w":[612.0,612.0,612.0,612.0,612.0,612.0,612.0],"x":{"0":[87.2,544.0],"1":[87.2,517.0],"2":[87.2,524.8],"3":[87.2,524.7],"4":[87.2,527.1],"5":[87.2,524.9],"6":[135.7,489.7]},"ex":[{"z":[[0,132.9,726.9],[1,62.9,615.8]],"mode":"q","intro":[[0,132.9,433.5]]},{"z":[[2,221.2,575.1]],"mode":"e"},{"z":[[3,62.1,648.5]],"mode":"e"},{"z":[[4,62.1,743.5]],"mode":"p","intro":[[4,62.1,140.1]]},{"z":[[5,62.1,683.7],[6,61.5,216.9]],"mode":"e"}],"q":[{"e":0,"z":[[0,432.5,469.5]]},{"e":0,"z":[[0,468.5,503.1]]},{"e":0,"z":[[0,502.1,726.9]]},{"e":0,"z":[[1,62.9,172.5]]},{"e":0,"z":[[1,171.5,189.9]]},{"e":0,"z":[[1,188.9,279.0]]},{"e":0,"z":[[1,278.0,329.6]]},{"e":0,"z":[[1,328.6,552.8]]},{"e":0,"z":[[1,551.8,585]]},{"e":1,"z":[[2,487.0,505.4]],"v":[[2,221.2,505.4]]},{"e":1,"z":[[2,504.4,522.8]],"v":[[2,221.2,488.0],[2,504.4,522.8]]},{"e":1,"z":[[2,521.8,540.2]],"v":[[2,221.2,488.0],[2,521.8,540.2]]},{"e":1,"z":[[2,539.2,555.2]],"v":[[2,221.2,488.0],[2,539.2,555.2]]},{"e":1,"z":[[2,554.2,575.1]],"v":[[2,221.2,488.0],[2,554.2,575.1]]},{"e":2,"z":[[3,102.8,121.4]],"v":[[3,62.1,121.4]]},{"e":2,"z":[[3,120.4,138.8]],"v":[[3,62.1,103.8],[3,120.4,138.8]]},{"e":2,"z":[[3,137.8,292.5]],"v":[[3,62.1,103.8],[3,137.8,327.4]]},{"e":2,"z":[[3,291.5,327.4]],"v":[[3,62.1,103.8],[3,137.8,327.4]]},{"e":2,"z":[[3,295.7,647.5]],"v":[[3,62.1,103.8],[3,295.7,647.5]]},{"e":2,"z":[[3,295.7,647.5]],"v":[[3,62.1,103.8],[3,295.7,647.5]]},{"e":2,"z":[[3,610.6,642.8]],"v":[[3,62.1,103.8],[3,610.6,642.8]]},{"e":3,"z":[[4,308.9,325.8]],"g":[[4,139.1,482.8]],"v":[[4,62.1,325.8]]},{"e":3,"z":[[4,324.8,369.9]],"g":[[4,139.1,482.8]],"v":[[4,62.1,309.9],[4,324.8,369.9]]},{"e":3,"z":[[4,368.9,414.0]],"g":[[4,139.1,482.8]],"v":[[4,62.1,309.9],[4,368.9,414.0]]},{"e":3,"z":[[4,413.0,624.2]],"g":[[4,139.1,482.8]],"v":[[4,62.1,309.9],[4,413.0,482.8]]},{"e":3,"z":[[4,623.2,654.7]],"g":[[4,481.8,743.5]],"v":[[4,62.1,140.1],[4,481.8,654.7]]},{"e":3,"z":[[4,653.7,684.1]],"g":[[4,481.8,743.5]],"v":[[4,62.1,140.1],[4,481.8,624.2],[4,653.7,684.1]]},{"e":3,"z":[[4,683.1,743.5]],"g":[[4,481.8,743.5]],"v":[[4,62.1,140.1],[4,481.8,624.2],[4,683.1,743.5]]},{"e":4,"z":[[5,338.6,357.0]],"v":[[5,62.1,357.0]]},{"e":4,"z":[[5,356.0,389.7]],"v":[[5,62.1,339.6],[5,356.0,389.7]]},{"e":4,"z":[[5,388.7,683.7],[6,61.5,216.9]],"v":[[5,62.1,339.6],[5,388.7,683.7],[6,61.5,216.9]]}]}
+\ No newline at end of file
+diff --git a/public/script.js b/public/script.js
+index 2cd14bf..5da910c 100644
+--- a/public/script.js
++++ b/public/script.js
+@@ -1867,6 +1867,8 @@ async function submitExamAnswer() {
+     type: q.type || null,
+     nature: q.nature || null,
+     initiative: !!q.initiative,
++    /* question d'automatismes : réponse seule, notée tout ou rien */
++    automatisme: !!q._automatisme,
+     question_texte: texteDeRepere(q.question_texte),
+   };
+   const btn = document.getElementById("exam-validate");
+diff --git a/server.js b/server.js
+index e5f229b..2aee1bc 100644
+--- a/server.js
++++ b/server.js
+@@ -2756,6 +2756,11 @@ app.post("/exercises/correct", auth, async (req, res) => {
+   /* Question de maths typée (réponse seule, calcul, justification,
+      vérification, interprétation) : notée critère par critère. */
+   const grille = GRILLES.grillePour(exercise);
++  /* Réponse seule (automatisme, QCM, valeur à donner, cellule à compléter) :
++     l'énoncé n'attend aucune justification. On ne note alors que la valeur,
++     quelle que soit la façon dont l'élève la formule. */
++  const idG = GRILLES.idGrille(exercise);
++  const sansRedaction = !!(exercise && (exercise.automatisme || idG === "reponse" || idG === "completer"));
+   const baremeCtx = baremeSujet
+     ? `\nBARÈME : cette question vaut ${baremeSujet} points, d'après le sujet officiel. Note sur ${baremeSujet}.`
+     : `\nBARÈME : le sujet n'indique pas de barème pour cette question. Note sur 4.`;
+@@ -2939,14 +2944,18 @@ ${consignesDisc}
+ 
+ NOTATION — tu attribues une note, pas seulement un verdict.
+ · La note va de 0 au barème indiqué, par demi-points.
+-· Un résultat juste SANS justification ne vaut pas tous les points : au brevet, la démarche compte. Compte environ deux tiers des points pour le raisonnement et le résultat, un tiers pour la rédaction (étapes visibles, théorème cité quand il est nécessaire, unités, phrase de réponse).
++${sansRedaction
++  ? "· Cette question attend une RÉPONSE SEULE : aucune justification, aucune phrase, aucune rédaction n'est demandée. Seule la valeur compte."
++  : "· Un résultat juste SANS justification ne vaut pas tous les points : au brevet, la démarche compte. Compte environ deux tiers des points pour le raisonnement et le résultat, un tiers pour la rédaction (étapes visibles, théorème cité quand il est nécessaire, unités, phrase de réponse)."}
+ · Un résultat faux mais une démarche correcte mérite une part substantielle des points : ne mets pas 0 pour une erreur de calcul isolée.
+ · Une réponse vide, hors sujet ou recopiée de l'énoncé vaut 0.
+ · Sois exigeant mais juste, comme un correcteur de brevet : la moyenne d'une copie honnête doit rester atteignable.
+ · La note doit être COHÉRENTE avec le verdict : "correct" ne descend pas sous 80 % du barème, "incorrect" ne dépasse pas 35 %.
+ ${grille ? GRILLES.consigneGrille(grille) : ""}
+ 
+-CAS DU QCM : si l'élève répond par une lettre ou un numéro d'option (« réponse D », « c'est la B », « 3 »), retrouve dans l'énoncé le CONTENU de cette option et juge ce contenu, rien d'autre. Un QCM ne demande aucune rédaction : ne reproche JAMAIS à l'élève de ne pas avoir détaillé sa démarche, et ne le compte pas comme une erreur. Si tu n'arrives pas à retrouver les options dans l'énoncé, dis-le franchement et mets le verdict à "partial" plutôt que de deviner.
++${sansRedaction ? `RÉPONSE SEULE${exercise.automatisme ? " (question d'automatismes)" : ""} : l'élève peut donner la valeur sous N'IMPORTE QUELLE formulation, du moment qu'elle désigne sans ambiguïté la bonne réponse. Exemples : à « Donner un diviseur de 387 », les réponses « 3 », « 387 est divisible par 3 », « c'est divisible par 3 » ou « 387 = 3 × 129 » sont toutes JUSTES et valent tous les points. Ne lui reproche jamais de ne pas avoir fait de phrase, de ne pas avoir conclu ou de ne pas avoir détaillé. Le critère de valeur vaut 1 si la réponse est juste, 0 si elle est fausse : jamais 0.5. Le champ "redaction" est une chaîne vide.
++
++` : ""}CAS DU QCM : si l'élève répond par une lettre ou un numéro d'option (« réponse D », « c'est la B », « 3 »), retrouve dans l'énoncé le CONTENU de cette option et juge ce contenu, rien d'autre. Un QCM ne demande aucune rédaction : ne reproche JAMAIS à l'élève de ne pas avoir détaillé sa démarche, et ne le compte pas comme une erreur. Si tu n'arrives pas à retrouver les options dans l'énoncé, dis-le franchement et mets le verdict à "partial" plutôt que de deviner.
+ 
+ FORMES ÉQUIVALENTES : un même nombre écrit autrement reste juste. (20 + 3)/4, 23/4, 5,75 et 5.75 sont la MÊME réponse et valent toutes "correct". Idem pour une fraction non simplifiée, un calcul non effectué, ou un ordre de termes différent. Ne sanctionne jamais la forme quand la valeur est bonne.
+ 
+@@ -3069,11 +3078,13 @@ ${grille ? GRILLES.formatGrille(grille) + "\n" : ""}  "note": nombre — la note
+     /* Avec une grille, la note se déduit des critères : le correcteur juge,
+        le serveur compte. Sans critères exploitables, on garde sa note. */
+     if (grille && Array.isArray(parsed.criteres) && parsed.criteres.length) {
+-      const g = GRILLES.appliquerGrille(grille, parsed, bareme, GRILLES.idGrille(exercise));
++      const g = GRILLES.appliquerGrille(grille, parsed, bareme, GRILLES.idGrille(exercise), { toutOuRien: !!exercise.automatisme });
+       parsed.note = g.note;
+       parsed.grille = g.grille;
+     }
+     delete parsed.criteres;
++    /* Aucune rédaction attendue : pas de remarque de rédaction à l'élève. */
++    if (sansRedaction) parsed.redaction = "";
+     parsed.bareme = bareme;
+     parsed.bareme_du_sujet = !!baremeSujet;
+ 

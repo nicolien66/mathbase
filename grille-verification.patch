@@ -1,0 +1,436 @@
+diff --git a/grilles.js b/grilles.js
+new file mode 100644
+index 0000000..5b0bc5d
+--- /dev/null
++++ b/grilles.js
+@@ -0,0 +1,185 @@
++/* ── GRILLES D'ÉVALUATION PAR TYPE DE QUESTION (maths, brevet) ─────────────
++   Chaque question découpée d'une annale porte un type (public/annales-decoupage).
++   Pour les cinq types ci-dessous, le correcteur ne donne plus une note globale :
++   il juge chaque critère de la grille, et c'est le serveur qui calcule la note.
++   Ainsi la note est la même pour deux copies jugées de la même façon, et l'élève
++   voit d'où vient chaque point.
++
++   Les types « construction », « programme » et les questions d'initiative
++   gardent pour l'instant la correction globale. */
++
++const GRILLES = {
++  reponse: {
++    nom: "Réponse seule",
++    criteres: [
++      { id: "valeur", libelle: "Valeur juste, sous une forme équivalente acceptée", pct: 80, valeur: true },
++      { id: "forme",  libelle: "Forme ou précision imposée respectée", pct: 10,
++        aide: "fraction irréductible, arrondi demandé, écriture scientifique. Troncature à la place de l'arrondi = non. Sans_objet si l'énoncé n'impose aucune forme." },
++      { id: "unite",  libelle: "Unité présente et juste", pct: 10,
++        aide: "cm au lieu de cm² = non. Sans_objet si la grandeur n'a pas d'unité." },
++    ],
++    regles: [
++      "Une valeur fausse vaut 0 : il n'y a pas de démarche à valoriser.",
++      "QCM et automatismes : tout ou rien (forme et unité sont alors sans_objet).",
++    ],
++    plafonds: {},
++  },
++  calcul: {
++    nom: "Calcul visible",
++    criteres: [
++      { id: "methode",  libelle: "Méthode adaptée (bonne règle, bonne stratégie)", pct: 30 },
++      { id: "etapes",   libelle: "Étapes justes (signes, priorités, distributivité)", pct: 40,
++        aide: "chaque ligne équivalente à la précédente. Une erreur isolée : obtenu 0.5. La première ligne fausse est l'erreur d'origine." },
++      { id: "resultat", libelle: "Résultat final juste, sous la forme demandée", pct: 20, valeur: true,
++        aide: "forme développée, factorisée, simplifiée selon la consigne." },
++      { id: "notation", libelle: "Notations correctes", pct: 10,
++        aide: "l'égalité enchaînée abusive (3 + 4 = 7 × 2 = 14) est une faute ici, pas dans « étapes »." },
++    ],
++    regles: [
++      "Erreur reportée : la suite d'un calcul, cohérente avec une erreur antérieure, est créditée. L'erreur n'est pénalisée qu'une fois, dans « étapes ».",
++    ],
++    plafonds: {
++      sans_calcul: { pct: 30, libelle: "Résultat donné sans aucun calcul" },
++    },
++  },
++  justification: {
++    nom: "Justification ou démonstration",
++    criteres: [
++      { id: "donnees",    libelle: "Données utiles de l'énoncé citées", pct: 15 },
++      { id: "propriete",  libelle: "Propriété nommée et adaptée (directe ou réciproque)", pct: 30,
++        aide: "Pythagore ou sa réciproque, Thalès ou sa réciproque : la confusion est fréquente." },
++      { id: "hypotheses", libelle: "Hypothèses de la propriété vérifiées", pct: 15,
++        aide: "le triangle est-il bien rectangle ? les droites bien parallèles ? les points alignés dans le même ordre ?" },
++      { id: "calcul",     libelle: "Substitution et calcul justes", pct: 20,
++        aide: "sans_objet si la démonstration ne demande aucun calcul." },
++      { id: "conclusion", libelle: "Conclusion qui répond à la question, dans le bon sens logique", pct: 20, valeur: true,
++        aide: "pour une réciproque : « donc le triangle est rectangle », pas « donc Pythagore est vrai »." },
++    ],
++    regles: [
++      "Une valeur fausse réutilisée correctement n'est pénalisée qu'une fois.",
++    ],
++    plafonds: {
++      mesure:      { pct: 10, libelle: "Mesure à la règle au lieu d'une démonstration" },
++      reciproque:  { pct: 40, libelle: "Propriété directe à la place de la réciproque (ou l'inverse)" },
++      circulaire:  { pct: 25, libelle: "Raisonnement circulaire : l'élève part du résultat à démontrer" },
++      contradiction: { pct: 50, libelle: "Conclusion qui contredit le calcul" },
++    },
++  },
++  verification: {
++    nom: "Vérification",
++    criteres: [
++      { id: "calcul",      libelle: "Calcul explicite, avec la valeur substituée", pct: 50,
++        aide: "si un côté est une valeur donnée par l'énoncé, ne calculer que l'autre côté suffit." },
++      { id: "comparaison", libelle: "Comparaison correcte des deux résultats", pct: 30 },
++      { id: "conclusion",  libelle: "Phrase de conclusion", pct: 20, valeur: true },
++    ],
++    regles: [
++      "Affirmer que c'est vrai sans calculer vaut 0.",
++    ],
++    plafonds: {},
++  },
++  interpretation: {
++    nom: "Interprétation dans un contexte",
++    criteres: [
++      { id: "reponse",  libelle: "Réponse à la question posée, avec la bonne valeur", pct: 40, valeur: true,
++        aide: "répond à la question, pas à une étape intermédiaire." },
++      { id: "contexte", libelle: "Phrase qui relie la valeur à la situation", pct: 30 },
++      { id: "unite",    libelle: "Unité", pct: 15, aide: "sans_objet si la grandeur n'a pas d'unité." },
++      { id: "arrondi",  libelle: "Arrondi cohérent avec le contexte", pct: 15,
++        aide: "on arrondit au supérieur un nombre de bus. Sans_objet si aucun arrondi n'est en jeu." },
++    ],
++    regles: [
++      "Une interprétation juste d'une valeur fausse (erreur reportée) garde les critères qui ne portent pas sur la valeur.",
++    ],
++    plafonds: {},
++  },
++};
++
++/* La grille qui s'applique à une question, ou null (correction globale). */
++function grillePour(exercise) {
++  if (!exercise || exercise.initiative) return null;
++  const mat = String(exercise.matiere || "mathematiques");
++  if (mat !== "mathematiques" && mat !== "maths") return null;
++  return GRILLES[exercise.type] || null;
++}
++
++/* Le passage de la consigne envoyée au correcteur qui décrit la grille. */
++function consigneGrille(g) {
++  const lignes = g.criteres.map(c =>
++    `  · "${c.id}" — ${c.libelle} (${c.pct} %)${c.aide ? " : " + c.aide : ""}`).join("\n");
++  const plaf = Object.entries(g.plafonds).map(([id, p]) =>
++    `  · "${id}" — ${p.libelle} : note limitée à ${p.pct} %`).join("\n");
++  return `
++GRILLE D'ÉVALUATION — type « ${g.nom} ». Tu ne fixes pas la note toi-même : tu juges chaque critère, et la note en est déduite.
++Critères (dans cet ordre) :
++${lignes}
++Pour chaque critère, donne "obtenu" :
++  1 = pleinement satisfait ; 0.5 = en partie ; 0 = absent ou faux ;
++  "sans_objet" = le critère ne s'applique pas à cette question (il est alors compté comme acquis).
++${g.regles.map(r => "· " + r).join("\n")}${plaf ? `
++Plafonds (au plus UN, le plus sévère qui s'applique ; null sinon) :
++${plaf}` : ""}
++Une réponse vide, hors sujet ou recopiée de l'énoncé : tous les critères à 0.`;
++}
++
++/* Le fragment de format JSON à ajouter à la réponse attendue. */
++function formatGrille(g) {
++  return `  "criteres": [${g.criteres.map(c => `{"id": "${c.id}", "obtenu": 1 | 0.5 | 0 | "sans_objet", "commentaire": "une phrase courte, adressée à l'élève"}`).join(", ")}],
++  "plafond": ${Object.keys(g.plafonds).length ? Object.keys(g.plafonds).map(k => `"${k}"`).join(" | ") + " | null" : "null"},`;
++}
++
++/* Calcule la note à partir des critères jugés. Renvoie l'objet affiché à
++   l'élève (une ligne par critère, avec ses points) et la note finale. */
++function appliquerGrille(g, parsed, bareme, typeId) {
++  const recus = Array.isArray(parsed.criteres) ? parsed.criteres : [];
++  const lignes = g.criteres.map(c => {
++    const r = recus.find(x => x && x.id === c.id) || {};
++    const sansObjet = r.obtenu === "sans_objet";
++    let obtenu = sansObjet ? 1 : Number(r.obtenu);
++    if (!Number.isFinite(obtenu)) obtenu = 0;
++    obtenu = Math.max(0, Math.min(1, Math.round(obtenu * 2) / 2));
++    const max = bareme * c.pct / 100;
++    return {
++      id: c.id, libelle: c.libelle, pct: c.pct,
++      obtenu, sans_objet: sansObjet,
++      points: Math.round(max * obtenu * 100) / 100,
++      max: Math.round(max * 100) / 100,
++      statut: obtenu >= 1 ? "ok" : obtenu > 0 ? "partiel" : "non",
++      commentaire: String(r.commentaire || "").trim(),
++      valeur: !!c.valeur,
++    };
++  });
++
++  let pct = lignes.reduce((s, l) => s + l.pct * l.obtenu, 0);
++  const valeurJuste = lignes.some(l => l.valeur && l.obtenu >= 1);
++  const vides = lignes.every(l => l.obtenu === 0);
++
++  /* Règles « tout ou rien » propres au type. */
++  let regle = null;
++  if (typeId === "reponse" && lignes[0].obtenu === 0) { pct = 0; regle = "Valeur fausse : il n'y a pas de démarche à valoriser."; }
++  if (typeId === "verification" && lignes[0].obtenu === 0) { pct = 0; regle = "Affirmer sans calculer ne vaut aucun point."; }
++  if (regle) lignes.forEach(l => { l.points = 0; });
++
++  /* Plafond éventuel. */
++  let plafond = null;
++  const p = parsed.plafond && g.plafonds[parsed.plafond];
++  if (p && pct > p.pct) { plafond = { id: parsed.plafond, libelle: p.libelle, pct: p.pct }; pct = p.pct; }
++
++  const brute = bareme * pct / 100;
++  let note = Math.max(0, Math.min(bareme, Math.round(brute * 2) / 2));
++  /* Une valeur finale juste ne descend jamais à 0. */
++  if (note === 0 && valeurJuste && !vides && pct > 0) note = Math.min(0.5, bareme);
++  /* Tous les points seulement si tous les critères sont acquis : l'arrondi
++     ne doit pas effacer un oubli d'unité ou de conclusion. */
++  if (note === bareme && bareme > 0.5 && lignes.some(l => l.obtenu < 1)) note = bareme - 0.5;
++
++  return {
++    note,
++    grille: {
++      type: typeId, nom: g.nom, lignes, plafond, regle,
++      total_brut: Math.round(brute * 100) / 100, note, bareme,
++    },
++  };
++}
++
++module.exports = { GRILLES, grillePour, consigneGrille, formatGrille, appliquerGrille };
+diff --git a/public/app.html b/public/app.html
+index e2bdba4..2d95e15 100644
+--- a/public/app.html
++++ b/public/app.html
+@@ -313,6 +313,8 @@
+           </div>
+           <div class="exam-chrono-box">⏱ <span id="exam-chrono">00:00</span></div>
+         </div>
++        <div class="exam-run-body" id="exam-run-body">
++        <div class="exam-run-main">
+         <div class="annale-paper exam-enonce" id="exam-enonce"></div>
+         <label class="exam-label" id="exam-answer-label">Ta réponse (rédige comme sur ta copie)</label>
+         <!-- Le widget éventuel de la question s'insère en tête de cette zone,
+@@ -324,6 +326,10 @@
+           <button class="annale-btn primary" id="exam-validate" onclick="submitExamAnswer()">Valider ma réponse</button>
+           <button class="annale-btn" onclick="skipExamQuestion()">Passer cette question →</button>
+         </div>
++        </div>
++        <!-- Panneau de vérification : une ligne par critère de la grille. -->
++        <aside id="exam-grille" class="exam-grille" hidden aria-live="polite" aria-label="Étapes de vérification"></aside>
++        </div>
+         <div id="exam-feedback" class="exam-feedback"></div>
+         <button class="annale-btn primary" id="exam-next" style="display:none" onclick="nextExamQuestion()">Question suivante →</button>
+       </div>
+diff --git a/public/script.js b/public/script.js
+index 480b5f3..a398cdf 100644
+--- a/public/script.js
++++ b/public/script.js
+@@ -1261,6 +1261,10 @@ function expanserDecoupage(brutes, d) {
+       _label: exo + (s.l ? (numerote ? " · question " : " · ") + s.l : ""),
+       _zi: zi,   /* rang dans le découpage : sert à retrouver la question dans le PDF */
+       _exercice: exo,
++      /* type de réponse attendu (calcul, justification…) : choisit la grille
++         d'évaluation du correcteur. */
++      type: s.type || null,
++      initiative: !!s.initiative,
+       enonce_correction: (ctx ? ctx + "\n\n" : "") + (numerote ? "Question " + s.l + " " : "") + s.t,
+     });
+   });
+@@ -1722,6 +1726,7 @@ function paintExamQuestion() {
+     if (!pose && lab) lab.textContent = "Ta réponse (rédige comme sur ta copie)";
+   }
+   document.getElementById("exam-feedback").innerHTML = (saved && saved.result) ? examFeedbackHTML(saved.result) : "";
++  afficherGrille(saved && saved.result && saved.result.grille);
+   document.getElementById("exam-actions").style.display = figee ? "none" : "";
+   const next = document.getElementById("exam-next");
+   next.style.display = figee ? "" : "none";
+@@ -1770,10 +1775,13 @@ async function submitExamAnswer() {
+     /* Le barème du sujet : le correcteur note dessus plutôt que d'inventer
+        une échelle. */
+     bareme: baremeQuestion(q),
++    type: q.type || null,
++    initiative: !!q.initiative,
+   };
+   const btn = document.getElementById("exam-validate");
+   btn.disabled = true;
+   document.getElementById("exam-feedback").innerHTML = `<div class="exam-loading">Le correcteur lit ta copie…</div>`;
++  afficherGrille(GRILLE_EN_COURS[q.type] && !q.initiative ? "attente" : null, q.type);
+   let result;
+   try {
+     if (DEMO_MODE) {
+@@ -1806,6 +1814,56 @@ async function submitExamAnswer() {
+   paintExamQuestion();
+ }
+ 
++/* ── PANNEAU DE VÉRIFICATION ────────────────────────────────────────────
++   À droite de la question : une ligne par critère de la grille du type de
++   question, avec sa couleur et les points obtenus. L'explication détaillée
++   reste en dessous, dans #exam-feedback. */
++const GRILLE_EN_COURS = {
++  reponse: "Réponse seule", calcul: "Calcul visible",
++  justification: "Justification ou démonstration",
++  verification: "Vérification", interpretation: "Interprétation dans un contexte",
++};
++function nombreFr(n) {
++  return String(Math.round(n * 100) / 100).replace(".", ",");
++}
++function afficherGrille(g, typeAttendu) {
++  const panneau = document.getElementById("exam-grille");
++  const corps = document.getElementById("exam-run-body");
++  if (!panneau || !corps) return;
++  if (!g) { panneau.hidden = true; panneau.innerHTML = ""; corps.classList.remove("avec-grille"); return; }
++  if (g === "attente") {
++    panneau.innerHTML = `<div class="grille-titre">${escapeHtml(GRILLE_EN_COURS[typeAttendu] || "")}</div>
++      <div class="grille-attente">Vérification en cours…</div>`;
++  } else {
++    const lignes = g.lignes.map((l, i) => `
++      <li class="grille-ligne ${l.sans_objet ? "sans-objet" : l.statut}" style="--i:${i}">
++        <div class="grille-ligne-tete">
++          <span class="grille-icone" aria-hidden="true">${l.sans_objet ? "–" : l.statut === "ok" ? "✓" : l.statut === "partiel" ? "½" : "✗"}</span>
++          <span class="grille-libelle">${escapeHtml(l.libelle)}</span>
++          <span class="grille-points">${nombreFr(l.points)}<small> / ${nombreFr(l.max)}</small></span>
++        </div>
++        ${l.sans_objet ? `<div class="grille-com">Ne s'applique pas à cette question.</div>`
++          : l.commentaire ? `<div class="grille-com">${escapeHtml(l.commentaire)}</div>` : ""}
++      </li>`).join("");
++    const ajust = g.plafond
++      ? `<div class="grille-ajust">Plafond : ${escapeHtml(g.plafond.libelle)} (${g.plafond.pct} % au plus)</div>`
++      : g.regle ? `<div class="grille-ajust">${escapeHtml(g.regle)}</div>` : "";
++    const somme = g.lignes.reduce((s, l) => s + l.points, 0);
++    panneau.innerHTML = `
++      <div class="grille-titre">${escapeHtml(g.nom)}</div>
++      <ol class="grille-liste">${lignes}</ol>
++      ${ajust}
++      <div class="grille-total">
++        <span>Total des critères</span><span>${nombreFr(somme)}</span>
++      </div>
++      <div class="grille-note">
++        <span>Note, arrondie au demi-point</span><strong>${nombreFr(g.note)} / ${nombreFr(g.bareme)}</strong>
++      </div>`;
++  }
++  panneau.hidden = false;
++  corps.classList.add("avec-grille");
++}
++
+ function noteTexte(r) {
+   if (!r || r.note === null || r.note === undefined) return "";
+   const n = String(r.note).replace(".", ",");
+diff --git a/public/style.css b/public/style.css
+index fdffe04..de7ffe9 100644
+--- a/public/style.css
++++ b/public/style.css
+@@ -2523,3 +2523,54 @@ tr.cpx-partiel td:nth-child(4){color:#e6c26e;}
+ .ann-ligne input { flex: 1; padding: .35rem .55rem; border-radius: 6px; border: 1px solid var(--border2); background: var(--surface3); color: var(--text); }
+ .ann-suppr { flex: none; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 1rem; }
+ .ann-vide { font-size: .85rem; color: var(--muted); }
++
++/* ── PANNEAU DE VÉRIFICATION (grille d'évaluation) ──────────────────────
++   S'ouvre à droite de la question quand l'élève valide sa réponse ; passe
++   sous la réponse sur un écran étroit. */
++.exam-run-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; align-items: start; }
++.exam-run-body.avec-grille { grid-template-columns: minmax(0, 1fr) 320px; }
++.exam-grille {
++  position: sticky; top: 1rem;
++  background: var(--surface2); border: 1px solid var(--border2); border-radius: 12px;
++  padding: 1rem 1rem 0.9rem; font-size: 0.86rem; color: var(--text);
++  animation: grille-entree .35s ease-out both;
++}
++@keyframes grille-entree { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
++.grille-titre {
++  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
++  color: var(--muted); text-align: center; margin-bottom: 0.8rem;
++}
++.grille-attente { color: var(--muted); font-style: italic; text-align: center; padding: 1.2rem 0; }
++.grille-liste { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
++.grille-ligne {
++  border: 1px solid; border-left-width: 4px; border-radius: 8px; padding: 0.55rem 0.65rem;
++  animation: grille-entree .3s ease-out both; animation-delay: calc(var(--i) * 90ms);
++}
++.grille-ligne.ok        { border-color: rgba(122,200,160,.45); background: rgba(122,200,160,.08); }
++.grille-ligne.partiel   { border-color: rgba(200,185,122,.5);  background: rgba(200,185,122,.08); }
++.grille-ligne.non       { border-color: rgba(200,122,122,.5);  background: rgba(200,122,122,.08); }
++.grille-ligne.sans-objet{ border-color: var(--border2); background: transparent; color: var(--muted); }
++.grille-ligne-tete { display: grid; grid-template-columns: 1.3rem 1fr auto; gap: 0.45rem; align-items: start; }
++.grille-icone { font-weight: 700; text-align: center; }
++.grille-ligne.ok .grille-icone      { color: var(--facile); }
++.grille-ligne.partiel .grille-icone { color: var(--moyen); }
++.grille-ligne.non .grille-icone     { color: var(--difficile); }
++.grille-libelle { line-height: 1.35; }
++.grille-points { font-family: var(--mono); white-space: nowrap; }
++.grille-points small { color: var(--muted); }
++.grille-com { margin: 0.35rem 0 0 1.75rem; font-size: 0.8rem; line-height: 1.45; color: var(--muted); }
++.grille-ajust {
++  margin-top: 0.7rem; font-size: 0.8rem; line-height: 1.45; color: #e6c07a;
++  border: 1px dashed rgba(230,192,122,.4); border-radius: 8px; padding: 0.45rem 0.6rem;
++}
++.grille-total, .grille-note {
++  display: flex; justify-content: space-between; gap: 0.6rem; align-items: baseline;
++  margin-top: 0.7rem; padding-top: 0.6rem; border-top: 1px dashed var(--border2);
++}
++.grille-total { color: var(--muted); font-family: var(--mono); font-size: 0.8rem; }
++.grille-note strong { font-family: var(--serif); font-size: 1.15rem; color: var(--accent); }
++@media (max-width: 900px) {
++  .exam-run-body.avec-grille { grid-template-columns: minmax(0, 1fr); }
++  .exam-grille { position: static; }
++}
++@media (prefers-reduced-motion: reduce) { .exam-grille, .grille-ligne { animation: none; } }
+diff --git a/server.js b/server.js
+index c651ff5..44da493 100644
+--- a/server.js
++++ b/server.js
+@@ -4,7 +4,8 @@ const bodyParser = require("body-parser");
+ const path       = require("path");
+ const crypto     = require("crypto");
+ const fs         = require("fs");
+-const KHOLLES    = require("./kholles");   // le Khôlleur : génération, chat, correction
++const KHOLLES    = require("./kholles");
++const GRILLES    = require("./grilles");   // grilles d'évaluation par type de question   // le Khôlleur : génération, chat, correction
+ 
+ /* ── LECTURE TOLÉRANTE DU JSON RENVOYÉ PAR LE MODÈLE ──────────────────────
+    Les modèles insèrent souvent de vrais retours à la ligne à l'intérieur des
+@@ -2652,6 +2653,9 @@ app.post("/exercises/correct", auth, async (req, res) => {
+      pour que le correcteur ne s'imagine pas une précision qu'il n'a pas. */
+   const baremeSujet = Number(exercise.bareme) > 0 ? Number(exercise.bareme) : null;
+   const bareme = baremeSujet || 4;
++  /* Question de maths typée (réponse seule, calcul, justification,
++     vérification, interprétation) : notée critère par critère. */
++  const grille = GRILLES.grillePour(exercise);
+   const baremeCtx = baremeSujet
+     ? `\nBARÈME : cette question vaut ${baremeSujet} points, d'après le sujet officiel. Note sur ${baremeSujet}.`
+     : `\nBARÈME : le sujet n'indique pas de barème pour cette question. Note sur 4.`;
+@@ -2798,6 +2802,7 @@ NOTATION — tu attribues une note, pas seulement un verdict.
+ · Une réponse vide, hors sujet ou recopiée de l'énoncé vaut 0.
+ · Sois exigeant mais juste, comme un correcteur de brevet : la moyenne d'une copie honnête doit rester atteignable.
+ · La note doit être COHÉRENTE avec le verdict : "correct" ne descend pas sous 80 % du barème, "incorrect" ne dépasse pas 35 %.
++${grille ? GRILLES.consigneGrille(grille) : ""}
+ 
+ CAS DU QCM : si l'élève répond par une lettre ou un numéro d'option (« réponse D », « c'est la B », « 3 »), retrouve dans l'énoncé le CONTENU de cette option et juge ce contenu, rien d'autre. Un QCM ne demande aucune rédaction : ne reproche JAMAIS à l'élève de ne pas avoir détaillé sa démarche, et ne le compte pas comme une erreur. Si tu n'arrives pas à retrouver les options dans l'énoncé, dis-le franchement et mets le verdict à "partial" plutôt que de deviner.
+ 
+@@ -2817,7 +2822,7 @@ Réponds UNIQUEMENT en JSON valide, sans markdown. Les champs sont dans l'ordre
+   "demarche": "La bonne démarche, étape par étape, claire et sobre. Sépare les étapes par des retours à la ligne.",
+   "solution": "Le résultat final attendu, en une ou deux lignes.",
+   "redaction": "Ce que vaut la RÉDACTION de l'élève : justifications, étapes apparentes, théorème cité quand il le faut, unités, phrase de conclusion. Dis ce qui manque, en une ou deux phrases.",
+-  "note": nombre — la note attribuée, entre 0 et le barème indiqué. Utilise les demi-points. Voir les règles de notation ci-dessus.,
++${grille ? GRILLES.formatGrille(grille) + "\n" : ""}  "note": nombre — la note attribuée, entre 0 et le barème indiqué. Utilise les demi-points. Voir les règles de notation ci-dessus.${grille ? " Elle doit correspondre à ta grille : c'est la grille qui fait foi." : ""},
+   "verdict": "correct" | "partial" | "incorrect"
+ }`;
+ 
+@@ -2882,6 +2887,11 @@ Réponds UNIQUEMENT en JSON valide, sans markdown. Les champs sont dans l'ordre
+     if (verdictIncoherent(parsed)) {
+       console.warn("[correction] incohérence persistante — verdict forcé à correct.");
+       parsed.verdict = "correct";
++      /* La valeur est exacte : les critères qui portent sur elle sont acquis. */
++      if (grille && Array.isArray(parsed.criteres)) {
++        const ids = grille.criteres.filter(c => c.valeur).map(c => c.id);
++        parsed.criteres.forEach(c => { if (c && ids.includes(c.id)) c.obtenu = 1; });
++      }
+       parsed.analyse = "Ta réponse est exacte : " + (parsed.valeur_eleve || "").trim() +
+         " correspond bien au résultat attendu. La démarche ci-dessous te permet de vérifier chaque étape.";
+     }
+@@ -2897,6 +2907,14 @@ Réponds UNIQUEMENT en JSON valide, sans markdown. Les champs sont dans l'ordre
+     parsed.note = Number.isFinite(brute)
+       ? Math.max(0, Math.min(bareme, Math.round(brute * 2) / 2))
+       : null;
++    /* Avec une grille, la note se déduit des critères : le correcteur juge,
++       le serveur compte. Sans critères exploitables, on garde sa note. */
++    if (grille && Array.isArray(parsed.criteres) && parsed.criteres.length) {
++      const g = GRILLES.appliquerGrille(grille, parsed, bareme, exercise.type);
++      parsed.note = g.note;
++      parsed.grille = g.grille;
++    }
++    delete parsed.criteres;
+     parsed.bareme = bareme;
+     parsed.bareme_du_sujet = !!baremeSujet;
+ 

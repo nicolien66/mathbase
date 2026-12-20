@@ -1,0 +1,283 @@
+diff --git a/grilles.js b/grilles.js
+index 97f99a5..312c7ca 100644
+--- a/grilles.js
++++ b/grilles.js
+@@ -433,7 +433,116 @@ const GRILLES_SVT = {
+   },
+ };
+ Object.assign(GRILLES, GRILLES_SVT);
+-const PROPRE_MATIERE = id => !!(GRILLES_PC[id] || GRILLES_SVT[id]);
++/* ── GRILLES DE TECHNOLOGIE (brevet) ──────────────────────────────── */
++const GRILLES_TECHNO = {
++  techno_reponse: {
++    nom: "Réponse courte ou association",
++    criteres: [
++      { id: "valeur", libelle: "Réponse juste (bonne association, bonne valeur, bon élément)", pct: 100, valeur: true,
++        aide: "plusieurs éléments demandés (associations, « l'autonomie puis les mesures de sécurité ») : obtenu = part des éléments justes." },
++    ],
++    regles: ["Aucune justification n'est exigée, sauf si l'énoncé en demande une."],
++    plafonds: {},
++  },
++  techno_fonctionnel: {
++    nom: "Analyse fonctionnelle",
++    criteres: [
++      { id: "elements", libelle: "Éléments justes : besoin, fonctions, solutions techniques, blocs, flux", pct: 70, valeur: true, quarts: true,
++        aide: "obtenu = part des cases bien remplies, au quart près. Le besoin dit à qui le produit rend service, sur quoi il agit et dans quel but ; un besoin qui décrit le produit (« c'est un robot ») ne compte pas." },
++      { id: "vocabulaire", libelle: "Vocabulaire juste : fonction = verbe à l'infinitif, solution technique = composant", pct: 30,
++        aide: "« capter la luminosité » est une fonction, « capteur de luminosité » une solution. Inverser les deux coûte ce critère." },
++    ],
++    regles: [],
++    plafonds: {},
++  },
++  techno_chaine: {
++    nom: "Chaîne d'énergie ou d'information",
++    criteres: [
++      { id: "fonctions",  libelle: "Fonctions des blocs : alimenter, distribuer, convertir, transmettre / acquérir, traiter, communiquer", pct: 40 },
++      { id: "composants", libelle: "Composants à la bonne place dans la chaîne", pct: 40, valeur: true },
++      { id: "flux",       libelle: "Formes d'énergie ou flux justes (électrique, mécanique, lumineuse ; ordre, information)", pct: 20,
++        aide: "sans_objet si la question ne les demande pas." },
++    ],
++    regles: ["Confondre chaîne d'énergie et chaîne d'information coûte le critère concerné. Obtenu de chaque critère = part des éléments justes."],
++    plafonds: {},
++  },
++  techno_calcul: {
++    nom: "Calcul et vérification d'une exigence",
++    criteres: [
++      { id: "relation",    libelle: "Relation adaptée (E = P × t, capacité = I × t, Wh = Ah × V, t = d / v…)", pct: 25 },
++      { id: "conversions", libelle: "Conversions (min en h, mAh en Ah, Wh et Ah…)", pct: 20,
++        aide: "sans_objet si aucune conversion n'est utile." },
++      { id: "application", libelle: "Application numérique juste", pct: 25 },
++      { id: "resultat",    libelle: "Résultat avec son unité", pct: 15, valeur: true },
++      { id: "conclusion",  libelle: "Conclusion par rapport à l'exigence ou au choix demandé", pct: 15,
++        aide: "« la batterie B suffit », « l'autonomie de 12 h est respectée ». Sans_objet si l'énoncé ne demande qu'une valeur." },
++    ],
++    regles: ["Erreur reportée : une erreur n'est pénalisée qu'une fois ; une conclusion cohérente avec un calcul faux est créditée."],
++    plafonds: {
++      relation_fausse: { pct: 25, libelle: "Relation fausse ou inversée" },
++      sans_calcul:     { pct: 30, libelle: "Résultat ou choix donné sans aucun calcul alors qu'un calcul est demandé" },
++    },
++  },
++  techno_programme: {
++    nom: "Programme à compléter",
++    criteres: [
++      { id: "elements",  libelle: "Éléments attendus justes (blocs, conditions, valeurs)", pct: 70, valeur: true, quarts: true,
++        aide: "obtenu = part des éléments justes, au quart près : 4 sur 5 = 0.75, 3 sur 5 = 0.5. Un bloc équivalent (même effet) est accepté." },
++      { id: "coherence", libelle: "Programme cohérent avec le fonctionnement décrit (ordre, boucle, temps, seuils)", pct: 30,
++        aide: "si la question demande aussi un calcul (une durée à mettre dans le programme), il compte ici." },
++    ],
++    regles: ["Un programme différent du corrigé qui produit le même fonctionnement est juste."],
++    plafonds: {},
++  },
++  techno_erreur: {
++    nom: "Erreur de programme à corriger",
++    criteres: [
++      { id: "repere",     libelle: "Erreur repérée (bon bloc, bonne ligne)", pct: 50 },
++      { id: "correction", libelle: "Correction juste, qui donne le fonctionnement attendu", pct: 50, valeur: true },
++    ],
++    regles: [],
++    plafonds: {},
++  },
++  techno_choix_justifie: {
++    nom: "Choix justifié",
++    criteres: [
++      { id: "choix",    libelle: "Bon choix (matériau, matériels, solution)", pct: 40, valeur: true,
++        aide: "plusieurs éléments à choisir (« trois matériels ») : obtenu = part des bons choix." },
++      { id: "criteres", libelle: "Critères tirés du document, chiffrés s'il y a des valeurs", pct: 40,
++        aide: "masse, résistance, coût, portée… Une caractéristique absente du document ne compte pas. S'il faut « trois caractéristiques », chacune compte pour un tiers." },
++      { id: "lien",     libelle: "Lien entre ces critères et le besoin ou le cahier des charges", pct: 20 },
++    ],
++    regles: [],
++    plafonds: {
++      sans_justification: { pct: 40, libelle: "Bon choix sans justification" },
++    },
++  },
++  techno_codage: {
++    nom: "Codage numérique",
++    criteres: [
++      { id: "valeur",  libelle: "Valeur juste (binaire ou décimale)", pct: 60, valeur: true,
++        aide: "plusieurs valeurs demandées : obtenu = part des justes. Si l'énoncé demande aussi d'en déduire une conclusion (une alerte est-elle donnée ?), elle compte comme une valeur de plus, et doit être argumentée par la comparaison des valeurs." },
++      { id: "methode", libelle: "Méthode visible : poids des bits (128, 64, 32…) ou divisions successives", pct: 40,
++        aide: "sans_objet si la valeur se lit directement dans un tableau de correspondance." },
++    ],
++    regles: [],
++    plafonds: {},
++  },
++  techno_argumentation: {
++    nom: "Enjeux, usagers, besoin",
++    criteres: [
++      { id: "arguments", libelle: "Arguments pertinents, un par enjeu ou par élément demandé", pct: 40, valeur: true },
++      { id: "appui",     libelle: "Appui sur le document, chiffré s'il y a des valeurs (calcul de coût compris)", pct: 40 },
++      { id: "aspects",   libelle: "Tous les aspects demandés traités (économique et écologique, utilisateur et besoin)", pct: 20 },
++    ],
++    regles: [],
++    plafonds: {
++      sans_appui: { pct: 40, libelle: "Arguments sans aucun appui sur le document" },
++    },
++  },
++};
++Object.assign(GRILLES, GRILLES_TECHNO);
++const PROPRE_MATIERE = id => !!(GRILLES_PC[id] || GRILLES_SVT[id] || GRILLES_TECHNO[id]);
+ 
+ const GRILLE_CONSTRUCTION = { lecture: "lecture", repere: "repere" };
+ /* Type 7 : même principe ; sans nature connue, la grille « Programme ». */
+@@ -483,6 +592,7 @@ function idGrille(exercise) {
+   const mat = String(exercise.matiere || "mathematiques");
+   if (mat === "physique-chimie") return GRILLES_PC[exercise.type] ? exercise.type : null;
+   if (mat === "svt") return GRILLES_SVT[exercise.type] ? exercise.type : null;
++  if (mat === "technologie") return GRILLES_TECHNO[exercise.type] ? exercise.type : null;
+   if (mat !== "mathematiques" && mat !== "maths") return null;
+   if (PROPRE_MATIERE(exercise.type)) return null;
+   const id = exercise.type === "construction" ? GRILLE_CONSTRUCTION[exercise.nature]
+@@ -514,7 +624,7 @@ Critères (dans cet ordre) :
+ ${lignes}
+ Pour chaque critère, donne "obtenu" :
+   1 = pleinement satisfait ; 0.5 = en partie ; 0 = absent ou faux ;
+-  "sans_objet" = le critère ne s'applique pas à cette question (il est alors compté comme acquis).${g.criteres.some(c => c.quarts) ? "\n  Pour « niveau », utilise l'échelle 0, 0.25, 0.5, 0.75, 1 décrite ci-dessus." : ""}
++  "sans_objet" = le critère ne s'applique pas à cette question (il est alors compté comme acquis).${g.criteres.some(c => c.quarts) ? "\n  Pour " + g.criteres.filter(c => c.quarts).map(c => "« " + c.id + " »").join(" et ") + ", utilise l'échelle 0, 0.25, 0.5, 0.75, 1 (au plus près de la part réussie)." : ""}
+ ${g.regles.map(r => "· " + r).join("\n")}${plaf ? `
+ Plafonds (au plus UN, le plus sévère qui s'applique ; null sinon) :
+ ${plaf}` : ""}
+@@ -622,4 +732,4 @@ function appliquerGrille(g, parsed, bareme, typeId, opts) {
+   };
+ }
+ 
+-module.exports = { GRILLES, GRILLES_PC, GRILLES_SVT, grillePour, idGrille, constructionBloquee, consigneGrille, formatGrille, appliquerGrille };
++module.exports = { GRILLES, GRILLES_PC, GRILLES_SVT, GRILLES_TECHNO, grillePour, idGrille, constructionBloquee, consigneGrille, formatGrille, appliquerGrille };
+diff --git a/public/annales-decoupage/techno-brevet-2024-asie.json b/public/annales-decoupage/techno-brevet-2024-asie.json
+index 163136f..a54b739 100644
+--- a/public/annales-decoupage/techno-brevet-2024-asie.json
++++ b/public/annales-decoupage/techno-brevet-2024-asie.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/techno-brevet-2024-asie.pdf","h":["ck64yg","j4kns6","wygmea","12l2ncn"],"q":[{"s":0,"e":"Technologie","l":"Question 1","t":"Sur l’annexe page 7 (à rendre avec la copie). À l’aide du document 1, compléter le schéma de la chaîne d’énergie du Domespace. (8 points)","c":0},{"s":1,"e":"Technologie","l":"Question 2","t":"Calculer la durée du déplacement de la maison lors de la rotation de nuit, puis sur l’annexe page 7 (à rendre avec la copie), compléter le programme « mode automatique » et le sous-programme « rotation de nuit ». (7 points)","c":0},{"s":2,"e":"Technologie","l":"Question 3","t":"Sur l’annexe page 7 (à rendre avec la copie), une erreur s’est glissée dans le sous-programme « rotation de jour ». Avec ce sous-programme, la maison tourne continuellement pendant 12 heures. Repérer et corriger cette erreur. (4 points)","c":0},{"s":3,"e":"Technologie","l":"Question 4","t":"Sur la copie, parmi les six matériels proposés dans le document 3, en choisir trois qui sont nécessaires pour un pilotage à distance par l’utilisateur. Justifier ces choix. (6 points)","c":0}],"c":["Technologie — DOMESPACE"]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/techno-brevet-2024-asie.pdf","h":["ck64yg","j4kns6","wygmea","12l2ncn"],"q":[{"s":0,"e":"Technologie","l":"Question 1","t":"Sur l’annexe page 7 (à rendre avec la copie). À l’aide du document 1, compléter le schéma de la chaîne d’énergie du Domespace. (8 points)","c":0,"type":"techno_chaine"},{"s":1,"e":"Technologie","l":"Question 2","t":"Calculer la durée du déplacement de la maison lors de la rotation de nuit, puis sur l’annexe page 7 (à rendre avec la copie), compléter le programme « mode automatique » et le sous-programme « rotation de nuit ». (7 points)","c":0,"type":"techno_programme"},{"s":2,"e":"Technologie","l":"Question 3","t":"Sur l’annexe page 7 (à rendre avec la copie), une erreur s’est glissée dans le sous-programme « rotation de jour ». Avec ce sous-programme, la maison tourne continuellement pendant 12 heures. Repérer et corriger cette erreur. (4 points)","c":0,"type":"techno_erreur"},{"s":3,"e":"Technologie","l":"Question 4","t":"Sur la copie, parmi les six matériels proposés dans le document 3, en choisir trois qui sont nécessaires pour un pilotage à distance par l’utilisateur. Justifier ces choix. (6 points)","c":0,"type":"techno_choix_justifie"}],"c":["Technologie — DOMESPACE"]}
+\ No newline at end of file
+diff --git a/public/annales-decoupage/techno-brevet-2024-metropole.json b/public/annales-decoupage/techno-brevet-2024-metropole.json
+index 3d35923..12d987e 100644
+--- a/public/annales-decoupage/techno-brevet-2024-metropole.json
++++ b/public/annales-decoupage/techno-brevet-2024-metropole.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/techno-brevet-2024-metropole.pdf","h":["10nzyb","9ji6wz","1knxii3","6bg7cj","1drvcqm"],"q":[{"s":0,"e":"Technologie","l":"Question 1","t":"Sur le document annexe réponse 1, identifier le besoin auquel répond la vigie. Sur le document annexe réponse 1, à l’aide du document 1, associer les solutions techniques aux fonctions techniques en replaçant les numéros dans les cases (six réponses attendues). (5 points)","c":0},{"s":1,"e":"Technologie","l":"Question 2","t":"- (4 points) Sur le document annexe réponse 1, à l’aide du document 2 : - indiquer la nature du mouvement de l’appareil photo 1 ; - déterminer pour la position 6 (60°) le temps écoulé entre deux prises de vue. (4 points)","c":0},{"s":2,"e":"Technologie","l":"Question 3","t":"Sur le document annexe réponse 1, à l’aide du document 3, calculer la capacité de la batterie en respectant l’exigence suivante : « assurer une autonomie énergétique du système pendant 12 heures, sans apport solaire » (6 points)","c":0},{"s":3,"e":"Technologie","l":"Question 4","t":"Sur le document annexe réponse 2, à l’aide des documents 4 et 5 : - exprimer la valeur en écriture binaire du pixel P pour le cycle 2 ; - rechercher la valeur en écriture décimale du pixel P pour le cycle 1 et pour le cycle 2 ; - déduire si une alerte est donnée suite à la comparaison des images A et B en argumentant. (5 points)","c":0},{"s":4,"e":"Technologie","l":"Question 5","t":"Sur le document annexe réponse 2, à l’aide du document 2, compléter le programme (cinq éléments attendus). (5 points)","c":0}],"c":["Technologie"]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/techno-brevet-2024-metropole.pdf","h":["10nzyb","9ji6wz","1knxii3","6bg7cj","1drvcqm"],"q":[{"s":0,"e":"Technologie","l":"Question 1","t":"Sur le document annexe réponse 1, identifier le besoin auquel répond la vigie. Sur le document annexe réponse 1, à l’aide du document 1, associer les solutions techniques aux fonctions techniques en replaçant les numéros dans les cases (six réponses attendues). (5 points)","c":0,"type":"techno_fonctionnel"},{"s":1,"e":"Technologie","l":"Question 2","t":"- (4 points) Sur le document annexe réponse 1, à l’aide du document 2 : - indiquer la nature du mouvement de l’appareil photo 1 ; - déterminer pour la position 6 (60°) le temps écoulé entre deux prises de vue. (4 points)","c":0,"type":"techno_reponse"},{"s":2,"e":"Technologie","l":"Question 3","t":"Sur le document annexe réponse 1, à l’aide du document 3, calculer la capacité de la batterie en respectant l’exigence suivante : « assurer une autonomie énergétique du système pendant 12 heures, sans apport solaire » (6 points)","c":0,"type":"techno_calcul"},{"s":3,"e":"Technologie","l":"Question 4","t":"Sur le document annexe réponse 2, à l’aide des documents 4 et 5 : - exprimer la valeur en écriture binaire du pixel P pour le cycle 2 ; - rechercher la valeur en écriture décimale du pixel P pour le cycle 1 et pour le cycle 2 ; - déduire si une alerte est donnée suite à la comparaison des images A et B en argumentant. (5 points)","c":0,"type":"techno_codage"},{"s":4,"e":"Technologie","l":"Question 5","t":"Sur le document annexe réponse 2, à l’aide du document 2, compléter le programme (cinq éléments attendus). (5 points)","c":0,"type":"techno_programme"}],"c":["Technologie"]}
+\ No newline at end of file
+diff --git a/public/annales-decoupage/techno-brevet-2025-centres-etrangers.json b/public/annales-decoupage/techno-brevet-2025-centres-etrangers.json
+index 66b062d..f89b16f 100644
+--- a/public/annales-decoupage/techno-brevet-2025-centres-etrangers.json
++++ b/public/annales-decoupage/techno-brevet-2025-centres-etrangers.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/techno-brevet-2025-centres-etrangers.pdf","h":["3bgp4h","11jjsls","1qp226r","1faf0v5","i36pbt","10qy18s"],"q":[{"s":0,"e":"Technologie","l":"Question 1","t":"À l’aide du document 1, indiquer à quel besoin répond le robot Oz. Répondre sur le document annexe 1. (4 points)","c":0},{"s":1,"e":"Technologie","l":"Question 2","t":"À l’aide du document 2, indiquer l'autonomie de fonctionnement du robot Oz puis les mesures de sécurité qui sont intégrées au robot Oz en cas de problème. Répondre sur le document annexe 1. (4 points)","c":0},{"s":2,"e":"Technologie","l":"Question 3","t":"À l’aide du document 3, compléter le diagramme des blocs internes. Répondre sur le document annexe 1. (4 points)","c":0},{"s":3,"e":"Technologie","l":"Question 4","t":"À l'aide du document 4, après avoir calculé le coût à l’hectare des 2 solutions, justifier que l’utilisation d’un robot de maraîchage Oz répond aux enjeux économique et écologique. Répondre sur le document annexe 1. (4 points)","c":0},{"s":4,"e":"Technologie","l":"Question 5","t":"À l'aide du document 5, sachant que le robot est alimenté par une batterie et qu’il reçoit une puissance de 500 W en fonctionnement, quelle batterie permet d'atteindre au moins 8 heures d'autonomie ? Justifier votre choix par un calcul. Répondre sur le document annexe 1. (4 points)","c":0},{"s":5,"e":"Technologie","l":"Question 6","t":"À l'aide du document 6, compléter le programme sur l’annexe. Répondre sur le document (5 points)","c":0}],"c":["Technologie"]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/techno-brevet-2025-centres-etrangers.pdf","h":["3bgp4h","11jjsls","1qp226r","1faf0v5","i36pbt","10qy18s"],"q":[{"s":0,"e":"Technologie","l":"Question 1","t":"À l’aide du document 1, indiquer à quel besoin répond le robot Oz. Répondre sur le document annexe 1. (4 points)","c":0,"type":"techno_fonctionnel"},{"s":1,"e":"Technologie","l":"Question 2","t":"À l’aide du document 2, indiquer l'autonomie de fonctionnement du robot Oz puis les mesures de sécurité qui sont intégrées au robot Oz en cas de problème. Répondre sur le document annexe 1. (4 points)","c":0,"type":"techno_reponse"},{"s":2,"e":"Technologie","l":"Question 3","t":"À l’aide du document 3, compléter le diagramme des blocs internes. Répondre sur le document annexe 1. (4 points)","c":0,"type":"techno_fonctionnel"},{"s":3,"e":"Technologie","l":"Question 4","t":"À l'aide du document 4, après avoir calculé le coût à l’hectare des 2 solutions, justifier que l’utilisation d’un robot de maraîchage Oz répond aux enjeux économique et écologique. Répondre sur le document annexe 1. (4 points)","c":0,"type":"techno_argumentation"},{"s":4,"e":"Technologie","l":"Question 5","t":"À l'aide du document 5, sachant que le robot est alimenté par une batterie et qu’il reçoit une puissance de 500 W en fonctionnement, quelle batterie permet d'atteindre au moins 8 heures d'autonomie ? Justifier votre choix par un calcul. Répondre sur le document annexe 1. (4 points)","c":0,"type":"techno_calcul"},{"s":5,"e":"Technologie","l":"Question 6","t":"À l'aide du document 6, compléter le programme sur l’annexe. Répondre sur le document (5 points)","c":0,"type":"techno_programme"}],"c":["Technologie"]}
+\ No newline at end of file
+diff --git a/public/annales-decoupage/techno-brevet-2026-asie.json b/public/annales-decoupage/techno-brevet-2026-asie.json
+index 2a25e04..b1c151b 100644
+--- a/public/annales-decoupage/techno-brevet-2026-asie.json
++++ b/public/annales-decoupage/techno-brevet-2026-asie.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/techno-brevet-2026-asie.pdf","h":["123sp8n","pu2i32","15acv5c","1uju2b8","1r3zygx","3hshfk"],"q":[{"s":0,"e":"Technologie","l":"Question 1","t":"sur le document réponses N°1, à l’aide du document 2, pour le vélo hydrofoil à assistance électrique, compléter le tableau en associant fonction et solution. (2 points)","c":0},{"s":1,"e":"Technologie","l":"Question 2","t":"sur le document réponses N°1, à l’aide du document 2, compléter : • l’énergie de sortie, pendant la phase d’utilisation ; • la chaîne d’énergie (de l’assistance électrique) ; (2 points)","c":0},{"s":2,"e":"Technologie","l":"Question 3","t":"L’aluminium ou la fibre de carbone sont des matériaux qui peuvent être choisis pour fabriquer les foils. Sur la copie, à l'aide du document 2, présenter et expliquer trois caractéristiques qui permettent de choisir la fibre de carbone pour fabriquer les deux foils du vélo. Justifier ce choix. (1,5 points)","c":0},{"s":3,"e":"Technologie","l":"Question 4","t":"sur le document réponses N°2, à l’aide du document 3, compléter les cases vides du programme. (2 points)","c":0},{"s":4,"e":"Technologie","l":"Question 5","t":"La capacité de la batterie est de 23,8 A·h. Le constructeur annonce un temps de charge de 4 heures lorsque le chargeur délivre un courant de charge de 6 A sous une tension de 42 V. Sur la copie, calculer le temps de charge théorique de la batterie et comparer au temps annoncé par le constructeur. Détailler le calcul en précisant les unités. (1,5 points)","c":0},{"s":5,"e":"Technologie","l":"Question 6","t":"à partir du document 1 et d’une analyse de ce système, indiquer au moins un type d’utilisateur susceptible d'être intéressé par le vélo hydrofoil. Préciser un besoin auquel le vélo hydrofoil pourrait répondre. Rédiger les réponses sur la copie en 3 ou 4 lignes. (1 point)","c":0}],"c":["Technologie"]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/techno-brevet-2026-asie.pdf","h":["123sp8n","pu2i32","15acv5c","1uju2b8","1r3zygx","3hshfk"],"q":[{"s":0,"e":"Technologie","l":"Question 1","t":"sur le document réponses N°1, à l’aide du document 2, pour le vélo hydrofoil à assistance électrique, compléter le tableau en associant fonction et solution. (2 points)","c":0,"type":"techno_fonctionnel"},{"s":1,"e":"Technologie","l":"Question 2","t":"sur le document réponses N°1, à l’aide du document 2, compléter : • l’énergie de sortie, pendant la phase d’utilisation ; • la chaîne d’énergie (de l’assistance électrique) ; (2 points)","c":0,"type":"techno_chaine"},{"s":2,"e":"Technologie","l":"Question 3","t":"L’aluminium ou la fibre de carbone sont des matériaux qui peuvent être choisis pour fabriquer les foils. Sur la copie, à l'aide du document 2, présenter et expliquer trois caractéristiques qui permettent de choisir la fibre de carbone pour fabriquer les deux foils du vélo. Justifier ce choix. (1,5 points)","c":0,"type":"techno_choix_justifie"},{"s":3,"e":"Technologie","l":"Question 4","t":"sur le document réponses N°2, à l’aide du document 3, compléter les cases vides du programme. (2 points)","c":0,"type":"techno_programme"},{"s":4,"e":"Technologie","l":"Question 5","t":"La capacité de la batterie est de 23,8 A·h. Le constructeur annonce un temps de charge de 4 heures lorsque le chargeur délivre un courant de charge de 6 A sous une tension de 42 V. Sur la copie, calculer le temps de charge théorique de la batterie et comparer au temps annoncé par le constructeur. Détailler le calcul en précisant les unités. (1,5 points)","c":0,"type":"techno_calcul"},{"s":5,"e":"Technologie","l":"Question 6","t":"à partir du document 1 et d’une analyse de ce système, indiquer au moins un type d’utilisateur susceptible d'être intéressé par le vélo hydrofoil. Préciser un besoin auquel le vélo hydrofoil pourrait répondre. Rédiger les réponses sur la copie en 3 ou 4 lignes. (1 point)","c":0,"type":"techno_argumentation"}],"c":["Technologie"]}
+\ No newline at end of file
+diff --git a/public/annales-zones/techno-brevet-2024-metropole.json b/public/annales-zones/techno-brevet-2024-metropole.json
+index 1cb8bf3..959556a 100644
+--- a/public/annales-zones/techno-brevet-2024-metropole.json
++++ b/public/annales-zones/techno-brevet-2024-metropole.json
+@@ -1 +1 @@
+-{"v":1,"pdf":"annales-pdf/techno-brevet-2024-metropole.pdf","w":[595.5,595.3,595.5,595.5,595.5,595.3,595.3,595.3,595.3,595.3],"x":{"0":[35.0,522.0],"1":[30,565.3],"2":[29.1,587.5],"3":[63.1,550.6],"4":[44.5,554.7],"5":[42.8,553.8],"6":[48.7,550.0],"7":[48.7,552.2],"8":[48.7,556.0],"9":[48.5,546.7]},"ex":[{"z":[[5,60.5,746.9],[6,44.6,771.3],[7,44.7,759.3],[8,44.0,773.6],[9,45.8,751.4]],"mode":"e"}],"q":[{"e":0,"z":[[5,677.1,743.9]],"v":[[5,60.5,746.9],[6,44.6,376.8]],"zp":[[5,676.1,745.9]]},{"e":0,"z":[[6,377.8,444.0]],"v":[[5,60.5,746.9],[6,44.6,689.9]],"zp":[[6,376.8,446.0]]},{"e":0,"z":[[6,690.9,768.3]],"v":[[5,60.5,746.9],[6,44.6,771.3],[7,44.7,584.2]],"zp":[[6,689.9,817.6]]},{"e":0,"z":[[7,585.2,683.6]],"v":[[5,60.5,676.1],[6,376.8,771.3],[7,44.7,697.0]],"zp":[[7,584.2,685.6]]},{"e":0,"z":[[7,698.0,756.3]],"v":[[5,60.5,746.9],[6,44.6,771.3],[7,44.7,759.3],[8,44.0,770.6]],"zp":[[7,697.0,758.3]]}],"docs":[{"e":0,"t":"","z":[[5,60.5,346.1]]},{"e":0,"t":"Document 1 – vigie et son système automatisé de surveillance","z":[[5,346.1,675.1]]},{"e":0,"t":"Document 2 – étude du cycle de mouvement de l’appareil photo 1","z":[[6,44.6,375.8]]},{"e":0,"t":"Document 3 – présentation de la gestion de l’énergie du système","z":[[6,451.4,688.9]]},{"e":0,"t":"Document 4 – détection d’une anomalie par comparaison d’images","z":[[7,44.7,485.1]]},{"e":0,"t":"Document 5 – tableau de correspondance","z":[[7,485.1,583.2]]},{"e":0,"t":"","z":[[8,44.0,773.6],[9,45.8,751.4]]}]}
+\ No newline at end of file
++{"v":1,"pdf":"annales-pdf/techno-brevet-2024-metropole.pdf","w":[595.5,595.3,595.5,595.5,595.5,595.3,595.3,595.3,595.3,595.3],"x":{"0":[35.0,522.0],"1":[30,565.3],"2":[29.1,587.5],"3":[63.1,550.6],"4":[44.5,554.7],"5":[42.8,553.8],"6":[48.7,550.0],"7":[48.7,552.2],"8":[48.7,556.0],"9":[48.5,546.7]},"ex":[{"z":[[5,60.5,746.9],[6,44.6,771.3],[7,44.7,759.3],[8,44.0,773.6],[9,45.8,751.4]],"mode":"e"}],"q":[{"e":0,"z":[[5,677.1,743.9]],"v":[[5,60.5,746.9],[6,44.6,376.8]],"zp":[[5,676.1,745.9]]},{"e":0,"z":[[6,377.8,444.0]],"v":[[5,60.5,746.9],[6,44.6,689.9]],"zp":[[6,376.8,446.0]]},{"e":0,"z":[[6,690.9,768.3]],"v":[[5,60.5,746.9],[6,44.6,771.3],[7,44.7,584.2]],"zp":[[6,689.9,817.6]]},{"e":0,"z":[[7,585.2,683.6]],"v":[[5,60.5,676.1],[6,376.8,771.3],[7,44.7,697.0]],"zp":[[7,584.2,685.6]]},{"e":0,"z":[[7,698.0,756.3]],"v":[[5,60.5,746.9],[6,44.6,771.3],[7,44.7,759.3],[8,44.0,770.6]],"zp":[[7,697.0,758.3]]}],"docs":[{"e":0,"t":"","z":[[5,60.5,346.1]]},{"e":0,"t":"Document 1 – vigie et son système automatisé de surveillance","z":[[5,346.1,675.1]]},{"e":0,"t":"Document 2 – étude du cycle de mouvement de l’appareil photo 1","z":[[6,44.6,375.8]]},{"e":0,"t":"Document 3 – présentation de la gestion de l’énergie du système","z":[[6,451.4,688.9]]},{"e":0,"t":"Document 4 – détection d’une anomalie par comparaison d’images","z":[[7,44.7,485.1]]},{"e":0,"t":"Document 5 – tableau de correspondance","z":[[7,485.1,583.2]]},{"e":0,"t":"Technologie - document annexe réponse 1 - à rendre avec la copie","z":[[8,44.0,773.6]]},{"e":0,"t":"Technologie - document annexe réponse 2 - à rendre avec la copie","z":[[9,45.8,751.4]]}]}
+\ No newline at end of file
+diff --git a/public/script.js b/public/script.js
+index 13a4525..3ffdf36 100644
+--- a/public/script.js
++++ b/public/script.js
+@@ -1930,6 +1930,12 @@ const GRILLE_EN_COURS = {
+   svt_extraction: "Relevé d'informations", svt_comparaison: "Comparaison",
+   svt_explication: "Explication à partir de documents", svt_synthese: "Synthèse de l'ensemble des documents",
+   svt_demarche: "Démarche expérimentale", svt_argumentation: "Argumentation, propositions",
++  /* technologie */
++  techno_reponse: "Réponse courte ou association", techno_fonctionnel: "Analyse fonctionnelle",
++  techno_chaine: "Chaîne d'énergie ou d'information", techno_calcul: "Calcul et vérification d'une exigence",
++  techno_programme: "Programme à compléter", techno_erreur: "Erreur de programme à corriger",
++  techno_choix_justifie: "Choix justifié", techno_codage: "Codage numérique",
++  techno_argumentation: "Enjeux, usagers, besoin",
+ };
+ /* La grille d'une question : le type, sauf pour une construction, dont la
+    nature choisit la grille (même règle que grilles.js côté serveur). */
+@@ -1938,7 +1944,7 @@ function grilleDe(q) {
+   const id = q.type === "construction" ? ({ lecture: "lecture", repere: "repere" })[q.nature]
+     : q.type === "programme" ? (({ reponse: "reponse", completer: "completer", script: "programme" })[q.nature] || "programme")
+     : q.type;
+-  if (q.initiative && !/^(pc|svt)_/.test(id || "")) return (id && GRILLE_EN_COURS[id] ? id : "probleme") + "+initiative";
++  if (q.initiative && !/^(pc|svt|techno)_/.test(id || "")) return (id && GRILLE_EN_COURS[id] ? id : "probleme") + "+initiative";
+   return id && GRILLE_EN_COURS[id] ? id : null;
+ }
+ /* Titre du panneau pendant la vérification. */
+@@ -2028,9 +2034,15 @@ function documentsCites(q, z, zq) {
+   const nums = [];
+   (t.match(/\bdoc(?:ument)?s?\.?\s*(?:\d+[A-D]?(?![a-z])(?:\s*,\s*|\s+et\s+|\s*-\s*)?)+/gi) || [])
+     .forEach(m => (m.replace(/^\D+/, "").match(/\d+[A-D]?(?![a-z])/gi) || []).forEach(n => nums.push(n.toUpperCase())));
+-  const annexe = /annexe|document[- ]r[ée]ponse/i.test(t);
++  /* annexe ou document réponse : « annexe 1 », « document réponses N°2 »,
++     « document annexe réponse 1 ». Si la question et l'annexe portent un
++     numéro, il doit correspondre. */
++  const RX_ANNEXE = /annexe|document[- ]r[ée]ponses?/i;
++  const numAnnexe = x => { const m = String(x).match(/(?:annexe(?:\s+r[ée]ponses?)?|r[ée]ponses?)\s*(?:n\s*°|n°|°)?\s*(\d+)/i); return m ? m[1] : null; };
++  const annexe = RX_ANNEXE.test(t);
++  const nAnnexe = numAnnexe(t);
+   return docs.filter(d => {
+-    if (/^\s*(annexe|document[- ]r[ée]ponse)/i.test(d.t)) return annexe;
++    if (RX_ANNEXE.test(d.t)) { const n = numAnnexe(d.t); return annexe && (!nAnnexe || !n || n === nAnnexe); }
+     const m = d.t.match(/\bdoc(?:ument)?\.?\s*(\d+)\s*([A-D])?\b/i);
+     if (!m) return false;
+     const id = m[1] + (m[2] || "").toUpperCase();
+@@ -2052,7 +2064,9 @@ function pagesPourCorrection(q) {
+      suivante : seule la page où il se trouve vraiment compte */
+   const pagesDoc = morceaux => {
+     const m = (morceaux || []).filter(x => Array.isArray(x) && x.length >= 3);
+-    const pleins = m.filter(x => Number(x[2]) - Number(x[1]) >= 60);
++    /* ni la source qui déborde (moins de 60 pt), ni le haut de la page
++       blanche qui suit une annexe (morceau commençant à 0) */
++    const pleins = m.filter(x => Number(x[2]) - Number(x[1]) >= 60 && !(Number(x[1]) === 0 && Number(x[2]) < 150));
+     return pagesDe(pleins.length ? pleins : m);
+   };
+   const ex = z.ex && zq.e != null ? z.ex[zq.e] : null;
+@@ -2065,7 +2079,7 @@ function pagesPourCorrection(q) {
+   /* document à compléter (annexe) : l'élève y répond, le correcteur doit le voir */
+   const pagesWidget = q.interactif && Array.isArray(q.interactif.morceaux) ? pagesDe(q.interactif.morceaux) : [];
+   /* l'annexe est déjà là quand l'élève y répond dans le widget */
+-  const docs = documentsCites(q, z, zq).filter(d => !(pagesWidget.length && /^\s*(annexe|document[- ]r[ée]ponse)/i.test(d.t)));
++  const docs = documentsCites(q, z, zq).filter(d => !(pagesWidget.length && /annexe|document[- ]r[ée]ponses?/i.test(d.t)));
+   const pagesDocs = [].concat(...docs.map(d => pagesDoc(d.z)));
+   const dansSujet = n => n >= 1 && (!q.pages_total || n <= q.pages_total);
+   const utiles = [...new Set(pagesQ.concat(pagesWidget, pagesDocs))].filter(dansSujet);
+diff --git a/server.js b/server.js
+index 1be5d59..8d1cafb 100644
+--- a/server.js
++++ b/server.js
+@@ -2765,7 +2765,7 @@ app.post("/exercises/correct", auth, async (req, res) => {
+      l'énoncé n'attend aucune justification. On ne note alors que la valeur,
+      quelle que soit la façon dont l'élève la formule. */
+   const idG = GRILLES.idGrille(exercise);
+-  const sansRedaction = !!(exercise && (exercise.automatisme || idG === "reponse" || idG === "completer" || idG === "pc_reponse" || idG === "svt_reponse"));
++  const sansRedaction = !!(exercise && (exercise.automatisme || idG === "reponse" || idG === "completer" || idG === "pc_reponse" || idG === "svt_reponse" || idG === "techno_reponse"));
+   const baremeCtx = baremeSujet
+     ? `\nBARÈME : cette question vaut ${baremeSujet} points, d'après le sujet officiel. Note sur ${baremeSujet}.`
+     : `\nBARÈME : le sujet n'indique pas de barème pour cette question. Note sur 4.`;
+@@ -2951,6 +2951,15 @@ CONSIGNES PROPRES AUX SVT (brevet)
+ · Annexe : quand l'élève répond sur le document à compléter, ses réponses te sont recopiées mot pour mot ; l'image de l'annexe est vierge.
+ · La maîtrise de la langue n'est pas notée question par question : ne retire pas de points pour l'orthographe.
+ · Les champs valeur_eleve, valeur_attendue et comparaison restent vides (chaînes vides) sauf pour une valeur chiffrée lue dans un document.`,
++    "technologie": `
++CONSIGNES PROPRES À LA TECHNOLOGIE (brevet)
++· Documents : les questions s'appuient sur les documents joints en images. Une valeur ou une caractéristique qui ne figure pas dans le document cité ne compte pas.
++· Unités : toute unité juste est acceptée (Ah, mAh, Wh, kWh, W, V, A, h, min, €). Une unité absente ou fausse est une faute.
++· Vocabulaire : sanctionne les confusions fonction et solution technique, énergie et information, puissance et énergie, capacité (Ah) et énergie (Wh).
++· Programmes (Scratch, blocs) : un programme différent du corrigé qui produit le même fonctionnement est juste. Juge chaque élément attendu.
++· Annexe ou document réponse : quand l'élève le complète à l'écran, ses réponses te sont recopiées mot pour mot et l'image est vierge. Quand aucune zone n'est proposée à l'écran, ce que l'élève écrit dans sa réponse vaut réponse sur l'annexe.
++· Calcul : une erreur n'est pénalisée qu'une fois ; une conclusion cohérente avec un calcul faux est créditée.
++· La maîtrise de la langue n'est pas notée question par question : ne retire pas de points pour l'orthographe.`,
+     "histoire-géographie et EMC": `
+ CONSIGNES PROPRES À L'HISTOIRE-GÉOGRAPHIE ET À L'EMC (brevet) — elles priment sur les remarques de démarche, de théorème et d'unités ci-dessous, qui ne concernent pas cette épreuve.
+ · Questions sur documents : la réponse doit prélever les bonnes informations et, quand la consigne le demande, les expliquer avec des connaissances.

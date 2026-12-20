@@ -1,0 +1,189 @@
+diff --git a/annales-sup.js b/annales-sup.js
+index aba4485..c1e35f7 100644
+--- a/annales-sup.js
++++ b/annales-sup.js
+@@ -517,7 +517,7 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
+     });
+     /* un bouton qui a un programme (années, UE) s'ouvre même sans sujet : il est compté 0 */
+     Object.keys(PROGRAMMES).forEach(k => { if (!(k in c)) c[k] = 0; });
+-    res.set("Cache-Control", "public, max-age=300");
++    res.set("Cache-Control", "private, max-age=300");
+     res.json(c);
+   });
+ 
+@@ -533,7 +533,7 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
+       if (!buf) return res.redirect(302, e.url);
+       res.set("Content-Type", "application/pdf");
+       res.set("Content-Disposition", `inline; filename="${e.id}.pdf"`);
+-      res.set("Cache-Control", "public, max-age=86400");
++      res.set("Cache-Control", "private, max-age=86400");
+       res.send(buf);
+     } catch (err) {
+       res.redirect(302, e.url);
+diff --git a/public/auth.js b/public/auth.js
+index da8a771..3bd054d 100644
+--- a/public/auth.js
++++ b/public/auth.js
+@@ -24,6 +24,8 @@
+     },
+     /* efface la session sans quitter la page */
+     clear() {
++      /* le cookie est HttpOnly : seul le serveur peut l'effacer */
++      fetch("/auth/logout", { method: "POST", keepalive: true }).catch(() => {});
+       localStorage.removeItem(TOKEN_KEY);
+       localStorage.removeItem(USER_KEY);
+     },
+diff --git a/public/index.html b/public/index.html
+index f29e9ec..dde8185 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -401,7 +401,15 @@ select{appearance:none; cursor:pointer}
+     const u = MB_AUTH.user();
+     const sessionValable = demo ? !!u : !!(u && MB_AUTH.token() && !MB_AUTH.isDemo());
+ 
+-    if (sessionValable) showResume(u);
++    if (sessionValable && !demo) {
++      /* avant de proposer « continuer », on s'assure que le serveur reconnaît la
++         session et a posé le cookie, sans quoi les pages renverraient ici */
++      fetch('/auth/me', { headers: MB_AUTH.headers() }).then(r => {
++        if (r.status === 401) MB_AUTH.clear();
++        else showResume(u);
++      }).catch(() => showResume(u));
++    }
++    else if (sessionValable) showResume(u);
+     else if (u) MB_AUTH.clear();   // session démo résiduelle alors qu'un serveur existe
+   });
+ 
+diff --git a/server.js b/server.js
+index 19e22ea..0111f50 100644
+--- a/server.js
++++ b/server.js
+@@ -296,6 +296,30 @@ async function compteActuel(id) {
+   if (COMPTES_CACHE.size > 5000) COMPTES_CACHE.clear();
+   return u;
+ }
++/* — cookie de session : il ne sert qu'à ouvrir les FICHIERS —
++   Le navigateur n'envoie pas l'en-tête Authorization quand il charge une page,
++   un script, une image ou un PDF ; il envoie en revanche ses cookies. Les routes
++   de l'API continuent d'exiger l'en-tête : le cookie ne permet donc à aucun
++   autre site d'agir au nom d'un élève. */
++const COOKIE = "mb_session";
++function poserCookie(req, res, token, jours = 30) {
++  res.cookie(COOKIE, token, { httpOnly: true, sameSite: "lax", secure: req.secure,
++                              path: "/", maxAge: jours * 864e5 });
++}
++function jetonDuCookie(req) {
++  const m = (req.headers.cookie || "").match(new RegExp("(?:^|;\\s*)" + COOKIE + "=([^;]+)"));
++  return m ? m[1] : null;
++}
++/* Jeton -> compte encore valable, ou null. */
++async function sessionDe(token) {
++  const payload = token && verifyToken(token);
++  if (!payload || !Number.isInteger(payload.id)) return null;
++  const u = await compteActuel(payload.id);
++  if (!u) return null;
++  if (u.sessions_depuis && (payload.iat || 0) < new Date(u.sessions_depuis).getTime()) return null;
++  return u;
++}
++
+ async function auth(req, res, next) {
+   const m = (req.headers.authorization || "").match(/^Bearer (.+)$/);
+   const payload = m && verifyToken(m[1]);
+@@ -507,13 +531,50 @@ app.use((req, res, next) => {
+    serveur n'a pas redémarré sur le code attendu. */
+ const SERVEUR_VERSION = "2026-09-24-cours";
+ 
+-app.use(express.static(path.join(__dirname, "public"), {
+-  etag: true,
+-  setHeaders(res, chemin) {
+-    if (/\.(html|js|css|json)$/i.test(chemin)) res.setHeader("Cache-Control", "no-cache");
+-    else if (/\.(png|jpe?g|svg|woff2?|pdf)$/i.test(chemin)) res.setHeader("Cache-Control", "public, max-age=86400");
+-  },
+-}));
++/* ── ACCÈS AUX FICHIERS ──
++   Tout public/ est réservé aux comptes connectés, SAUF la liste ci-dessous (la
++   page de connexion et ce qu'il lui faut). Un fichier ajouté plus tard est donc
++   protégé d'office. « private » interdit à Cloudflare de garder une copie d'un
++   fichier protégé et de la resservir à un visiteur anonyme. */
++const FICHIERS_LIBRES = new Set([
++  "/", "/index.html", "/login.html", "/presentation.html", "/auth.js",
++  "/robots.txt", "/sitemap.xml", "/google43b7637e76b0a488.html",
++]);
++function statique(portee) {
++  return express.static(path.join(__dirname, "public"), {
++    etag: true,
++    setHeaders(res, chemin) {
++      if (/\.(html|js|css|json)$/i.test(chemin)) res.setHeader("Cache-Control", portee + ", no-cache");
++      else res.setHeader("Cache-Control", portee + ", max-age=86400");
++    },
++  });
++}
++const statiqueLibre = statique("public"), statiqueProtege = statique("private");
++
++app.use(async (req, res, next) => {
++  if (req.method !== "GET" && req.method !== "HEAD") return next();
++  if (FICHIERS_LIBRES.has(req.path)) return statiqueLibre(req, res, next);
++  let u = null;
++  try { u = await sessionDe(jetonDuCookie(req)); }
++  catch (e) { console.error("[fichiers]", e.message); return res.status(503).send("Service momentanément indisponible."); }
++  if (u) return statiqueProtege(req, res, next);
++  /* Visiteur sans session : une page renvoie vers la connexion ; le reste
++     passe aux routes de l'API, sans jamais toucher au disque. */
++  if (/\.html$/i.test(req.path)) {
++    res.set("Cache-Control", "no-store");
++    return res.redirect(302, "/index.html?next=" + encodeURIComponent(req.originalUrl.replace(/^\/+/, "")));
++  }
++  next();
++});
++
++/* Les sujets du supérieur sortent de la base et non de public/ : même règle. */
++app.use(["/annales-sup/f", "/annales-sup/catalogue", "/annales-sup/programme", "/annales-sup/comptes"],
++  async (req, res, next) => {
++    try {
++      if (await sessionDe(jetonDuCookie(req))) return next();
++    } catch (e) { return res.status(503).json({ error: "Service momentanément indisponible." }); }
++    res.status(401).json({ error: "Connexion requise." });
++  });
+ 
+ /* ═══════════ ROUTES AUTH ═══════════ */
+ const pubUser = (u) => ({ id: u.id, email: u.email, pseudo: u.pseudo, role: u.role, classe: u.classe });
+@@ -614,7 +675,9 @@ app.post("/auth/login", async (req, res) => {
+     for (const u of rows) if (await verifyPasswordAsync(password, u.password_hash)) { user = u; break; }
+     if (!user) { cles.forEach(essaiRate); return res.status(401).json({ error: "Pseudo ou mot de passe incorrect." }); }
+     ESSAIS.delete(cles[1]);
+-    res.json({ token: signToken(pubUser(user)), user: pubUser(user) });
++    const token = signToken(pubUser(user));
++    poserCookie(req, res, token);
++    res.json({ token, user: pubUser(user) });
+   } catch (e) { console.error(e); res.status(500).json({ error: "Erreur serveur." }); }
+ });
+ 
+@@ -684,7 +747,15 @@ app.put("/admin/matieres/etat", auth, requireAdmin, async (req, res) => {
+   } catch (e) { console.error(e); res.status(500).json({ error: "Erreur serveur." }); }
+ });
+ 
++app.post("/auth/logout", (req, res) => {
++  res.clearCookie(COOKIE, { httpOnly: true, sameSite: "lax", secure: req.secure, path: "/" });
++  res.json({ ok: true });
++});
++
+ app.get("/auth/me", auth, async (req, res) => {
++  /* redonne le cookie aux sessions ouvertes avant son introduction */
++  const jeton = (req.headers.authorization || "").slice(7);
++  poserCookie(req, res, jeton, Math.max(0, (req.user.exp - Date.now()) / 864e5));
+   const { rows } = await pool.query("SELECT * FROM users WHERE id = $1", [req.user.id]);
+   if (!rows.length) return res.status(401).json({ error: "Compte introuvable." });
+   res.json({ user: pubUser(rows[0]) });
+@@ -3098,7 +3169,11 @@ app.patch("/auth/me", auth, async (req, res) => {
+     oublierCompte(req.user.id);
+     /* Après un nouveau mot de passe, les autres appareils sont déconnectés ;
+        celui-ci reçoit un jeton neuf pour rester connecté. */
+-    if (nouveau_mot_de_passe) return res.json({ ...rows[0], token: signToken(pubUser(rows[0])) });
++    if (nouveau_mot_de_passe) {
++      const token = signToken(pubUser(rows[0]));
++      poserCookie(req, res, token);
++      return res.json({ ...rows[0], token });
++    }
+     res.json(rows[0]);
+   } catch (err) { erreurServeur(req, res, err); }
+ });
