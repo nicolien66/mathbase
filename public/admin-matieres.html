@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cours cachés et boutons des matières — Administration</title>
+<title>Boutons de la page Matières — Administration</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
   :root{ --bg:#0b0b09; --panel:#14130f; --line:rgba(245,242,232,.1); --cream:#f0ece0; --muted:rgba(240,236,224,.55); --gold:#c8b97a; --coral:#e6826e; --green:#82d2a0; }
@@ -43,9 +43,8 @@
 <div class="wrap">
   <a class="back" href="admin.html">← Administration</a>
   <h1>Boutons de la page Matières</h1>
-  <p class="sub"><strong>Hors matières scolaires</strong>, chaque bouton montre aux élèves sa banque d'annales ; sa partie <strong>cours et QCM</strong> est <strong>cachée</strong> tant que tu ne la rends pas <strong>visible</strong> ici. Toi, administrateur, tu y entres toujours (signalée par 🔒). Un bouton sans annales et sans cours visible reste « à venir » pour les élèves.</p>
-  <p class="sub"><strong>Matières scolaires</strong> : « Accessible » ou « À venir », comme avant.</p>
-  <p class="sub"><strong>Boutons sans cours</strong> qui ont des annales : « Visible » ou « À venir ». À venir, le bouton et ses annales sont cachés aux élèves. Un bouton qui n'a ni cours ni annales est toujours caché aux élèves.</p>
+  <p class="sub">Pour <strong>chaque bouton</strong> de la page Matières, choisis s'il est <strong>visible</strong> ou <strong>caché aux élèves</strong>. Caché, il disparaît de leur page Matières, et ses pages (cours, annales) leur sont fermées. Toi, administrateur, tu le vois toujours, marqué 🔒.</p>
+  <p class="sub">Sans réglage, un bouton est visible s'il a quelque chose à montrer (cours ouvert ou annales), caché sinon. Rendre visible un bouton l'ouvre en entier aux élèves (cours et annales) ; un bouton vide s'affiche alors « À venir ».</p>
   <div class="barre">
     <input type="search" id="q" placeholder="Filtrer les boutons…">
     <span class="compte" id="compte"></span>
@@ -67,8 +66,9 @@
     const out=[];
     (g.matieres||[]).forEach(m=>out.push({nom:m.nom,cle:m.nom,href:m.href}));
     (g.familles||[]).forEach(f=>{
-      if(f.href) out.push({nom:'Famille « '+f.titre+' » (cours de seconde)',cle:f.titre,bac:false,href:f.href});
-      (f.bacs||[]).forEach(m=>out.push({nom:f.titre+' › '+m.nom,cle:m.nom,href:m.href}));
+      const fam={nom:'Famille « '+f.titre+' »'+(f.href?' (cours de seconde)':''),cle:'famille-'+f.titre,bac:false,href:f.href,famille:true,enfants:[]};
+      out.push(fam);
+      (f.bacs||[]).forEach(m=>{ const b={nom:f.titre+' › '+m.nom,cle:m.nom,href:m.href,parent:fam}; fam.enfants.push(b); out.push(b); });
     });
     return out;
   }
@@ -77,10 +77,40 @@
   let ANNALES = {};
   const cleTexte = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   const SCOLAIRE = 'Matières scolaires';
+  /* mêmes règles que matieres.html (clesBouton) : clé principale en premier */
+  function clesDe(g,b){
+    const gc=cleTexte(g.titre), out=[];
+    if(b.href) out.push(b.href);
+    if(g.titre!==SCOLAIRE && b.bac!==false && (gc+'/'+cleTexte(b.cle)) in ANNALES)
+      out.push('annales-sup.html?g='+encodeURIComponent(gc)+'&f='+encodeURIComponent(cleTexte(b.cle)));
+    if(!out.length) out.push('btn:'+gc+'/'+cleTexte(b.cle));
+    return out;
+  }
+  /* a-t-il quelque chose à montrer aux élèves sans réglage particulier ? */
+  function contenu(g,b){
+    if(b.famille) return (!!b.href && VISIBLES.has(b.href)) || b.enfants.some(e=>vueEleve(g,e));
+    if(g.titre===SCOLAIRE) return !!b.href;
+    return (b.bac!==false && (cleTexte(g.titre)+'/'+cleTexte(b.cle)) in ANNALES) || (!!b.href && VISIBLES.has(b.href));
+  }
+  function vueEleve(g,b){
+    const k=clesDe(g,b)[0];
+    if(FERME.has(k)) return false;
+    if(b.parent && FERME.has(clesDe(g,b.parent)[0])) return false;
+    return contenu(g,b) || VISIBLES.has(k);
+  }
+  /* rendre visible / cacher une liste de boutons */
+  function regler(g, liste, montrer){
+    const cles=[].concat(...liste.map(b=>clesDe(g,b)));
+    if(!cles.length) return;
+    if(!montrer){ changer(cles,'a_venir'); return; }
+    /* visible = ouvert en entier : son cours aussi, et un bouton vide est montré (« À venir ») */
+    const ouvrir=[...new Set(liste.filter(b=>b.href||!contenu(g,b)).map(b=>clesDe(g,b)[0]))];
+    envoyer('/admin/matieres/etat',{cles,etat:'accessible'},d=>{FERME.clear();(d.a_venir||[]).forEach(c=>FERME.add(c));
+      if(ouvrir.length) envoyer('/admin/matieres/cours',{cles:ouvrir,visible:true},d2=>{VISIBLES.clear();(d2.cours_visibles||[]).forEach(c=>VISIBLES.add(c));
+        msg(liste.length+' bouton(s) visible(s) pour les élèves');});
+      else msg(liste.length+' bouton(s) visible(s) pour les élèves');});
+  }
   function nAnn(g,b){ return b.bac===false ? 0 : (ANNALES[cleTexte(g.titre)+'/'+cleTexte(b.cle)]||0); }
-  /* bouton sans cours : sa clé « à venir » est l'adresse de sa page d'annales (comme dans matieres.html) */
-  const aDesAnnales = (g,b) => b.bac!==false && (cleTexte(g.titre)+'/'+cleTexte(b.cle)) in ANNALES;
-  const cleAnn = (g,b) => 'annales-sup.html?g='+encodeURIComponent(cleTexte(g.titre))+'&f='+encodeURIComponent(cleTexte(b.cle));
 
   async function envoyer(url, corps, apres){
     try{
@@ -93,70 +123,47 @@
   function changer(cles, etat){
     if(!cles.length) return;
     envoyer('/admin/matieres/etat',{cles,etat},d=>{FERME.clear();(d.a_venir||[]).forEach(c=>FERME.add(c));
-      msg(d.modifies+' bouton(s) → '+(etat==='a_venir'?'à venir':'accessible'));});
-  }
-  function cours(cles, visible){
-    if(!cles.length) return;
-    envoyer('/admin/matieres/cours',{cles,visible},d=>{VISIBLES.clear();(d.cours_visibles||[]).forEach(c=>VISIBLES.add(c));
-      msg(d.modifies+' cours → '+(visible?'visible(s) pour les élèves':'caché(s)'));});
+      msg(etat==='a_venir'?'Caché aux élèves':'Visible pour les élèves');});
   }
 
   function dessiner(){
     const filtre=document.getElementById('q').value.trim().toLowerCase();
     const hote=document.getElementById('liste'); hote.innerHTML='';
-    let total=0, visibles=0;
+    let total=0, montres=0;
     GROUPES.forEach(g=>{
       const scol=g.titre===SCOLAIRE;
       const tous=boutons(g);
+      tous.forEach(b=>{ total++; if(vueEleve(g,b)) montres++; });
       const vus=tous.filter(b=>!filtre||(b.nom||'').toLowerCase().includes(filtre)||(g.titre||'').toLowerCase().includes(filtre));
-      if(!scol) tous.filter(b=>b.href).forEach(b=>{total++; if(VISIBLES.has(b.href)) visibles++;});
       if(!vus.length) return;
       const s=document.createElement('section'); s.className='groupe';
-      const cles=vus.filter(b=>b.href).map(b=>b.href);
-      const clesAnn=scol?[]:vus.filter(b=>!b.href&&aDesAnnales(g,b)).map(b=>cleAnn(g,b));
       const nG=Object.keys(ANNALES).filter(k=>k.startsWith(cleTexte(g.titre)+'/')).reduce((t,k)=>t+ANNALES[k],0);
       s.innerHTML=`<div class="gtete"><h2>${esc(g.titre)}</h2>`+
         (!scol?`<span class="ann${nG?'':' zero'}">📚 ${nG} sujet${nG>1?'s':''}</span>`:'')+
-        (!cles.length?'<span class="vide">aucun cours</span>'
-          : scol?`<button class="btn" data-e="accessible">Tout accessible</button><button class="btn" data-e="a_venir">Tout à venir</button>`
-                :`<button class="btn" data-v="1">Tous les cours visibles</button><button class="btn" data-v="0">Tous les cours cachés</button>`)+
-        (clesAnn.length?`<button class="btn" data-s="accessible">Sans cours : tout visible</button><button class="btn" data-s="a_venir">Sans cours : tout à venir</button>`:'')+`</div>`;
-      s.querySelectorAll('.gtete .btn').forEach(b=>b.onclick=()=> b.dataset.s ? changer(clesAnn,b.dataset.s) : scol ? changer(cles,b.dataset.e) : cours(cles,b.dataset.v==='1'));
+        `<button class="btn" data-m="1">Tout visible</button><button class="btn" data-m="0">Tout caché</button></div>`;
+      s.querySelectorAll('.gtete .btn').forEach(x=>x.onclick=()=> regler(g,vus,x.dataset.m==='1'));
       vus.forEach(b=>{
         const l=document.createElement('div'); l.className='ligne';
         const n=scol?0:nAnn(g,b);
-        const annTxt=scol?'':`<span class="ann${n?'':' zero'}">📚 ${n}</span>`;
-        if(!b.href && !scol && aDesAnnales(g,b)){
-          /* pas de cours, mais des annales : visibles des élèves tant qu'il n'est pas « à venir » */
-          const k=cleAnn(g,b), f=FERME.has(k);
-          l.innerHTML=`<div class="nom">${esc(b.nom)}<small>pas de cours · annales seulement</small></div>${annTxt}
-            <div class="sw"><button class="ok${f?'':' on'}">Visible</button><button class="av${f?' on':''}">À venir</button></div>`;
-          const [ok,av]=l.querySelectorAll('.sw button');
-          ok.onclick=()=>{ if(f) changer([k],'accessible'); };
-          av.onclick=()=>{ if(!f) changer([k],'a_venir'); };
-        }else if(!b.href){
-          l.innerHTML=`<div class="nom">${esc(b.nom)}</div>${annTxt}<span class="vide">ni cours ni annales · toujours à venir</span>`;
-        }else if(scol){
-          const f=FERME.has(b.href);
-          l.innerHTML=`<div class="nom">${esc(b.nom)}<small>${esc(b.href)}</small></div>
-            <div class="sw"><button class="ok${f?'':' on'}">Accessible</button><button class="av${f?' on':''}">À venir</button></div>`;
-          const [ok,av]=l.querySelectorAll('.sw button');
-          ok.onclick=()=>{ if(f) changer([b.href],'accessible'); };
-          av.onclick=()=>{ if(!f) changer([b.href],'a_venir'); };
-        }else{
-          const v=VISIBLES.has(b.href);
-          l.innerHTML=`<div class="nom">${esc(b.nom)}<small>cours : ${esc(b.href)}</small></div>${annTxt}
-            <div class="sw"><button class="av${v?'':' on'}">Cours caché</button><button class="ok${v?' on':''}">Cours visible</button></div>`;
-          const [cc,vv]=l.querySelectorAll('.sw button');
-          cc.onclick=()=>{ if(v) cours([b.href],false); };
-          vv.onclick=()=>{ if(!v) cours([b.href],true); };
-        }
+        const annTxt=scol||b.famille?'':`<span class="ann${n?'':' zero'}">📚 ${n}</span>`;
+        const v=vueEleve(g,b);
+        const parentCache=b.parent && FERME.has(clesDe(g,b.parent)[0]);
+        /* visible grâce à ses annales, mais son cours n'est pas encore ouvert aux élèves */
+        const partiel=v && !scol && !!b.href && !VISIBLES.has(b.href);
+        const info=[b.href?'cours : '+b.href:'pas de cours', !scol&&!b.famille&&!n&&!(cleTexte(g.titre)+'/'+cleTexte(b.cle) in ANNALES)?'pas d\'annales':'',
+                    !contenu(g,b)?'vide : affiché « À venir » s\'il est visible':'', parentCache?'sa famille est cachée':'',
+                    partiel?'cours encore fermé : reclique « Visible » pour l\'ouvrir':''].filter(Boolean).join(' · ');
+        l.innerHTML=`<div class="nom">${esc(b.nom)}<small>${esc(info)}</small></div>${annTxt}`+
+          `<div class="sw"><button class="ok${v?' on':''}">Visible</button><button class="av${v?'':' on'}">Caché</button></div>`;
+        const [ok,av]=l.querySelectorAll('.sw button');
+        ok.onclick=()=>{ if(!v||partiel) regler(g,[b],true); };
+        av.onclick=()=>{ if(v) regler(g,[b],false); };
         s.appendChild(l);
       });
       hote.appendChild(s);
     });
     if(!hote.children.length) hote.innerHTML='<p class="sub">Aucun bouton ne correspond.</p>';
-    document.getElementById('compte').textContent=visibles+' cours visibles sur '+total+' (hors matières scolaires)';
+    document.getElementById('compte').textContent=montres+' bouton(s) visible(s) par les élèves sur '+total;
   }
 
   async function init(){
