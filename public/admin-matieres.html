@@ -45,6 +45,7 @@
   <h1>Boutons de la page Matières</h1>
   <p class="sub"><strong>Hors matières scolaires</strong>, chaque bouton montre aux élèves sa banque d'annales ; sa partie <strong>cours et QCM</strong> est <strong>cachée</strong> tant que tu ne la rends pas <strong>visible</strong> ici. Toi, administrateur, tu y entres toujours (signalée par 🔒). Un bouton sans annales et sans cours visible reste « à venir » pour les élèves.</p>
   <p class="sub"><strong>Matières scolaires</strong> : « Accessible » ou « À venir », comme avant.</p>
+  <p class="sub"><strong>Boutons sans cours</strong> qui ont des annales : « Visible » ou « À venir ». À venir, le bouton et ses annales sont cachés aux élèves. Un bouton qui n'a ni cours ni annales est toujours caché aux élèves.</p>
   <div class="barre">
     <input type="search" id="q" placeholder="Filtrer les boutons…">
     <span class="compte" id="compte"></span>
@@ -77,6 +78,9 @@
   const cleTexte = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   const SCOLAIRE = 'Matières scolaires';
   function nAnn(g,b){ return b.bac===false ? 0 : (ANNALES[cleTexte(g.titre)+'/'+cleTexte(b.cle)]||0); }
+  /* bouton sans cours : sa clé « à venir » est l'adresse de sa page d'annales (comme dans matieres.html) */
+  const aDesAnnales = (g,b) => b.bac!==false && (cleTexte(g.titre)+'/'+cleTexte(b.cle)) in ANNALES;
+  const cleAnn = (g,b) => 'annales-sup.html?g='+encodeURIComponent(cleTexte(g.titre))+'&f='+encodeURIComponent(cleTexte(b.cle));
 
   async function envoyer(url, corps, apres){
     try{
@@ -109,19 +113,29 @@
       if(!vus.length) return;
       const s=document.createElement('section'); s.className='groupe';
       const cles=vus.filter(b=>b.href).map(b=>b.href);
+      const clesAnn=scol?[]:vus.filter(b=>!b.href&&aDesAnnales(g,b)).map(b=>cleAnn(g,b));
       const nG=Object.keys(ANNALES).filter(k=>k.startsWith(cleTexte(g.titre)+'/')).reduce((t,k)=>t+ANNALES[k],0);
       s.innerHTML=`<div class="gtete"><h2>${esc(g.titre)}</h2>`+
         (!scol?`<span class="ann${nG?'':' zero'}">📚 ${nG} sujet${nG>1?'s':''}</span>`:'')+
         (!cles.length?'<span class="vide">aucun cours</span>'
           : scol?`<button class="btn" data-e="accessible">Tout accessible</button><button class="btn" data-e="a_venir">Tout à venir</button>`
-                :`<button class="btn" data-v="1">Tous les cours visibles</button><button class="btn" data-v="0">Tous les cours cachés</button>`)+`</div>`;
-      s.querySelectorAll('.gtete .btn').forEach(b=>b.onclick=()=> scol ? changer(cles,b.dataset.e) : cours(cles,b.dataset.v==='1'));
+                :`<button class="btn" data-v="1">Tous les cours visibles</button><button class="btn" data-v="0">Tous les cours cachés</button>`)+
+        (clesAnn.length?`<button class="btn" data-s="accessible">Sans cours : tout visible</button><button class="btn" data-s="a_venir">Sans cours : tout à venir</button>`:'')+`</div>`;
+      s.querySelectorAll('.gtete .btn').forEach(b=>b.onclick=()=> b.dataset.s ? changer(clesAnn,b.dataset.s) : scol ? changer(cles,b.dataset.e) : cours(cles,b.dataset.v==='1'));
       vus.forEach(b=>{
         const l=document.createElement('div'); l.className='ligne';
         const n=scol?0:nAnn(g,b);
         const annTxt=scol?'':`<span class="ann${n?'':' zero'}">📚 ${n}</span>`;
-        if(!b.href){
-          l.innerHTML=`<div class="nom">${esc(b.nom)}</div>${annTxt}<span class="vide">pas de cours</span>`;
+        if(!b.href && !scol && aDesAnnales(g,b)){
+          /* pas de cours, mais des annales : visibles des élèves tant qu'il n'est pas « à venir » */
+          const k=cleAnn(g,b), f=FERME.has(k);
+          l.innerHTML=`<div class="nom">${esc(b.nom)}<small>pas de cours · annales seulement</small></div>${annTxt}
+            <div class="sw"><button class="ok${f?'':' on'}">Visible</button><button class="av${f?' on':''}">À venir</button></div>`;
+          const [ok,av]=l.querySelectorAll('.sw button');
+          ok.onclick=()=>{ if(f) changer([k],'accessible'); };
+          av.onclick=()=>{ if(!f) changer([k],'a_venir'); };
+        }else if(!b.href){
+          l.innerHTML=`<div class="nom">${esc(b.nom)}</div>${annTxt}<span class="vide">ni cours ni annales · toujours à venir</span>`;
         }else if(scol){
           const f=FERME.has(b.href);
           l.innerHTML=`<div class="nom">${esc(b.nom)}<small>${esc(b.href)}</small></div>

@@ -792,6 +792,9 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
     return Promise.race([lecture, new Promise(r => setTimeout(r, 2500))]);
   }
 
+  /* clé « à venir » d'un bouton sans cours : l'adresse de sa page d'annales
+     (auth.js renvoie aussi l'élève qui l'ouvrirait directement) */
+  const cleAnnales = (g, nom) => 'annales-sup.html?g=' + encodeURIComponent(g) + '&f=' + encodeURIComponent(cleTexte(nom));
   const cleTexte = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   let gCle = '';
   /* Bouton hors matières scolaires : ses annales (visibles par tous) et son cours
@@ -803,12 +806,16 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
     const cle = gCle + '/' + cleTexte(m.nom);
     const n = gCle ? (ANNALES[cle] || 0) : 0;
     /* compté (même 0) = le bouton a sa page d'annales : programme et matières, sujets s'il y en a */
-    const ann = gCle && !gScol && cle in ANNALES ? 'annales-sup.html?g=' + encodeURIComponent(gCle) + '&f=' + encodeURIComponent(cleTexte(m.nom)) : null;
+    const urlAnn = cleAnnales(gCle, m.nom);
+    /* bouton sans cours mis « à venir » par l'administrateur : ses annales sont
+       cachées aux élèves (l'administrateur les voit, signalées par 🔒) */
+    const annFerme = !m.href && FERME.has(urlAnn);
+    const ann = gCle && !gScol && cle in ANNALES && (!annFerme || SUIS_ADMIN) ? urlAnn : null;
     const vis = coursVisible(m.href);
     const cours = m.href && (vis || SUIS_ADMIN) ? m.href : null;
-    return { n, ann, cours, cache: !!cours && !vis };
+    return { n, ann, cours, cache: !!cours && !vis, annCache: !!ann && annFerme };
   }
-  const sujets = n => n ? `📚 ${n} sujet${n > 1 ? 's' : ''} d'annales` : '📚 Programme et matières';
+  const sujets = (n, cache) => (cache ? '🔒 Caché aux élèves · ' : '') + (n ? `📚 ${n} sujet${n > 1 ? 's' : ''} d'annales` : '📚 Programme et matières');
   /* lien secondaire « Cours · QCM » posé dans une carte qui mène aux annales */
   function lienCours(p, cls) {
     return `<a class="${cls}" href="${p.cours}"${p.cache ? ' data-cache="1" title="Caché aux élèves"' : ''}>`
@@ -832,7 +839,9 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
     sec.className = 'groupe';
     gCle = cleTexte(g.titre);
     gScol = g.titre === 'Matières scolaires';
-    const nAnn = Object.keys(ANNALES).filter(k => k.startsWith(gCle + '/')).reduce((t, k) => t + ANNALES[k], 0);
+    /* élève : les annales des boutons mis « à venir » ne comptent pas */
+    const nAnn = Object.keys(ANNALES).filter(k => k.startsWith(gCle + '/')
+        && (SUIS_ADMIN || !FERME.has(cleAnnales(gCle, k.slice(gCle.length + 1))))).reduce((t, k) => t + ANNALES[k], 0);
     sec.innerHTML = `<h2 class="groupe-titre">${g.titre}</h2>` + (g.note ? `<p class="groupe-note">${g.note}</p>` : '')
       + (nAnn && g.titre !== 'Matières scolaires'
           ? `<a class="annales-lien" href="annales-sup.html?g=${encodeURIComponent(gCle)}">📚 Annales de cette partie · ${nAnn} sujet${nAnn > 1 ? 's' : ''} →</a>` : '');
@@ -932,7 +941,7 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
     else if (deux) versAnnales(el, p.ann);
     else el.href = p.ann || p.cours;
     el.innerHTML = `<span class="bac-icone">${m.icone}</span><span class="bac-nom">${m.nom}${opts}`
-      + (p.ann ? `<span class="bac-ann">${p.n ? `📚 ${p.n} sujet${p.n > 1 ? 's' : ''}` : '📚 Programme'}</span>` : '') + `</span>`
+      + (p.ann ? `<span class="bac-ann"${p.annCache ? ' style="color:#e6826e"' : ''}>${p.annCache ? '🔒 ' : ''}${p.n ? `📚 ${p.n} sujet${p.n > 1 ? 's' : ''}` : '📚 Programme'}</span>` : '') + `</span>`
       + (!dispo ? '<span class="bac-badge" title="Caché aux élèves">🔒 À venir</span>'
          : deux ? lienCours(p, 'bac-cours')
          : p.cours ? `<span class="bac-badge"${p.cache ? ' style="color:#e6826e;border-color:rgba(230,130,110,.45)"' : ''}>${p.cache ? '🔒 Cours caché' : 'Cours · QCM'}</span>` : '');
@@ -959,7 +968,7 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
       `<div class="subject-title">${m.nom}</div>` +
       `<div class="subject-desc">${m.desc}</div>` +
       (!dispo ? `<div class="subject-badge" title="Caché aux élèves">🔒 À venir · caché aux élèves</div>`
-       : p.ann ? `<div class="subject-ann">${sujets(p.n)} →</div>` + (p.cours ? lienCours(p, 'subject-cours') : '')
+       : p.ann ? `<div class="subject-ann"${p.annCache ? ' style="color:#e6826e"' : ''}>${sujets(p.n, p.annCache)} →</div>` + (p.cours ? lienCours(p, 'subject-cours') : '')
        : `<div class="subject-go"${p.cache ? ' style="color:#e6826e;opacity:1;transform:none"' : ''}>${p.cache ? '🔒 Cours caché aux élèves · Entrer →' : 'Cours · QCM →'}</div>`);
     if (!dispo) el.onclick = () => toast("Les sujets de « " + m.nom + " » arrivent bientôt sur Polymathes.");
     return el;

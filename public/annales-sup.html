@@ -248,12 +248,29 @@ h1 em{font-style:italic;color:var(--accent);}
     return R;
   }
 
+  /* boutons mis « à venir » par l'administrateur : leurs sujets sont cachés aux élèves */
+  function boutonsFermes() {
+    try {
+      const u = window.MB_AUTH && MB_AUTH.user();
+      if (!u || u.role === 'admin' || MB_AUTH.isDemo()) return Promise.resolve(new Set());
+      return MB_AUTH.apiFetch('/matieres/etat').then(r => r.ok ? r.json() : {}).then(d => {
+        const f = new Set();
+        (d.a_venir || []).forEach(c => {
+          const m = /^annales-sup\.html\?(.*)$/.exec(c); if (!m) return;
+          const p = new URLSearchParams(m[1]);
+          if (p.get('g') === G && p.get('f')) f.add(p.get('f'));
+        });
+        return f;
+      }).catch(() => new Set());
+    } catch (e) { return Promise.resolve(new Set()); }
+  }
   Promise.all([
     fetch('/annales-sup/catalogue?g=' + encodeURIComponent(G)).then(r => r.ok ? r.json() : { entrees: [] }),
     nomsDepuisCatalogue(),
-  ]).then(([d, noms]) => {
+    boutonsFermes(),
+  ]).then(([d, noms, fermes]) => {
     NOMS = noms;
-    TOUT = d.entrees || [];
+    TOUT = (d.entrees || []).filter(e => !e.f || !fermes.has(e.f));
     return chargerProg();
   }).then(() => {
     document.title = 'Polymathes — Annales · ' + (NOMS[S.f] || NOMS[G] || '');
