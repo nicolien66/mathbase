@@ -152,9 +152,15 @@
         try {
           const r = await MB_AUTH.apiFetch("/matieres/etat");
           const d = r.ok ? await r.json() : null;
-          const plein = page + location.search;
-          const vise = c => c === plein || c === page ||
-              (c.indexOf("?") > 0 && c.split("?")[0] === page && sameParams(c.split("?")[1], location.search));
+          /* Sujet ouvert depuis la page Brevet (app.html?matiere=…&annale=…&depuis=brevet) :
+             il dépend du bouton Brevet, pas de la matière. Une matière cachée aux élèves
+             ne doit pas les empêcher de composer ses sujets de brevet. */
+          const qs = new URLSearchParams(location.search);
+          const viaBrevet = page === "app.html" && qs.get("depuis") === "brevet" && /^\d+$/.test(qs.get("annale") || "");
+          const pageCle = viaBrevet ? "brevet.html" : page;
+          const plein = viaBrevet ? "brevet.html" : page + location.search;
+          const vise = c => c === plein || c === pageCle ||
+              (!viaBrevet && c.indexOf("?") > 0 && c.split("?")[0] === page && sameParams(c.split("?")[1], location.search));
           if (d && (d.a_venir || []).some(vise)) {
             location.replace("matieres.html");
             return;
