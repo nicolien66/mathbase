@@ -1812,10 +1812,13 @@ function paintExamQuestion() {
   /* Construction mise de côté : ni zone de réponse ni validation, seulement
      le passage à la suite. */
   const bloquee = constructionBloquee(q);
-  ta.style.display = bloquee ? "none" : "";
+  /* Question à faire directement sur le document (tableau, annexe…) : le
+     cadre de rédaction reste caché, seul le document se remplit. */
+  const surDocument = !bloquee && !!(window.MB_EXAM_WIDGET && MB_EXAM_WIDGET.sansCadre());
+  ta.style.display = (bloquee || surDocument) ? "none" : "";
   const labRep = document.getElementById("exam-answer-label");
   if (labRep) labRep.style.display = bloquee ? "none" : "";
-  cpt.hidden = cpt.hidden || bloquee;
+  cpt.hidden = cpt.hidden || bloquee || surDocument;
   document.getElementById("exam-validate").style.display = bloquee ? "none" : "";
   document.getElementById("exam-actions").style.display = figee ? "none" : "";
   const next = document.getElementById("exam-next");
@@ -1835,7 +1838,11 @@ async function submitExamAnswer() {
   const plateau = window.MB_EXAM_WIDGET ? MB_EXAM_WIDGET.lire() : null;
   const answer = ta.value.trim();
   if (constructionBloquee(EXAM.qs[EXAM.index])) { skipExamQuestion(); return; }
-  if (!answer && !plateau) { showToast("Rédige ta réponse avant de valider.", "error"); return; }
+  if (!answer && !plateau) {
+    const surDocument = window.MB_EXAM_WIDGET && MB_EXAM_WIDGET.sansCadre();
+    showToast(surDocument ? "Complète le document avant de valider." : "Rédige ta réponse avant de valider.", "error");
+    return;
+  }
   const q = EXAM.qs[EXAM.index];
   /* Dictée : notée ici, par comparaison avec le texte officiel. */
   if (q.dictee && q.dictee.texte && window.MB_DICTEE) {

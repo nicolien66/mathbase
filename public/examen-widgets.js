@@ -23,11 +23,14 @@
      brouillon écrit reste utile à côté. */
   const WIDGETS = {
     tableau:     { mod: "MB_TABLEAU",     brouillon: true,
-                   label: "Complète le tableau, puis rédige ta réponse" },
+                   label: "Complète le tableau, puis rédige ta réponse",
+                   seul: "Complète le tableau ci-dessus" },
     axe:         { mod: "MB_AXE",         brouillon: true,
-                   label: "Place les points, puis rédige ta réponse" },
+                   label: "Place les points, puis rédige ta réponse",
+                   seul: "Place les points ci-dessus" },
     diagramme:   { mod: "MB_DIAGRAMME",   brouillon: true,
-                   label: "Construis le diagramme, puis rédige ta réponse" },
+                   label: "Construis le diagramme, puis rédige ta réponse",
+                   seul: "Construis le diagramme ci-dessus" },
     quadrillage: { mod: "MB_QUADRILLAGE", brouillon: false,
                    label: "Construis la figure" },
     solide:      { mod: "MB_SOLIDES",     brouillon: true,
@@ -35,8 +38,25 @@
     figure:      { mod: "MB_FIGURE",      brouillon: true,
                    label: "Observe la figure, puis rédige ta réponse" },
     annoter:     { mod: "MB_ANNOTER",     brouillon: true,
-                   label: "Complète sur le document ci-dessus ; justifie ici si la question le demande" },
+                   label: "Complète sur le document ci-dessus, puis rédige ici ce que la question demande en plus",
+                   seul: "Complète directement sur le document ci-dessus" },
   };
+
+  /* Sur un document à compléter (tableau, axe, diagramme, annexe), la réponse
+     s'écrit SUR le document : le cadre de rédaction en dessous ne sert à rien
+     et trouble l'élève. On ne le garde que si la question demande aussi un
+     calcul, une justification ou une explication, ou si la consigne renvoie
+     explicitement à la zone de réponse. `texte: true/false` dans le plateau
+     force le choix. */
+  const DEMANDE_TEXTE = /\b(justifi|expliqu|calcul|d[ée]montr|montr(?:er|ez)\b|argument|r[ée]dig|d[ée]taill|pourquoi|d[ée]cri[vr])/i;
+  function cadreUtile(q, params, def) {
+    if (!def.brouillon) return false;
+    if (!def.seul) return true;                     /* figure, solide : on observe puis on rédige */
+    if (typeof params.texte === "boolean") return params.texte;
+    if (/zone de r[ée]ponse/i.test(params.consigne || "")) return true;
+    const question = [params.enonce, q && q.question_texte, q && q._label].filter(Boolean).join(" ");
+    return DEMANDE_TEXTE.test(question);
+  }
 
   const BOITE = "mb-exam-widget";
   let courant = null;          // { nom, plateau, params }
@@ -71,12 +91,14 @@
     boite.style.marginBottom = "1rem";
     zone.insertBefore(boite, ta || zone.firstChild);
 
-    if (ta) ta.style.display = def.brouillon ? "" : "none";
+    /* Une réponse déjà rédigée reste visible, même si le cadre est inutile. */
+    const avecCadre = cadreUtile(q, params, def) || !!(ta && ta.value.trim());
+    if (ta) ta.style.display = avecCadre ? "" : "none";
     const lab = document.getElementById("exam-answer-label");
-    if (lab) lab.textContent = def.label;
+    if (lab) lab.textContent = avecCadre || !def.seul ? def.label : def.seul;
 
     const plateau = global[def.mod].installer(params, boite, { papier: false });
-    courant = { nom: params.widget, plateau, params };
+    courant = { nom: params.widget, plateau, params, avecCadre };
 
     /* Le bouton « Valider » interne ferait double emploi avec celui de
        l'examen, qui enregistre la réponse et fait avancer l'épreuve. */
@@ -103,6 +125,10 @@
     if (ta) ta.style.display = "";
     courant = null;
   }
+
+  /* true si la question se fait entièrement sur le document : la page ne
+     doit alors pas réafficher le cadre de rédaction. */
+  function sansCadre() { return !!(courant && !courant.avecCadre); }
 
   /* État du plateau, à joindre à la réponse envoyée au correcteur. */
   function lire() {
@@ -152,5 +178,5 @@
     catch (e) { return ""; }
   }
 
-  global.MB_EXAM_WIDGET = { monter, demonter, lire, corriger, resume, lireParams };
+  global.MB_EXAM_WIDGET = { monter, demonter, lire, corriger, resume, lireParams, sansCadre };
 })(typeof globalThis !== "undefined" ? globalThis : this);
