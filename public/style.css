@@ -2471,12 +2471,27 @@ tr.cpx-partiel td:nth-child(4){color:#e6c26e;}
 .dic-etat { margin-top: .7rem; font-size: .88rem; color: var(--accent); min-height: 1.2em; }
 
 /* ── Sujets à documents : visionneuse de documents + question seule ── */
-.dz { border: 1px solid rgba(200,185,122,0.35); border-radius: 12px; background: var(--surface2); margin: .4rem 0 .8rem; overflow: hidden; }
+.dz { border: 1px solid rgba(200,185,122,0.35); border-radius: 12px; background: var(--surface2); margin: .4rem 0 .8rem; overflow: hidden; overflow: clip; }   /* clip : coins arrondis sans bloquer les flèches « collantes » */
 .dz-barre { display: flex; align-items: center; gap: .5rem; padding: .45rem .6rem; border-bottom: 1px solid rgba(200,185,122,0.2); }
 .dz.plie .dz-barre { border-bottom: 0; }
-.dz-fl { flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--border2); background: var(--surface3); color: var(--text); font-size: .9rem; cursor: pointer; }
-.dz-fl:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-.dz-fl:disabled { opacity: .3; cursor: default; }
+/* Flèches de changement de document : de chaque côté du document, en grand,
+   et collées au milieu de l'écran quand le document est plus haut que lui. */
+.dz-vue { display: flex; align-items: stretch; background: #fff; }
+.dz-vue .dz-corps { flex: 1; min-width: 0; }
+.dz-cote { flex: none; width: 3.6rem; display: flex; justify-content: center; background: var(--surface2); }
+.dz-fl { position: sticky; top: calc(50vh - 1.6rem); align-self: flex-start; margin: 1.2rem 0;
+  width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 2px solid var(--accent, #c8b97a);
+  background: var(--surface3); color: var(--accent, #c8b97a); font-size: 1.35rem; font-weight: 700; line-height: 1;
+  font-family: system-ui, sans-serif; padding: 0; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25); transition: transform .12s, background .12s; }
+.dz-fl:hover:not(:disabled) { transform: scale(1.1); box-shadow: 0 0 0 4px rgba(200,185,122,.25), 0 2px 8px rgba(0,0,0,.3); }
+.dz-fl:focus-visible { outline: 3px solid var(--accent, #c8b97a); outline-offset: 2px; }
+.dz-fl:disabled { opacity: .25; cursor: default; box-shadow: none; }
+.dz.dz-un .dz-cote { display: none; }
+.dz.plie .dz-vue { display: none; }
+@media (max-width: 640px) {
+  .dz-cote { width: 2.6rem; }
+  .dz-fl { width: 2.3rem; height: 2.3rem; font-size: 1.05rem; margin: .8rem 0; top: calc(50vh - 1.15rem); }
+}
 .dz-titre { flex: 1; min-width: 0; font-size: .92rem; color: var(--text); display: flex; flex-wrap: wrap; gap: .1rem .5rem; align-items: baseline; }
 .dz-titre strong { font-weight: 600; }
 .dz-num { color: var(--accent); font-variant-numeric: tabular-nums; }

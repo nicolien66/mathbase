@@ -1622,6 +1622,7 @@ function afficherDocument() {
     ? `<span class="dz-replie">Documents du sujet (${n}) \u2014 repli\u00e9s pour te laisser la place d'\u00e9crire</span>`
     : `<span class="dz-num">${i + 1} / ${n}</span> <strong>${escapeHtml(d.t || "\u00c9nonc\u00e9")}</strong>`
     + (exo ? `<span class="dz-exo">${escapeHtml(exo)}</span>` : "");
+  boite.classList.toggle("dz-un", n <= 1);   /* un seul document : pas de flèches */
   document.getElementById("dz-prec").disabled = i <= 0;
   document.getElementById("dz-suiv").disabled = i >= n - 1;
   const plie = boite.classList.contains("plie");
@@ -1727,11 +1728,14 @@ function paintExamQuestion() {
   const pdfBar = dictee ? MB_DICTEE.html(q)
     : docs
     ? `<div class="dz${longue ? " plie" : ""}" id="dz"><div class="dz-barre">`
-      + `<button type="button" class="dz-fl" id="dz-prec" aria-label="Document pr\u00e9c\u00e9dent">\u25c0</button>`
       + `<div class="dz-titre" id="dz-titre"></div>`
-      + `<button type="button" class="dz-fl" id="dz-suiv" aria-label="Document suivant">\u25b6</button>`
       + `<button type="button" class="dz-plier" id="dz-plier"></button></div>`
-      + `<div class="dz-corps" id="dz-hote"></div></div>`
+      /* flèches de part et d'autre du document, bien visibles */
+      + `<div class="dz-vue">`
+      + `<div class="dz-cote"><button type="button" class="dz-fl" id="dz-prec" aria-label="Document pr\u00e9c\u00e9dent" title="Document pr\u00e9c\u00e9dent">\u276e</button></div>`
+      + `<div class="dz-corps" id="dz-hote"></div>`
+      + `<div class="dz-cote"><button type="button" class="dz-fl" id="dz-suiv" aria-label="Document suivant" title="Document suivant">\u276f</button></div>`
+      + `</div></div>`
       + `<div class="qz">${qzDocs.choix ? `<div class="qz-onglets" id="qz-onglets"></div>` : ""}`
       + `<div class="az-hote" id="az-hote"></div></div>` + sujetComplet
     : zone
