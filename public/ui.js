@@ -69,14 +69,8 @@
     logo.innerHTML = "Poly<em>mathes</em>";
     header.appendChild(logo);
 
-    // rappel de la matière en cours (renvoie à son accueil)
-    const M = window.MB_MAT;
-    const subject = document.createElement("a");
-    subject.className = "mb-subject";
-    subject.href = M ? M.lien("app.html") : "app.html";
-    subject.textContent = M ? M.nom : "Mathématiques";
-    if (M) subject.style.color = M.couleur;
-    header.appendChild(subject);
+    /* Le bouton de rappel de la matière (« MATHÉMATIQUES », « PHYSIQUE-CHIMIE »…)
+       est retiré à la demande du propriétaire du site. */
 
     const tabsEl = document.createElement("div");
     tabsEl.className = "mb-tabs";
