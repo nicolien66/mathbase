@@ -247,7 +247,7 @@ h1 em{font-style:italic;color:var(--accent);}
     }
     const tous = SUJETS[e.id] || [];
     document.getElementById("titre-sujets").textContent = e.nom + " · " + tous.length + " sujet" + (tous.length > 1 ? "s" : "");
-    aide.textContent = "Le sujet s'ouvre question par question, avec le chronomètre de l'épreuve. Tu réponds à tout, puis la correction et la note arrivent à la fin.";
+    aide.textContent = "Le sujet s'ouvre question par question. Tu réponds à tout, puis la correction et la note arrivent à la fin.";
     const annees = [...new Set(tous.map(a => a.year).filter(Boolean))].sort((a, b) => b - a);
     outils.innerHTML = annees.length > 1 ? `<span class="outils-label">Année</span>` +
       ["toutes", ...annees].map(y => `<button type="button" class="puce${String(anneeChoisie) === String(y) ? " on" : ""}" data-y="${y}">${y === "toutes" ? "Toutes" : y}</button>`).join("") : "";
@@ -310,7 +310,7 @@ h1 em{font-style:italic;color:var(--accent);}
     const liste = ongletH === "encours" ? enCours : faits;
     if (!liste.length) {
       hote.innerHTML = `<p class="vide">${ongletH === "encours"
-        ? "Aucun sujet en cours. Quand tu t'arrêtes avant la fin d'un sujet, il t'attend ici : tu reprends à la question où tu t'étais arrêté, avec tes réponses et ton chronomètre."
+        ? "Aucun sujet en cours. Quand tu t'arrêtes avant la fin d'un sujet, il t'attend ici : tu reprends à la question où tu t'étais arrêté, avec tes réponses."
         : "Aucun sujet terminé pour l'instant. Tes sujets finis et leurs notes s'afficheront ici."}</p>
         <p style="text-align:center;margin-top:1rem"><button type="button" class="puce on" id="vers-banque">Choisir un sujet →</button></p>`;
       document.getElementById("vers-banque").onclick = () => choisirOnglet("banque");
@@ -326,7 +326,7 @@ h1 em{font-style:italic;color:var(--accent);}
           <div class="carte-h-tete"><span class="carte-h-mat">${esc(e.nom)}</span><span class="carte-h-quand">${esc(quand(s.updated_at))}</span></div>
           <div class="carte-h-nom">${titre}</div>
           <div class="barre"><i style="width:${Math.round(100 * faites / nb)}%"></i></div>
-          <div class="carte-h-meta">${faites} / ${nb} questions traitées · arrêté à la question ${Math.min(nb, (Number(s.question_index) || 0) + 1)} · ⏱ ${duree(s.temps_sec)}${s.duration ? " / " + s.duration + " min" : ""}</div>
+          <div class="carte-h-meta">${faites} / ${nb} questions traitées · arrêté à la question ${Math.min(nb, (Number(s.question_index) || 0) + 1)}</div>
           <div class="carte-h-pied"><button type="button" class="suppr" data-id="${Number(s.annale_id)}">Supprimer</button><a class="lien" href="${lienSujet(s, true)}">Reprendre →</a></div></div>`;
       }
       const nd = noteDe(s);
@@ -335,7 +335,7 @@ h1 em{font-style:italic;color:var(--accent);}
       return `<div class="carte-h" style="--hc:${e.couleur}">
         <div class="carte-h-tete"><span class="carte-h-mat">${esc(e.nom)}</span><span class="carte-h-quand">terminé ${esc(quand(s.updated_at))}</span></div>
         <div class="carte-h-nom">${titre}</div>
-        <div class="carte-h-meta">${nd && nd.total ? virgule(Number(nd.points)) + " / " + virgule(Number(nd.total)) + " points · " : ""}⏱ ${duree(s.temps_sec)}</div>
+        <div class="carte-h-meta">${nd && nd.total ? virgule(Number(nd.points)) + " / " + virgule(Number(nd.total)) + " points" : ""}</div>
         <div class="carte-h-pied">${note}<span class="carte-h-actions"><button type="button" class="suppr" data-id="${Number(s.annale_id)}">Supprimer</button>
           <a class="lien" href="${lienSujet(s, false)}">Refaire le sujet →</a></span></div></div>`;
     }).join("")}</div>`;

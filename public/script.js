@@ -1400,10 +1400,10 @@ async function lancerExamen(a) {
     "zones:", !!zones, "retenues:", !!EXAM.zones, "pdf.js:", !!window.pdfjsLib, "image_url:", a.image_url);
   /* Sujet découpé : le PDF complet est replié, chaque question montrera son énoncé. */
   const decoupe = !!(isPdf && EXAM.zones && qs.some(q => q._zi != null) && window.pdfjsLib);
-  const noticeDecoupe = `Quand tu es prêt·e, lance le chronomètre : les questions s'afficheront une par une, chacune avec l'énoncé dont elle a besoin (texte, figures, documents). Le sujet complet reste disponible, replié, si tu veux le parcourir.`;
+  const noticeDecoupe = `Quand tu es prêt·e, commence l'épreuve : les questions s'afficheront une par une, chacune avec l'énoncé dont elle a besoin (texte, figures, documents). Le sujet complet reste disponible, replié, si tu veux le parcourir.`;
   const notice = isPdf
-    ? `Prends d'abord connaissance du sujet <strong>en entier</strong>, comme le jour de l'épreuve. Quand tu es prêt·e, lance le chronomètre : tu composeras sur une <strong>copie unique</strong> (à l'écran ou sur papier), le sujet restant affiché à côté de ta rédaction.`
-    : `Prends d'abord connaissance du sujet <strong>en entier</strong>, comme le jour de l'épreuve. Quand tu es prêt·e, lance le chronomètre — tu traiteras ensuite les questions une par une.`;
+    ? `Prends d'abord connaissance du sujet <strong>en entier</strong>, comme le jour de l'épreuve. Quand tu es prêt·e, commence l'épreuve : tu composeras sur une <strong>copie unique</strong> (à l'écran ou sur papier), le sujet restant affiché à côté de ta rédaction.`
+    : `Prends d'abord connaissance du sujet <strong>en entier</strong>, comme le jour de l'épreuve. Quand tu es prêt·e, commence l'épreuve — tu traiteras ensuite les questions une par une.`;
   document.getElementById("examen-sujet-body").innerHTML = (a.test
       ? `<div class="exam-test-bandeau">Mode test administrateur — ce sujet n'est pas encore publié.
            Les élèves ne le voient pas.</div>` : "") + `
@@ -1432,7 +1432,7 @@ async function lancerExamen(a) {
     const zone = document.getElementById("examen-sujet-body");
     zone.insertAdjacentHTML("afterbegin", `<div class="exam-reprise">
       <div><strong>Tu as déjà commencé ce sujet</strong> ${quandLisible(s.updated_at)} :
-        ${faites} question${faites > 1 ? "s" : ""} traitée${faites > 1 ? "s" : ""} sur ${s.nb_questions || qs.length}, ${dureeLisible(s.temps_sec)} au chrono.</div>
+        ${faites} question${faites > 1 ? "s" : ""} traitée${faites > 1 ? "s" : ""} sur ${s.nb_questions || qs.length}.</div>
       <div class="exam-reprise-actions">
         <button class="annale-btn primary" onclick="reprendreExamen(${Number(a.id)})">Reprendre où j'en étais →</button>
         <button class="annale-btn" onclick="this.closest('.exam-reprise').remove()">Recommencer à zéro</button>
@@ -1444,15 +1444,9 @@ async function lancerExamen(a) {
 function beginEpreuve(reprise) {
   /* Reprise d'une épreuve mémorisée : le chronomètre repart du temps déjà passé. */
   EXAM.start = Date.now() - ((reprise && reprise.temps_sec) || 0) * 1000;
+  /* Plus de minuteur à l'écran (ni d'alerte de fin de temps) : EXAM.start reste
+     renseigné car la reprise d'une épreuve mémorisée s'en sert. */
   clearInterval(examTimer);
-  examTimer = setInterval(() => {
-    const el = document.getElementById("exam-chrono");
-    if (!el || !EXAM) return;
-    const sec = Math.floor((Date.now() - EXAM.start) / 1000);
-    el.textContent = String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
-    if (EXAM.annale.duration && sec === EXAM.annale.duration * 60)
-      showToast("⏱ Temps réglementaire écoulé — tu peux continuer pour t'entraîner.", "error");
-  }, 1000);
   document.getElementById("exam-run-title").textContent = EXAM.annale.title;
   examPhase("run");
   if (EXAM.pdf && !EXAM.qs.length) paintExamPdf(); else paintExamQuestion();
@@ -2203,7 +2197,7 @@ function finishExam() {
     document.getElementById("examen-done-body").innerHTML = `
       <div class="annale-paper-head">
         <h2>\u00c9preuve termin\u00e9e !</h2>
-        <div class="annale-meta">${escapeHtml(EXAM.annale.title)} \u00b7 ${elapsedP} min au chrono${EXAM.annale.duration ? ` (\u00e9preuve officielle : ${EXAM.annale.duration} min)` : ""}</div>
+        <div class="annale-meta">${escapeHtml(EXAM.annale.title)}${EXAM.annale.duration ? ` \u00b7 \u00e9preuve officielle : ${EXAM.annale.duration} min` : ""}</div>
       </div>
       <div class="exam-notice">Tu as compos\u00e9 sur un <strong>sujet officiel</strong> : compare maintenant ta copie au sujet, exercice par exercice, comme le ferait un correcteur.</div>
       ${copie ? `<details class="annale-q-sol" open><summary>Ta copie</summary><div>${nl2br(copie)}</div></details>` : ""}
@@ -2292,7 +2286,7 @@ function finishExam() {
   document.getElementById("examen-done-body").innerHTML = `
     <div class="annale-paper-head">
       <h2>Épreuve terminée</h2>
-      <div class="annale-meta">${escapeHtml(EXAM.annale.title)} · ${elapsed} min au chrono${EXAM.annale.duration ? ` (épreuve officielle : ${EXAM.annale.duration} min)` : ""}</div>
+      <div class="annale-meta">${escapeHtml(EXAM.annale.title)}${EXAM.annale.duration ? ` · épreuve officielle : ${EXAM.annale.duration} min` : ""}</div>
     </div>
     <div class="exam-bilan-note-globale">
       <div class="exam-bilan-chiffre">${String(Math.round(obtenu * 10) / 10).replace(".", ",")} <span>/ ${String(Math.round(total * 10) / 10).replace(".", ",")}</span></div>
@@ -4881,7 +4875,7 @@ async function dessinerEnCours() {
     hote.innerHTML = `<div class="ann-encours-vide">
       <div class="ann-encours-vide-t">Aucun sujet en cours</div>
       <p>Quand tu composes un sujet et que tu t'arrêtes avant la fin, il t'attend ici : tu reprendras à la question
-        où tu t'étais arrêté, avec tes réponses et ton chronomètre.</p>
+        où tu t'étais arrêté, avec tes réponses.</p>
       <button class="annale-btn primary" onclick="choisirOngletAnnales('banque')">Choisir un sujet →</button></div>`;
     return;
   }
@@ -4901,7 +4895,6 @@ async function dessinerEnCours() {
       <div class="ann-encours-meta">
         <span><b>${faites}</b> / ${n} questions traitées${passees ? ` · ${passees} passée${passees > 1 ? "s" : ""}` : ""}</span>
         <span>arrêté à la question ${Math.min(n, (Number(s.question_index) || 0) + 1)}</span>
-        <span>⏱ ${dureeLisible(s.temps_sec)}${s.duration ? " / " + s.duration + " min" : ""}</span>
         <span>${quandLisible(s.updated_at)}</span>
       </div>
       <div class="annale-actions">
