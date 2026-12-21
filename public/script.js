@@ -1921,6 +1921,11 @@ async function submitExamAnswer() {
     result = { verdict: "partial", analyse: "Correction indisponible pour l'instant — compare ta copie avec le corrigé. (Détail : " + ((e && e.message) || "erreur inconnue") + ")", solution: q.solution || "—" };
   }
   btn.disabled = false;
+  /* Corrigé affiché : la copie modèle vérifiée sur le sujet (celle qui ferait tous
+     les points), et non le seul résultat final que renvoie le correcteur. */
+  if (q.corrige && typeof q.corrige.reponse === "string" && q.corrige.reponse.trim()) {
+    result.corrige_modele = q.corrige.reponse.trim();
+  }
   EXAM.answers[EXAM.index] = { answer, result, skipped: false, widget: plateau || undefined };
   memoriserExamen(true);
   paintExamQuestion();
@@ -2145,7 +2150,11 @@ function examFeedbackHTML(r) {
     : "";
   const redac = r.redaction
     ? `<div class="exam-redaction"><strong>Rédaction —</strong> ${escapeHtml(r.redaction)}</div>` : "";
-  const sol = r.solution || r.demarche;
+  /* Copie modèle si on l'a ; sinon la démarche suivie du résultat (et non plus
+     le résultat seul, qui cachait la démarche). */
+  const sol = r.corrige_modele
+    || ((r.demarche && r.solution && r.demarche.trim() !== r.solution.trim())
+        ? r.demarche + "\n\n" + r.solution : (r.solution || r.demarche));
   // Correction faite sans la figure du sujet : sur un exercice de géométrie,
   // l'analyse peut être à côté de la plaque. On le dit plutôt que de le cacher.
   const sansFigure = r.figure_vue === false
