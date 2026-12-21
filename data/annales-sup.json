@@ -14509,7 +14509,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D2 Métropole—Antilles—Polynésie mai 2021",
@@ -14521,7 +14521,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D2 Métropole—Antilles—Polynésie mai 2021 (corrigé)",
@@ -15349,7 +15349,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D2 Métropole—Antilles—Polynésie 16 mai 2022",
@@ -15361,7 +15361,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D2 Métropole—Antilles—Polynésie 16 mai 2022 (corrigé)",
@@ -15781,18 +15781,6 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
-"niveau": "2e année (épreuves finales)",
-"ordre": 2,
-"titre": "Mathématiques — Groupement B3 Métropole—Antilles—Polynésie 15 mai 2023",
-"session": "2023",
-"type": "sujet",
-"url": "https://www.apmep.fr/IMG/pdf/BTS_gr_B3__15_mai_2023_DV.pdf",
-"source": "APMEP (sujets nationaux de BTS)",
-"id": "f32b54d85c4f"
-},
-{
-"g": "bts",
 "f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
@@ -15802,18 +15790,6 @@
 "url": "https://www.apmep.fr/IMG/pdf/BTS_gr_B3__15_mai_2023_DV.pdf",
 "source": "APMEP (sujets nationaux de BTS)",
 "id": "f32b54d85c4f"
-},
-{
-"g": "bts",
-"f": "systemes-photoniques",
-"niveau": "2e année (épreuves finales)",
-"ordre": 2,
-"titre": "Mathématiques — Groupement B3 Métropole—Antilles—Polynésie 15 mai 2023 (corrigé)",
-"session": "2023",
-"type": "corrigé",
-"url": "https://www.apmep.fr/IMG/pdf/Corrige_BTS_B3_15_mai_2023_DV.pdf",
-"source": "APMEP (sujets nationaux de BTS)",
-"id": "25478ee1deb0"
 },
 {
 "g": "bts",
@@ -16213,7 +16189,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D2 Métropole—Antilles—Polynésie 15 mai 2023",
@@ -16225,7 +16201,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D2 Métropole—Antilles—Polynésie 15 mai 2023 (corrigé)",
@@ -16657,18 +16633,6 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
-"niveau": "2e année (épreuves finales)",
-"ordre": 2,
-"titre": "Mathématiques — Groupement B3 Métropole—Antilles—Polynésie 14 mai 2024",
-"session": "2024",
-"type": "sujet",
-"url": "https://www.apmep.fr/IMG/pdf/BTS_B3_14_05_2024_DV_2.pdf",
-"source": "APMEP (sujets nationaux de BTS)",
-"id": "fe8c744d8dc2"
-},
-{
-"g": "bts",
 "f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
@@ -16678,18 +16642,6 @@
 "url": "https://www.apmep.fr/IMG/pdf/BTS_B3_14_05_2024_DV_2.pdf",
 "source": "APMEP (sujets nationaux de BTS)",
 "id": "fe8c744d8dc2"
-},
-{
-"g": "bts",
-"f": "systemes-photoniques",
-"niveau": "2e année (épreuves finales)",
-"ordre": 2,
-"titre": "Mathématiques — Groupement B3 Métropole—Antilles—Polynésie 14 mai 2024 (corrigé)",
-"session": "2024",
-"type": "corrigé",
-"url": "https://www.apmep.fr/IMG/pdf/Corrige_BTS_B3_14_05_2024_FH.pdf",
-"source": "APMEP (sujets nationaux de BTS)",
-"id": "b12cbf765b83"
 },
 {
 "g": "bts",
@@ -17113,7 +17065,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D2 Métropole—Antilles—Polynésie 14 mai 2024",
@@ -17125,7 +17077,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D2 Métropole—Antilles—Polynésie 14 mai 2024 (corrigé)",
@@ -17569,18 +17521,6 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
-"niveau": "2e année (épreuves finales)",
-"ordre": 2,
-"titre": "Mathématiques — Groupement B3 Métropole—Antilles—Polynésie 16 mai 2025",
-"session": "2025",
-"type": "sujet",
-"url": "https://www.apmep.fr/IMG/pdf/BTS_Maths_Groupe_B3_2025_JCS.pdf",
-"source": "APMEP (sujets nationaux de BTS)",
-"id": "2f3f1b3428da"
-},
-{
-"g": "bts",
 "f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
@@ -17929,7 +17869,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D2 Métropole—Antilles—Polynésie 16 mai 2025",
@@ -18349,18 +18289,6 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
-"niveau": "2e année (épreuves finales)",
-"ordre": 2,
-"titre": "Mathématiques — Groupement B3 Métropole—Antilles—Polynésie 18 mai 2026",
-"session": "2026",
-"type": "sujet",
-"url": "https://www.apmep.fr/IMG/pdf/BTS_B3_2026_XA.pdf",
-"source": "APMEP (sujets nationaux de BTS)",
-"id": "6ddfea58d848"
-},
-{
-"g": "bts",
 "f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
@@ -18757,7 +18685,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D2 Métropole—Antilles—Polynésie 18 mai 2026",
@@ -18769,7 +18697,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D2 Métropole—Antilles—Polynésie 18 mai 2026 (corrigé)",
@@ -18985,7 +18913,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2010",
@@ -19057,7 +18985,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2010 (corrigé)",
@@ -19129,7 +19057,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2010",
@@ -19201,7 +19129,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A Nouvelle-Calédonie 2010",
@@ -20197,7 +20125,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D 2010",
@@ -20413,7 +20341,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2011",
@@ -20485,7 +20413,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2011",
@@ -20557,7 +20485,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2011 (corrigé)",
@@ -20629,7 +20557,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A Nouvelle-Calédonie 2011",
@@ -21541,7 +21469,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D 2011",
@@ -21577,7 +21505,7 @@
 },
 {
 "g": "bts",
-"f": "conducteur-de-chantier",
+"f": "batiment",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement E 2011",
@@ -21793,7 +21721,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2012",
@@ -21865,7 +21793,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2012 (corrigé)",
@@ -21937,7 +21865,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A Nouvelle-Calédonie 2012",
@@ -22741,7 +22669,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D 2012",
@@ -22801,7 +22729,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D 2012 (corrigé)",
@@ -22837,7 +22765,7 @@
 },
 {
 "g": "bts",
-"f": "conducteur-de-chantier",
+"f": "batiment",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement E 2012",
@@ -23101,7 +23029,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2013",
@@ -23173,7 +23101,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2013 (corrigé)",
@@ -23245,7 +23173,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A Nouvelle-Calédonie 2013",
@@ -24157,7 +24085,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D 2013",
@@ -24193,7 +24121,7 @@
 },
 {
 "g": "bts",
-"f": "conducteur-de-chantier",
+"f": "batiment",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement E 2013",
@@ -24457,7 +24385,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2014",
@@ -24529,7 +24457,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2014 (corrigé)",
@@ -24601,7 +24529,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2014",
@@ -24673,7 +24601,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2014 (corrigé)",
@@ -24745,7 +24673,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A Nouvelle-Calédonie 2014",
@@ -25861,7 +25789,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D 2014",
@@ -25897,7 +25825,7 @@
 },
 {
 "g": "bts",
-"f": "conducteur-de-chantier",
+"f": "batiment",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement E 2014",
@@ -26161,7 +26089,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2015",
@@ -26233,7 +26161,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2015 (corrigé)",
@@ -26305,7 +26233,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A Nouvelle-Calédonie 2015",
@@ -27217,7 +27145,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D 2015",
@@ -27277,7 +27205,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D 2015 (corrigé)",
@@ -27313,7 +27241,7 @@
 },
 {
 "g": "bts",
-"f": "conducteur-de-chantier",
+"f": "batiment",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement E 2015",
@@ -27565,7 +27493,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2016",
@@ -27637,7 +27565,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2016 (corrigé)",
@@ -27709,7 +27637,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2016",
@@ -27781,7 +27709,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A Nouvelle-Calédonie 2016",
@@ -28585,7 +28513,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D 2016",
@@ -28645,7 +28573,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D 2016 (corrigé)",
@@ -28681,7 +28609,7 @@
 },
 {
 "g": "bts",
-"f": "conducteur-de-chantier",
+"f": "batiment",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement E 2016",
@@ -28909,7 +28837,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2017",
@@ -28981,7 +28909,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2017 (corrigé)",
@@ -29053,7 +28981,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A Nouvelle-Calédonie 2017",
@@ -29125,7 +29053,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2017 (corrigé)",
@@ -29845,7 +29773,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D 2017",
@@ -30121,7 +30049,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2018",
@@ -30193,7 +30121,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2018 (corrigé)",
@@ -30265,7 +30193,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A Nouvelle-Calédonie 2018",
@@ -30685,7 +30613,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D 2018",
@@ -30745,7 +30673,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D 2018 (corrigé)",
@@ -30781,7 +30709,7 @@
 },
 {
 "g": "bts",
-"f": "conducteur-de-chantier",
+"f": "batiment",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement E 2018",
@@ -30817,7 +30745,7 @@
 },
 {
 "g": "bts",
-"f": "conducteur-de-chantier",
+"f": "batiment",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement E 2018 (corrigé)",
@@ -31033,7 +30961,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A 2019",
@@ -31105,7 +31033,7 @@
 },
 {
 "g": "bts",
-"f": "systemes-photoniques",
+"f": "photonique-technologies-et-sciences-de-la-lumiere",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement A Nouvelle-Calédonie 2019",
@@ -31825,7 +31753,7 @@
 },
 {
 "g": "bts",
-"f": "btsa-metiers-de-l-eau",
+"f": "metiers-de-l-eau",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement D 2019",
@@ -31861,7 +31789,7 @@
 },
 {
 "g": "bts",
-"f": "conducteur-de-chantier",
+"f": "batiment",
 "niveau": "2e année (épreuves finales)",
 "ordre": 2,
 "titre": "Mathématiques — Groupement E 2019",
