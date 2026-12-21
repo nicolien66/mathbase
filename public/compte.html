@@ -78,12 +78,6 @@
     <p class="cpt-sous" id="cpt-sous">Chargement…</p>
   </div>
 
-  <!-- ── TIRELIRE ────────────────────────────────────────────────────── -->
-  <div class="cpt-bloc">
-    <h2>Tirelire</h2>
-    <div id="tire-corps"><span class="cpt-vide">Chargement…</span></div>
-  </div>
-
   <!-- ── INFORMATIONS ────────────────────────────────────────────────── -->
   <div class="cpt-bloc">
     <h2>Mes informations</h2>
@@ -110,7 +104,7 @@
   <!-- ── SUPPRESSION ─────────────────────────────────────────────────── -->
   <div class="cpt-bloc zone-danger">
     <h2>Supprimer mon compte</h2>
-    <p class="tire-note">Cette action est définitive : ta progression, tes crédits et
+    <p class="tire-note">Cette action est définitive : ta progression et
       tes résultats seront effacés et ne pourront pas être rétablis.</p>
     <div class="cpt-champ"><label for="f-mdp-supp">Ton mot de passe</label><input id="f-mdp-supp" type="password" autocomplete="current-password"></div>
     <div class="cpt-actions">
@@ -147,74 +141,6 @@
   async function lireErreur(res) {
     try { const d = await res.json(); return d.error || d.message || ("Erreur " + res.status); }
     catch (e) { return "Erreur " + res.status; }
-  }
-
-  /* ── Tirelire ─────────────────────────────────────────────────────── */
-  const LIBELLE = {
-    recharge: "Recharge", correction: "Correction d'un exercice",
-    offert: "Crédits offerts", annale: "Correction d'annale",
-  };
-
-  function mouvement(m) {
-    const d = new Date(m.created_at);
-    const date = isNaN(d) ? "" : d.toLocaleDateString("fr-FR",
-      { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-    const plus = m.delta > 0;
-    return '<div class="tire-mvt">'
-      + '<span class="tire-delta ' + (plus ? "tire-plus" : "tire-moins") + '">'
-      +   (plus ? "+" : "") + m.delta + '</span>'
-      + '<span class="tire-mvt-d">' + esc(LIBELLE[m.motif] || m.motif)
-      +   (m.detail ? " — " + esc(m.detail) : "") + '</span>'
-      + '<span class="tire-date">' + date + '</span></div>';
-  }
-
-  async function chargerTirelire() {
-    const corps = $("tire-corps");
-    try {
-      const res = await MB_AUTH.apiFetch("/credits");
-      if (!res.ok) throw new Error(await lireErreur(res));
-      const d = await res.json();
-
-      const bas = d.solde <= 10;
-      let html = '<div class="tire-solde">'
-        + '<span class="tire-n' + (bas ? " tire-bas" : "") + '">' + d.solde + '</span>'
-        + '<span class="tire-u">crédits disponibles</span></div>';
-
-      html += '<p class="tire-note">Une correction d\'exercice coûte '
-        + d.tarifs.correction + ' crédit' + (d.tarifs.correction > 1 ? "s" : "")
-        + ', une correction d\'annale ' + d.tarifs.correction_avec_image
-        + ' — les pages du sujet y sont analysées en image, ce qui coûte davantage.'
-        + (bas ? ' <strong>Ta tirelire est presque vide.</strong>' : '') + '</p>';
-
-      html += d.mouvements.length
-        ? d.mouvements.map(mouvement).join("")
-        : '<div class="cpt-vide">Aucun mouvement pour le moment.</div>';
-
-      /* Le bouton n'apparaît que si une recharge est réellement possible :
-         promettre un paiement qui n'existe pas serait pire que de se taire. */
-      const u = MB_AUTH.user();
-      if (u && u.role === "admin") {
-        html += '<div class="cpt-actions">'
-          + '<button class="cpt-btn cpt-btn-fort" id="btn-recharge">Ajouter 100 crédits</button></div>';
-      } else {
-        html += '<p class="tire-note">Le rechargement en ligne n\'est pas encore ouvert : '
-          + 'aucun moyen de paiement n\'est relié au site pour l\'instant.</p>';
-      }
-      corps.innerHTML = html;
-
-      const br = $("btn-recharge");
-      if (br) br.onclick = async () => {
-        br.disabled = true;
-        try {
-          const r = await MB_AUTH.apiFetch("/credits/recharge",
-            { method: "POST", body: JSON.stringify({ montant: 100 }) });
-          if (!r.ok) throw new Error(await lireErreur(r));
-          chargerTirelire();
-        } catch (e) { br.disabled = false; alert(e.message); }
-      };
-    } catch (e) {
-      corps.innerHTML = '<div class="cpt-vide">Tirelire indisponible : ' + esc(e.message) + '</div>';
-    }
   }
 
   /* ── Informations ─────────────────────────────────────────────────── */
@@ -290,7 +216,7 @@
     const mdp = $("f-mdp-supp").value;
     if (!mdp) return dire("msg-supp", "Saisis ton mot de passe pour confirmer.", false);
     if (!confirm("Supprimer définitivement ton compte ?\n\n"
-      + "Ta progression, tes crédits et tes résultats seront effacés.\n"
+      + "Ta progression et tes résultats seront effacés.\n"
       + "Cette action ne peut pas être annulée.")) return;
     const b = $("btn-supprimer");
     b.disabled = true;
@@ -307,10 +233,9 @@
   document.addEventListener("DOMContentLoaded", () => {
     const u = (window.MB_AUTH && MB_AUTH.user()) || null;
     if (!u) { $("cpt-sous").textContent = "Aucun compte connecté."; return; }
-    $("cpt-sous").textContent = "Tes informations, ta tirelire et ton activité.";
+    $("cpt-sous").textContent = "Tes informations et ton activité.";
     remplir(u);
     remplirClasses(u.classe);
-    chargerTirelire();
     $("btn-enregistrer").onclick = enregistrer;
     $("btn-mdp").onclick         = changerMdp;
     $("btn-supprimer").onclick   = supprimer;

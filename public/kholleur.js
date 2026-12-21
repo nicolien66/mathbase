@@ -181,7 +181,6 @@
     $("kh-chip-duree").textContent = "⏱ " + (k.duree || 25) + " min";
     $("kh-enonce").textContent = k.content;
     $("kh-notions").innerHTML = (k.notions || []).map(n => '<span class="kh-notion">' + esc(n) + "</span>").join("");
-    $("kh-cout").textContent = A.isAdmin() ? "" : "1 crédit par message · 2 pour la correction";
     rendreThermo();
     rendreChat();
     rendreRedaction();
@@ -341,9 +340,7 @@
       ta.value = texte;
       const err = $("kh-chat-erreur");
       err.hidden = false;
-      err.innerHTML = e.status === 402
-        ? "Ta tirelire est vide. <a href=\"" + M.lien("compte.html") + "\">Recharger depuis mon compte →</a>"
-        : esc(e.message);
+      err.innerHTML = esc(e.message);
     } finally {
       envoiEnCours = false;
       $("kh-envoyer").disabled = false;
@@ -381,9 +378,7 @@
       rendreThermo(); rendreChat(); rendreRedaction(); rendreResultat(); lancerChrono();
     } catch (e) {
       err.hidden = false;
-      err.innerHTML = e.status === 402
-        ? "Ta tirelire est vide. <a href=\"" + M.lien("compte.html") + "\">Recharger depuis mon compte →</a>"
-        : esc(e.message);
+      err.innerHTML = esc(e.message);
     } finally {
       btn.disabled = false;
       btn.innerHTML = '<span class="ai-icon">✦</span> Rendre ma copie';

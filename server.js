@@ -580,35 +580,6 @@ app.use(["/annales-sup/f", "/annales-sup/catalogue", "/annales-sup/programme", "
 /* ═══════════ ROUTES AUTH ═══════════ */
 const pubUser = (u) => ({ id: u.id, email: u.email, pseudo: u.pseudo, role: u.role, classe: u.classe });
 
-/* ── TARIFICATION EN CRÉDITS ─────────────────────────────────────────────
-   Réglable sans toucher au code, par variables d'environnement. Les valeurs
-   par défaut sont volontairement basses : mieux vaut ajuster à la hausse une
-   fois la consommation réelle observée que bloquer des élèves d'emblée. */
-const CREDITS_BIENVENUE  = Number(process.env.CREDITS_BIENVENUE  || 100);
-const COUT_CORRECTION    = Number(process.env.COUT_CORRECTION    || 1);
-const COUT_CORRECTION_IMG = Number(process.env.COUT_CORRECTION_IMG || 3);
-/* Khôlleur : chaque message envoyé au khôlleur, puis la correction de la
-   rédaction finale. Une khôlle de 20-30 min coûte typiquement 10 à 20 crédits. */
-const COUT_KHOLLE_MESSAGE   = Number(process.env.COUT_KHOLLE_MESSAGE   || 1);
-const COUT_KHOLLE_REDACTION = Number(process.env.COUT_KHOLLE_REDACTION || 2);
-
-/* Solde courant : somme du grand livre. */
-async function soldeCredits(userId) {
-  const { rows } = await pool.query(
-    "SELECT COALESCE(sum(delta),0)::int AS solde FROM credits WHERE user_id = $1", [userId]);
-  return rows[0].solde;
-}
-
-/* Débite, et renvoie le nouveau solde. Ne bloque jamais l'action en cours :
-   le contrôle du solde se fait AVANT l'appel coûteux, pas ici. */
-async function debiterCredits(userId, montant, motif, detail) {
-  if (!userId || !montant) return null;
-  await pool.query(
-    "INSERT INTO credits (user_id, delta, motif, detail) VALUES ($1,$2,$3,$4)",
-    [userId, -Math.abs(montant), motif, detail || null]);
-  return soldeCredits(userId);
-}
-
 app.get("/auth/ping", (req, res) => res.json({ ok: true }));
 
 /* Annales du supérieur (licences, médecine, BTS, concours…) : catalogue + copie des PDF */
@@ -2155,15 +2126,6 @@ async function initDB() {
   `);
   await pool.query(`CREATE INDEX IF NOT EXISTS idx_credits_user ON credits (user_id, created_at DESC)`);
 
-  /* Crédits offerts à l'ouverture du compte, pour qu'un nouvel élève puisse
-     essayer le site sans rien avancer. */
-  await pool.query(`
-    INSERT INTO credits (user_id, delta, motif, detail)
-    SELECT u.id, $1, 'offert', 'Crédits de bienvenue'
-      FROM users u
-     WHERE NOT EXISTS (SELECT 1 FROM credits c WHERE c.user_id = u.id)
-  `, [CREDITS_BIENVENUE]);
-
   /* ── PROGRESSION ──────────────────────────────────────────────────────
      Une ligne par tentative : on garde l'historique complet plutôt qu'un
      simple drapeau « réussi », parce que le tableau de bord doit pouvoir
@@ -2746,18 +2708,6 @@ app.post("/exercises/correct", auth, async (req, res) => {
   const key = process.env.MISTRAL_KEY;
   if (!key) return res.status(500).json({ error: "Clé MISTRAL_KEY manquante." });
 
-  /* Contrôle du solde AVANT l'appel coûteux : refuser après coup ferait payer
-     le service sans le facturer. Les administrateurs ne sont pas décomptés. */
-  const facture = req.user && req.user.role !== "admin";
-  const cout = exercise && exercise.annale_id ? COUT_CORRECTION_IMG : COUT_CORRECTION;
-  if (facture) {
-    const solde = await soldeCredits(req.user.id);
-    if (solde < cout) return res.status(402).json({
-      error: "Crédits insuffisants.", solde, cout,
-      message: "Ta tirelire est vide : recharge-la depuis ton compte pour continuer.",
-    });
-  }
-
   /* Le barème vient du sujet lui-même : « Exercice 3 (5 points) ». À défaut,
      on note sur 4, valeur courante d'une question de brevet — et on le dit,
      pour que le correcteur ne s'imagine pas une précision qu'il n'a pas. */
@@ -3127,8 +3077,7 @@ ${grille ? GRILLES.formatGrille(grille) + "\n" : ""}  "note": nombre — la note
       return res.json({
         verdict: "partial",
         analyse: "Je n'ai pas réussi à repérer cette question sur la page du sujet : " +
-          "je préfère ne pas juger ta réponse plutôt que de me tromper. Elle a bien été enregistrée, " +
-          "et cette vérification ne t'a coûté aucun crédit.",
+          "je préfère ne pas juger ta réponse plutôt que de me tromper. Elle a bien été enregistrée.",
         demarche: "", solution: exercise.solution || "",
         note: null, non_corrige: true, raison_technique: "question introuvable sur la page",
       });
@@ -3161,12 +3110,6 @@ ${grille ? GRILLES.formatGrille(grille) + "\n" : ""}  "note": nombre — la note
       parsed.verdict = part >= 0.8 ? "correct" : part >= 0.35 ? "partial" : "incorrect";
     }
 
-    /* Débit seulement maintenant : une correction qui a échoué n'est pas
-       facturée, puisque l'élève n'a rien reçu. */
-    if (facture) {
-      parsed.solde = await debiterCredits(req.user.id, cout, "correction",
-        (exercise && (exercise.title || exercise.chapitre)) || null);
-    }
     res.json(parsed);
   } catch (err) {
     console.error("Erreur correction:", err.message);
@@ -3459,45 +3402,6 @@ app.delete("/auth/me", auth, async (req, res) => {
     await pool.query("UPDATE signalements SET user_id = NULL WHERE user_id = $1", [req.user.id]);
     await pool.query("DELETE FROM users WHERE id = $1", [req.user.id]);
     res.json({ supprime: true });
-  } catch (err) { erreurServeur(req, res, err); }
-});
-
-/* ── TIRELIRE : SOLDE ET MOUVEMENTS ── */
-app.get("/credits", auth, async (req, res) => {
-  try {
-    const solde = await soldeCredits(req.user.id);
-    const { rows: mouvements } = await pool.query(
-      `SELECT delta, motif, detail, created_at
-         FROM credits WHERE user_id = $1
-        ORDER BY created_at DESC LIMIT 50`, [req.user.id]);
-    const { rows: parMotif } = await pool.query(
-      `SELECT motif, sum(delta)::int AS total, count(*)::int AS n
-         FROM credits WHERE user_id = $1 AND delta < 0
-        GROUP BY motif ORDER BY total ASC`, [req.user.id]);
-    res.json({
-      solde, mouvements, consommation: parMotif,
-      tarifs: { correction: COUT_CORRECTION, correction_avec_image: COUT_CORRECTION_IMG },
-    });
-  } catch (err) { erreurServeur(req, res, err); }
-});
-
-/* ── RECHARGER ──
-   Aucune facturation réelle n'est branchée : cette route crédite le compte
-   et rien d'autre. Elle est donc réservée aux administrateurs tant qu'un
-   prestataire de paiement n'a pas été relié, faute de quoi n'importe qui
-   se créditerait à volonté. */
-app.post("/credits/recharge", auth, async (req, res) => {
-  const montant = Math.round(Number(req.body && req.body.montant));
-  const cible   = Number(req.body && req.body.user_id) || req.user.id;
-  if (!Number.isFinite(montant) || montant <= 0 || montant > 100000)
-    return res.status(400).json({ error: "Montant invalide." });
-  if (req.user.role !== "admin")
-    return res.status(403).json({ error: "Recharge indisponible : aucun moyen de paiement n'est encore relié." });
-  try {
-    await pool.query(
-      "INSERT INTO credits (user_id, delta, motif, detail) VALUES ($1,$2,'recharge',$3)",
-      [cible, montant, (req.body && req.body.detail) || "Recharge manuelle"]);
-    res.json({ solde: await soldeCredits(cible) });
   } catch (err) { erreurServeur(req, res, err); }
 });
 
@@ -3839,15 +3743,6 @@ app.post("/kholles/:id/chat", auth, async (req, res) => {
     const ex = await chargerKholle(req.params.id);
     if (!ex) return res.status(404).json({ error: "Khôlle introuvable." });
 
-    const facture = req.user.role !== "admin";
-    if (facture) {
-      const solde = await soldeCredits(req.user.id);
-      if (solde < COUT_KHOLLE_MESSAGE) return res.status(402).json({
-        error: "Crédits insuffisants.", solde, cout: COUT_KHOLLE_MESSAGE,
-        message: "Ta tirelire est vide : recharge-la depuis ton compte pour continuer.",
-      });
-    }
-
     let s = await chargerSession(req.user.id, ex.id);
     if (!s) {
       const ins = await pool.query(
@@ -3880,11 +3775,7 @@ app.post("/kholles/:id/chat", auth, async (req, res) => {
         WHERE user_id = $1 AND exercise_id = $2 RETURNING *`,
       [req.user.id, ex.id, JSON.stringify(messages), tour.proximite, indices, etat]);
 
-    const solde = facture
-      ? await debiterCredits(req.user.id, COUT_KHOLLE_MESSAGE, "kholle", "Khôlle #" + ex.id + " : message")
-      : null;
-
-    res.json({ session: sessionVisible(upd.rows[0]), solde });
+    res.json({ session: sessionVisible(upd.rows[0]) });
   } catch (err) {
     console.error("[kholle] chat :", err.message);
     erreurServeur(req, res, err);
@@ -3904,15 +3795,6 @@ app.post("/kholles/:id/reponse", auth, async (req, res) => {
     if (!s || s.etat !== "valide")
       return res.status(403).json({ error: "Ton raisonnement doit d'abord être validé par le khôlleur." });
 
-    const facture = req.user.role !== "admin";
-    if (facture) {
-      const solde = await soldeCredits(req.user.id);
-      if (solde < COUT_KHOLLE_REDACTION) return res.status(402).json({
-        error: "Crédits insuffisants.", solde, cout: COUT_KHOLLE_REDACTION,
-        message: "Ta tirelire est vide : recharge-la depuis ton compte pour continuer.",
-      });
-    }
-
     const correction = await KHOLLES.corrigerRedaction({ key, exercice: ex, redaction });
     const upd = await pool.query(
       `UPDATE kholle_sessions
@@ -3928,11 +3810,7 @@ app.post("/kholles/:id/reponse", auth, async (req, res) => {
       [req.user.id, ex.id, ex.matiere || "mathematiques", ex.chapitre, ex.famille || "Khôlle",
        ex.difficulty, correction.note >= 10, correction.note]);
 
-    const solde = facture
-      ? await debiterCredits(req.user.id, COUT_KHOLLE_REDACTION, "kholle", "Khôlle #" + ex.id + " : correction")
-      : null;
-
-    res.json({ session: sessionVisible(upd.rows[0]), corrige: ex.solution, solde });
+    res.json({ session: sessionVisible(upd.rows[0]), corrige: ex.solution });
   } catch (err) {
     console.error("[kholle] correction :", err.message);
     erreurServeur(req, res, err);
