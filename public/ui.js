@@ -80,23 +80,10 @@
 
     const tabsEl = document.createElement("div");
     tabsEl.className = "mb-tabs";
-    TABS.forEach(t => {
-      const a = document.createElement("a");
-      a.className = "mb-tab";
-      a.href = window.MB_MAT ? MB_MAT.lien(t.href) : t.href;
-      a.textContent = t.label;
-      a.addEventListener("click", () => {
-        if (t.hashes && PAGE === "app.html") {
-          const target = t.href.split("#")[1] || "";
-          if (currentHash() === target && typeof window.routeFromHash === "function") {
-            setTimeout(window.routeFromHash, 0);
-          }
-        }
-        setActive(t);
-      });
-      t._el = a;
-      tabsEl.appendChild(a);
-    });
+    /* Les onglets du haut (Exercices, Annales, Entraînement, Khôlleur, Ajouter,
+       Cours animés, Tutoriels) sont retirés à la demande du propriétaire du site.
+       Le conteneur reste vide pour garder le logo à gauche et « Compte » à droite.
+       Pour les remettre : refaire une boucle TABS.forEach qui ajoute un <a class="mb-tab">. */
     header.appendChild(tabsEl);
 
     /* Le bouton de droite menait à la séance, doublon des onglets ; il ouvre
