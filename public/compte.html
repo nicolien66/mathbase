@@ -82,7 +82,6 @@
   <div class="cpt-bloc">
     <h2>Mes informations</h2>
     <div class="cpt-champ"><label for="f-pseudo">Pseudo</label><input id="f-pseudo" type="text"></div>
-    <div class="cpt-champ"><label for="f-email">Adresse e-mail (facultative)</label><input id="f-email" type="email" placeholder="Non renseignée"></div>
     <div class="cpt-champ"><label for="f-classe">Classe</label><select id="f-classe"><option value="">Choisis ta classe…</option></select></div>
     <div class="cpt-actions">
       <button class="cpt-btn cpt-btn-fort" id="btn-enregistrer">Enregistrer</button>
@@ -167,7 +166,6 @@
 
   function remplir(u) {
     $("f-pseudo").value = u.pseudo || "";
-    $("f-email").value  = u.email  || "";
     $("f-classe").value = u.classe || "";
   }
 
@@ -179,7 +177,6 @@
         method: "PATCH",
         body: JSON.stringify({
           pseudo: $("f-pseudo").value.trim(),
-          email:  $("f-email").value.trim(),
           classe: $("f-classe").value.trim(),
         }),
       });
