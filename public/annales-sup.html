@@ -620,8 +620,11 @@ h1 em{font-style:italic;color:var(--accent);}
       : toutes === false ? '<p class="vide">Impossible de lire les feuilles pour le moment. Recharge la page.</p>'
       : !l.length ? '<p class="vide">Pas encore de feuille d\'exercices pour ce chapitre.</p>'
       : '<div class="bloc"><div class="bloc-titre">Feuilles d\'exercices</div>' + l.map(x =>
-          `<div class="sujet"><div class="sujet-ic">📝</div><div class="sujet-txt"><div class="sujet-titre">${esc(x.titre)}</div></div>` +
-          `<button class="btn" data-voir="${x.id}">Ouvrir</button>` + (admin ? `<button class="btn" data-suppr="${x.id}">Supprimer</button>` : '') + '</div>').join('') + '</div>';
+          `<div class="sujet"><div class="sujet-ic">📝</div><div class="sujet-txt"><div class="sujet-titre">${esc(x.titre)}</div>` +
+          (x.source ? `<div class="sujet-meta">Source : ${esc(x.source)}${x.licence ? ' · licence ' + esc(x.licence) : ''}</div>` : '') + '</div>' +
+          (x.url && !x.licence ? `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">Voir chez l'auteur ↗</a>`
+            : `<button class="btn" data-voir="${x.id}">Ouvrir</button>`) +
+          (admin && !x.url ? `<button class="btn" data-suppr="${x.id}">Supprimer</button>` : '') + '</div>').join('') + '</div>';
     /* le formulaire reste en place quand la liste se redessine */
     if (!$('zone') || $('zone').dataset.cle !== cleC) {
       $('liste').innerHTML = `<div class="page-zone" id="zone" data-cle="${esc(cleC)}">` +
@@ -664,7 +667,7 @@ h1 em{font-style:italic;color:var(--accent);}
   function ouvrirFeuille(x) {
     if (!x) return;
     const src = '/annales-sup/feuilles/' + x.id;
-    afficher(x.titre, src, '');
+    afficher(x.titre, src, x.url);
   }
 
   function toutProg() {

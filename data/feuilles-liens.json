@@ -1,0 +1,906 @@
+[
+{
+"id": "x200fa9b33daa",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Raisonnement et vocabulaire ensembliste",
+"titre": "Logique, ensembles, raisonnements",
+"url": "https://exo7.emath.fr/ficpdf/fic00002.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x033675894011",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Raisonnement et vocabulaire ensembliste",
+"titre": "Injection, surjection, bijection",
+"url": "https://exo7.emath.fr/ficpdf/fic00003.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xc12be6bea86d",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Raisonnement et vocabulaire ensembliste",
+"titre": "Relation d'équivalence, relation d'ordre",
+"url": "https://exo7.emath.fr/ficpdf/fic00004.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x70a4afb90085",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Raisonnement et vocabulaire ensembliste",
+"titre": "Logique, ensembles et applications (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00084.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x9ca235aee246",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Compléments de calcul algébrique et de trigonométrie",
+"titre": "Le binôme. Les symboles Σ et Π (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00086.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x82eb668d7dfb",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Compléments de calcul algébrique et de trigonométrie",
+"titre": "Trigonométrie (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00081.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x9f3502d8ab85",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Compléments de calcul algébrique et de trigonométrie",
+"titre": "Valeurs absolues. Partie entière. Inégalités (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00087.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xef19fffcf35a",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Nombres complexes",
+"titre": "Nombres complexes",
+"url": "https://exo7.emath.fr/ficpdf/fic00001.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x623379319c06",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Nombres complexes",
+"titre": "Les complexes (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00085.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x829ac139a49f",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Techniques fondamentales de calcul différentiel et intégral",
+"titre": "Fonctions usuelles (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00083.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x6580a6f3b070",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Techniques fondamentales de calcul différentiel et intégral",
+"titre": "Fonctions circulaires et hyperboliques inverses",
+"url": "https://exo7.emath.fr/ficpdf/fic00014.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x2a5ce726b7b3",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Techniques fondamentales de calcul différentiel et intégral",
+"titre": "Trigonométrie hyperbolique (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00082.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x1729365be212",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Techniques fondamentales de calcul différentiel et intégral",
+"titre": "Calculs d'intégrales",
+"url": "https://exo7.emath.fr/ficpdf/fic00015.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x2b406b1f591d",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Techniques fondamentales de calcul différentiel et intégral",
+"titre": "Calculs de primitives et d'intégrales (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00108.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x770ee6c4a9e9",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Techniques fondamentales de calcul différentiel et intégral",
+"titre": "Équations différentielles",
+"url": "https://exo7.emath.fr/ficpdf/fic00165.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xd7253f1f9e5b",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Techniques fondamentales de calcul différentiel et intégral",
+"titre": "Équations différentielles linéaires (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00109.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xb79890c3af45",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Nombres réels et suites numériques",
+"titre": "Propriétés de R",
+"url": "https://exo7.emath.fr/ficpdf/fic00009.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xd1adc45c74a5",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Nombres réels et suites numériques",
+"titre": "Les rationnels, les réels (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00091.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x14af04d680df",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Nombres réels et suites numériques",
+"titre": "Suites",
+"url": "https://exo7.emath.fr/ficpdf/fic00010.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x3bfbe589e999",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Nombres réels et suites numériques",
+"titre": "Suites (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00092.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xff2b5217aa34",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Fonctions d'une variable réelle : limites et continuité, dérivabilité, convexité",
+"titre": "Limites de fonctions",
+"url": "https://exo7.emath.fr/ficpdf/fic00011.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xf96192f9ad56",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Fonctions d'une variable réelle : limites et continuité, dérivabilité, convexité",
+"titre": "Limites. Continuité en un point (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00102.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x7cd2d30def18",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Fonctions d'une variable réelle : limites et continuité, dérivabilité, convexité",
+"titre": "Fonctions continues",
+"url": "https://exo7.emath.fr/ficpdf/fic00012.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x2b8ad9d6b263",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Fonctions d'une variable réelle : limites et continuité, dérivabilité, convexité",
+"titre": "Continuité. Diverses fonctions (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00103.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x6ad0433d5d7d",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Fonctions d'une variable réelle : limites et continuité, dérivabilité, convexité",
+"titre": "Fonctions dérivables",
+"url": "https://exo7.emath.fr/ficpdf/fic00013.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x488289825f79",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Fonctions d'une variable réelle : limites et continuité, dérivabilité, convexité",
+"titre": "Fonctions réelles d'une variable réelle dérivables (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00104.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x39921157a708",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Arithmétique dans l'ensemble des entiers relatifs",
+"titre": "Arithmétique dans Z",
+"url": "https://exo7.emath.fr/ficpdf/fic00006.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xc4a2d523d984",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Arithmétique dans l'ensemble des entiers relatifs",
+"titre": "Arithmétique (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00096.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x49e91bec2301",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Structures algébriques usuelles",
+"titre": "Structure de groupe - Permutations",
+"url": "https://exo7.emath.fr/ficpdf/fic00067.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x1048d04d642b",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Calcul matriciel et systèmes linéaires",
+"titre": "Calculs sur les matrices",
+"url": "https://exo7.emath.fr/ficpdf/fic00157.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xcd6592ae13ed",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Calcul matriciel et systèmes linéaires",
+"titre": "Systèmes d'équations linéaires",
+"url": "https://exo7.emath.fr/ficpdf/fic00160.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xd12d2defd012",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Calcul matriciel et systèmes linéaires",
+"titre": "Systèmes d'équations linéaires (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00101.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x46515b74d325",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Polynômes et fractions rationnelles",
+"titre": "Polynômes",
+"url": "https://exo7.emath.fr/ficpdf/fic00007.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x1253502a024a",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Polynômes et fractions rationnelles",
+"titre": "Polynômes (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00097.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x2735d8475fcc",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Polynômes et fractions rationnelles",
+"titre": "Fractions rationnelles",
+"url": "https://exo7.emath.fr/ficpdf/fic00008.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x8d3fd8792ac8",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Analyse asymptotique",
+"titre": "Développements limités",
+"url": "https://exo7.emath.fr/ficpdf/fic00163.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x893806d7d8c5",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Analyse asymptotique",
+"titre": "Développements limités, développements asymptotiques (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00105.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xc45a2f5251d5",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Analyse asymptotique",
+"titre": "Comparaison des suites (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00093.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x398f9ad61bf5",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Espaces vectoriels et applications linéaires",
+"titre": "Espaces vectoriels",
+"url": "https://exo7.emath.fr/ficpdf/fic00017.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xf53d9d95eba2",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Espaces vectoriels et applications linéaires",
+"titre": "Espaces vectoriels (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00088.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xff2d5aa5a7e8",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Espaces vectoriels et applications linéaires",
+"titre": "Espaces vectoriels de dimension finie",
+"url": "https://exo7.emath.fr/ficpdf/fic00019.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x39729031858b",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Espaces vectoriels et applications linéaires",
+"titre": "Espaces vectoriels de dimension finie (ou non) (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00089.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x0f4180eeefb1",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Espaces vectoriels et applications linéaires",
+"titre": "Espaces vectoriels de dimension finie (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00099.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x50a65c124dcc",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Espaces vectoriels et applications linéaires",
+"titre": "Applications linéaires",
+"url": "https://exo7.emath.fr/ficpdf/fic00018.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xe04e8552b1f7",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Espaces vectoriels et applications linéaires",
+"titre": "Applications linéaires (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00098.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xf307a390f478",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Matrices",
+"titre": "Matrice d'une application linéaire",
+"url": "https://exo7.emath.fr/ficpdf/fic00162.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x4dbec1cb7ef6",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Matrices",
+"titre": "Matrices (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00094.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x65f69373a22f",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Groupe symétrique et déterminants",
+"titre": "Structure de groupe - Permutations",
+"url": "https://exo7.emath.fr/ficpdf/fic00067.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x40dc64e6e568",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Groupe symétrique et déterminants",
+"titre": "Calculs de déterminants",
+"url": "https://exo7.emath.fr/ficpdf/fic00161.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xc9c40679caed",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Groupe symétrique et déterminants",
+"titre": "Déterminants (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00100.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x7af93679dbb7",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Groupe symétrique et déterminants",
+"titre": "Déterminants",
+"url": "https://exo7.emath.fr/ficpdf/fic00071.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xd40802f3b540",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Intégration",
+"titre": "Intégration (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00107.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xe8ebf44d8c60",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Dénombrement",
+"titre": "Dénombrement",
+"url": "https://exo7.emath.fr/ficpdf/fic00005.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x34b00da8d579",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Dénombrement",
+"titre": "Dénombrements (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00095.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xd8f59a355734",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Espaces préhilbertiens réels",
+"titre": "Produit scalaire, espaces euclidiens (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00110.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x8bef9cb45b80",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Fonctions de deux variables",
+"titre": "Fonctions de plusieurs variables (J.-L. Rouget)",
+"url": "https://exo7.emath.fr/ficpdf/fic00116.pdf",
+"source": "Exo7",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xea962688bcae",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.1 Formation des images",
+"titre": "Optique — TD 1 : Lois de Snell-Descartes",
+"url": "https://drive.google.com/file/d/1JXr3lFwY6JdXT3YqmBdVEC2eZgKuHIev/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "xa7c79a370369",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.1 Formation des images",
+"titre": "Optique — TD 2 : Lois de Snell-Descartes",
+"url": "https://drive.google.com/file/d/1NvPzyZ2dvdqvMOTnc_nEfRt7J38pQBJh/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "x5d28ce1b91ca",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.1 Formation des images",
+"titre": "Optique — TD 3 : Lentilles minces dans les conditions de Gauss",
+"url": "https://drive.google.com/file/d/12Tx6uJ5PNn_jB2VzkIa7MO-kc-XtdNSp/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "xbbe78bd187fc",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.2 Signaux électriques dans l'ARQS",
+"titre": "Électronique — TD 1 : Circuits linéaires en régime permanent",
+"url": "https://drive.google.com/file/d/1oqKZ14VQR6NyEYjmZp87gSkNz92PO40E/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "xb42c3156dbbc",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.2 Signaux électriques dans l'ARQS",
+"titre": "Électronique — TD 2 : Circuits linéaires en régime permanent",
+"url": "https://drive.google.com/file/d/1bYgMay2XoNDEY6rD8HopBaxE913c4fnf/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "xf810d8aa09b8",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.3 Circuit linéaire du premier ordre",
+"titre": "Électronique — TD 3 : Régime transitoire",
+"url": "https://drive.google.com/file/d/1Uy3yFkNYiw-OU8WXUMr5yQRlpBbpOiGj/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "xc8956071433c",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.3 Circuit linéaire du premier ordre",
+"titre": "Électronique — TD 4 : Régime transitoire",
+"url": "https://drive.google.com/file/d/14fnSo1psLpTyCZLqAj7lkLPXBScWFH0Y/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "x00e0555f1c2d",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.4 Oscillateurs libres et forcés",
+"titre": "Mécanique — TD 5 : Oscillateurs mécaniques",
+"url": "https://drive.google.com/file/d/1P9hFD3nLiQHEfozH402ckqP3EYuztx43/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "x8f56736f5847",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.4 Oscillateurs libres et forcés",
+"titre": "Électronique — TD 5 : Régime sinusoïdal forcé",
+"url": "https://drive.google.com/file/d/1-PXJ8fkdlR_-EZg-BBYGEY3I7IqbJdHD/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "xe4b0d425d807",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.4 Oscillateurs libres et forcés",
+"titre": "Électronique — TD 6 : Régime sinusoïdal forcé",
+"url": "https://drive.google.com/file/d/1ShVj8_UL18i7P6nQsu7X1GTnfa-N1ojY/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "x9247140dcfae",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.5 Filtrage linéaire",
+"titre": "Électronique — TD 7 : Filtres passifs",
+"url": "https://drive.google.com/file/d/1OQovQ_YPzNQvhGsB0tT685ve1nYoFO-f/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "xe99093bbe380",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.5 Filtrage linéaire",
+"titre": "Électronique — TD 8 : Filtres passifs 2",
+"url": "https://drive.google.com/file/d/1lE5odRO9vwNOvgS2wh3eZnXC7iV27EZV/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "x788d5fde66b2",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 2 : mouvements et interactions|2.2 Lois de Newton",
+"titre": "Mécanique — TD 2 : Applications du PFD",
+"url": "https://drive.google.com/file/d/1fURfzmSFYLugKeq3itGgUzr0ZGNdiZtg/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "x1c2c13d9a882",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 2 : mouvements et interactions|2.3 Approche énergétique du mouvement d'un point matériel",
+"titre": "Mécanique — TD 3 : Travail, puissance, énergie cinétique",
+"url": "https://drive.google.com/file/d/1CRlPVa7GO4-a_sR7sNW_32PhauTXej07/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "x160cbf91b848",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 2 : mouvements et interactions|2.4 Mouvement de particules chargées dans des champs électrique et magnétostatique, uniformes et stationnaires",
+"titre": "Mécanique — TD 4 : Particule chargée dans des champs E et B",
+"url": "https://drive.google.com/file/d/1Cp75oD6_JzPe6sqfJuHQC80tbsEjpQHC/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "x7ee995445d24",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 2 · Thème 2 : mouvements et interactions|2.6 Mouvements dans un champ de force centrale conservatif",
+"titre": "Mécanique — TD 6 : Mouvement dans un champ de force centrale",
+"url": "https://drive.google.com/file/d/1P7TlH3cRZ2vBvX7Butl5nwi5HBS9XBZk/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "x0a834f32aff7",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 2 · Thème 3 : l'énergie : conversions et transferts|3.3 Premier principe. Bilans d'énergie",
+"titre": "Thermodynamique — TD 1 : Premier principe",
+"url": "https://drive.google.com/file/d/1MUn0u27VYdAijHb-klgSx1VYG53_OEuQ/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "x1edf0b3064ff",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 2 · Thème 3 : l'énergie : conversions et transferts|3.4 Deuxième principe. Bilans d'entropie",
+"titre": "Thermodynamique — TD 2 : Second principe",
+"url": "https://drive.google.com/file/d/1-969WojtLHCyWYH58o6yXIwMFakD_YMZ/view",
+"source": "supcpge",
+"licence": ""
+},
+{
+"id": "x65a36a725a9f",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Recherche séquentielle dans un tableau unidimensionnel. Dictionnaire",
+"titre": "TD 1-1 : Recherche d'un élément",
+"url": "https://www.dropbox.com/s/hllxwt6krynm2ox/1-1%20-%20TD%20-%20Recherche%20d%27un%20%C3%A9l%C3%A9ment.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x8930b5f4b224",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Recherche séquentielle dans un tableau unidimensionnel. Dictionnaire",
+"titre": "TD 1-2 : Recherche du maximum et suivants",
+"url": "https://www.dropbox.com/s/c92obolqzo0tu2i/1-2%20-%20TD%20-%20Recherche%20maximum%20et%20suivants.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x8bcd1085d704",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Recherche séquentielle dans un tableau unidimensionnel. Dictionnaire",
+"titre": "TD 1-3 : Comptage par dictionnaire",
+"url": "https://www.dropbox.com/s/pj1zl644hl8559c/1-3%20-%20TD%20-%20Comptage%20par%20dictionnaire.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x489d4bda493e",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Algorithmes opérant sur une structure séquentielle par boucles imbriquées",
+"titre": "TD 2-1 : Facteur dans un texte",
+"url": "https://www.dropbox.com/s/2kk7ldzvfak4499/2-1%20-%20TD%20-%20Facteur%20dans%20un%20texte.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x3166ce45c6a4",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Algorithmes opérant sur une structure séquentielle par boucles imbriquées",
+"titre": "TD 2-2 : Valeurs proches dans un tableau",
+"url": "https://www.dropbox.com/s/waqe92ldnrux1mg/2-2%20-%20TD%20-%20Valeurs%20proches%20dans%20un%20tableau.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "xf33a5912b41f",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Algorithmes opérant sur une structure séquentielle par boucles imbriquées",
+"titre": "TD 2-3 : Tri à bulles",
+"url": "https://www.dropbox.com/s/6chl7wo8zi32ulu/2-3%20-%20TD%20-%20Tri%20bulles.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "xd8cfdeb5f3be",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Utilisation de modules, de bibliothèques",
+"titre": "TD 3-1 : Lecture dans un fichier",
+"url": "https://www.dropbox.com/s/5dgdld3w4wqveak/3-1%20-%20TD%20-%20Lecture%20dans%20un%20fichier.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "xb02b803e216d",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Utilisation de modules, de bibliothèques",
+"titre": "TD 3-2 : Représentation graphique",
+"url": "https://www.dropbox.com/s/xm5d44xtq2gsqsi/3-2%20-%20TD%20-%20Repr%C3%A9sentation%20graphique.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x57b02d585290",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Utilisation de modules, de bibliothèques",
+"titre": "TD 3-3 : Calcul statistique",
+"url": "https://www.dropbox.com/s/tpt7muwot01uesh/3-3%20-%20TD%20-%20Calcul%20statistique.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x7c43952bb183",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Algorithmes dichotomiques",
+"titre": "TD 4-1 : Recherche dans un tableau trié",
+"url": "https://www.dropbox.com/s/nbnpgsd3ryy9xeu/4-1%20-%20TD%20-%20Recherche%20dans%20un%20tableau%20tri%C3%A9.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x28a4e538526e",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Algorithmes dichotomiques",
+"titre": "TD 4-2 : Exponentiation rapide",
+"url": "https://www.dropbox.com/s/1ysbwiwzqvknsx1/4-2%20-%20TD%20-%20Exponentiation%20rapide.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x70c0bf8300bf",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Algorithmes dichotomiques",
+"titre": "TD 4-4 : Maximum",
+"url": "https://www.dropbox.com/s/ulnkvsua1u8idmk/4-4%20-%20TD%20-%20Maximum.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x6bf98e5757c5",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Fonctions récursives",
+"titre": "TD 5-0 : Entraînement",
+"url": "https://www.dropbox.com/s/k7iujo4nztf4jba/5-0%20-%20TD%20-%20Entrainement.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x767adcc9c431",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Fonctions récursives",
+"titre": "TD 5-1 : Recherche dichotomique dans un tableau trié",
+"url": "https://www.dropbox.com/s/yox0jaugk0w83ay/5-1%20-%20TD%20-%20Recherche%20dichotomique%20dans%20un%20tableau%20tri%C3%A9.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x485153818d99",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Fonctions récursives",
+"titre": "TD 5-2 : Exponentiation rapide",
+"url": "https://www.dropbox.com/s/e19qjzgacqj546b/5-2%20-%20TD%20-%20Exponentiation%20rapide.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x4b262cf61a01",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Fonctions récursives",
+"titre": "TD 5-3 : Figures récursives",
+"url": "https://www.dropbox.com/s/vmyki60e8m59tuw/5-3%20-%20TD%20-%20Figures%20r%C3%A9cursives.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "xdd25208af927",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Fonctions récursives",
+"titre": "TD 5-4 : Énumération de sous-listes et permutations",
+"url": "https://www.dropbox.com/s/hshjshv064amh0r/5-4%20-%20TD%20-%20Enum%C3%A9ration%20de%20sous-listes%20et%20permutations.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x55e1362f678d",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Fonctions récursives",
+"titre": "TD 5-5 : Exercices divers",
+"url": "https://www.dropbox.com/s/sqsl2sgxf9wc15f/5-5%20-%20TD%20-%20Exercices%20divers.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "xca1aced38c2d",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Fonctions récursives",
+"titre": "La récursivité : cours et 98 exercices (Pascal Ortiz)",
+"url": "http://pascal.ortiz.free.fr/contents/python/recursivite/recursivite.pdf",
+"source": "Pascal Ortiz",
+"licence": "CC BY"
+},
+{
+"id": "xda0b8d25a0c2",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Algorithmes gloutons",
+"titre": "TD 6-1 : Rendu de monnaie",
+"url": "https://www.dropbox.com/s/s12nbhwwl605qti/6-1%20-%20TD%20-%20Rendu%20de%20monnaie.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "xf7239ad0ea75",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Algorithmes gloutons",
+"titre": "TD 6-2 : Allocation de ressources",
+"url": "https://www.dropbox.com/s/58dytv44yrmhp3a/6-2%20-%20TD%20-%20Allocation%20de%20ressources.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x919b74f99cd3",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Matrices de pixels et images",
+"titre": "TD 7-1 : Météo",
+"url": "https://www.dropbox.com/s/zgq7qzcdc8navsi/7-1%20-%20TD%20-%20M%C3%A9t%C3%A9o.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "xf886b561693d",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Matrices de pixels et images",
+"titre": "TD 7-2 : Détection de contours - Convolution",
+"url": "https://www.dropbox.com/s/bi7544p7317by0y/7-2%20-%20TD%20-%20D%C3%A9tection%20de%20contours.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x14a44be297b0",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Matrices de pixels et images",
+"titre": "TD 7-3 : Transformations",
+"url": "https://www.dropbox.com/s/s5ua0jhzdsmgrka/7-3%20-%20TD%20-%20Transformations.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x24b5f66a9f06",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Matrices de pixels et images",
+"titre": "TD 7-6 : Images cachées",
+"url": "https://www.dropbox.com/s/pyeyyk4baxmfop3/7-6%20-%20TD%20-%20Images%20cach%C3%A9es.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x45f465aaf218",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Matrices de pixels et images",
+"titre": "TD 7-9 : Photomaton",
+"url": "https://www.dropbox.com/s/ncvbhd42zm16a2i/7-9%20-%20TD%20-%20Photomaton.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "xf7f733a5dc8c",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Matrices de pixels et images",
+"titre": "TD 7-11 : Les pixels",
+"url": "https://www.dropbox.com/s/stkyr8cfxhb00zl/7-11%20-%20TD%20-%20Les%20pixels.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x6d070beafa87",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Tris",
+"titre": "TD 4-3 : Tri par insertion (dichotomie)",
+"url": "https://www.dropbox.com/s/w2vbm8e22r1f0v3/4-3%20-%20TD%20-%20Tri%20insertion.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "xcd442a94d411",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Tris",
+"titre": "TD 8-1 : Tri par insertion",
+"url": "https://www.dropbox.com/s/nln50cjutq5z6r7/8-1%20-%20TD%20-%20Tri%20par%20insertion.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "xceb01fa16813",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Tris",
+"titre": "TD 8-2 : Tri par sélection",
+"url": "https://www.dropbox.com/s/ahv9h6oz8i5chyf/8-2%20-%20TD%20-%20Tri%20par%20s%C3%A9lection.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x1bb6436fe3c4",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Tris",
+"titre": "TD 8-3 : Tri fusion",
+"url": "https://www.dropbox.com/s/bkp0pefcrhmv53h/8-3%20-%20TD%20-%20Tri%20fusion.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "xdff0c408b7f6",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Tris",
+"titre": "TD 8-4 : Tri rapide",
+"url": "https://www.dropbox.com/s/duk20ciuej7rou0/8-4%20-%20TD%20-%20Tri%20rapide.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x9c620ce8060d",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Tris",
+"titre": "TD 8-5 : Tri par comptage",
+"url": "https://www.dropbox.com/s/5m2d7av8ozarplg/8-5%20-%20TD%20-%20Tri%20par%20comptage.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x396ccb385a5d",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Tris",
+"titre": "TD 8-6 : Tri radix",
+"url": "https://www.dropbox.com/s/lukl5kcufbqk9ii/8-6%20-%20TD%20-%20Tri%20radix.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x74313f9dbcb4",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 2|2.2 Représentation des nombres",
+"titre": "TD 10-1 : Entiers binaires",
+"url": "https://www.dropbox.com/s/lswvzow92g2iero/10-1%20-%20TD%20-%20Entiers%20binaires.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x85c74a8e8662",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 2|2.2 Représentation des nombres",
+"titre": "TD 10-2 : Entiers multiprécision",
+"url": "https://www.dropbox.com/s/0rwczyaq9e9cvgz/10-2%20-%20TD%20-%20Entiers%20multipr%C3%A9cision.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x5723e1d7f349",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 2|2.3 Bases des graphes, plus courts chemins",
+"titre": "TD 11-1 : Parcours",
+"url": "https://www.dropbox.com/s/msm2uuqr7803rbe/11-1%20-%20TD%20-%20Parcours.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x2e36994e9520",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 2|2.3 Bases des graphes, plus courts chemins",
+"titre": "TD 11-2 : Dijkstra",
+"url": "https://www.dropbox.com/s/axg1lxsnjiaal7u/11-2%20-%20TD%20-%20Dijkstra.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x1a3c1dbb8ccd",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 2|2.3 Bases des graphes, plus courts chemins",
+"titre": "TD 11-3 : A étoile",
+"url": "https://www.dropbox.com/s/4fisiuh5cs803ni/11-3%20-%20TD%20-%20A%20star.pdf?dl=1",
+"source": "cpge-sii.com",
+"licence": "CC BY-NC-SA 4.0"
+}
+]

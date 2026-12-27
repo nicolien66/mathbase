@@ -553,17 +553,59 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     )`).catch(e => console.error("annales-sup : table des feuilles —", e.message));
   const panne = (res, e) => { console.error("[feuilles]", e.message); res.status(500).json({ error: "Erreur serveur, réessaie dans un instant." }); };
 
+  /* feuilles trouvées en ligne (data/feuilles-liens.json). Avec une licence de
+     réutilisation : copiées dans la base. Sans licence : simple lien vers l'auteur. */
+  let LIENS = [];
+  try { LIENS = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "feuilles-liens.json"), "utf8")); }
+  catch (e) { if (e.code !== "ENOENT") console.error("annales-sup : liens de feuilles illisibles —", e.message); }
+  const pretCopies = pool.query(`CREATE TABLE IF NOT EXISTS feuilles_copies (url TEXT PRIMARY KEY, contenu BYTEA NOT NULL)`)
+    .catch(e => console.error("annales-sup : table des copies —", e.message));
+  async function copierFeuille(url) {
+    await pretCopies;
+    const deja = await pool.query("SELECT contenu FROM feuilles_copies WHERE url = $1", [url]);
+    if (deja.rows.length) return deja.rows[0].contenu;
+    const r = await fetch(url, { signal: AbortSignal.timeout(DELAI_TELECHARGEMENT), headers: { "User-Agent": "Polymathes (copie de feuilles sous licence libre)" } });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (buf.length > TAILLE_MAX || buf.slice(0, 4).toString() !== "%PDF") throw new Error("pas un PDF exploitable");
+    await pool.query("INSERT INTO feuilles_copies (url, contenu) VALUES ($1,$2) ON CONFLICT (url) DO NOTHING", [url, buf]);
+    return buf;
+  }
+  /* au démarrage : on copie en tâche de fond ce qui manque, un fichier à la fois */
+  setTimeout(async () => {
+    const urls = [...new Set(LIENS.filter(x => x.licence).map(x => x.url))];
+    let echecs = 0;
+    for (const url of urls) {
+      try { await copierFeuille(url); } catch (e) { echecs++; console.error("[feuilles] copie impossible :", url, e.message); }
+      await new Promise(ok => setTimeout(ok, 1000));
+    }
+    if (urls.length) console.log(`[feuilles] ${urls.length - echecs}/${urls.length} fichiers sous licence libre copiés`);
+  }, 30 * 1000).unref();
+
   app.get("/annales-sup/feuilles", async (req, res) => {
     try {
       await pretFeuilles;
       const r = await pool.query("SELECT id, cle, titre FROM feuilles_exercices WHERE starts_with(cle, $1) ORDER BY titre, id",
         [String(req.query.prefixe || "")]);
       res.set("Cache-Control", "private, no-store");
-      res.json({ feuilles: r.rows });
+      const prefixe = String(req.query.prefixe || "");
+      res.json({ feuilles: r.rows.concat(LIENS.filter(x => x.cle.startsWith(prefixe))
+        .map(x => ({ id: x.id, cle: x.cle, titre: x.titre, source: x.source, licence: x.licence, url: x.url }))) });
     } catch (e) { panne(res, e); }
   });
 
   app.get("/annales-sup/feuilles/:id", async (req, res) => {
+    const lien = LIENS.find(x => x.id === req.params.id);
+    if (lien) {
+      if (!lien.licence) return res.redirect(302, lien.url);
+      try {
+        const buf = await copierFeuille(lien.url);
+        res.set("Content-Type", "application/pdf");
+        res.set("Content-Disposition", 'inline; filename="feuille-' + lien.id + '.pdf"');
+        res.set("Cache-Control", "private, max-age=86400");
+        return res.send(buf);
+      } catch (e) { return res.redirect(302, lien.url); }
+    }
     try {
       await pretFeuilles;
       const r = await pool.query("SELECT contenu FROM feuilles_exercices WHERE id = $1", [parseInt(req.params.id, 10) || 0]);
