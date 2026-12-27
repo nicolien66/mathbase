@@ -902,5 +902,981 @@
 "url": "https://www.dropbox.com/s/4fisiuh5cs803ni/11-3%20-%20TD%20-%20A%20star.pdf?dl=1",
 "source": "cpge-sii.com",
 "licence": "CC BY-NC-SA 4.0"
+},
+{
+"id": "x380e36926b3b",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Compléments de calcul algébrique et de trigonométrie",
+"titre": "Feuille 1 : Trigonométrie et nombres imaginaires",
+"url": "https://mpsilamartin.github.io/maths/TD/TD01.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xddb21c900b64",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Compléments de calcul algébrique et de trigonométrie",
+"titre": "Feuille 2 : Fonctions usuelles",
+"url": "https://mpsilamartin.github.io/maths/TD/TD02.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xda3eb0dbaa80",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Compléments de calcul algébrique et de trigonométrie",
+"titre": "Feuille 3 : Calculs algébriques",
+"url": "https://mpsilamartin.github.io/maths/TD/TD03.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x5297d5446ee4",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Raisonnement et vocabulaire ensembliste",
+"titre": "Feuille 4 : Quelques fondamentaux",
+"url": "https://mpsilamartin.github.io/maths/TD/TD04.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x6ccdb9bc40ea",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Nombres complexes",
+"titre": "Feuille 5 : Nombres complexes",
+"url": "https://mpsilamartin.github.io/maths/TD/TD05.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xa5a79a8dba5d",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Techniques fondamentales de calcul différentiel et intégral",
+"titre": "Feuille 6 : Équations différentielles linéaires",
+"url": "https://mpsilamartin.github.io/maths/TD/TD06.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x6dbbcb515642",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Raisonnement et vocabulaire ensembliste",
+"titre": "Feuille 7 : Ensembles",
+"url": "https://mpsilamartin.github.io/maths/TD/TD07.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x81c095a32168",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Raisonnement et vocabulaire ensembliste",
+"titre": "Feuille 8 : Applications",
+"url": "https://mpsilamartin.github.io/maths/TD/TD08.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x9de894f18855",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Calcul matriciel et systèmes linéaires",
+"titre": "Feuille 9 : Calcul matriciel",
+"url": "https://mpsilamartin.github.io/maths/TD/TD09.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xa64996127c1e",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Raisonnement et vocabulaire ensembliste",
+"titre": "Feuille 10 : Relations d'ordre et d'équivalence",
+"url": "https://mpsilamartin.github.io/maths/TD/TD10.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x63d21abc92d0",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Arithmétique dans l'ensemble des entiers relatifs",
+"titre": "Feuille 11 : Arithmétique",
+"url": "https://mpsilamartin.github.io/maths/TD/TD11.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x00d3d9a4a701",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Nombres réels et suites numériques",
+"titre": "Feuille 12 : Suites",
+"url": "https://mpsilamartin.github.io/maths/TD/TD12.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x8f0f2c8aefb3",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Structures algébriques usuelles",
+"titre": "Feuille 13 : Groupes, anneaux, corps",
+"url": "https://mpsilamartin.github.io/maths/TD/TD13.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x11af0b8213cf",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Fonctions d'une variable réelle : limites et continuité, dérivabilité, convexité",
+"titre": "Feuille 14 : Limite d'une fonction",
+"url": "https://mpsilamartin.github.io/maths/TD/TD14.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xf712116ba1ab",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Fonctions d'une variable réelle : limites et continuité, dérivabilité, convexité",
+"titre": "Feuille 15 : Continuité",
+"url": "https://mpsilamartin.github.io/maths/TD/TD15.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xf5fa7207b470",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Polynômes et fractions rationnelles",
+"titre": "Feuille 16 : Polynômes",
+"url": "https://mpsilamartin.github.io/maths/TD/TD16.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x36d3ff7aeb70",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Fonctions d'une variable réelle : limites et continuité, dérivabilité, convexité",
+"titre": "Feuille 17 : Dérivation",
+"url": "https://mpsilamartin.github.io/maths/TD/TD17.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x4ffeb23839aa",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Polynômes et fractions rationnelles",
+"titre": "Feuille 18 : Fractions rationnelles",
+"url": "https://mpsilamartin.github.io/maths/TD/TD18.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x9f8adbf82353",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Espaces vectoriels et applications linéaires",
+"titre": "Feuille 19 : Espaces vectoriels",
+"url": "https://mpsilamartin.github.io/maths/TD/TD19.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xe299b8407e53",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Analyse asymptotique",
+"titre": "Feuille 20 : Analyse asymptotique",
+"url": "https://mpsilamartin.github.io/maths/TD/TD20.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xea68e23b7d8e",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Espaces vectoriels et applications linéaires",
+"titre": "Feuille 21 : Familles de vecteurs, dimension finie",
+"url": "https://mpsilamartin.github.io/maths/TD/TD21.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x0530a924ada8",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Intégration",
+"titre": "Feuille 22 : Intégration",
+"url": "https://mpsilamartin.github.io/maths/TD/TD22.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x38420f31f239",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Dénombrement",
+"titre": "Feuille 23 : Dénombrement",
+"url": "https://mpsilamartin.github.io/maths/TD/TD23.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x7463f2a6d14f",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Espaces vectoriels et applications linéaires",
+"titre": "Feuille 24 : Applications linéaires",
+"url": "https://mpsilamartin.github.io/maths/TD/TD24.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x61bfc8740eba",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Probabilités",
+"titre": "Feuille 25 : Probabilités",
+"url": "https://mpsilamartin.github.io/maths/TD/TD25.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xb53e875bbab4",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Matrices",
+"titre": "Feuille 26 : Matrices et applications linéaires",
+"url": "https://mpsilamartin.github.io/maths/TD/TD26.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x688da5e00a77",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Groupe symétrique et déterminants",
+"titre": "Feuille 27 : Déterminants",
+"url": "https://mpsilamartin.github.io/maths/TD/TD27.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x9527519ed51b",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Procédés sommatoires discrets",
+"titre": "Feuille 28 : Séries numériques",
+"url": "https://mpsilamartin.github.io/maths/TD/TD28.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x27a673a4bed3",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Espaces préhilbertiens réels",
+"titre": "Feuille 29 : Espaces euclidiens",
+"url": "https://mpsilamartin.github.io/maths/TD/TD29.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x265ee8034023",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Fonctions de deux variables",
+"titre": "Feuille 30 : Fonctions de deux variables",
+"url": "https://mpsilamartin.github.io/maths/TD/TD30.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x02004d7a06a0",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Tous les exercices en un seul fichier",
+"url": "https://mpsilamartin.github.io/maths/TD/TDintegrale.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xd1880ea5cb65",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Entraînement : étude de fonctions",
+"url": "https://mpsilamartin.github.io/maths/TD/TD02_supp.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x76479de340bb",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Entraînement : systèmes",
+"url": "https://mpsilamartin.github.io/maths/TD/TD03_supp.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x18123f944f51",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Entraînement : calculs",
+"url": "https://mpsilamartin.github.io/maths/TD/TD05_supp.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x113b0ffc22d8",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Entraînement : intégration",
+"url": "https://mpsilamartin.github.io/maths/TD/TD06_supp.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xc69647955a53",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Entraînement : équations différentielles",
+"url": "https://mpsilamartin.github.io/maths/TD/TD06_supp_eqd.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xbf768e6686c2",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Entraînement : matrices",
+"url": "https://mpsilamartin.github.io/maths/TD/TD09_supp.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x126b8138c653",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Entraînement : développements limités",
+"url": "https://mpsilamartin.github.io/maths/TD/TD20_supp.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x08a54c8d5035",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Raisonnement et vocabulaire ensembliste",
+"titre": "Feuille 1 : Logique et ensembles",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_logique.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x85eeba2f6ad7",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Raisonnement et vocabulaire ensembliste",
+"titre": "Feuille 2 : Applications, calcul sur les réels",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_applications.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x5919119f07b5",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Compléments de calcul algébrique et de trigonométrie",
+"titre": "Feuille 3 : Fonctions usuelles",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_fonctions.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "xef0a2ee09b7a",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Compléments de calcul algébrique et de trigonométrie",
+"titre": "Feuille 4 : Trigonométrie",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_trigo.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x8a0063315421",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Compléments de calcul algébrique et de trigonométrie",
+"titre": "Feuille 5 : Calcul algébrique",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_calculs.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x3899b7496b68",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Techniques fondamentales de calcul différentiel et intégral",
+"titre": "Feuille 6 : Calcul intégral, équations différentielles",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_equasdiffs.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "xddb628b09501",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Nombres complexes",
+"titre": "Feuille 7 : Nombres complexes",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_complexes.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "xa6525c8614d3",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Structures algébriques usuelles",
+"titre": "Feuille 8 : Structures algébriques",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_structures.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x4e791df8ee61",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Nombres réels et suites numériques",
+"titre": "Feuille 9 : Suites numériques",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_suites.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x3c3670253e54",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Arithmétique dans l'ensemble des entiers relatifs",
+"titre": "Feuille 10 : Arithmétique",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_arithmetique.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x0f42ed049528",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Calcul matriciel et systèmes linéaires",
+"titre": "Feuille 11 : Calcul matriciel",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_matrices.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x4385a87792f9",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Fonctions d'une variable réelle : limites et continuité, dérivabilité, convexité",
+"titre": "Feuille 12 : Continuité",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_continuite.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x880c629040c7",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Fonctions d'une variable réelle : limites et continuité, dérivabilité, convexité",
+"titre": "Feuille 13 : Dérivation, suites récurrentes",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_derivation.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x563835e9a2bd",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Polynômes et fractions rationnelles",
+"titre": "Feuille 14 : Polynômes",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_polynomes.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x8d29806eac00",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Dénombrement",
+"titre": "Feuille 15 : Dénombrement",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_denombrement.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "xaede67140e61",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Espaces vectoriels et applications linéaires",
+"titre": "Feuille 16 : Espaces vectoriels",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_ev.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "xd61c36bf33e1",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Analyse asymptotique",
+"titre": "Feuille 17 : Analyse asymptotique",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_dl.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "xcf9db92fff61",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Espaces vectoriels et applications linéaires",
+"titre": "Feuille 18 : Applications linéaires",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_al.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x6b1bef3a75f1",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Intégration",
+"titre": "Feuille 19 : Intégration",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_integration.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "xba954c7174e0",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Matrices",
+"titre": "Feuille 20 : Matrices et algèbre linéaire",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_matal.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x53a43430bae9",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Probabilités",
+"titre": "Feuille 21 : Probabilités",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_probas.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "xece5cfccbba2",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Polynômes et fractions rationnelles",
+"titre": "Feuille 22 : Fractions rationnelles",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_fractions.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x12f8cda136ca",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Probabilités",
+"titre": "Feuille 23 : Variables aléatoires",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_varalea.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x045cfbb45766",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Groupe symétrique et déterminants",
+"titre": "Feuille 24 : Groupe symétrique, déterminants",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_deter.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "xa0777364d05e",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Procédés sommatoires discrets",
+"titre": "Feuille 25 : Séries numériques, familles sommables",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_series.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x57235a3f083b",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Espaces préhilbertiens réels",
+"titre": "Feuille 26 : Espaces préhilbertiens",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_geoeucl.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "xd408b096e3e0",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 2|Fonctions de deux variables",
+"titre": "Feuille 27 : Fonctions de deux variables",
+"url": "https://www.normalesup.org/~glafon/kaju22/exos_2var.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "xfa382d2ca985",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "TD 1",
+"url": "https://www.normalesup.org/~glafon/kaju22/TD1.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x1096cc1b6853",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "TD 2",
+"url": "https://www.normalesup.org/~glafon/kaju22/TD2.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x0ea0f7b75d45",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Entraînement pour le DS bilan",
+"url": "https://www.normalesup.org/~glafon/kaju22/entrainement.pdf",
+"source": "Lycée Camille Jullian (G. Lafon)",
+"licence": ""
+},
+{
+"id": "x90c289a7dfac",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Exercices de colles de sup",
+"url": "https://www.math.ens.psl.eu/%7Ebudzinski/colles.pdf",
+"source": "Thomas Budzinski",
+"licence": ""
+},
+{
+"id": "x453e10485709",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Exercices de colle en MPSI",
+"url": "https://loisft.github.io/assets/pdf/MPSI1_Exercices.pdf",
+"source": "loisft.github.io",
+"licence": ""
+},
+{
+"id": "xbc7532be2cd3",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Exercices de rentrée MPSI",
+"url": "https://pcsi1-saint-louis.ovh/site/images/Doc2526/Rentree2025.pdf",
+"source": "Lycée Saint-Louis",
+"licence": ""
+},
+{
+"id": "xd525ec87b401",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Oraux CCP sur le programme de sup",
+"url": "https://mpsilamartin.github.io/maths/maths/ExRentree_en.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xaba726bb740c",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|Semestre 1|Compléments de calcul algébrique et de trigonométrie",
+"titre": "Feuille : calculs algébriques (MPSI 3)",
+"url": "https://cahier-de-prepa.fr/mpsi3-llg/download?id=862",
+"source": "Lycée Louis-le-Grand",
+"licence": ""
+},
+{
+"id": "x12f73a08d939",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Dossier : feuilles d'exercices (MPSI 3)",
+"url": "https://cahier-de-prepa.fr/mpsi3-pothier/docs?rep=307",
+"source": "Cahier de prépa Pothier",
+"licence": ""
+},
+{
+"id": "x1bf52dc4bfb9",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.1 Formation des images",
+"titre": "TD d'optique géométrique",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-optique-g%C3%A9om%C3%A9trique",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "xf79813f971c0",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.2 Signaux électriques dans l'ARQS",
+"titre": "TD électrocinétique, chapitres 0 à 2",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-electrocinetique/chapitre-0-1-et-2",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "xa7f06b3216ed",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.3 Circuit linéaire du premier ordre",
+"titre": "TD électrocinétique, chapitres 3 et 4",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-electrocinetique/chapitres-3-et-4",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x9f589416c262",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.5 Filtrage linéaire",
+"titre": "TD électrocinétique, chapitres 5 à 8",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-electrocinetique/chapitre-5-6-7-et-8",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x9c9482a550d8",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.6 Propagation d'un signal",
+"titre": "TD ondes et oscillateur harmonique",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/ondes-et-oscillateur-harmonique",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "xcbb0a1dd0edc",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 2 : mouvements et interactions|2.1 Description et paramétrage du mouvement d'un point",
+"titre": "TD cinématique",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-mecanique/td-chap-1",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x7d832b326316",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 2 : mouvements et interactions|2.2 Lois de Newton",
+"titre": "TD principe fondamental de la dynamique",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-mecanique/td-chap-2-et-3-principe-fondamentale-de-la-dynamique",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x4180a5d17a0c",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 2 : mouvements et interactions|2.3 Approche énergétique du mouvement d'un point matériel",
+"titre": "TD intégrales premières du mouvement",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-mecanique/td-chap-4-et-5-integrale-1ere-du-mouvement",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x84db9241736e",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.4 Oscillateurs libres et forcés",
+"titre": "TD approximation harmonique",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-mecanique/td-chap-6-approxim%C3%B9ation-harmonique",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x01f3228fdb55",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 2 : mouvements et interactions|2.4 Mouvement de particules chargées dans des champs électrique et magnétostatique, uniformes et stationnaires",
+"titre": "TD particule chargée",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-mecanique/td-de-chap-7-particule-charg%C3%A9e",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x9246947c4d06",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 1 : ondes et signaux|1.4 Oscillateurs libres et forcés",
+"titre": "TD oscillations forcées",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-mecanique/td-chap-8-oscilations-forc%C3%A9es",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x6136d1964132",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 2 · Thème 2 : mouvements et interactions|2.5 Moment cinétique",
+"titre": "TD moment cinétique",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-mecanique/td-chap-9-moment-cinetique",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x7727692a69a5",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 2 · Thème 2 : mouvements et interactions|2.6 Mouvements dans un champ de force centrale conservatif",
+"titre": "TD forces centrales",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-mecanique/td-chap-10-et-11-mouvement-%C3%A0-forces-centrale-et-en-1r",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "xd19ce124e10f",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 2 · Thème 3 : l'énergie : conversions et transferts|3.1 Descriptions microscopique et macroscopique d'un système à l'équilibre",
+"titre": "TD gaz parfaits",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-de-thermodynamique/chap-1-2-et-3",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x42ab3c8d1861",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 2 · Thème 3 : l'énergie : conversions et transferts|3.3 Premier principe. Bilans d'énergie",
+"titre": "TD premier principe",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-de-thermodynamique/chap-4-et-5-1er-principe",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x705da1779494",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 2 · Thème 3 : l'énergie : conversions et transferts|3.4 Deuxième principe. Bilans d'entropie",
+"titre": "TD second principe",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-de-thermodynamique/chap-6-2nd-principe",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x600e841e2971",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 2 · Thème 3 : l'énergie : conversions et transferts|3.5 Machines thermiques",
+"titre": "TD moteurs thermiques",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-de-thermodynamique/chap-8-moteur-thermique",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "xf68c0a005ebc",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 2 · Thème 1 : ondes et signaux|1.7 Induction et forces de Laplace",
+"titre": "TD magnétisme et forces de Laplace",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-magnetisme-et-induction/chap-1-magnetisme-et-force-de-laplace",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x85d7bcf1e9e9",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 2 · Thème 1 : ondes et signaux|1.7 Induction et forces de Laplace",
+"titre": "TD induction magnétique",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-magnetisme-et-induction/chap-2-induction-magnetique",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x099feee5354d",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 2 · Thème 1 : ondes et signaux|1.7 Induction et forces de Laplace",
+"titre": "TD induction propre et mutuelle",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-magnetisme-et-induction/td-chap-3-induction-propre-et-mutuelle",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x94205d190873",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 4 : constitution et transformations de la matière|4.1 Transformations de la matière",
+"titre": "TD équilibre chimique",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-chimie/equilibre-chimique",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "xd545b40b0610",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 4 : constitution et transformations de la matière|4.1 Transformations de la matière",
+"titre": "TD cinétique chimique",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-chimie/cinetique-chimique",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x36b3ad2addc7",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 1 · Thème 4 : constitution et transformations de la matière|4.2 Relations entre la structure des entités chimiques et les propriétés physiques macroscopiques",
+"titre": "TD atomes et molécules",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-chimie/atomes",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x3e10b0b3ade2",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 2 · Thème 4 : constitution et transformations de la matière|4.3 Structure et propriétés physiques des solides",
+"titre": "TD cristallographie",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-chimie/cristalographie",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "xf9582cd11e5d",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 2 · Thème 4 : constitution et transformations de la matière|4.4 Transformations chimiques en solution aqueuse",
+"titre": "TD acide-base",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-chimie/acide-base",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "xb82b48a22021",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 2 · Thème 4 : constitution et transformations de la matière|4.4 Transformations chimiques en solution aqueuse",
+"titre": "TD oxydoréduction",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-chimie/oxydoreduction",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "x4c1f844eae49",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|Semestre 2 · Thème 4 : constitution et transformations de la matière|4.4 Transformations chimiques en solution aqueuse",
+"titre": "TD complexes et précipitation",
+"url": "https://sites.google.com/a/stfrancoislaroche.fr/mabilais-bertrand-mpsi/travaux-dirig%C3%A9s-de-physique-chimie/td-chimie/complexe-et-precipitation",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "xb23711c2f938",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|*|*",
+"titre": "Cahier d'entraînement",
+"url": "https://drive.google.com/file/d/178Mt-Ryv9Y7ffA5sjziU4Hpar8j1GrxH/view",
+"source": "M. Mabilais, Saint-François-La Roche",
+"licence": ""
+},
+{
+"id": "xf16f48df79fe",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|*|*",
+"titre": "Exercices de vacances avant la MPSI",
+"url": "https://lycee-camille-vernet-valence.web.ac-grenoble.fr/sites/default/files/media-fichiers/2023-06/physique_mpsi_vacances_2023.pdf",
+"source": "Lycée Camille Vernet",
+"licence": ""
+},
+{
+"id": "x9b5180a15d3f",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|*|*",
+"titre": "Exercices de révisions MPSI",
+"url": "https://prytanee-national-militaire.e-lyco.fr/wp-content/uploads/sites/46/2023/07/MPSI-Physique-Chimie.pdf",
+"source": "Prytanée national militaire",
+"licence": ""
+},
+{
+"id": "xea1be2463e8a",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|*|*",
+"titre": "Livre de physique avec exercices corrigés (MP2I, valable en MPSI)",
+"url": "https://jpgeee.github.io/livre_physique_MP2I.pdf",
+"source": "jpgeee.github.io",
+"licence": ""
+},
+{
+"id": "x1e0f20773fcd",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Sciences industrielles de l'ingénieur|*|*",
+"titre": "TD 20",
+"url": "http://florestan.mathurin.free.fr/MPSI/TDs_pdf/TD20.pdf",
+"source": "F. Mathurin, lycée Fermat",
+"licence": ""
+},
+{
+"id": "xaf632b27c68a",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Sciences industrielles de l'ingénieur|*|*",
+"titre": "TD 29",
+"url": "http://florestan.mathurin.free.fr/MPSI/TDs_pdf/TD29.pdf",
+"source": "F. Mathurin, lycée Fermat",
+"licence": ""
+},
+{
+"id": "x1353a7f7d7ac",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Sciences industrielles de l'ingénieur|*|*",
+"titre": "TD 06 (corrigé)",
+"url": "http://florestan.mathurin.free.fr/MPSI/TDs_pdf/TD06_correction.pdf",
+"source": "F. Mathurin, lycée Fermat",
+"licence": ""
+},
+{
+"id": "x30425c7b1a40",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Sciences industrielles de l'ingénieur|*|*",
+"titre": "TD 07 (corrigé)",
+"url": "http://florestan.mathurin.free.fr/MPSI/TDs_pdf/TD07_correction.pdf",
+"source": "F. Mathurin, lycée Fermat",
+"licence": ""
+},
+{
+"id": "x483052fc7abe",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Sciences industrielles de l'ingénieur|*|*",
+"titre": "TD 09 (corrigé)",
+"url": "http://florestan.mathurin.free.fr/MPSI/TDs_pdf/TD09_correction.pdf",
+"source": "F. Mathurin, lycée Fermat",
+"licence": ""
+},
+{
+"id": "x4e82a67a7da9",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Sciences industrielles de l'ingénieur|*|*",
+"titre": "TD 12 (corrigé)",
+"url": "http://florestan.mathurin.free.fr/MPSI/TDs_pdf/TD12_correction.pdf",
+"source": "F. Mathurin, lycée Fermat",
+"licence": ""
+},
+{
+"id": "xaf0d5dab8792",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Sciences industrielles de l'ingénieur|*|*",
+"titre": "TD 16 (corrigé)",
+"url": "http://florestan.mathurin.free.fr/MPSI/TDs_pdf/TD16_correction.pdf",
+"source": "F. Mathurin, lycée Fermat",
+"licence": ""
+},
+{
+"id": "x9ddac6dcd42e",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Sciences industrielles de l'ingénieur|*|*",
+"titre": "TD 17 (corrigé)",
+"url": "http://florestan.mathurin.free.fr/MPSI/TDs_pdf/TD17_correction.pdf",
+"source": "F. Mathurin, lycée Fermat",
+"licence": ""
+},
+{
+"id": "x20664dad9c38",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Sciences industrielles de l'ingénieur|*|*",
+"titre": "TD 22-23 (corrigé)",
+"url": "http://florestan.mathurin.free.fr/MPSI/TDs_pdf/TD22_23_correction.pdf",
+"source": "F. Mathurin, lycée Fermat",
+"licence": ""
+},
+{
+"id": "xeb57b7953e66",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Sciences industrielles de l'ingénieur|*|*",
+"titre": "Liste des TD PCSI-MPSI (SysML, automatique, cinématique, statique)",
+"url": "https://aroux-sii.fr/pcsi-mpsi/td/",
+"source": "aroux-sii.fr",
+"licence": ""
+},
+{
+"id": "x8ac4188a1b0d",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Sciences industrielles de l'ingénieur|*|*",
+"titre": "Dossier : TD de SII (MPSI 3)",
+"url": "https://cahier-de-prepa.fr/mpsi3-pothier/docs?rep=26",
+"source": "Cahier de prépa Pothier",
+"licence": ""
+},
+{
+"id": "xe021fd5faf0c",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 2|2.3 Bases des graphes, plus courts chemins",
+"titre": "TP : graphes, parcours",
+"url": "https://info.faidherbe.org/ITC1/TP10.pdf",
+"source": "Lycée Faidherbe",
+"licence": ""
+},
+{
+"id": "x16a163242bc5",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 2|2.3 Bases des graphes, plus courts chemins",
+"titre": "TP : graphes",
+"url": "http://poiret.aurelien.free.fr/Informatique/TP/tp_16_graphes.pdf",
+"source": "A. Poiret",
+"licence": ""
+},
+{
+"id": "xed48d3e53df8",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|Tronc commun · Semestre 1 (thèmes abordés)|Fonctions récursives",
+"titre": "TP : récursivité",
+"url": "http://desaintar.free.fr/python/tp/tp_recursivite.pdf",
+"source": "A. de Saint Julien",
+"licence": ""
+},
+{
+"id": "x245cc52e04e1",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|*|*",
+"titre": "Activités et devoirs d'informatique MPSI",
+"url": "http://jospin.lstl.fr/classe.php?cid=53",
+"source": "L. Jospin, lycée Saint-Louis",
+"licence": ""
+},
+{
+"id": "xbfdbb16592d2",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|*|*",
+"titre": "TD et TP d'informatique, option comprise",
+"url": "https://alaingaudino.fr/svartz/prepa/index.html",
+"source": "Lycée Masséna",
+"licence": ""
+},
+{
+"id": "x5da896389272",
+"cle": "mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Informatique|*|*",
+"titre": "Dossier : TD d'informatique (MPSI 3)",
+"url": "https://cahier-de-prepa.fr/mpsi3-pothier/docs?rep=19",
+"source": "Cahier de prépa Pothier",
+"licence": ""
 }
 ]
