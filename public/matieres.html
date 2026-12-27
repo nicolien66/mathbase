@@ -582,6 +582,34 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
     ["École nationale des greffes et de l'administration pénitentiaire","🔒","#9aa8d8","Greffiers, directeurs de services pénitentiaires et cadres de la justice."],
   ].map(([nom, icone, couleur, desc]) => ({ nom, icone, couleur, desc }));
 
+  const CPGE = [
+    ["MPSI : mathématiques, physique et sciences de l'ingénieur","➗","#7a9ec8","Première année scientifique : accent sur les mathématiques et la physique, avec une approche abstraite."],
+    ["MP2I : mathématiques, physique, ingénierie et informatique","💻","#7a9ec8","Première année scientifique avec l'informatique au cœur du programme."],
+    ["PCSI : physique, chimie et sciences de l'ingénieur","⚗️","#7a9ec8","Première année scientifique : mathématiques et physique, avec plus de place pour la chimie."],
+    ["PTSI : physique, technologie et sciences de l'ingénieur","🛠️","#7a9ec8","Première année scientifique : physique, technologie et sciences de l'ingénieur."],
+    ["BCPST : biologie, chimie, physique et sciences de la Terre","🌱","#7a9ec8","Voie scientifique tournée vers le vivant et la Terre, en première et en seconde année."],
+    ["MP : mathématiques et physique","📐","#7a9ec8","Voie de seconde année scientifique."],
+    ["MPI : mathématiques, physique et informatique","🧮","#7a9ec8","Voie de seconde année scientifique, avec l'informatique."],
+    ["PC : physique et chimie","🧪","#7a9ec8","Voie de seconde année scientifique."],
+    ["PSI : physique et sciences de l'ingénieur","⚙️","#7a9ec8","Voie de seconde année scientifique."],
+    ["PT : physique et technologie","🔧","#7a9ec8","Voie de seconde année scientifique."],
+    ["TSI : technologie et sciences industrielles","🏭","#8a9aae","Voie scientifique pour les bacheliers technologiques (première et seconde année)."],
+    ["TPC : technologie, physique et chimie","🔬","#8a9aae","Voie scientifique pour les bacheliers technologiques (première et seconde année)."],
+    ["TB : technologie et biologie","🧬","#8a9aae","Voie scientifique pour les bacheliers technologiques (première et seconde année)."],
+    ["ECG : économique et commerciale générale","📈","#d4a56e","Mathématiques, économie, sociologie et histoire du monde contemporain, histoire et géopolitique, avec lettres, philosophie et langues. Concours des écoles de commerce (BCE, Ecricome)."],
+    ["ECT : économique et commerciale technologique","💼","#d4a56e","Mathématiques et informatique, management et sciences de gestion, économie et droit, avec lettres, philosophie et langues."],
+    ["D1 : droit et économie (ENS Rennes)","⚖️","#d4a56e","Prépare le concours Droit-économie de l'ENS de Rennes."],
+    ["D2 : économie et gestion (ENS Paris-Saclay)","📊","#d4a56e","Prépare le concours Économie et gestion de l'ENS Paris-Saclay."],
+    ["A/L : lettres","📚","#a07ac8","Prépare la Banque d'épreuves littéraires des ENS : français, philosophie, langues, histoire et géographie."],
+    ["B/L : lettres et sciences sociales","🎓","#a07ac8","Prépare la Banque lettres et sciences économiques et sociales : ajoute mathématiques et sciences économiques et sociales."],
+    ["Arts et design (Paris-Saclay C)","🎨","#d48a6a","Classe surtout destinée aux bacheliers STD2A ; vise l'entrée en L3 des écoles d'art et de design, dont l'ENS Paris-Saclay."],
+    ["ATS économie-gestion","🧾","#82b46a","Une année pour les titulaires d'un BTS, ou ayant validé une 2e ou 3e année de licence professionnelle ou de BUT."],
+    ["ATS ingénierie industrielle","⚙️","#82b46a","Une année pour les titulaires d'un BTS, ou ayant validé une 2e ou 3e année de licence professionnelle ou de BUT."],
+    ["ATS génie civil","🏗️","#82b46a","Une année pour les titulaires d'un BTS, ou ayant validé une 2e ou 3e année de licence professionnelle ou de BUT."],
+    ["ATS métiers de la chimie","🧪","#82b46a","Une année pour les titulaires d'un BTS, ou ayant validé une 2e ou 3e année de licence professionnelle ou de BUT."],
+    ["ATS métiers de l'horticulture et du paysage","🌳","#82b46a","Une année pour les titulaires d'un BTS, ou ayant validé une 2e ou 3e année de licence professionnelle ou de BUT."],
+  ].map(([nom, icone, couleur, desc]) => ({ nom, icone, couleur, desc }));
+
   const GROUPES = [
     { titre: "Matières scolaires", matieres: scolaires },
     { titre: "Filière professionnelle", note: "Les spécialités du bac professionnel, par famille de métiers : passe la souris sur une famille pour voir ses spécialités et leurs sujets d'annales.",
@@ -726,6 +754,16 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
         { titre: "Génie électrique, mécanique et énergie", icone: "🔌", noms: ["Génie électrique et informatique industrielle (GEII)", "Génie mécanique et productique (GMP)", "Génie industriel et maintenance (GIM)", "Métiers de la transition et de l'efficacité énergétiques (MT2E)"] },
         { titre: "Chimie, biologie, matériaux et mesures", icone: "🧬", noms: ["Chimie", "Génie biologique (GB)", "Génie chimique, génie des procédés (GCGP)", "Science et génie des matériaux (SGM)", "Mesures physiques", "Packaging, emballage et conditionnement (PEC)"] },
         { titre: "Construction, qualité et sécurité", icone: "🏗️", noms: ["Génie civil, construction durable (GCCD)", "Qualité, logistique industrielle et organisation (QLIO)", "Hygiène, sécurité, environnement (HSE)"] },
+      ] },
+    { titre: "Classes préparatoires (CPGE)", note: "Les classes préparatoires aux grandes écoles préparent en deux ans, dans un lycée, aux concours d'entrée des grandes écoles et des écoles d'ingénieurs, en trois filières : scientifique, économique et commerciale, littéraire. Les classes ATS, d'un an, s'adressent aux titulaires d'un BTS ou d'un BUT. Clique sur un groupe pour afficher ses voies, ou passe la souris dessus pour en voir la liste.", matieres: CPGE,
+      unite: "voie",
+      regroupes: [
+        { titre: "Scientifiques", icone: "🔬", noms: ["MPSI : mathématiques, physique et sciences de l'ingénieur", "MP2I : mathématiques, physique, ingénierie et informatique", "PCSI : physique, chimie et sciences de l'ingénieur", "PTSI : physique, technologie et sciences de l'ingénieur", "BCPST : biologie, chimie, physique et sciences de la Terre", "MP : mathématiques et physique", "MPI : mathématiques, physique et informatique", "PC : physique et chimie", "PSI : physique et sciences de l'ingénieur", "PT : physique et technologie"] },
+        { titre: "Scientifiques pour bacs technologiques", icone: "🏭", noms: ["TSI : technologie et sciences industrielles", "TPC : technologie, physique et chimie", "TB : technologie et biologie"] },
+        { titre: "Économiques et commerciales", icone: "📈", noms: ["ECG : économique et commerciale générale", "ECT : économique et commerciale technologique", "D1 : droit et économie (ENS Rennes)", "D2 : économie et gestion (ENS Paris-Saclay)"] },
+        { titre: "Littéraires", icone: "📚", noms: ["A/L : lettres", "B/L : lettres et sciences sociales"] },
+        { titre: "Arts et design", icone: "🎨", noms: ["Arts et design (Paris-Saclay C)"] },
+        { titre: "ATS : après un BTS ou un BUT", icone: "🎓", noms: ["ATS économie-gestion", "ATS ingénierie industrielle", "ATS génie civil", "ATS métiers de la chimie", "ATS métiers de l'horticulture et du paysage"] },
       ] },
     { titre: "Médecine", matieres: [
       { nom:"Médecine", icone:"🩺", couleur:"#7aa8c8",
