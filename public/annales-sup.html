@@ -68,6 +68,13 @@ h1 em{font-style:italic;color:var(--accent);}
 .fil button:hover{text-decoration:underline;}
 .fil .sep{opacity:.5;}
 .mat.vide-mat{opacity:.55;}
+.mat-bloc{display:flex;flex-direction:column;gap:.35rem;align-self:start;}
+.mat-bloc>.mat{width:100%;box-sizing:border-box;}
+.chap{border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:.8rem;}
+.chap>summary{cursor:pointer;padding:.5rem .8rem;color:var(--accent);font-family:var(--mono);font-size:.68rem;}
+.chap-l,.chap-l ul{margin:0;padding:0 .8rem .6rem 1.6rem;line-height:1.45;color:var(--text);}
+.chap-l ul{padding:.15rem 0 .2rem .9rem;color:var(--muted);font-size:.76rem;}
+.chap-g{list-style:none;margin:.6rem 0 .2rem -.8rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
 /* carrousels de la page Maths (style.css), repris tels quels */
 .rubriques { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.6rem;
   max-width:760px; margin:0 auto; padding:1.2rem 0 .2rem; }
@@ -454,7 +461,21 @@ h1 em{font-style:italic;color:var(--accent);}
     if (sous.length) html += carrouselRb('sous', sous, S.s, x => x, true);
     html += `<p class="rb-legende">${ues.filter(m => m.nom !== RECUEILS && m.nom !== AUTRE).length} UE</p>`;
     /* boutons des UE, groupés par semestre quand le programme le précise */
+    /* liste dépliable des chapitres du programme officiel (quand le programme en donne) */
+    const chapitres = m => {
+      if (!m.chapitres || !m.chapitres.length) return '';
+      let g = null, h = '';
+      m.chapitres.forEach(c => {
+        if (c.g !== g) { g = c.g; h += `<li class="chap-g">${esc(g)}</li>`; }
+        h += `<li>${esc(c.t)}` + (c.s && c.s.length ? '<ul>' + c.s.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '') + '</li>';
+      });
+      return `<details class="chap"><summary>Chapitres (${m.chapitres.length})</summary><ul class="chap-l">${h}</ul></details>`;
+    };
     const bouton = m => {
+      const ch = chapitres(m);
+      return ch ? `<div class="mat-bloc">${bouton1(m)}${ch}</div>` : bouton1(m);
+    };
+    const bouton1 = m => {
       const k = m.nom, l = sujetsDe(k), c = categorie(k);
       return `<button class="mat${l.length ? '' : ' vide-mat'}${k === S.m ? ' on' : ''}" data-ue="${esc(k)}">` +
         (c === 'recueil' || c === 'autre' ? `<span class="c-cat cat-${c}" style="align-self:flex-start">${esc(CATEGORIES[c])}</span>` : '') +
