@@ -448,7 +448,7 @@ h1 em{font-style:italic;color:var(--accent);}
     if (S.m && !nomsUe.includes(S.m)) S.m = '';
     const sujetsDe = nom => RANG.get(S.a).get(nom) || [];
     const nA = nAn(S.a);
-    let html = carrouselRb('annees', annees, S.a, a => a, true) +
+    let html = (PROG.sansAnnee && annees.length === 1 ? '' : carrouselRb('annees', annees, S.a, a => a, true)) +
       `<p class="rb-legende">${nA ? nA + ' document' + (nA > 1 ? 's' : '') : 'pas encore de sujet'}</p>` +
       carrouselRb('blocs', idsBlocs, S.o, nomBloc, false);
     if (sous.length) html += carrouselRb('sous', sous, S.s, x => x, true);
