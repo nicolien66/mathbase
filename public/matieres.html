@@ -693,7 +693,23 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
         { nom: "Gestion des pollutions et protection de l'environnement", href: "medecine.html?matiere=bp-gppe", icone: "♻️" }
       ]},
     ]},
-    { titre: "BTS", note: "Les spécialités de brevet de technicien supérieur (bac +2), par secteur : commerce, industrie, bâtiment, santé, arts, agricole.", matieres: BTS },
+    { titre: "BTS", note: "Les spécialités de brevet de technicien supérieur (bac +2), par secteur : commerce, industrie, bâtiment, santé, arts, agricole : clique sur un groupe pour afficher ses spécialités, ou passe la souris dessus pour en voir la liste.", matieres: BTS,
+      unite: "spécialité",
+      regroupes: [
+        { titre: "Commerce, vente et logistique", icone: "🛒", noms: ["Management commercial opérationnel (MCO)", "Négociation et digitalisation de la relation client (NDRC)", "Conseil et commercialisation de solutions techniques (CCST)", "Commerce international", "Gestion des transports et logistique associée (GTLA)"] },
+        { titre: "Gestion, comptabilité, administration et droit", icone: "🗂️", noms: ["Gestion de la PME (GPME)", "Comptabilité et gestion (CG)", "Support à l'action managériale (SAM)", "Administration, management et ressources humaines", "Collaborateur juriste notarial"] },
+        { titre: "Banque, assurance, immobilier", icone: "🏦", noms: ["Banque", "Assurance", "Professions immobilières"] },
+        { titre: "Tourisme, hôtellerie, sécurité", icone: "🧳", noms: ["Tourisme", "Management en hôtellerie restauration (MHR)", "Management opérationnel de la sécurité (MOS)"] },
+        { titre: "Numérique, électronique et optique", icone: "🖥️", noms: ["Services informatiques aux organisations (SIO)", "Cybersécurité, informatique et réseaux, électronique (CIEL)", "Photonique : technologies et sciences de la lumière"] },
+        { titre: "Conception, production et automatismes", icone: "⚙️", noms: ["Assistance technique d'ingénieur (ATI)", "Contrôle industriel et régulation automatique (CIRA)", "Conception de produits industriels (CPI)", "Conception des processus de réalisation de produits (CPRP)", "Conception et réalisation de systèmes automatiques (CRSA)", "Conception et réalisation en chaudronnerie industrielle (CRCI)", "Conception et industrialisation en microtechniques (CIM)", "Électrotechnique", "Pilotage des procédés"] },
+        { titre: "Matériaux, chimie, mesure et nucléaire", icone: "🧪", noms: ["EuroPlastics et Composites", "Métiers de la mesure", "Techniques physiques pour l'industrie et le laboratoire (TPIL)", "Traitement des matériaux", "Métiers de la chimie", "Environnement nucléaire", "Fonderie"] },
+        { titre: "Véhicules, aéronautique et maritime", icone: "✈️", noms: ["Aéronautique", "Maintenance des systèmes", "Maintenance des véhicules", "Motorisations toutes énergies (MTE)", "Construction et aménagement de véhicules", "Pêche et gestion de l'environnement marin", "Maintenance des systèmes électro-navals", "Mécatronique navale"] },
+        { titre: "Bâtiment, travaux publics, énergie", icone: "🏗️", couleur: "#d4a56e" },
+        { titre: "Santé, social et biologie", icone: "🩺", couleur: "#7ac8b4" },
+        { titre: "Audiovisuel, communication, mode et arts", icone: "🎬", couleur: "#a07ac8", noms: ["Communication", "Études de réalisation d'un projet de communication (ERPC)"] },
+        { titre: "Agriculture et production", icone: "🌾", noms: ["BTSA Agronomie et cultures durables", "BTSA Analyse, conduite et stratégie de l'entreprise agricole (ACSE)", "BTSA Aquaculture", "BTSA Génie des équipements agricoles", "BTSA Productions animales", "BTSA Viticulture-œnologie", "BTSA Développement de l'agriculture des régions chaudes (DARC)", "BTSA Technico-commercial", "BTSA ANABIOTEC", "BTSA BIOQUALIM"] },
+        { titre: "Nature, eau, paysage et territoires", icone: "🌿", noms: ["BTSA Aménagements paysagers", "BTSA Développement, animation des territoires ruraux (DATR)", "BTSA Gestion et maîtrise de l'eau (GEMEAU)", "BTSA Gestion et protection de la nature", "BTSA Gestion forestière", "Métiers de l'eau", "BTSA Métiers du végétal : alimentation, ornement et environnement", "Métiers des services à l'environnement"] },
+      ] },
     { titre: "Licences", note: "Les mentions de licence générale de l'université, rangées en quatre domaines : clique sur un domaine pour afficher ses licences, ou passe la souris dessus pour en voir la liste.", matieres: LICENCES,
       regroupes: [
         { titre: "Droit, économie, gestion", icone: "⚖️", couleur: DEG },
@@ -701,7 +717,16 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
         { titre: "Arts, lettres, langues", icone: "🎭", couleur: ALL },
         { titre: "Sciences, technologies, santé", icone: "🔬", couleur: STS },
       ] },
-    { titre: "BUT (ex-DUT)", note: "Le bachelor universitaire de technologie, préparé en trois ans en IUT. Il a remplacé le DUT en 2021 ; les 24 spécialités sont les mêmes (le DUT reste délivré après deux ans).", matieres: BUT },
+    { titre: "BUT (ex-DUT)", note: "Le bachelor universitaire de technologie, préparé en trois ans en IUT. Il a remplacé le DUT en 2021 ; les 24 spécialités sont les mêmes (le DUT reste délivré après deux ans). Clique sur un groupe pour afficher ses spécialités, ou passe la souris dessus pour en voir la liste.", matieres: BUT,
+      unite: "spécialité",
+      regroupes: [
+        { titre: "Gestion, commerce, logistique", icone: "💼", noms: ["Gestion des entreprises et des administrations (GEA)", "Gestion administrative et commerciale des organisations (GACO)", "Techniques de commercialisation (TC)", "Management de la logistique et des transports (MLT)"] },
+        { titre: "Droit, social, communication", icone: "⚖️", noms: ["Carrières juridiques (CJ)", "Carrières sociales (CS)", "Information-communication"] },
+        { titre: "Numérique et données", icone: "💻", noms: ["Informatique", "Science des données", "Réseaux et télécommunications (R&T)", "Métiers du multimédia et de l'internet (MMI)"] },
+        { titre: "Génie électrique, mécanique et énergie", icone: "🔌", noms: ["Génie électrique et informatique industrielle (GEII)", "Génie mécanique et productique (GMP)", "Génie industriel et maintenance (GIM)", "Métiers de la transition et de l'efficacité énergétiques (MT2E)"] },
+        { titre: "Chimie, biologie, matériaux et mesures", icone: "🧬", noms: ["Chimie", "Génie biologique (GB)", "Génie chimique, génie des procédés (GCGP)", "Science et génie des matériaux (SGM)", "Mesures physiques", "Packaging, emballage et conditionnement (PEC)"] },
+        { titre: "Construction, qualité et sécurité", icone: "🏗️", noms: ["Génie civil, construction durable (GCCD)", "Qualité, logistique industrielle et organisation (QLIO)", "Hygiène, sécurité, environnement (HSE)"] },
+      ] },
     { titre: "Médecine", matieres: [
       { nom:"Médecine", icone:"🩺", couleur:"#7aa8c8",
         desc:"La banque de sujets des études de médecine : PASS, LAS, DFGSM, DFASM et EDN, rangés par année et par UE." },
@@ -878,20 +903,31 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
       zone.style.marginTop = '1.6rem';
       zone.setAttribute('aria-live', 'polite');
       let actif = null;
-      g.regroupes.forEach((r, k) => {
-        const els = g.matieres.filter(m => m.couleur === r.couleur)
-          .map((m, i) => ({ m, el: carte(m, i) })).filter(x => x.el);
-        if (!els.length) return;   /* élève : domaine sans licence ouverte → absent */
+      const unite = g.unite || 'licence';
+      const deja = new Set();
+      /* filet de sécurité : une entrée ajoutée plus tard au catalogue sans groupe n'est jamais perdue */
+      const groupes = g.regroupes.slice();
+      const nomsRanges = new Set();
+      g.regroupes.forEach(r => (r.noms || []).forEach(n => nomsRanges.add(n)));
+      const reste = g.matieres.filter(m => !nomsRanges.has(m.nom) && !g.regroupes.some(r => r.couleur && r.couleur === m.couleur));
+      if (reste.length) groupes.push({ titre: 'Autres', icone: '📌', noms: reste.map(m => m.nom) });
+      groupes.forEach((r, k) => {
+        /* un groupe se définit par une couleur (licences, bâtiment, santé…) et/ou par une liste de noms ;
+           une spécialité n'est rangée que dans le premier groupe qui la réclame */
+        const els = g.matieres.filter(m => !deja.has(m) && ((r.couleur && m.couleur === r.couleur) || (r.noms && r.noms.includes(m.nom))))
+          .map((m, i) => { deja.add(m); return { m, el: carte(m, i) }; }).filter(x => x.el);
+        if (!els.length) return;   /* élève : groupe sans bouton ouvert → absent */
+        const coul = r.couleur || els[0].m.couleur;
         const el = document.createElement('div');
         el.className = 'famille';
         el.style.animationDelay = Math.min(k * 35, 500) + 'ms';
         el.innerHTML =
-          `<button type="button" class="famille-btn lic-btn" aria-pressed="false" style="border-top-color:${r.couleur}" title="${r.titre}">`
+          `<button type="button" class="famille-btn lic-btn" aria-pressed="false" style="border-top-color:${coul}" title="${r.titre}">`
           + `<span class="famille-icone">${r.icone}</span>`
           + `<span class="famille-nom">${r.titre}</span>`
-          + `<span class="famille-pied"><span class="famille-n">${els.length} licence${els.length > 1 ? 's' : ''}</span>`
-          + `<span class="bac-badge">Voir les licences</span></span></button>`
-          + `<button type="button" class="famille-fleche" aria-expanded="false" aria-label="Liste des licences : ${r.titre}">›</button>`
+          + `<span class="famille-pied"><span class="famille-n">${els.length} ${unite}${els.length > 1 ? 's' : ''}</span>`
+          + `<span class="bac-badge">Voir les ${unite}s</span></span></button>`
+          + `<button type="button" class="famille-fleche" aria-expanded="false" aria-label="Liste des ${unite}s : ${r.titre}">›</button>`
           + `<div class="famille-panneau"><ul class="lic-liste">`
           + els.map(x => `<li>${x.m.icone} ${x.m.nom}</li>`).join('')
           + `</ul></div>`;
@@ -902,7 +938,7 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
           if (oui) {
             const titre = document.createElement('p');
             titre.className = 'lic-titre';
-            titre.textContent = r.titre + ' · ' + els.length + ' licence' + (els.length > 1 ? 's' : '');
+            titre.textContent = r.titre + ' · ' + els.length + ' ' + unite + (els.length > 1 ? 's' : '');
             const grid = document.createElement('div');
             grid.className = 'grid';
             els.forEach(x => grid.appendChild(x.el));
