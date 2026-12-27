@@ -558,6 +558,9 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
   let LIENS = [];
   try { LIENS = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "feuilles-liens.json"), "utf8")); }
   catch (e) { if (e.code !== "ENOENT") console.error("annales-sup : liens de feuilles illisibles —", e.message); }
+  /* contrôles continus (bouton « Annales » des prépas) : mêmes règles, clés préfixées par « ds| » */
+  try { LIENS = LIENS.concat(JSON.parse(fs.readFileSync(path.join(__dirname, "data", "controles-liens.json"), "utf8"))); }
+  catch (e) { if (e.code !== "ENOENT") console.error("annales-sup : liens de contrôles illisibles —", e.message); }
   const pretCopies = pool.query(`CREATE TABLE IF NOT EXISTS feuilles_copies (url TEXT PRIMARY KEY, contenu BYTEA NOT NULL)`)
     .catch(e => console.error("annales-sup : table des copies —", e.message));
   async function copierFeuille(url) {

@@ -1,0 +1,978 @@
+[
+{
+"id": "x4789634ab0e3",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS1 — 2025",
+"url": "https://www.normalesup.org/~glafon/kaju25/DS1_25.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x24bbb51af8df",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS2 — 2025",
+"url": "https://www.normalesup.org/~glafon/kaju25/DS2_25.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "xec8ca4a45b35",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS3 — 2025",
+"url": "https://www.normalesup.org/~glafon/kaju25/DS3_25.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "xa7c9101e58e1",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS4 — 2025",
+"url": "https://www.normalesup.org/~glafon/kaju25/DS4_25.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x453bc0d37533",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS5 — 2025",
+"url": "https://www.normalesup.org/~glafon/kaju25/DS5_25.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "xb2ecff48a49e",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS6 — 2025",
+"url": "https://www.normalesup.org/~glafon/kaju25/DS6_25.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x5e547107413a",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS7 — 2025",
+"url": "https://www.normalesup.org/~glafon/kaju25/DS7_25.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "xc8e2de48b3cc",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS8 — 2025",
+"url": "https://www.normalesup.org/~glafon/kaju25/DS8_25.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x842632e68e02",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS9 — 2025",
+"url": "https://www.normalesup.org/~glafon/kaju25/DS9_25.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x151eb9ed6fc8",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS10A — 2025",
+"url": "https://www.normalesup.org/~glafon/kaju25/DS10A_25.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x358a685b0d93",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS10B — 2025",
+"url": "https://www.normalesup.org/~glafon/kaju25/DS10B_25.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x89a576689cfe",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Interrogation écrite 1 — 2025",
+"url": "https://www.normalesup.org/~glafon/kaju25/IE1.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "xf173fbf97335",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Interrogation écrite 2 — 2025",
+"url": "https://www.normalesup.org/~glafon/kaju25/IE2.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x3e220b8fb430",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Interrogation écrite 3 — 2025",
+"url": "https://www.normalesup.org/~glafon/kaju25/IE3.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x0fabdc24bea0",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Interrogation écrite 4 — 2025",
+"url": "https://www.normalesup.org/~glafon/kaju25/IE4.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "xb737659da1b3",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Interrogation écrite 5 — 2025",
+"url": "https://www.normalesup.org/~glafon/kaju25/IE5.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x2c1fa29c37d2",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Interrogation écrite 6 — 2025",
+"url": "https://www.normalesup.org/~glafon/kaju25/IE6.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "xa3038f3572d7",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS1 — 2022",
+"url": "https://www.normalesup.org/~glafon/kaju22/DS1_22.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x972b3e3f0fb1",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS2 — 2022",
+"url": "https://www.normalesup.org/~glafon/kaju22/DS2_22.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x123d236d7078",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS3 — 2022",
+"url": "https://www.normalesup.org/~glafon/kaju22/DS3_22.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "xa80478529486",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS4 — 2022",
+"url": "https://www.normalesup.org/~glafon/kaju22/DS4_22.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x45ec97588d57",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS5 — 2022",
+"url": "https://www.normalesup.org/~glafon/kaju22/DS5_22.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x7b494785aace",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS6 — 2022",
+"url": "https://www.normalesup.org/~glafon/kaju22/DS6_22.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x30dfa61f08cf",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS7 — 2022",
+"url": "https://www.normalesup.org/~glafon/kaju22/DS7_22.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x894daa81bc33",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS8 — 2022",
+"url": "https://www.normalesup.org/~glafon/kaju22/DS8_22.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x142e6e516567",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS9 — 2022",
+"url": "https://www.normalesup.org/~glafon/kaju22/DS9_22.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "xec9baf3ad08c",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS10 — 2022",
+"url": "https://www.normalesup.org/~glafon/kaju22/DS10_22.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "xa5b02422ded4",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Interrogation écrite 1 — 2022",
+"url": "https://www.normalesup.org/~glafon/kaju22/IE1.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x3c1773a75bf5",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Interrogation écrite 2 — 2022",
+"url": "https://www.normalesup.org/~glafon/kaju22/IE2.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "xd6a1de93ee1a",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Interrogation écrite 3 — 2022",
+"url": "https://www.normalesup.org/~glafon/kaju22/IE3.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x64f6cd293492",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Interrogation écrite 4 — 2022",
+"url": "https://www.normalesup.org/~glafon/kaju22/IE4.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "xabb1800c001c",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Interrogation écrite 5 — 2022",
+"url": "https://www.normalesup.org/~glafon/kaju22/IE5.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "x5c99b9169273",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Interrogation écrite 6 — 2022",
+"url": "https://www.normalesup.org/~glafon/kaju22/IE6.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "xc6e713eb3282",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Interrogation écrite 7 — 2022",
+"url": "https://www.normalesup.org/~glafon/kaju22/IE7.pdf",
+"source": "Lycée Camille Jullian",
+"licence": ""
+},
+{
+"id": "xf9e980298ac6",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 1 — 2025-2026",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds1_bis-I3Ftp6Xbpd5n2oDi.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "x350672e45ec0",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 2 — 2025-2026",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds2-s7oaAD2vSoGKT4vQ.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "x7a5b476ee295",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 3 — 2025-2026",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds3-5M8WBpJhnK6UTFWu.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "xebfda983694d",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 4 — 2025-2026",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds4-eM2vHhDxvGBUl3hT.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "x365db9bd812c",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 5 — 2025-2026",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds5-XwDee40J07KJn5Bp.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "xc766fea61345",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 6 — 2025-2026",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds6-t61EYpuCy3VFSmMT.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "xaa8f56bbe308",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 7 — 2025-2026",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds7-vUt1F3uNsbVIeGNr.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "xbc21f670a4ed",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 8 — 2025-2026",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds8-Yt675Uq2pKQDz5Bp.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "xc4045025930e",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 9 — 2025-2026",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds9-nBQjGKTEAJCRh6ef.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "x8749e582d872",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 10 — 2025-2026",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds10-mYlMW6uNZdprOMgB.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "x247e800a1044",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 1 — 2024-2025",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds1_bis-AwvM0vq9rDhLMxvB.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "x728e167043a8",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 2 — 2024-2025",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds2-A3QwlnDM9QS9zE07.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "x750117e8e06a",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 3 — 2024-2025",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds3-mjEqzqp675IX2xJG.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "xb7fdea3de8ab",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 4 — 2024-2025",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds4-AGBnqnZMqxhQnpRE.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "x3a656a512f03",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 4 (second sujet) — 2024-2025",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds4_bis-dOq8M8LP3nFPJe51.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "xcda7e7dc51af",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 5 — 2024-2025",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds5_einoncei1-IFCobTBqj4vYorwz.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "xf8063f9da2e8",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 5 (second sujet) — 2024-2025",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds5_einoncei2-0LuakJxZAhrx36z7.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "x7bc301d28f8a",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 6 — 2024-2025",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds6-k8PQFXuZtsZ9mIip.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "x96b7110a46f9",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 7 — 2024-2025",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds7-wzhyUTvzrRKVZ8ZN.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "x66c1955ef375",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 8 — 2024-2025",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds8-ceNJ4WgCavU4qpjX.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "x0796cc425a49",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 9 — 2024-2025",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds9-63c9BDnU3YPQVZU9.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "xa9eb368a6e04",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 10 — 2024-2025",
+"url": "https://assets.zyrosite.com/m5Ke23MQyDt0454J/ds10-o1KBbFid7UxNfypZ.pdf",
+"source": "devinck-mpsi.fr",
+"licence": ""
+},
+{
+"id": "x51520948b47e",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 1 — 2025",
+"url": "https://cahier-de-prepa.fr/mpsi-bart/download?id=1288",
+"source": "Lycée Jean Bart",
+"licence": ""
+},
+{
+"id": "x2c7877133873",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Devoirs surveillés avec corrigés (série 1)",
+"url": "https://mathsmpsimarceau.jimdofree.com/maths-mpsi/devoirs/devoirs-surveill%C3%A9s/",
+"source": "Lycée Marceau",
+"licence": ""
+},
+{
+"id": "xd3831d055008",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Devoirs surveillés avec corrigés (série 2)",
+"url": "https://mathsmpsimarceau.jimdofree.com/maths2/devoirs/devoirs-surveill%C3%A9s/",
+"source": "Lycée Marceau",
+"licence": ""
+},
+{
+"id": "xd6674564145a",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Physique-chimie|*|*",
+"titre": "DS 3 de physique-chimie — 2023",
+"url": "https://cahier-de-prepa.fr/corneille-mpsi1/download?id=3215",
+"source": "Lycée Corneille",
+"licence": ""
+},
+{
+"id": "xbd47f09104d2",
+"cle": "ds|mp2i-mathematiques-physique-ingenierie-et-informatique|1re année|Mathématiques|*|*",
+"titre": "DS 1 — 2026-2027",
+"url": "https://www.mp2i-champo.fr/DS/DS1.pdf",
+"source": "MP2I, lycée Champollion",
+"licence": ""
+},
+{
+"id": "xe2504a910aa5",
+"cle": "ds|mp2i-mathematiques-physique-ingenierie-et-informatique|1re année|Mathématiques|*|*",
+"titre": "DS 2 — 2026-2027",
+"url": "https://www.mp2i-champo.fr/DS/DS2.pdf",
+"source": "MP2I, lycée Champollion",
+"licence": ""
+},
+{
+"id": "x2d8fcbe871a3",
+"cle": "ds|mp2i-mathematiques-physique-ingenierie-et-informatique|1re année|Mathématiques|*|*",
+"titre": "DS 3 — 2026-2027",
+"url": "https://www.mp2i-champo.fr/DS/DS3.pdf",
+"source": "MP2I, lycée Champollion",
+"licence": ""
+},
+{
+"id": "xf8717c5b2da3",
+"cle": "ds|mp2i-mathematiques-physique-ingenierie-et-informatique|1re année|Mathématiques|*|*",
+"titre": "DS 4 — 2026-2027",
+"url": "https://www.mp2i-champo.fr/DS/DS4.pdf",
+"source": "MP2I, lycée Champollion",
+"licence": ""
+},
+{
+"id": "x9754f6961eba",
+"cle": "ds|mp2i-mathematiques-physique-ingenierie-et-informatique|1re année|Mathématiques|*|*",
+"titre": "DS 1 — 2025-2026",
+"url": "https://www.mp2i-champo.fr/DS25-26/DS1.pdf",
+"source": "MP2I, lycée Champollion",
+"licence": ""
+},
+{
+"id": "xeae000cfe9c6",
+"cle": "ds|mp2i-mathematiques-physique-ingenierie-et-informatique|1re année|Mathématiques|*|*",
+"titre": "DS 2 — 2025-2026",
+"url": "https://www.mp2i-champo.fr/DS25-26/DS2.pdf",
+"source": "MP2I, lycée Champollion",
+"licence": ""
+},
+{
+"id": "x35c9fd52fd43",
+"cle": "ds|mp2i-mathematiques-physique-ingenierie-et-informatique|1re année|Mathématiques|*|*",
+"titre": "DS 3 — 2025-2026",
+"url": "https://www.mp2i-champo.fr/DS25-26/DS3.pdf",
+"source": "MP2I, lycée Champollion",
+"licence": ""
+},
+{
+"id": "xb11d2b6fd915",
+"cle": "ds|mp2i-mathematiques-physique-ingenierie-et-informatique|1re année|Mathématiques|*|*",
+"titre": "DS 4 — 2025-2026",
+"url": "https://www.mp2i-champo.fr/DS25-26/DS4.pdf",
+"source": "MP2I, lycée Champollion",
+"licence": ""
+},
+{
+"id": "x9faed1fe2362",
+"cle": "ds|mp2i-mathematiques-physique-ingenierie-et-informatique|1re année|Physique|*|*",
+"titre": "Devoirs de physique des années précédentes",
+"url": "https://www.ph-suet.fr/cpge/",
+"source": "M. Suet",
+"licence": ""
+},
+{
+"id": "x2b614e4ba892",
+"cle": "ds|pcsi-physique-chimie-et-sciences-de-l-ingenieur|1re année|Physique|*|*",
+"titre": "DS 1 — 2025-2026",
+"url": "https://pcsi.hunger.fr/fichiers/blocs/devoirs_passes/01-ds/DS1_2526.pdf",
+"source": "pcsi.hunger.fr",
+"licence": ""
+},
+{
+"id": "x879586eccfdd",
+"cle": "ds|pcsi-physique-chimie-et-sciences-de-l-ingenieur|1re année|Physique|*|*",
+"titre": "DS 2 — 2025-2026",
+"url": "https://pcsi.hunger.fr/fichiers/blocs/devoirs_passes/01-ds/DS2_2526.pdf",
+"source": "pcsi.hunger.fr",
+"licence": ""
+},
+{
+"id": "xf1e8fe6cdd11",
+"cle": "ds|pcsi-physique-chimie-et-sciences-de-l-ingenieur|1re année|Physique|*|*",
+"titre": "DS 2 bis — 2025-2026",
+"url": "https://pcsi.hunger.fr/fichiers/blocs/devoirs_passes/01-ds/DS2_2526_bis.pdf",
+"source": "pcsi.hunger.fr",
+"licence": ""
+},
+{
+"id": "x46f673f3ddaa",
+"cle": "ds|pcsi-physique-chimie-et-sciences-de-l-ingenieur|1re année|Physique|*|*",
+"titre": "DS 3 — 2025-2026",
+"url": "https://pcsi.hunger.fr/fichiers/blocs/devoirs_passes/01-ds/DS3_2526.pdf",
+"source": "pcsi.hunger.fr",
+"licence": ""
+},
+{
+"id": "xf9d55c8eb678",
+"cle": "ds|pcsi-physique-chimie-et-sciences-de-l-ingenieur|1re année|Physique|*|*",
+"titre": "DS 4 — 2025-2026",
+"url": "https://pcsi.hunger.fr/fichiers/blocs/devoirs_passes/01-ds/DS4_2526.pdf",
+"source": "pcsi.hunger.fr",
+"licence": ""
+},
+{
+"id": "x53ef1490fd4b",
+"cle": "ds|pcsi-physique-chimie-et-sciences-de-l-ingenieur|1re année|Physique|*|*",
+"titre": "DS 5 — 2025-2026",
+"url": "https://pcsi.hunger.fr/fichiers/blocs/devoirs_passes/01-ds/DS5_2526.pdf",
+"source": "pcsi.hunger.fr",
+"licence": ""
+},
+{
+"id": "xad57bb8e88b5",
+"cle": "ds|pcsi-physique-chimie-et-sciences-de-l-ingenieur|1re année|Physique|*|*",
+"titre": "DS 6 — 2025-2026",
+"url": "https://pcsi.hunger.fr/fichiers/blocs/devoirs_passes/01-ds/DS6_2526.pdf",
+"source": "pcsi.hunger.fr",
+"licence": ""
+},
+{
+"id": "xd8f53aa611fc",
+"cle": "ds|pcsi-physique-chimie-et-sciences-de-l-ingenieur|1re année|Physique|*|*",
+"titre": "DS 7 — 2025-2026",
+"url": "https://pcsi.hunger.fr/fichiers/blocs/devoirs_passes/01-ds/DS7_2526.pdf",
+"source": "pcsi.hunger.fr",
+"licence": ""
+},
+{
+"id": "xcadb68cdbb2c",
+"cle": "ds|pcsi-physique-chimie-et-sciences-de-l-ingenieur|1re année|Physique|*|*",
+"titre": "DS 9 — 2025-2026",
+"url": "https://pcsi.hunger.fr/fichiers/blocs/devoirs_passes/01-ds/DS9_2526.pdf",
+"source": "pcsi.hunger.fr",
+"licence": ""
+},
+{
+"id": "x6d3502711b76",
+"cle": "ds|pcsi-physique-chimie-et-sciences-de-l-ingenieur|1re année|Physique|*|*",
+"titre": "Devoirs surveillés 2018-2019",
+"url": "https://sites.google.com/site/pcsiphysiquevalence/ann%C3%A9e-2018-2019/devoirs-surveill%C3%A9s",
+"source": "PCSI, Valence",
+"licence": ""
+},
+{
+"id": "x03a2447802ed",
+"cle": "ds|pcsi-physique-chimie-et-sciences-de-l-ingenieur|1re année|Physique|*|*",
+"titre": "Devoirs surveillés 2019-2020",
+"url": "https://sites.google.com/site/pcsiphysiquevalence/ann%C3%A9e-2019-2020/devoirs-ic-dm-et-ds",
+"source": "PCSI, Valence",
+"licence": ""
+},
+{
+"id": "x9d669583336d",
+"cle": "ds|pcsi-physique-chimie-et-sciences-de-l-ingenieur|1re année|Chimie|*|*",
+"titre": "Devoirs surveillés de chimie",
+"url": "https://sites.google.com/site/chimiepcsisimonin/devoirs/1er-semestre/devoirs-suerveilles",
+"source": "J.-Y. Simonin",
+"licence": ""
+},
+{
+"id": "x7e604b5cd987",
+"cle": "ds|pcsi-physique-chimie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Devoirs surveillés PCSI (1999-2000)",
+"url": "https://bruno.maitresdumonde.com/pcsi2/maths/maths1999/index.html",
+"source": "bruno.maitresdumonde.com",
+"licence": ""
+},
+{
+"id": "xe3734c97bf0f",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Devoirs surveillés 2025-2026",
+"url": "https://ptsi-deodat.heb3.org/html/devoirs.php",
+"source": "Lycée Déodat de Séverac",
+"licence": ""
+},
+{
+"id": "x756e24976c6a",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Devoirs surveillés 2024-2025",
+"url": "https://ptsi-deodat.heb3.org/html/archives.php",
+"source": "Lycée Déodat de Séverac",
+"licence": ""
+},
+{
+"id": "xb25314c1726b",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "Devoirs surveillés PTSI (archives)",
+"url": "http://www.laurent-pater.fr/index_DS.php",
+"source": "L. Pater",
+"licence": ""
+},
+{
+"id": "x2798b1d92169",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Physique-chimie|*|*",
+"titre": "Devoirs surveillés de physique-chimie",
+"url": "http://ochamelat.free.fr/Physique-Chimie/DS/",
+"source": "O. Chamelat",
+"licence": ""
+},
+{
+"id": "xe0edcee41b9a",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Physique-chimie|*|*",
+"titre": "DS 1 de physique-chimie — 2024-2025",
+"url": "https://cahier-de-prepa.fr/tsi-pau/download?id=1354",
+"source": "E. Ablonet, lycée St-Cricq",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xd912cdbaaed1",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Physique-chimie|*|*",
+"titre": "DS 3 de physique-chimie — 2024-2025",
+"url": "https://cahier-de-prepa.fr/tsi-pau/download?id=1484",
+"source": "E. Ablonet, lycée St-Cricq",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xd6581792cdb4",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Physique-chimie|*|*",
+"titre": "DS 4 de physique-chimie — 2024-2025",
+"url": "https://cahier-de-prepa.fr/tsi-pau/download?id=1713",
+"source": "E. Ablonet, lycée St-Cricq",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "xff74e8a5c7e0",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Physique-chimie|*|*",
+"titre": "DS 6 de physique-chimie — 2024-2025",
+"url": "https://cahier-de-prepa.fr/tsi-pau/download?id=1904",
+"source": "E. Ablonet, lycée St-Cricq",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x70e59bb62a58",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Physique-chimie|*|*",
+"titre": "DS 8 de physique-chimie — 2024-2025",
+"url": "https://cahier-de-prepa.fr/tsi-pau/download?id=2937",
+"source": "E. Ablonet, lycée St-Cricq",
+"licence": "CC BY-NC-SA"
+},
+{
+"id": "x5098956014fc",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|2e année|Physique-chimie|*|*",
+"titre": "DS 1 : connaissances de 1re année — 2025-2026",
+"url": "https://cahier-de-prepa.fr/tsi2-coeffin/download?id=35",
+"source": "TSI 2, lycée Coeffin",
+"licence": ""
+},
+{
+"id": "xfb1b5984384e",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "DS 1 — année en cours",
+"url": "https://bcpst1.jimdofree.com/app/download/16927987422/DS1.pdf?t=1790358337",
+"source": "BCPST1 de l'ENCPB",
+"licence": ""
+},
+{
+"id": "xab3c83d303b9",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "DS 2 — année en cours",
+"url": "https://bcpst1.jimdofree.com/app/download/16940370322/DS2.pdf?t=1794209999",
+"source": "BCPST1 de l'ENCPB",
+"licence": ""
+},
+{
+"id": "x20d7130bba31",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "DS 3 — année en cours",
+"url": "https://bcpst1.jimdofree.com/app/download/16944702222/DS3.pdf?t=1795630705",
+"source": "BCPST1 de l'ENCPB",
+"licence": ""
+},
+{
+"id": "x956bfa40bd45",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "DS 1 — année précédente",
+"url": "https://bcpst1.jimdofree.com/app/download/16835275622/DS1.pdf?t=1758742132",
+"source": "BCPST1 de l'ENCPB",
+"licence": ""
+},
+{
+"id": "x21f15c3c894a",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "DS 2 — année précédente",
+"url": "https://bcpst1.jimdofree.com/app/download/16842486722/DS2.pdf?t=1761061179",
+"source": "BCPST1 de l'ENCPB",
+"licence": ""
+},
+{
+"id": "xe4e687dd86d8",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "DS 3 — année précédente",
+"url": "https://bcpst1.jimdofree.com/app/download/16852603922/DS3.pdf?t=1764314843",
+"source": "BCPST1 de l'ENCPB",
+"licence": ""
+},
+{
+"id": "xe38e6b32ae4f",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "DS 4 — année précédente",
+"url": "https://bcpst1.jimdofree.com/app/download/16859578322/DS4.pdf?t=1766651210",
+"source": "BCPST1 de l'ENCPB",
+"licence": ""
+},
+{
+"id": "xe08a5bed94dc",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "DS 5 — année précédente",
+"url": "https://bcpst1.jimdofree.com/app/download/16868917022/DS5.pdf?t=1769679865",
+"source": "BCPST1 de l'ENCPB",
+"licence": ""
+},
+{
+"id": "xd69476d678de",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "DS 6 — année précédente",
+"url": "https://bcpst1.jimdofree.com/app/download/16881719222/DS6.pdf?t=1773608544",
+"source": "BCPST1 de l'ENCPB",
+"licence": ""
+},
+{
+"id": "x32b48b84b33e",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "DS 7 — année précédente",
+"url": "https://bcpst1.jimdofree.com/app/download/16886602522/DS7.pdf?t=1775103812",
+"source": "BCPST1 de l'ENCPB",
+"licence": ""
+},
+{
+"id": "x944befd79da7",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "DS 8 — année précédente",
+"url": "https://bcpst1.jimdofree.com/app/download/16898608922/DS8.pdf?t=1779427398",
+"source": "BCPST1 de l'ENCPB",
+"licence": ""
+},
+{
+"id": "x59151fc2e59e",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "DS 9 — année précédente",
+"url": "https://bcpst1.jimdofree.com/app/download/16904545522/DS9.pdf?t=1781562916",
+"source": "BCPST1 de l'ENCPB",
+"licence": ""
+},
+{
+"id": "xcb0c9efc6ead",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "DS 1",
+"url": "https://drive.google.com/file/d/1m9tCs2nVns1xEg3awpdPD7EMTdK-KAbc/view?usp=sharing",
+"source": "G. Roux, lycée Henri-IV",
+"licence": ""
+},
+{
+"id": "xab16cb6c7b3d",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "DS 2",
+"url": "https://drive.google.com/file/d/15E7ug-Wp3JzoxzCu6gIRzsfPtwQME_bm/view?usp=sharing",
+"source": "G. Roux, lycée Henri-IV",
+"licence": ""
+},
+{
+"id": "xd97a0220ea1c",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "DS 3",
+"url": "https://drive.google.com/file/d/1P0Ljt1XJkOQS0bGNt4fArB2dKluQHMaL/view?usp=sharing",
+"source": "G. Roux, lycée Henri-IV",
+"licence": ""
+},
+{
+"id": "xb963111890f4",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "Devoirs surveillés et interrogations BCPST1",
+"url": "http://ezannobcpst.alwaysdata.net/devoirssurveilles.php",
+"source": "Lycée Roland Garros",
+"licence": ""
+},
+{
+"id": "xa9d83aa71856",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "Devoirs surveillés BCPST1",
+"url": "http://mrpoullaouec.free.fr/BCPST1/Menus/DS.htm",
+"source": "M. Poullaouec",
+"licence": ""
+},
+{
+"id": "xaa34c3315e30",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|1re année|Mathématiques|*|*",
+"titre": "Devoirs et interrogations BCPST1",
+"url": "https://bcpst1massena.wordpress.com/devoirs-2018-2019/",
+"source": "Lycée Masséna",
+"licence": ""
+},
+{
+"id": "xcad428bce6df",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Mathématiques|*|*",
+"titre": "DS 1 — 2026-2027",
+"url": "https://721d9d51-7fca-4cab-b4e9-6efaf806fdf0.filesusr.com/ugd/d5b7a5_d1769a33a7794b9a82f7a52ea8fd2758.pdf",
+"source": "E. Tournesac",
+"licence": ""
+},
+{
+"id": "x182a0fd17e0b",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Mathématiques|*|*",
+"titre": "DS 2 — 2026-2027",
+"url": "https://721d9d51-7fca-4cab-b4e9-6efaf806fdf0.filesusr.com/ugd/d5b7a5_2940ac57497b425590be1e34b390d413.pdf",
+"source": "E. Tournesac",
+"licence": ""
+},
+{
+"id": "xbd2712069fd7",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Mathématiques|*|*",
+"titre": "DS 3 — 2026-2027",
+"url": "https://721d9d51-7fca-4cab-b4e9-6efaf806fdf0.filesusr.com/ugd/d5b7a5_a0ef20aec2c84305a8048c59744556d1.pdf",
+"source": "E. Tournesac",
+"licence": ""
+},
+{
+"id": "x8f954d72cd73",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Mathématiques|*|*",
+"titre": "DS 1 — 2025-2026",
+"url": "https://721d9d51-7fca-4cab-b4e9-6efaf806fdf0.filesusr.com/ugd/d5b7a5_296b0437edf84015b58a10c96dc88059.pdf",
+"source": "E. Tournesac",
+"licence": ""
+},
+{
+"id": "x175cb7f10028",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Mathématiques|*|*",
+"titre": "DS 2 — 2025-2026",
+"url": "https://721d9d51-7fca-4cab-b4e9-6efaf806fdf0.filesusr.com/ugd/d5b7a5_f18404255fa14410ac154f6799ba59c9.pdf",
+"source": "E. Tournesac",
+"licence": ""
+},
+{
+"id": "x0f7ec6399d46",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Mathématiques|*|*",
+"titre": "DS 3 — 2025-2026",
+"url": "https://721d9d51-7fca-4cab-b4e9-6efaf806fdf0.filesusr.com/ugd/d5b7a5_8eceeb97dbaa449a8e6c7146e1374f5e.pdf",
+"source": "E. Tournesac",
+"licence": ""
+},
+{
+"id": "x2a69d29e9e64",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Mathématiques|*|*",
+"titre": "DS 4 — 2025-2026",
+"url": "https://721d9d51-7fca-4cab-b4e9-6efaf806fdf0.filesusr.com/ugd/d5b7a5_c002557e0f7c41fa9233c1ad57e6fe42.pdf",
+"source": "E. Tournesac",
+"licence": ""
+},
+{
+"id": "xca9bdc97870e",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Mathématiques|*|*",
+"titre": "DS 5 — 2025-2026",
+"url": "https://721d9d51-7fca-4cab-b4e9-6efaf806fdf0.filesusr.com/ugd/d5b7a5_ad4a3623b5934ca2a42a216533afc776.pdf",
+"source": "E. Tournesac",
+"licence": ""
+},
+{
+"id": "x06df29e29a41",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Mathématiques|*|*",
+"titre": "DS 6 — 2025-2026",
+"url": "https://721d9d51-7fca-4cab-b4e9-6efaf806fdf0.filesusr.com/ugd/d5b7a5_f5561ca21d4044b6bb17122125889aa3.pdf",
+"source": "E. Tournesac",
+"licence": ""
+},
+{
+"id": "x33ed6af99859",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Mathématiques|*|*",
+"titre": "Devoirs surveillés BCPST2",
+"url": "http://bcpst2.f1.free.fr/?Documents=maths",
+"source": "Lycée François 1er",
+"licence": ""
+},
+{
+"id": "xd511331b0d73",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Sciences de la vie et de la Terre|*|*",
+"titre": "Devoirs surveillés de SVT (contenus récents)",
+"url": "https://cahier-de-prepa.fr/bcpst2-ozenne/recent",
+"source": "Lycée Ozenne",
+"licence": ""
+},
+{
+"id": "x654cefb0dfd2",
+"cle": "ds|pt-physique-et-technologie|2e année|Mathématiques|*|*",
+"titre": "DS 1 — 2025-2026",
+"url": "http://pt.jfversailles.free.fr/maths/commun/DS1_PT_25_26.pdf",
+"source": "PT, Versailles",
+"licence": ""
+}
+]

@@ -471,10 +471,12 @@ h1 em{font-style:italic;color:var(--accent);}
     } else S.s = '';
     ues = extra.concat(ues);
     const nomsUe = uniq(ues.map(m => m.nom));
-    if (S.m && !nomsUe.includes(S.m) && !(PREPA && S.m === FEUILLES_M)) S.m = '';
+    const ds = PREPA && SCIENTIFIQUE.test(S.f);
+    if (S.m && !nomsUe.includes(S.m) && !(PREPA && S.m === FEUILLES_M) && !(ds && S.m === ANNALES_M)) S.m = '';
     const sujetsDe = nom => RANG.get(S.a).get(nom) || [];
     /* prépas : la matière choisie a sa propre page */
     if (PREPA && S.m === FEUILLES_M) return pageFeuilles();
+    if (ds && S.m === ANNALES_M) return pageFeuilles(true);
     if (PREPA && S.m) return pageMatiere(ues.find(m => m.nom === S.m), sujetsDe(S.m));
     const nA = nAn(S.a);
     let html = (PROG.sansAnnee && annees.length === 1 ? '' : carrouselRb('annees', annees, S.a, a => a, true)) +
@@ -511,7 +513,8 @@ h1 em{font-style:italic;color:var(--accent);}
     /* prépas : à côté des matières, toutes les feuilles d'exercices de l'année */
     if (PREPA) {
       const fin = html.indexOf('</div>', html.indexOf('class="grille ues"'));
-      html = html.slice(0, fin) + `<button type="button" class="mat" data-ue="${esc(FEUILLES_M)}"><span class="mat-nom">📝 ${esc(FEUILLES_M)}</span><span class="mat-n">Toute l'année</span></button>` + html.slice(fin);
+      html = html.slice(0, fin) + `<button type="button" class="mat" data-ue="${esc(FEUILLES_M)}"><span class="mat-nom">📝 ${esc(FEUILLES_M)}</span><span class="mat-n">Toute l'année</span></button>` +
+        (ds ? `<button type="button" class="mat" data-ue="${esc(ANNALES_M)}"><span class="mat-nom">🗂️ ${esc(ANNALES_M)}</span><span class="mat-n">Contrôles continus</span></button>` : '') + html.slice(fin);
     }
     if (PROG.source) html += `<p class="sub" style="text-align:center;margin-top:.8rem;font-size:.74rem">Programme : ${esc(PROG.source)}</p>`;
     $('nav').innerHTML = html;
@@ -599,6 +602,9 @@ h1 em{font-style:italic;color:var(--accent);}
      null = en cours de lecture, false = lecture impossible */
   const FEUILLES = {};
   const FEUILLES_M = 'Feuilles d\'exercices';
+  /* bouton « Annales » des prépas scientifiques : les contrôles continus de l'année, jamais de sujets de concours */
+  const ANNALES_M = 'Annales';
+  const SCIENTIFIQUE = /^(mpsi|mp2i|pcsi|ptsi|tsi|tpc|tb|bcpst|mp|mpi|pc|psi|pt|ats-ingenierie|ats-genie|ats-metiers-de-la-chimie)(-|$)/;
   const cleChapitre = (prefixe, c) => prefixe + (c.g || '') + '|' + c.t;
   function feuillesDe(prefixe) {
     if (prefixe in FEUILLES) return FEUILLES[prefixe];
@@ -660,12 +666,13 @@ h1 em{font-style:italic;color:var(--accent);}
   }
 
   /* toutes les feuilles d'une année, rangées par matière */
-  function pageFeuilles() {
-    const prefixe = [S.f, S.a, ''].join('|'), cleG = prefixe + 'Général||';
+  function pageFeuilles(controles) {
+    const nom = controles ? ANNALES_M : FEUILLES_M;
+    const prefixe = (controles ? 'ds|' : '') + [S.f, S.a, ''].join('|'), cleG = prefixe + 'Général||';
     const admin = !!(window.MB_AUTH && MB_AUTH.isAdmin());
     document.body.classList.add('page-matiere');
-    document.title = 'Polymathes — ' + FEUILLES_M + ' · ' + (NOMS[S.f] || '');
-    $('titre').innerHTML = esc(FEUILLES_M) + ' · <em>' + esc(S.a) + '</em>';
+    document.title = 'Polymathes — ' + nom + ' · ' + (NOMS[S.f] || '');
+    $('titre').innerHTML = esc(nom) + ' · <em>' + esc(S.a) + '</em>';
     const u = new URL(location.href); ['m', 't', 'c'].forEach(k => u.searchParams.delete(k));
     $('retour').textContent = '← Retour aux matières · ' + (NOMS[S.f] || S.f);
     $('retour').href = u;
@@ -674,7 +681,7 @@ h1 em{font-style:italic;color:var(--accent);}
     const toutes = feuillesDe(prefixe);
     const vues = new Set(), parMatiere = new Map();
     (toutes || []).forEach(x => {
-      const [, , matiere, , chapitre] = x.cle.split('|');
+      const [matiere, , chapitre] = x.cle.split('|').slice(controles ? 3 : 2);
       const k = matiere + '|' + (x.url || x.id);
       if (vues.has(k)) return;
       vues.add(k);
@@ -683,7 +690,7 @@ h1 em{font-style:italic;color:var(--accent);}
     });
     const etat = toutes === null ? '<p class="vide">Chargement…</p>'
       : toutes === false ? '<p class="vide">Impossible de lire les feuilles pour le moment. Recharge la page.</p>'
-      : !toutes.length ? '<p class="vide">Pas encore de feuille d\'exercices pour cette année.</p>'
+      : !toutes.length ? `<p class="vide">${controles ? 'Pas encore de contrôle continu' : 'Pas encore de feuille d\'exercices'} pour cette année.</p>`
       : [...parMatiere].map(([m, l]) => `<div class="bloc"><div class="bloc-titre">${esc(m)} · ${l.length}</div>` +
           l.map(([x, ch]) => ligneFeuille(x, admin, ch)).join('') + '</div>').join('');
     if (!$('zone') || $('zone').dataset.cle !== cleG) {
