@@ -69,9 +69,8 @@ h1 em{font-style:italic;color:var(--accent);}
 .fil .sep{opacity:.5;}
 .mat.vide-mat{opacity:.55;}
 /* prépas : onglets Chapitres / Annales de la matière choisie */
-.fiche-mat{margin-top:1.8rem;scroll-margin-top:1rem;}
-.fiche-titre{font-family:var(--serif);font-size:1.3rem;color:var(--accent);text-align:center;margin-bottom:.9rem;}
-.fiche-onglets{justify-content:center;margin-bottom:0;}
+.fiche-onglets{justify-content:center;margin:1.8rem 0 1.2rem;}
+.page-matiere .outils,.page-matiere #sous-titre{display:none;}
 .chap{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:.6rem 1rem 1rem;max-width:760px;margin:0 auto;}
 .chap-l,.chap-l ul{margin:0;padding:0 0 0 1.1rem;line-height:1.55;color:var(--text);font-size:.9rem;}
 .chap-l ul{padding:.15rem 0 .35rem 1rem;color:var(--muted);font-size:.82rem;}
@@ -305,6 +304,10 @@ h1 em{font-style:italic;color:var(--accent);}
 
   function tout() {
     const nomG = NOMS[G] || '';
+    document.body.classList.remove('page-matiere');
+    $('retour').textContent = '← Retour aux matières';
+    $('retour').href = G ? 'matieres.html#' + encodeURIComponent(G) : 'matieres.html';
+    $('retour').onclick = null;
     $('titre').innerHTML = S.f ? 'Annales · <em>' + esc(NOMS[S.f] || S.f) + '</em>' : 'Annales' + (nomG ? ' · <em>' + esc(nomG) + '</em>' : '');
     if ($('formation').value !== S.f && !$('formation').hidden) $('formation').value = S.f;
     if ($('q').value.trim()) return recherche();
@@ -456,6 +459,8 @@ h1 em{font-style:italic;color:var(--accent);}
     const nomsUe = uniq(ues.map(m => m.nom));
     if (S.m && !nomsUe.includes(S.m)) S.m = '';
     const sujetsDe = nom => RANG.get(S.a).get(nom) || [];
+    /* prépas : la matière choisie a sa propre page */
+    if (PREPA && S.m) return pageMatiere(ues.find(m => m.nom === S.m), sujetsDe(S.m));
     const nA = nAn(S.a);
     let html = (PROG.sansAnnee && annees.length === 1 ? '' : carrouselRb('annees', annees, S.a, a => a, true)) +
       `<p class="rb-legende">${nA ? nA + ' document' + (nA > 1 ? 's' : '') : 'pas encore de sujet'}</p>` +
@@ -463,17 +468,7 @@ h1 em{font-style:italic;color:var(--accent);}
     if (sous.length) html += carrouselRb('sous', sous, S.s, x => x, true);
     html += `<p class="rb-legende">${ues.filter(m => m.nom !== RECUEILS && m.nom !== AUTRE).length} ${PREPA ? 'matières' : 'UE'}</p>`;
     /* boutons des UE, groupés par semestre quand le programme le précise */
-    /* liste des chapitres du programme officiel (quand le programme en donne) */
-    const chapitres = m => {
-      let g = null, h = '';
-      (m.chapitres || []).forEach(c => {
-        if (c.g !== g) { g = c.g; h += `<li class="chap-g">${esc(g)}</li>`; }
-        h += `<li>${esc(c.t)}` + (c.s && c.s.length ? '<ul>' + c.s.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '') + '</li>';
-      });
-      return h ? `<div class="chap"><ul class="chap-l">${h}</ul></div>` : '';
-    };
-    const bouton = m => bouton1(m);
-    const bouton1 = m => {
+    const bouton = m => {
       const k = m.nom, l = sujetsDe(k), c = categorie(k);
       return `<button class="mat${l.length || PREPA ? '' : ' vide-mat'}${k === S.m ? ' on' : ''}" data-ue="${esc(k)}">` +
         (c === 'recueil' || c === 'autre' ? `<span class="c-cat cat-${c}" style="align-self:flex-start">${esc(CATEGORIES[c])}</span>` : '') +
@@ -537,28 +532,40 @@ h1 em{font-style:italic;color:var(--accent);}
     });
     nav.querySelectorAll('[data-ue]').forEach(b => b.onclick = () => {
       S.m = S.m === b.dataset.ue ? '' : b.dataset.ue; S.e = S.t = ''; montres = PAGE; pousser(); tout();
-      if (S.m) (nav.querySelector('.fiche-mat') || $('liste')).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (PREPA) window.scrollTo(0, 0);
+      else if (S.m) $('liste').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     if (!S.m) { $('liste').innerHTML = `<p class="vide">${PREPA ? 'Choisis une matière pour voir ses chapitres et ses annales.' : 'Choisis une UE pour voir ses sujets.'}</p>`; return; }
     const l = sujetsDe(S.m).slice().sort((a, b) => rangEp(a.epreuve) - rangEp(b.epreuve) || tri(b.session, a.session) || tri(a.titre, b.titre));
-    /* prépas : deux onglets sous les boutons, les chapitres puis les annales */
-    if (PREPA) {
-      const M = ues.find(m => m.nom === S.m) || {};
-      const onglet = (t, nom, n) => `<button type="button" role="tab" aria-selected="${S.t === t}" class="onglet${S.t === t ? ' on' : ''}" data-t="${t}">${nom}<span class="n">${n}</span></button>`;
-      if (S.t !== 'annales') S.t = '';
-      nav.insertAdjacentHTML('beforeend', `<div class="fiche-mat"><div class="fiche-titre">${esc(court(S.m))}</div>` +
-        `<div class="onglets fiche-onglets" role="tablist">${onglet('', 'Chapitres', (M.chapitres || []).length)}${onglet('annales', 'Annales', l.length)}</div></div>`);
-      nav.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.t = b.dataset.t; montres = PAGE; pousser(); tout(); });
-      if (!S.t) {
-        $('liste').innerHTML = chapitres(M) || '<p class="vide">La liste des chapitres de cette matière n\'est pas encore disponible.</p>';
-        return;
-      }
-    }
-    if (!l.length) {
-      $('liste').innerHTML = `<p class="vide">Pas encore de sujet pour « ${esc(court(S.m))} ».<br>Ils arrivent au fur et à mesure que nous les rassemblons.</p>`;
-      return;
-    }
     lister(l, e => court(S.m) + ' · ' + e.epreuve);
+  }
+
+  /* page d'une matière de prépa : un onglet Chapitres (programme officiel), un onglet Annales */
+  function pageMatiere(M, sujets) {
+    document.body.classList.add('page-matiere');
+    document.title = 'Polymathes — ' + S.m + ' · ' + (NOMS[S.f] || '');
+    $('titre').innerHTML = esc(S.m) + ' · <em>' + esc(S.a) + '</em>';
+    const retourner = () => { S.m = S.e = S.t = ''; montres = PAGE; pousser(); tout(); window.scrollTo(0, 0); };
+    const u = new URL(location.href); ['m', 'e', 't'].forEach(k => u.searchParams.delete(k));
+    $('retour').textContent = '← Retour aux matières · ' + (NOMS[S.f] || S.f);
+    $('retour').href = u;
+    $('retour').onclick = ev => { if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); retourner(); };
+    if (S.t !== 'annales') S.t = '';
+    const liste = (M && M.chapitres) || [];
+    const onglet = (t, nom, n) => `<button type="button" role="tab" aria-selected="${S.t === t}" class="onglet${S.t === t ? ' on' : ''}" data-t="${t}">${nom}<span class="n">${n}</span></button>`;
+    $('nav').innerHTML = `<div class="onglets fiche-onglets" role="tablist">${onglet('', 'Chapitres', liste.length)}${onglet('annales', 'Annales', sujets.length)}</div>`;
+    $('nav').querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.t = b.dataset.t; montres = PAGE; pousser(); tout(); });
+    if (S.t === 'annales') {
+      if (!sujets.length) { $('liste').innerHTML = '<p class="vide">Pas encore d\'annales pour cette matière.<br>Elles arrivent au fur et à mesure que nous les rassemblons.</p>'; return; }
+      return lister(sujets.slice().sort((a, b) => rangEp(a.epreuve) - rangEp(b.epreuve) || tri(b.session, a.session) || tri(a.titre, b.titre)), e => e.epreuve);
+    }
+    let g = null, h = '';
+    liste.forEach(c => {
+      if (c.g !== g) { g = c.g; h += `<li class="chap-g">${esc(g)}</li>`; }
+      h += `<li>${esc(c.t)}` + (c.s && c.s.length ? '<ul>' + c.s.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '') + '</li>';
+    });
+    $('liste').innerHTML = h ? `<div class="chap"><ul class="chap-l">${h}</ul></div>`
+      : '<p class="vide">La liste des chapitres de cette matière n\'est pas encore disponible.</p>';
   }
 
   function toutProg() {
