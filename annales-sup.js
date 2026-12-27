@@ -540,6 +540,62 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     }
   });
 
+  /* ── feuilles d'exercices par chapitre, ajoutées par l'administrateur ──
+     Le PDF est gardé en base : un redéploiement ne l'efface pas. La clé
+     « bouton|année|matière|semestre|chapitre » rattache la feuille. */
+  const pretFeuilles = pool.query(`
+    CREATE TABLE IF NOT EXISTS feuilles_exercices (
+      id      SERIAL PRIMARY KEY,
+      cle     TEXT NOT NULL,
+      titre   TEXT NOT NULL,
+      contenu BYTEA NOT NULL,
+      maj     TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )`).catch(e => console.error("annales-sup : table des feuilles —", e.message));
+  const panne = (res, e) => { console.error("[feuilles]", e.message); res.status(500).json({ error: "Erreur serveur, réessaie dans un instant." }); };
+
+  app.get("/annales-sup/feuilles", async (req, res) => {
+    try {
+      await pretFeuilles;
+      const r = await pool.query("SELECT id, cle, titre FROM feuilles_exercices WHERE starts_with(cle, $1) ORDER BY titre, id",
+        [String(req.query.prefixe || "")]);
+      res.set("Cache-Control", "private, no-store");
+      res.json({ feuilles: r.rows });
+    } catch (e) { panne(res, e); }
+  });
+
+  app.get("/annales-sup/feuilles/:id", async (req, res) => {
+    try {
+      await pretFeuilles;
+      const r = await pool.query("SELECT contenu FROM feuilles_exercices WHERE id = $1", [parseInt(req.params.id, 10) || 0]);
+      if (!r.rows.length) return res.status(404).send("Feuille inconnue.");
+      res.set("Content-Type", "application/pdf");
+      res.set("Content-Disposition", 'inline; filename="feuille-' + parseInt(req.params.id, 10) + '.pdf"');
+      res.set("Cache-Control", "private, no-cache");
+      res.send(r.rows[0].contenu);
+    } catch (e) { panne(res, e); }
+  });
+
+  app.post("/admin/feuilles", auth, requireAdmin, async (req, res) => {
+    try {
+      const { cle, titre, pdf_base64 } = req.body || {};
+      if (!cle || !String(titre || "").trim() || !pdf_base64) return res.status(400).json({ error: "Il faut un titre et un PDF." });
+      const buf = Buffer.from(String(pdf_base64).replace(/^data:.*?base64,/, ""), "base64");
+      if (buf.slice(0, 4).toString() !== "%PDF") return res.status(400).json({ error: "Le fichier n'est pas un PDF." });
+      await pretFeuilles;
+      const r = await pool.query("INSERT INTO feuilles_exercices (cle, titre, contenu) VALUES ($1,$2,$3) RETURNING id",
+        [String(cle).slice(0, 600), String(titre).trim().slice(0, 200), buf]);
+      res.json({ id: r.rows[0].id });
+    } catch (e) { panne(res, e); }
+  });
+
+  app.delete("/admin/feuilles/:id", auth, requireAdmin, async (req, res) => {
+    try {
+      await pretFeuilles;
+      await pool.query("DELETE FROM feuilles_exercices WHERE id = $1", [parseInt(req.params.id, 10) || 0]);
+      res.json({ ok: true });
+    } catch (e) { panne(res, e); }
+  });
+
   /* ── administration : copie de tout le catalogue en tâche de fond ── */
   let travail = null;
   app.post("/admin/annales-sup/copier", auth, requireAdmin, async (req, res) => {

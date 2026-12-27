@@ -569,7 +569,7 @@ app.use(async (req, res, next) => {
 });
 
 /* Les sujets du supérieur sortent de la base et non de public/ : même règle. */
-app.use(["/annales-sup/f", "/annales-sup/catalogue", "/annales-sup/programme", "/annales-sup/comptes"],
+app.use(["/annales-sup/f", "/annales-sup/catalogue", "/annales-sup/programme", "/annales-sup/comptes", "/annales-sup/feuilles"],
   async (req, res, next) => {
     try {
       if (await sessionDe(jetonDuCookie(req))) return next();

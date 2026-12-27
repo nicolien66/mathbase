@@ -71,6 +71,20 @@ h1 em{font-style:italic;color:var(--accent);}
 /* prépas : onglets Chapitres / Annales de la matière choisie */
 .fiche-onglets{justify-content:center;margin:1.8rem 0 1.2rem;}
 .page-matiere .outils,.page-matiere #sous-titre{display:none;}
+.chap-l > li > .chap-btn{display:block;width:100%;text-align:left;background:transparent;border:1px solid var(--border);border-radius:10px;
+  padding:.55rem .8rem;margin:.3rem 0;color:var(--text);font:inherit;cursor:pointer;}
+.chap-btn:hover{border-color:var(--accent);background:var(--surface2);}
+.chap-btn small{display:block;color:var(--muted);font-size:.78rem;line-height:1.5;margin-top:.15rem;}
+.chap-btn .chap-n{float:right;margin-left:.6rem;font-family:var(--mono);font-size:.68rem;color:var(--accent);}
+.chap .chap-l.boutons{list-style:none;padding:0;}
+.boutons .chap-g{margin-left:0;}
+.page-zone{max-width:760px;margin:1.6rem auto 0;}
+.sous-parties{color:var(--muted);font-size:.85rem;line-height:1.6;margin:0 0 1rem;padding-left:1.1rem;}
+.ajout{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;border:1px dashed var(--border2);border-radius:12px;padding:.9rem 1rem;margin-top:1.4rem;}
+.ajout b{flex-basis:100%;font-size:.85rem;font-weight:500;}
+.ajout input{font:inherit;font-size:.85rem;color:var(--text);background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:.45rem .7rem;max-width:100%;}
+.ajout input[type=text]{flex:1;min-width:200px;}
+.ajout p{flex-basis:100%;margin:0;font-size:.8rem;color:var(--muted);}
 .chap{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:.6rem 1rem 1rem;max-width:760px;margin:0 auto;}
 .chap-l,.chap-l ul{margin:0;padding:0 0 0 1.1rem;line-height:1.55;color:var(--text);font-size:.9rem;}
 .chap-l ul{padding:.15rem 0 .35rem 1rem;color:var(--muted);font-size:.82rem;}
@@ -121,7 +135,7 @@ h1 em{font-style:italic;color:var(--accent);}
 .mat.vide-mat:hover{opacity:.85;}
 .etab{font-size:.74rem;color:var(--muted);}
 /* lecteur */
-.lecteur{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;display:none;flex-direction:column;}
+.lecteur{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:100;display:none;flex-direction:column;}
 .lecteur.on{display:flex;}
 .lecteur-barre{display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;background:var(--surface);border-bottom:1px solid var(--border2);}
 .lecteur-titre{flex:1;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -170,14 +184,14 @@ h1 em{font-style:italic;color:var(--accent);}
   if (G) $('retour').href = 'matieres.html#' + encodeURIComponent(G);
 
   /* état de la navigation, gardé dans l'adresse pour que « retour » du navigateur marche */
-  const S = { f: P.get('f') || '', a: P.get('a') || '', o: P.get('o') || '', s: P.get('s') || '', m: P.get('m') || '', e: P.get('e') || '', t: P.get('t') || '' };
+  const S = { f: P.get('f') || '', a: P.get('a') || '', o: P.get('o') || '', s: P.get('s') || '', m: P.get('m') || '', e: P.get('e') || '', t: P.get('t') || '', c: P.get('c') || '' };
   let TOUT = [], NOMS = {}, PAGE = 60, montres = PAGE;
   function pousser(remplacer) {
     const u = new URL(location.href);
-    ['f', 'a', 'o', 's', 'm', 'e', 't'].forEach(k => S[k] ? u.searchParams.set(k, S[k]) : u.searchParams.delete(k));
+    ['f', 'a', 'o', 's', 'm', 'e', 't', 'c'].forEach(k => S[k] ? u.searchParams.set(k, S[k]) : u.searchParams.delete(k));
     (remplacer ? history.replaceState : history.pushState).call(history, { ...S }, '', u);
   }
-  window.addEventListener('popstate', ev => { if (ev.state) { Object.assign(S, ev.state); montres = PAGE; tout(); } });
+  window.addEventListener('popstate', ev => { if (ev.state) { Object.assign(S, { c: '' }, ev.state); montres = PAGE; tout(); } });
 
   /* ordre des années : L1, L2, L3, puis le reste dans l'ordre du catalogue */
   const ORDRE_EPREUVES = ['Contrôle continu', 'Partiel', 'Examen', 'Rattrapage (2e session)', 'Exercices (TD)', 'Examen national',
@@ -531,7 +545,7 @@ h1 em{font-style:italic;color:var(--accent);}
       });
     });
     nav.querySelectorAll('[data-ue]').forEach(b => b.onclick = () => {
-      S.m = S.m === b.dataset.ue ? '' : b.dataset.ue; S.e = S.t = ''; montres = PAGE; pousser(); tout();
+      S.m = S.m === b.dataset.ue ? '' : b.dataset.ue; S.e = S.t = S.c = ''; montres = PAGE; pousser(); tout();
       if (PREPA) window.scrollTo(0, 0);
       else if (S.m) $('liste').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -545,13 +559,16 @@ h1 em{font-style:italic;color:var(--accent);}
     document.body.classList.add('page-matiere');
     document.title = 'Polymathes — ' + S.m + ' · ' + (NOMS[S.f] || '');
     $('titre').innerHTML = esc(S.m) + ' · <em>' + esc(S.a) + '</em>';
-    const retourner = () => { S.m = S.e = S.t = ''; montres = PAGE; pousser(); tout(); window.scrollTo(0, 0); };
-    const u = new URL(location.href); ['m', 'e', 't'].forEach(k => u.searchParams.delete(k));
+    const retourner = () => { S.m = S.e = S.t = S.c = ''; montres = PAGE; pousser(); tout(); window.scrollTo(0, 0); };
+    const u = new URL(location.href); ['m', 'e', 't', 'c'].forEach(k => u.searchParams.delete(k));
     $('retour').textContent = '← Retour aux matières · ' + (NOMS[S.f] || S.f);
     $('retour').href = u;
     $('retour').onclick = ev => { if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); retourner(); };
     if (S.t !== 'annales') S.t = '';
     const liste = (M && M.chapitres) || [];
+    const prefixe = [S.f, S.a, S.m, ''].join('|');
+    if (!S.t && S.c && liste[+S.c]) return pageChapitre(liste[+S.c], prefixe);
+    S.c = '';
     const onglet = (t, nom, n) => `<button type="button" role="tab" aria-selected="${S.t === t}" class="onglet${S.t === t ? ' on' : ''}" data-t="${t}">${nom}<span class="n">${n}</span></button>`;
     $('nav').innerHTML = `<div class="onglets fiche-onglets" role="tablist">${onglet('', 'Chapitres', liste.length)}${onglet('annales', 'Annales', sujets.length)}</div>`;
     $('nav').querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.t = b.dataset.t; montres = PAGE; pousser(); tout(); });
@@ -559,13 +576,95 @@ h1 em{font-style:italic;color:var(--accent);}
       if (!sujets.length) { $('liste').innerHTML = '<p class="vide">Pas encore d\'annales pour cette matière.<br>Elles arrivent au fur et à mesure que nous les rassemblons.</p>'; return; }
       return lister(sujets.slice().sort((a, b) => rangEp(a.epreuve) - rangEp(b.epreuve) || tri(b.session, a.session) || tri(a.titre, b.titre)), e => e.epreuve);
     }
+    const feuilles = liste.length ? feuillesDe(prefixe) : [];
     let g = null, h = '';
-    liste.forEach(c => {
+    liste.forEach((c, i) => {
       if (c.g !== g) { g = c.g; h += `<li class="chap-g">${esc(g)}</li>`; }
-      h += `<li>${esc(c.t)}` + (c.s && c.s.length ? '<ul>' + c.s.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '') + '</li>';
+      const n = (feuilles || []).filter(x => x.cle === cleChapitre(prefixe, c)).length;
+      h += `<li><button type="button" class="chap-btn" data-c="${i}">` + (n ? `<span class="chap-n">${n} feuille${n > 1 ? 's' : ''}</span>` : '') +
+        esc(c.t) + (c.s || []).map(x => `<small>${esc(x)}</small>`).join('') + '</button></li>';
     });
-    $('liste').innerHTML = h ? `<div class="chap"><ul class="chap-l">${h}</ul></div>`
+    $('liste').innerHTML = h ? `<div class="chap"><ul class="chap-l boutons">${h}</ul></div>`
       : '<p class="vide">La liste des chapitres de cette matière n\'est pas encore disponible.</p>';
+    $('liste').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.c = b.dataset.c; pousser(); tout(); window.scrollTo(0, 0); });
+  }
+
+  /* feuilles d'exercices d'une matière : lues une fois, puis la page est redessinée.
+     null = en cours de lecture, false = lecture impossible */
+  const FEUILLES = {};
+  const cleChapitre = (prefixe, c) => prefixe + (c.g || '') + '|' + c.t;
+  function feuillesDe(prefixe) {
+    if (prefixe in FEUILLES) return FEUILLES[prefixe];
+    FEUILLES[prefixe] = null;
+    fetch('/annales-sup/feuilles?prefixe=' + encodeURIComponent(prefixe))
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(d => d.feuilles, () => false)
+      .then(l => { FEUILLES[prefixe] = l; tout(); if (l === false) delete FEUILLES[prefixe]; });
+    return null;
+  }
+
+  /* page d'un chapitre : ses feuilles d'exercices ; l'administrateur en ajoute et en retire */
+  function pageChapitre(c, prefixe) {
+    const cleC = cleChapitre(prefixe, c);
+    const admin = !!(window.MB_AUTH && MB_AUTH.isAdmin());
+    document.title = 'Polymathes — ' + c.t;
+    $('titre').innerHTML = esc(c.t) + ' · <em>' + esc(S.m) + '</em>';
+    const u = new URL(location.href); u.searchParams.delete('c');
+    $('retour').textContent = '← Retour aux chapitres · ' + S.m + ', ' + S.a;
+    $('retour').href = u;
+    $('retour').onclick = ev => { if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); S.c = ''; pousser(); tout(); window.scrollTo(0, 0); };
+    $('nav').innerHTML = '';
+    const toutes = feuillesDe(prefixe);
+    const l = (toutes || []).filter(x => x.cle === cleC);
+    const etat = toutes === null ? '<p class="vide">Chargement…</p>'
+      : toutes === false ? '<p class="vide">Impossible de lire les feuilles pour le moment. Recharge la page.</p>'
+      : !l.length ? '<p class="vide">Pas encore de feuille d\'exercices pour ce chapitre.</p>'
+      : '<div class="bloc"><div class="bloc-titre">Feuilles d\'exercices</div>' + l.map(x =>
+          `<div class="sujet"><div class="sujet-ic">📝</div><div class="sujet-txt"><div class="sujet-titre">${esc(x.titre)}</div></div>` +
+          `<button class="btn" data-voir="${x.id}">Ouvrir</button>` + (admin ? `<button class="btn" data-suppr="${x.id}">Supprimer</button>` : '') + '</div>').join('') + '</div>';
+    /* le formulaire reste en place quand la liste se redessine */
+    if (!$('zone') || $('zone').dataset.cle !== cleC) {
+      $('liste').innerHTML = `<div class="page-zone" id="zone" data-cle="${esc(cleC)}">` +
+        (c.s && c.s.length ? '<ul class="sous-parties">' + c.s.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '') +
+        '<div id="zone-feuilles"></div>' +
+        (admin ? '<form class="ajout" id="ajout"><b>Ajouter une feuille (PDF, 15 Mo au plus)</b><input type="text" id="ajout-titre" placeholder="Titre de la feuille" maxlength="200" required>' +
+          '<input type="file" id="ajout-pdf" accept="application/pdf,.pdf" required><button class="btn" type="submit">Ajouter</button><p id="ajout-msg" role="status"></p></form>' : '') +
+        '</div>';
+      if (admin) brancherAjout(cleC, prefixe);
+    }
+    $('zone-feuilles').innerHTML = etat;
+    $('zone-feuilles').querySelectorAll('[data-voir]').forEach(b => b.onclick = () => ouvrirFeuille(l.find(x => String(x.id) === b.dataset.voir)));
+    $('zone-feuilles').querySelectorAll('[data-suppr]').forEach(b => b.onclick = () => {
+      if (!confirm('Supprimer cette feuille ?')) return;
+      MB_AUTH.apiFetch('/admin/feuilles/' + b.dataset.suppr, { method: 'DELETE' })
+        .then(r => { if (!r.ok) throw 0; delete FEUILLES[prefixe]; tout(); })
+        .catch(() => alert('La suppression a échoué.'));
+    });
+  }
+
+  function brancherAjout(cleC, prefixe) {
+    const dire = t => { if ($('ajout-msg')) $('ajout-msg').textContent = t; };
+    $('ajout-pdf').onchange = () => { const f = $('ajout-pdf').files[0]; if (f && !$('ajout-titre').value) $('ajout-titre').value = f.name.replace(/\.pdf$/i, ''); };
+    $('ajout').onsubmit = ev => {
+      ev.preventDefault();
+      const form = $('ajout'), bouton = form.querySelector('button'), f = $('ajout-pdf').files[0], titre = $('ajout-titre').value.trim();
+      if (!f || !titre) return dire('Il faut un titre et un PDF.');
+      if (f.size > 15 * 1024 * 1024) return dire('Ce PDF dépasse 15 Mo.');
+      bouton.disabled = true; dire('Envoi…');
+      const lecteur = new FileReader();
+      lecteur.onload = () => MB_AUTH.apiFetch('/admin/feuilles', { method: 'POST', body: JSON.stringify({ cle: cleC, titre, pdf_base64: lecteur.result }) })
+        .then(r => r.json().catch(() => ({})).then(d => { if (!r.ok) throw new Error(d.error || 'Erreur ' + r.status); }))
+        .then(() => { form.reset(); dire('Feuille ajoutée.'); delete FEUILLES[prefixe]; tout(); })
+        .catch(e => dire('Échec : ' + e.message))
+        .finally(() => { bouton.disabled = false; });
+      lecteur.readAsDataURL(f);
+    };
+  }
+
+  function ouvrirFeuille(x) {
+    if (!x) return;
+    const src = '/annales-sup/feuilles/' + x.id;
+    afficher(x.titre, src, '');
   }
 
   function toutProg() {
@@ -721,10 +820,13 @@ h1 em{font-style:italic;color:var(--accent);}
   /* lecteur : le PDF s'affiche dans la page ; la première ouverture copie le fichier sur le site */
   function ouvrir(e) {
     if (!e) return;
-    const src = '/annales-sup/f/' + encodeURIComponent(e.id);
-    $('lecteur-titre').textContent = e.titre + (e.session ? ' — ' + e.session : '');
+    afficher(e.titre + (e.session ? ' — ' + e.session : ''), '/annales-sup/f/' + encodeURIComponent(e.id), e.url);
+  }
+  function afficher(titre, src, source) {
+    $('lecteur-titre').textContent = titre;
     $('lecteur-telecharger').href = src;
-    $('lecteur-source').href = e.url;
+    $('lecteur-source').href = source || '#';
+    $('lecteur-source').style.display = source ? '' : 'none';
     $('lecteur-attente').style.display = '';
     $('lecteur-cadre').onload = () => { $('lecteur-attente').style.display = 'none'; };
     $('lecteur-cadre').src = src;
