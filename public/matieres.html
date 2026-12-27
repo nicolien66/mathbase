@@ -119,6 +119,12 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
 .bac-options{font-size:.72rem;color:var(--muted);line-height:1.35;}
 .bac-badge{flex:none;font-family:var(--mono);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
   border:1px solid var(--border2);border-radius:999px;padding:.15rem .45rem;}
+/* Licences : quatre domaines ; survol = liste des mentions, clic = leurs boutons s'affichent dessous */
+.lic-btn.actif{border-color:var(--accent);background:var(--surface2);box-shadow:inset 0 0 0 1px var(--accent);}
+.lic-liste{list-style:none;margin:0;padding:.2rem .3rem;display:grid;gap:.1rem;}
+.lic-liste li{font-size:.82rem;line-height:1.4;padding:.2rem .35rem;border-radius:7px;}
+.lic-titre{font-family:var(--serif);font-size:1.1rem;margin:0 0 .8rem;}
+.lic-zone:empty{display:none;}
 /* écrans tactiles et petits écrans : la liste se déplie dans le flux */
 @media (hover:none),(max-width:600px){
   .famille-panneau{position:static;max-height:none;box-shadow:none;}
@@ -688,7 +694,13 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
       ]},
     ]},
     { titre: "BTS", note: "Les spécialités de brevet de technicien supérieur (bac +2), par secteur : commerce, industrie, bâtiment, santé, arts, agricole.", matieres: BTS },
-    { titre: "Licences", note: "Les mentions de licence générale de l'université, par domaine : droit-économie-gestion, sciences humaines et sociales, arts-lettres-langues, sciences-technologies-santé.", matieres: LICENCES },
+    { titre: "Licences", note: "Les mentions de licence générale de l'université, rangées en quatre domaines : clique sur un domaine pour afficher ses licences, ou passe la souris dessus pour en voir la liste.", matieres: LICENCES,
+      regroupes: [
+        { titre: "Droit, économie, gestion", icone: "⚖️", couleur: DEG },
+        { titre: "Sciences humaines et sociales", icone: "🧠", couleur: SHS },
+        { titre: "Arts, lettres, langues", icone: "🎭", couleur: ALL },
+        { titre: "Sciences, technologies, santé", icone: "🔬", couleur: STS },
+      ] },
     { titre: "BUT (ex-DUT)", note: "Le bachelor universitaire de technologie, préparé en trois ans en IUT. Il a remplacé le DUT en 2021 ; les 24 spécialités sont les mêmes (le DUT reste délivré après deux ans).", matieres: BUT },
     { titre: "Médecine", matieres: [
       { nom:"Médecine", icone:"🩺", couleur:"#7aa8c8",
@@ -856,6 +868,68 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
        une partie qui n'a plus rien à montrer disparaît avec son entrée du carrousel */
     let visibles = 0;
     const poser = (hoteG, el) => { if (el) { hoteG.appendChild(el); visibles++; } };
+    /* Licences : quatre grands boutons (domaines). Survol : la liste des licences du
+       domaine ; clic : leurs boutons s'affichent sous les quatre domaines. */
+    if (g.regroupes) {
+      const grilleD = document.createElement('div');
+      grilleD.className = 'grid-familles';
+      const zone = document.createElement('div');
+      zone.className = 'lic-zone';
+      zone.style.marginTop = '1.6rem';
+      zone.setAttribute('aria-live', 'polite');
+      let actif = null;
+      g.regroupes.forEach((r, k) => {
+        const els = g.matieres.filter(m => m.couleur === r.couleur)
+          .map((m, i) => ({ m, el: carte(m, i) })).filter(x => x.el);
+        if (!els.length) return;   /* élève : domaine sans licence ouverte → absent */
+        const el = document.createElement('div');
+        el.className = 'famille';
+        el.style.animationDelay = Math.min(k * 35, 500) + 'ms';
+        el.innerHTML =
+          `<button type="button" class="famille-btn lic-btn" aria-pressed="false" style="border-top-color:${r.couleur}" title="${r.titre}">`
+          + `<span class="famille-icone">${r.icone}</span>`
+          + `<span class="famille-nom">${r.titre}</span>`
+          + `<span class="famille-pied"><span class="famille-n">${els.length} licence${els.length > 1 ? 's' : ''}</span>`
+          + `<span class="bac-badge">Voir les licences</span></span></button>`
+          + `<button type="button" class="famille-fleche" aria-expanded="false" aria-label="Liste des licences : ${r.titre}">›</button>`
+          + `<div class="famille-panneau"><ul class="lic-liste">`
+          + els.map(x => `<li>${x.m.icone} ${x.m.nom}</li>`).join('')
+          + `</ul></div>`;
+        const btn = el.querySelector('.lic-btn');
+        const afficher = oui => {
+          if (actif && actif.el !== el) { actif.btn.classList.remove('actif'); actif.btn.setAttribute('aria-pressed', 'false'); }
+          zone.replaceChildren();
+          if (oui) {
+            const titre = document.createElement('p');
+            titre.className = 'lic-titre';
+            titre.textContent = r.titre + ' · ' + els.length + ' licence' + (els.length > 1 ? 's' : '');
+            const grid = document.createElement('div');
+            grid.className = 'grid';
+            els.forEach(x => grid.appendChild(x.el));
+            zone.append(titre, grid);
+          }
+          btn.classList.toggle('actif', oui);
+          btn.setAttribute('aria-pressed', oui ? 'true' : 'false');
+          actif = oui ? { el, btn } : null;
+          ouvrir(el, false);
+          if (oui) zone.scrollIntoView({ block: 'nearest' });
+        };
+        btn.onclick = () => afficher(!(actif && actif.el === el));
+        el.querySelector('.famille-fleche').onclick = e => { e.stopPropagation(); ouvrir(el, !el.classList.contains('ouvert')); };
+        if (SURVOL) {
+          let t;
+          el.addEventListener('mouseenter', () => { clearTimeout(t); ouvrir(el, true); });
+          el.addEventListener('mouseleave', () => { t = setTimeout(() => ouvrir(el, false), 140); });
+        }
+        el.addEventListener('focusin', e => { if (!el.dataset.ferme && e.target.matches(':focus-visible')) ouvrir(el, true); delete el.dataset.ferme; });
+        el.addEventListener('focusout', e => { if (!el.contains(e.relatedTarget)) ouvrir(el, false); });
+        el.addEventListener('keydown', e => { if (e.key === 'Escape') { ouvrir(el, false); el.dataset.ferme = '1'; btn.focus(); } });
+        poser(grilleD, el);
+      });
+      if (grilleD.children.length) { sec.appendChild(grilleD); sec.appendChild(zone); }
+      if (visibles) hote.appendChild(sec);
+      return;
+    }
     if (g.familles) {
       if (g.matieres && g.matieres.length) {
         const tete = document.createElement('div');
