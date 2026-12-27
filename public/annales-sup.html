@@ -68,13 +68,14 @@ h1 em{font-style:italic;color:var(--accent);}
 .fil button:hover{text-decoration:underline;}
 .fil .sep{opacity:.5;}
 .mat.vide-mat{opacity:.55;}
-.mat-bloc{display:flex;flex-direction:column;gap:.35rem;align-self:start;}
-.mat-bloc>.mat{width:100%;box-sizing:border-box;}
-.chap{border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:.8rem;}
-.chap>summary{cursor:pointer;padding:.5rem .8rem;color:var(--accent);font-family:var(--mono);font-size:.68rem;}
-.chap-l,.chap-l ul{margin:0;padding:0 .8rem .6rem 1.6rem;line-height:1.45;color:var(--text);}
-.chap-l ul{padding:.15rem 0 .2rem .9rem;color:var(--muted);font-size:.76rem;}
-.chap-g{list-style:none;margin:.6rem 0 .2rem -.8rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+/* prépas : onglets Chapitres / Annales de la matière choisie */
+.fiche-mat{margin-top:1.8rem;scroll-margin-top:1rem;}
+.fiche-titre{font-family:var(--serif);font-size:1.3rem;color:var(--accent);text-align:center;margin-bottom:.9rem;}
+.fiche-onglets{justify-content:center;margin-bottom:0;}
+.chap{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:.6rem 1rem 1rem;max-width:760px;margin:0 auto;}
+.chap-l,.chap-l ul{margin:0;padding:0 0 0 1.1rem;line-height:1.55;color:var(--text);font-size:.9rem;}
+.chap-l ul{padding:.15rem 0 .35rem 1rem;color:var(--muted);font-size:.82rem;}
+.chap-g{list-style:none;margin:1rem 0 .3rem -1.1rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
 /* carrousels de la page Maths (style.css), repris tels quels */
 .rubriques { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.6rem;
   max-width:760px; margin:0 auto; padding:1.2rem 0 .2rem; }
@@ -170,11 +171,11 @@ h1 em{font-style:italic;color:var(--accent);}
   if (G) $('retour').href = 'matieres.html#' + encodeURIComponent(G);
 
   /* état de la navigation, gardé dans l'adresse pour que « retour » du navigateur marche */
-  const S = { f: P.get('f') || '', a: P.get('a') || '', o: P.get('o') || '', s: P.get('s') || '', m: P.get('m') || '', e: P.get('e') || '' };
+  const S = { f: P.get('f') || '', a: P.get('a') || '', o: P.get('o') || '', s: P.get('s') || '', m: P.get('m') || '', e: P.get('e') || '', t: P.get('t') || '' };
   let TOUT = [], NOMS = {}, PAGE = 60, montres = PAGE;
   function pousser(remplacer) {
     const u = new URL(location.href);
-    ['f', 'a', 'o', 's', 'm', 'e'].forEach(k => S[k] ? u.searchParams.set(k, S[k]) : u.searchParams.delete(k));
+    ['f', 'a', 'o', 's', 'm', 'e', 't'].forEach(k => S[k] ? u.searchParams.set(k, S[k]) : u.searchParams.delete(k));
     (remplacer ? history.replaceState : history.pushState).call(history, { ...S }, '', u);
   }
   window.addEventListener('popstate', ev => { if (ev.state) { Object.assign(S, ev.state); montres = PAGE; tout(); } });
@@ -462,23 +463,19 @@ h1 em{font-style:italic;color:var(--accent);}
     if (sous.length) html += carrouselRb('sous', sous, S.s, x => x, true);
     html += `<p class="rb-legende">${ues.filter(m => m.nom !== RECUEILS && m.nom !== AUTRE).length} ${PREPA ? 'matières' : 'UE'}</p>`;
     /* boutons des UE, groupés par semestre quand le programme le précise */
-    /* liste dépliable des chapitres du programme officiel (quand le programme en donne) */
+    /* liste des chapitres du programme officiel (quand le programme en donne) */
     const chapitres = m => {
-      if (!m.chapitres || !m.chapitres.length) return '';
       let g = null, h = '';
-      m.chapitres.forEach(c => {
+      (m.chapitres || []).forEach(c => {
         if (c.g !== g) { g = c.g; h += `<li class="chap-g">${esc(g)}</li>`; }
         h += `<li>${esc(c.t)}` + (c.s && c.s.length ? '<ul>' + c.s.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '') + '</li>';
       });
-      return `<details class="chap"><summary>Chapitres (${m.chapitres.length})</summary><ul class="chap-l">${h}</ul></details>`;
+      return h ? `<div class="chap"><ul class="chap-l">${h}</ul></div>` : '';
     };
-    const bouton = m => {
-      const ch = chapitres(m);
-      return ch ? `<div class="mat-bloc">${bouton1(m)}${ch}</div>` : bouton1(m);
-    };
+    const bouton = m => bouton1(m);
     const bouton1 = m => {
       const k = m.nom, l = sujetsDe(k), c = categorie(k);
-      return `<button class="mat${l.length ? '' : ' vide-mat'}${k === S.m ? ' on' : ''}" data-ue="${esc(k)}">` +
+      return `<button class="mat${l.length || PREPA ? '' : ' vide-mat'}${k === S.m ? ' on' : ''}" data-ue="${esc(k)}">` +
         (c === 'recueil' || c === 'autre' ? `<span class="c-cat cat-${c}" style="align-self:flex-start">${esc(CATEGORIES[c])}</span>` : '') +
         `<span class="mat-nom">${esc(parParcours ? k : court(k))}</span>` +
         `<span class="mat-n">${l.length ? '📚 ' + l.length + ' document' + (l.length > 1 ? 's' : '') : '<span style="color:var(--muted)">Pas encore de sujet</span>'}</span></button>`;
@@ -516,7 +513,7 @@ h1 em{font-style:italic;color:var(--accent);}
       const v = liste[(liste.indexOf(courant(id)) + pas + n) % n];
       SENS[id] = pas;
       if (id === 'annees') { S.a = v; S.o = S.s = ''; } else if (id === 'blocs') { S.o = v; S.s = ''; } else S.s = v;
-      S.m = S.e = ''; montres = PAGE; pousser(); tout();
+      S.m = S.e = S.t = ''; montres = PAGE; pousser(); tout();
       const f = document.querySelector(`[data-fenetre="${id}"]`); if (f) f.focus({ preventScroll: true });
     };
     const nav = $('nav');
@@ -539,11 +536,24 @@ h1 em{font-style:italic;color:var(--accent);}
       });
     });
     nav.querySelectorAll('[data-ue]').forEach(b => b.onclick = () => {
-      S.m = S.m === b.dataset.ue ? '' : b.dataset.ue; S.e = ''; montres = PAGE; pousser(); tout();
-      if (S.m) $('liste').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      S.m = S.m === b.dataset.ue ? '' : b.dataset.ue; S.e = S.t = ''; montres = PAGE; pousser(); tout();
+      if (S.m) (nav.querySelector('.fiche-mat') || $('liste')).scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    if (!S.m) { $('liste').innerHTML = `<p class="vide">Choisis une ${PREPA ? 'matière' : 'UE'} pour voir ses sujets.</p>`; return; }
+    if (!S.m) { $('liste').innerHTML = `<p class="vide">${PREPA ? 'Choisis une matière pour voir ses chapitres et ses annales.' : 'Choisis une UE pour voir ses sujets.'}</p>`; return; }
     const l = sujetsDe(S.m).slice().sort((a, b) => rangEp(a.epreuve) - rangEp(b.epreuve) || tri(b.session, a.session) || tri(a.titre, b.titre));
+    /* prépas : deux onglets sous les boutons, les chapitres puis les annales */
+    if (PREPA) {
+      const M = ues.find(m => m.nom === S.m) || {};
+      const onglet = (t, nom, n) => `<button type="button" role="tab" aria-selected="${S.t === t}" class="onglet${S.t === t ? ' on' : ''}" data-t="${t}">${nom}<span class="n">${n}</span></button>`;
+      if (S.t !== 'annales') S.t = '';
+      nav.insertAdjacentHTML('beforeend', `<div class="fiche-mat"><div class="fiche-titre">${esc(court(S.m))}</div>` +
+        `<div class="onglets fiche-onglets" role="tablist">${onglet('', 'Chapitres', (M.chapitres || []).length)}${onglet('annales', 'Annales', l.length)}</div></div>`);
+      nav.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.t = b.dataset.t; montres = PAGE; pousser(); tout(); });
+      if (!S.t) {
+        $('liste').innerHTML = chapitres(M) || '<p class="vide">La liste des chapitres de cette matière n\'est pas encore disponible.</p>';
+        return;
+      }
+    }
     if (!l.length) {
       $('liste').innerHTML = `<p class="vide">Pas encore de sujet pour « ${esc(court(S.m))} ».<br>Ils arrivent au fur et à mesure que nous les rassemblons.</p>`;
       return;
