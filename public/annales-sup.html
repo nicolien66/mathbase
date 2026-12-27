@@ -162,6 +162,7 @@ h1 em{font-style:italic;color:var(--accent);}
   const $ = id => document.getElementById(id);
   const P = new URLSearchParams(location.search);
   const G = P.get('g') || '';
+  const PREPA = G === 'classes-preparatoires-cpge';
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const sansAccent = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const cle = t => sansAccent(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -459,7 +460,7 @@ h1 em{font-style:italic;color:var(--accent);}
       `<p class="rb-legende">${nA ? nA + ' document' + (nA > 1 ? 's' : '') : 'pas encore de sujet'}</p>` +
       carrouselRb('blocs', idsBlocs, S.o, nomBloc, false);
     if (sous.length) html += carrouselRb('sous', sous, S.s, x => x, true);
-    html += `<p class="rb-legende">${ues.filter(m => m.nom !== RECUEILS && m.nom !== AUTRE).length} UE</p>`;
+    html += `<p class="rb-legende">${ues.filter(m => m.nom !== RECUEILS && m.nom !== AUTRE).length} ${PREPA ? 'matières' : 'UE'}</p>`;
     /* boutons des UE, groupés par semestre quand le programme le précise */
     /* liste dépliable des chapitres du programme officiel (quand le programme en donne) */
     const chapitres = m => {
@@ -541,7 +542,7 @@ h1 em{font-style:italic;color:var(--accent);}
       S.m = S.m === b.dataset.ue ? '' : b.dataset.ue; S.e = ''; montres = PAGE; pousser(); tout();
       if (S.m) $('liste').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    if (!S.m) { $('liste').innerHTML = '<p class="vide">Choisis une UE pour voir ses sujets.</p>'; return; }
+    if (!S.m) { $('liste').innerHTML = `<p class="vide">Choisis une ${PREPA ? 'matière' : 'UE'} pour voir ses sujets.</p>`; return; }
     const l = sujetsDe(S.m).slice().sort((a, b) => rangEp(a.epreuve) - rangEp(b.epreuve) || tri(b.session, a.session) || tri(a.titre, b.titre));
     if (!l.length) {
       $('liste').innerHTML = `<p class="vide">Pas encore de sujet pour « ${esc(court(S.m))} ».<br>Ils arrivent au fur et à mesure que nous les rassemblons.</p>`;
