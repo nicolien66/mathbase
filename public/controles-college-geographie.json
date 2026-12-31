@@ -1,1 +1,162 @@
-{"sources":{"hg":{"nom":"HISTOgraphie — évaluations par contrat de confiance","page":{"6e":"https://histographie.net/evaluation-par-contrat-de-confiance-epcc/epcc-6e/","5e":"https://histographie.net/evaluation-par-contrat-de-confiance-epcc/epcc-5e/","4e":"https://histographie.net/evaluation-par-contrat-de-confiance-epcc/epcc-4e/","3e":"https://histographie.net/evaluation-par-contrat-de-confiance-epcc/epcc-3e/"},"licence":""},"tz":{"nom":"Talleyrandezvous — contrôles","page":{"4e":"https://talleyrandezvous.jimdofree.com/evaluations-m%C3%A9thodologie-1/","3e":"https://talleyrandezvous.jimdofree.com/evaluations-m%C3%A9thodologie-1/"},"licence":""}},"controles":[{"c":"6e","a":"2020","t":"Histoire-géo : thème 1","u":"https://histographie.net/wp-content/uploads/2020/12/6e-EPCC-N%C2%B01-Hist-Geo-theme-1-2020.pdf","s":"hg"},{"c":"6e","a":"2024","t":"Planisphère : principaux repères","u":"https://histographie.net/wp-content/uploads/2024/02/6e-EPCC-PLANISPHERE-principaux-reperes-1-2024.pdf","s":"hg"},{"c":"6e","a":"2018","t":"Géographie, thème 1","u":"https://histographie.net/wp-content/uploads/2020/01/6e-Th%C3%A8me-1-EPCC-n%C2%B01-GEO-2018.pdf","s":"hg"},{"c":"5e","a":"2022","t":"Géographie, thème 1, n°2","u":"https://histographie.net/wp-content/uploads/2022/03/5e-EPCC-N%C2%B02-Geo-theme-1-2022-c.pdf","s":"hg"},{"c":"5e","a":"2018","t":"Géographie, thème 1","u":"https://histographie.net/wp-content/uploads/2020/01/5e-Th%C3%A8me-1-EPCC-n%C2%B01-GEO-2018.pdf","s":"hg"},{"c":"4e","a":"2018","t":"Géographie, thème 1","u":"https://histographie.net/wp-content/uploads/2020/01/4e-Th%C3%A8me-1-EPCC-n%C2%B01-GEO-2018.pdf","s":"hg"},{"c":"3e","a":"2018","t":"Géographie, thème 1","u":"https://histographie.net/wp-content/uploads/2020/01/3e-Th%C3%A8me-1-EPCC-n%C2%B01-GEO-2018.pdf","s":"hg"},{"c":"3e","a":"2018","t":"Géographie, thème 1, n°2","u":"https://histographie.net/wp-content/uploads/2020/01/3e-Th%C3%A8me-1-EPCC-n%C2%B02-GEO-2018.pdf","s":"hg"},{"c":"4e","a":"2020","t":"Histoire-géo : thème 1","u":"https://histographie.net/wp-content/uploads/2020/11/4e-EPCC-N%C2%B01-Hist-Geo-theme-1-2020.pdf","s":"hg"},{"c":"4e","a":"2019","t":"Histoire-géo : thème 3","u":"https://histographie.net/wp-content/uploads/2020/01/4e-Th%C3%A8me-3-EPCC-n%C2%B03-2019-hg.pdf","s":"hg"},{"c":"4e","a":"2026","t":"Évaluation de géographie (classe de 408)","u":"https://talleyrandezvous.jimdofree.com/app/download/12968784912/%C3%A9valuation+408+2026+g%C3%A9o.pdf","s":"tz"},{"c":"3e","a":"","t":"Contrôle de géographie (classe de 303)","u":"https://talleyrandezvous.jimdofree.com/app/download/11842869312/controle+303+geo+2.pdf","s":"tz"}]}
+{
+ "sources": {
+  "hg": {
+   "nom": "HISTOgraphie — évaluations par contrat de confiance",
+   "page": {
+    "6e": "https://histographie.net/evaluation-par-contrat-de-confiance-epcc/epcc-6e/",
+    "5e": "https://histographie.net/evaluation-par-contrat-de-confiance-epcc/epcc-5e/",
+    "4e": "https://histographie.net/evaluation-par-contrat-de-confiance-epcc/epcc-4e/",
+    "3e": "https://histographie.net/evaluation-par-contrat-de-confiance-epcc/epcc-3e/"
+   },
+   "licence": ""
+  },
+  "tz": {
+   "nom": "Talleyrandezvous — contrôles",
+   "page": {
+    "4e": "https://talleyrandezvous.jimdofree.com/evaluations-m%C3%A9thodologie-1/",
+    "3e": "https://talleyrandezvous.jimdofree.com/evaluations-m%C3%A9thodologie-1/"
+   },
+   "licence": ""
+  },
+  "segpa": {
+   "nom": "P'tit blog de Segpa — contrôles adaptés",
+   "page": {},
+   "licence": ""
+  }
+ },
+ "controles": [
+  {
+   "c": "6e",
+   "a": "2020",
+   "t": "Histoire-géo : thème 1",
+   "u": "https://histographie.net/wp-content/uploads/2020/12/6e-EPCC-N%C2%B01-Hist-Geo-theme-1-2020.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "6e",
+   "a": "2024",
+   "t": "Planisphère : principaux repères",
+   "u": "https://histographie.net/wp-content/uploads/2024/02/6e-EPCC-PLANISPHERE-principaux-reperes-1-2024.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "6e",
+   "a": "2018",
+   "t": "Géographie, thème 1",
+   "u": "https://histographie.net/wp-content/uploads/2020/01/6e-Th%C3%A8me-1-EPCC-n%C2%B01-GEO-2018.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "5e",
+   "a": "2022",
+   "t": "Géographie, thème 1, n°2",
+   "u": "https://histographie.net/wp-content/uploads/2022/03/5e-EPCC-N%C2%B02-Geo-theme-1-2022-c.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "5e",
+   "a": "2018",
+   "t": "Géographie, thème 1",
+   "u": "https://histographie.net/wp-content/uploads/2020/01/5e-Th%C3%A8me-1-EPCC-n%C2%B01-GEO-2018.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "4e",
+   "a": "2018",
+   "t": "Géographie, thème 1",
+   "u": "https://histographie.net/wp-content/uploads/2020/01/4e-Th%C3%A8me-1-EPCC-n%C2%B01-GEO-2018.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "3e",
+   "a": "2018",
+   "t": "Géographie, thème 1",
+   "u": "https://histographie.net/wp-content/uploads/2020/01/3e-Th%C3%A8me-1-EPCC-n%C2%B01-GEO-2018.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "3e",
+   "a": "2018",
+   "t": "Géographie, thème 1, n°2",
+   "u": "https://histographie.net/wp-content/uploads/2020/01/3e-Th%C3%A8me-1-EPCC-n%C2%B02-GEO-2018.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "4e",
+   "a": "2020",
+   "t": "Histoire-géo : thème 1",
+   "u": "https://histographie.net/wp-content/uploads/2020/11/4e-EPCC-N%C2%B01-Hist-Geo-theme-1-2020.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "4e",
+   "a": "2019",
+   "t": "Histoire-géo : thème 3",
+   "u": "https://histographie.net/wp-content/uploads/2020/01/4e-Th%C3%A8me-3-EPCC-n%C2%B03-2019-hg.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "4e",
+   "a": "2026",
+   "t": "Évaluation de géographie (classe de 408)",
+   "u": "https://talleyrandezvous.jimdofree.com/app/download/12968784912/%C3%A9valuation+408+2026+g%C3%A9o.pdf",
+   "s": "tz"
+  },
+  {
+   "c": "3e",
+   "a": "",
+   "t": "Contrôle de géographie (classe de 303)",
+   "u": "https://talleyrandezvous.jimdofree.com/app/download/11842869312/controle+303+geo+2.pdf",
+   "s": "tz"
+  },
+  {
+   "c": "6e",
+   "a": "version SEGPA",
+   "t": "Les espaces à fortes contraintes",
+   "u": "https://ekladata.com/70tgHKHVs6ZziARqEkYyQZLzbKM/Controle-espaces-fortes-contraintes.pdf",
+   "s": "segpa"
+  },
+  {
+   "c": "5e",
+   "a": "version SEGPA",
+   "t": "La croissance démographique",
+   "u": "https://ekladata.com/u9pfz12C3hgWx2c4EfVnfLsrQyQ/Controle-Croissance-demographique.pdf",
+   "s": "segpa"
+  },
+  {
+   "c": "5e",
+   "a": "version SEGPA",
+   "t": "Richesse et pauvreté dans le monde",
+   "u": "https://data.eklablog.com/1/22/78/01/20241214/ob_f8c73e_controle-richesse-pauvrete.pdf",
+   "s": "segpa"
+  },
+  {
+   "c": "4e",
+   "a": "version SEGPA",
+   "t": "Espaces et paysages de l'urbanisation",
+   "u": "https://ekladata.com/3Cc8ogOgjN0QiywtT6DwDBM-j8I/Controle-paysages-urbanisation.pdf",
+   "s": "segpa"
+  },
+  {
+   "c": "4e",
+   "a": "version SEGPA",
+   "t": "Urbanisation : évaluation de mi-parcours",
+   "u": "https://ekladata.com/qT9X9HTLHzq_S8GUdm-4H0iTGGE/eval-mi-parcours-geo-4e-1.pdf",
+   "s": "segpa"
+  },
+  {
+   "c": "4e",
+   "a": "version SEGPA",
+   "t": "Un monde de migrants",
+   "u": "https://ekladata.com/f09De60ndBFhBkLr-94tMNI0Z1I/Controle-un-monde-de-migrants.pdf",
+   "s": "segpa"
+  },
+  {
+   "c": "3e",
+   "a": "version SEGPA",
+   "t": "L'influence de la France dans le monde",
+   "u": "https://ekladata.com/-xbgPUbI2CXWT3xHQy8phBWGRQI/Controle-influence-france-monde.pdf",
+   "s": "segpa"
+  }
+ ]
+}

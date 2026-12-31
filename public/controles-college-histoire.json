@@ -1,1 +1,251 @@
-{"sources":{"hg":{"nom":"HISTOgraphie — évaluations par contrat de confiance","page":{"6e":"https://histographie.net/evaluation-par-contrat-de-confiance-epcc/epcc-6e/","5e":"https://histographie.net/evaluation-par-contrat-de-confiance-epcc/epcc-5e/","4e":"https://histographie.net/evaluation-par-contrat-de-confiance-epcc/epcc-4e/","3e":"https://histographie.net/evaluation-par-contrat-de-confiance-epcc/epcc-3e/"},"licence":""},"tz":{"nom":"Talleyrandezvous — contrôles","page":{"4e":"https://talleyrandezvous.jimdofree.com/evaluations-m%C3%A9thodologie-1/","3e":"https://talleyrandezvous.jimdofree.com/evaluations-m%C3%A9thodologie-1/"},"licence":""}},"controles":[{"c":"6e","a":"2020","t":"Histoire-géo : thème 1","u":"https://histographie.net/wp-content/uploads/2020/12/6e-EPCC-N%C2%B01-Hist-Geo-theme-1-2020.pdf","s":"hg"},{"c":"6e","a":"2018","t":"Histoire, thème 1","u":"https://histographie.net/wp-content/uploads/2020/01/6e-Th%C3%A8me-1-EPCC-n%C2%B01-HIST-2018.pdf","s":"hg"},{"c":"6e","a":"2020","t":"Histoire, thème 2","u":"https://histographie.net/wp-content/uploads/2020/01/6e-Th%C3%A8me-2-EPCC-n%C2%B02-HIST-2020.pdf","s":"hg"},{"c":"5e","a":"2018","t":"Histoire, thème 1","u":"https://histographie.net/wp-content/uploads/2020/01/5e-Th%C3%A8me-1-EPCC-n%C2%B01-HIST-2018.pdf","s":"hg"},{"c":"5e","a":"2020","t":"Histoire, thème 2","u":"https://histographie.net/wp-content/uploads/2020/01/5e-Th%C3%A8me-2-EPCC-n%C2%B02-HIST-2020.pdf","s":"hg"},{"c":"4e","a":"2023","t":"La Révolution","u":"https://histographie.net/wp-content/uploads/2023/03/4e-EPCC-N%C2%B01-Hist-theme-REVOLUTION-2023.pdf","s":"hg"},{"c":"4e","a":"2018","t":"Histoire, thème 1","u":"https://histographie.net/wp-content/uploads/2020/01/4e-Th%C3%A8me-1-EPCC-n%C2%B01-HIST-2018.pdf","s":"hg"},{"c":"3e","a":"2018","t":"Histoire, thème 1","u":"https://histographie.net/wp-content/uploads/2020/01/3e-Th%C3%A8me-1-EPCC-n%C2%B01-HIST-2018.pdf","s":"hg"},{"c":"3e","a":"2020","t":"Histoire, thème 1, n°2","u":"https://histographie.net/wp-content/uploads/2020/01/3e-Th%C3%A8me-1-EPCC-n%C2%B02-HIST-2020.pdf","s":"hg"},{"c":"4e","a":"2020","t":"Histoire-géo : thème 1","u":"https://histographie.net/wp-content/uploads/2020/11/4e-EPCC-N%C2%B01-Hist-Geo-theme-1-2020.pdf","s":"hg"},{"c":"4e","a":"2019","t":"Histoire-géo : thème 3","u":"https://histographie.net/wp-content/uploads/2020/01/4e-Th%C3%A8me-3-EPCC-n%C2%B03-2019-hg.pdf","s":"hg"},{"c":"4e","a":"2018","t":"Évaluation, thème 3","u":"https://histographie.net/wp-content/uploads/2020/01/4e-Th%C3%A8me-3-EPCC-n%C2%B03-2018.pdf","s":"hg"},{"c":"4e","a":"","t":"Contrôle de 4e","u":"https://talleyrandezvous.jimdofree.com/app/download/11633040612/contr%C3%B4le+4%C3%A8me+7.pdf","s":"tz"},{"c":"4e","a":"","t":"Contrôle (classe de 406)","u":"https://talleyrandezvous.jimdofree.com/app/download/5722207809/contr%C3%B4le+406.pdf","s":"tz"},{"c":"4e","a":"","t":"Contrôle continu (classe de 406)","u":"https://talleyrandezvous.jimdofree.com/app/download/11957403612/CC+406.pdf","s":"tz"},{"c":"4e","a":"2025","t":"Évaluation (classe de 408)","u":"https://talleyrandezvous.jimdofree.com/app/download/12923782412/2VALUATION+408+NOVEMBRE+2025.pdf","s":"tz"},{"c":"3e","a":"","t":"Contrôle de connaissances","u":"https://talleyrandezvous.jimdofree.com/app/download/11947534812/controle+connaissances+histoire+3EME.pdf","s":"tz"},{"c":"3e","a":"","t":"La Première Guerre mondiale (classe de 306)","u":"https://talleyrandezvous.jimdofree.com/app/download/11824548512/la+premi%C3%A8re+guerre+mondiale+controle+306.pdf","s":"tz"},{"c":"3e","a":"","t":"La Première Guerre mondiale","u":"https://talleyrandezvous.jimdofree.com/app/download/5474111009/contr%C3%B4le%2Bpremi%C3%A8re%2Bguerre%2Bmondiale.pdf","s":"tz"},{"c":"3e","a":"","t":"La Première Guerre mondiale (autre sujet)","u":"https://talleyrandezvous.jimdofree.com/app/download/11042371312/Contr%C3%B4le+d%27Histoire+sur+la+premi%C3%A8re+guerre+mondiale..pdf","s":"tz"},{"c":"3e","a":"","t":"Les totalitarismes","u":"https://talleyrandezvous.jimdofree.com/app/download/5722206109/contr%C3%B4le+totalitarismes.pdf","s":"tz"},{"c":"3e","a":"","t":"La Seconde Guerre mondiale : France, Europe et monde","u":"https://talleyrandezvous.jimdofree.com/app/download/5681600509/France%2C+Europe+et+monde+pendant+la+seconde+guerre+mondiale.pdf","s":"tz"}]}
+{
+ "sources": {
+  "hg": {
+   "nom": "HISTOgraphie — évaluations par contrat de confiance",
+   "page": {
+    "6e": "https://histographie.net/evaluation-par-contrat-de-confiance-epcc/epcc-6e/",
+    "5e": "https://histographie.net/evaluation-par-contrat-de-confiance-epcc/epcc-5e/",
+    "4e": "https://histographie.net/evaluation-par-contrat-de-confiance-epcc/epcc-4e/",
+    "3e": "https://histographie.net/evaluation-par-contrat-de-confiance-epcc/epcc-3e/"
+   },
+   "licence": ""
+  },
+  "tz": {
+   "nom": "Talleyrandezvous — contrôles",
+   "page": {
+    "4e": "https://talleyrandezvous.jimdofree.com/evaluations-m%C3%A9thodologie-1/",
+    "3e": "https://talleyrandezvous.jimdofree.com/evaluations-m%C3%A9thodologie-1/"
+   },
+   "licence": ""
+  },
+  "segpa": {
+   "nom": "P'tit blog de Segpa — contrôles adaptés",
+   "page": {},
+   "licence": ""
+  },
+  "othily": {
+   "nom": "Collège Léo-Othily (Guyane)",
+   "page": {},
+   "licence": ""
+  }
+ },
+ "controles": [
+  {
+   "c": "6e",
+   "a": "2020",
+   "t": "Histoire-géo : thème 1",
+   "u": "https://histographie.net/wp-content/uploads/2020/12/6e-EPCC-N%C2%B01-Hist-Geo-theme-1-2020.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "6e",
+   "a": "2018",
+   "t": "Histoire, thème 1",
+   "u": "https://histographie.net/wp-content/uploads/2020/01/6e-Th%C3%A8me-1-EPCC-n%C2%B01-HIST-2018.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "6e",
+   "a": "2020",
+   "t": "Histoire, thème 2",
+   "u": "https://histographie.net/wp-content/uploads/2020/01/6e-Th%C3%A8me-2-EPCC-n%C2%B02-HIST-2020.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "5e",
+   "a": "2018",
+   "t": "Histoire, thème 1",
+   "u": "https://histographie.net/wp-content/uploads/2020/01/5e-Th%C3%A8me-1-EPCC-n%C2%B01-HIST-2018.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "5e",
+   "a": "2020",
+   "t": "Histoire, thème 2",
+   "u": "https://histographie.net/wp-content/uploads/2020/01/5e-Th%C3%A8me-2-EPCC-n%C2%B02-HIST-2020.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "4e",
+   "a": "2023",
+   "t": "La Révolution",
+   "u": "https://histographie.net/wp-content/uploads/2023/03/4e-EPCC-N%C2%B01-Hist-theme-REVOLUTION-2023.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "4e",
+   "a": "2018",
+   "t": "Histoire, thème 1",
+   "u": "https://histographie.net/wp-content/uploads/2020/01/4e-Th%C3%A8me-1-EPCC-n%C2%B01-HIST-2018.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "3e",
+   "a": "2018",
+   "t": "Histoire, thème 1",
+   "u": "https://histographie.net/wp-content/uploads/2020/01/3e-Th%C3%A8me-1-EPCC-n%C2%B01-HIST-2018.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "3e",
+   "a": "2020",
+   "t": "Histoire, thème 1, n°2",
+   "u": "https://histographie.net/wp-content/uploads/2020/01/3e-Th%C3%A8me-1-EPCC-n%C2%B02-HIST-2020.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "4e",
+   "a": "2020",
+   "t": "Histoire-géo : thème 1",
+   "u": "https://histographie.net/wp-content/uploads/2020/11/4e-EPCC-N%C2%B01-Hist-Geo-theme-1-2020.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "4e",
+   "a": "2019",
+   "t": "Histoire-géo : thème 3",
+   "u": "https://histographie.net/wp-content/uploads/2020/01/4e-Th%C3%A8me-3-EPCC-n%C2%B03-2019-hg.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "4e",
+   "a": "2018",
+   "t": "Évaluation, thème 3",
+   "u": "https://histographie.net/wp-content/uploads/2020/01/4e-Th%C3%A8me-3-EPCC-n%C2%B03-2018.pdf",
+   "s": "hg"
+  },
+  {
+   "c": "4e",
+   "a": "",
+   "t": "Contrôle de 4e",
+   "u": "https://talleyrandezvous.jimdofree.com/app/download/11633040612/contr%C3%B4le+4%C3%A8me+7.pdf",
+   "s": "tz"
+  },
+  {
+   "c": "4e",
+   "a": "",
+   "t": "Contrôle (classe de 406)",
+   "u": "https://talleyrandezvous.jimdofree.com/app/download/5722207809/contr%C3%B4le+406.pdf",
+   "s": "tz"
+  },
+  {
+   "c": "4e",
+   "a": "",
+   "t": "Contrôle continu (classe de 406)",
+   "u": "https://talleyrandezvous.jimdofree.com/app/download/11957403612/CC+406.pdf",
+   "s": "tz"
+  },
+  {
+   "c": "4e",
+   "a": "2025",
+   "t": "Évaluation (classe de 408)",
+   "u": "https://talleyrandezvous.jimdofree.com/app/download/12923782412/2VALUATION+408+NOVEMBRE+2025.pdf",
+   "s": "tz"
+  },
+  {
+   "c": "3e",
+   "a": "",
+   "t": "Contrôle de connaissances",
+   "u": "https://talleyrandezvous.jimdofree.com/app/download/11947534812/controle+connaissances+histoire+3EME.pdf",
+   "s": "tz"
+  },
+  {
+   "c": "3e",
+   "a": "",
+   "t": "La Première Guerre mondiale (classe de 306)",
+   "u": "https://talleyrandezvous.jimdofree.com/app/download/11824548512/la+premi%C3%A8re+guerre+mondiale+controle+306.pdf",
+   "s": "tz"
+  },
+  {
+   "c": "3e",
+   "a": "",
+   "t": "La Première Guerre mondiale",
+   "u": "https://talleyrandezvous.jimdofree.com/app/download/5474111009/contr%C3%B4le%2Bpremi%C3%A8re%2Bguerre%2Bmondiale.pdf",
+   "s": "tz"
+  },
+  {
+   "c": "3e",
+   "a": "",
+   "t": "La Première Guerre mondiale (autre sujet)",
+   "u": "https://talleyrandezvous.jimdofree.com/app/download/11042371312/Contr%C3%B4le+d%27Histoire+sur+la+premi%C3%A8re+guerre+mondiale..pdf",
+   "s": "tz"
+  },
+  {
+   "c": "3e",
+   "a": "",
+   "t": "Les totalitarismes",
+   "u": "https://talleyrandezvous.jimdofree.com/app/download/5722206109/contr%C3%B4le+totalitarismes.pdf",
+   "s": "tz"
+  },
+  {
+   "c": "3e",
+   "a": "",
+   "t": "La Seconde Guerre mondiale : France, Europe et monde",
+   "u": "https://talleyrandezvous.jimdofree.com/app/download/5681600509/France%2C+Europe+et+monde+pendant+la+seconde+guerre+mondiale.pdf",
+   "s": "tz"
+  },
+  {
+   "c": "6e",
+   "a": "version SEGPA",
+   "t": "Les hommes au Néolithique",
+   "u": "https://ekladata.com/Ugh7JSx7Mq2w1qHfJtyk5hCZKYg/Controle-Hommes-au-Neolithique.pdf",
+   "s": "segpa"
+  },
+  {
+   "c": "6e",
+   "a": "version SEGPA",
+   "t": "La Rome antique",
+   "u": "https://ekladata.com/vA6JyelyHXgzLSP1IJuoQGS9Jb8/Controle-Rome-antique.pdf",
+   "s": "segpa"
+  },
+  {
+   "c": "5e",
+   "a": "version SEGPA",
+   "t": "Les grandes découvertes",
+   "u": "https://ekladata.com/Ko_RojBGp2uSj4QxXbciO-ooeBY/Controle-Grandes-decouvertes.pdf",
+   "s": "segpa"
+  },
+  {
+   "c": "5e",
+   "a": "version SEGPA",
+   "t": "Les grandes découvertes (QCM)",
+   "u": "https://data.eklablog.com/1/22/78/01/20260924/ob_c7c450_controle-qcm-grandes-decouvertes.pdf",
+   "s": "segpa"
+  },
+  {
+   "c": "5e",
+   "a": "version SEGPA",
+   "t": "États et société médiévale",
+   "u": "https://ekladata.com/_xvCrELYlM0IH2LnX62zUAUV3aU/Controle-Etats-et-societe-medievale.pdf",
+   "s": "segpa"
+  },
+  {
+   "c": "4e",
+   "a": "version SEGPA",
+   "t": "L'Europe des Lumières",
+   "u": "https://ekladata.com/CyvLG3SLqp1VJsenf09bHpPjZ4g/Controle-europe-des-lumieres.pdf",
+   "s": "segpa"
+  },
+  {
+   "c": "4e",
+   "a": "version SEGPA",
+   "t": "Grand commerce, traites et esclavage",
+   "u": "https://ekladata.com/gEKI33NJNfOR4aDV_zksySttIqs/Controle-commerce-traites-et-esclavage.pdf",
+   "s": "segpa"
+  },
+  {
+   "c": "3e",
+   "a": "version SEGPA",
+   "t": "La Seconde Guerre mondiale",
+   "u": "https://ekladata.com/5mo4nHeTcIpXBRcd5gBLD9YTVGM/controle-1.pdf",
+   "s": "segpa"
+  },
+  {
+   "c": "4e",
+   "a": "colonisation",
+   "t": "Évaluation sur la colonisation (page du collège)",
+   "u": "https://clg-leo-othily.eta.ac-guyane.fr/Travail-a-la-maison-Mme-POLLET-THIOLLIER-4e-du-19-mai-au-29-mai.html",
+   "s": "othily"
+  }
+ ]
+}
