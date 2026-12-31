@@ -974,5 +974,461 @@
 "url": "http://pt.jfversailles.free.fr/maths/commun/DS1_PT_25_26.pdf",
 "source": "PT, Versailles",
 "licence": ""
+},
+{
+"id": "x44fe7344ae34",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 2 — 2024-2025",
+"url": "https://cahier-de-prepa.fr/mpsi3-fermat/download?id=1804",
+"source": "Lycée Pierre de Fermat",
+"licence": ""
+},
+{
+"id": "x3f837d2a569d",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 5 — 2024-2025",
+"url": "https://cahier-de-prepa.fr/mpsi3-fermat/download?id=1807",
+"source": "Lycée Pierre de Fermat",
+"licence": ""
+},
+{
+"id": "xbe70ab8ae354",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 8 — 2024-2025",
+"url": "https://cahier-de-prepa.fr/mpsi3-fermat/download?id=1874",
+"source": "Lycée Pierre de Fermat",
+"licence": ""
+},
+{
+"id": "x8cc86570155a",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 0 — 2025-2026",
+"url": "https://cahier-de-prepa.fr/mpsi3-fermat/download?id=1956",
+"source": "Lycée Pierre de Fermat",
+"licence": ""
+},
+{
+"id": "xf99742645f89",
+"cle": "ds|mpsi-mathematiques-physique-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 1 — 2025-2026",
+"url": "https://mpsilamartin.github.io/maths/DS/DS01.pdf",
+"source": "Lycée La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xa1ed8341b3e2",
+"cle": "ds|mp2i-mathematiques-physique-ingenierie-et-informatique|1re année|Informatique|*|*",
+"titre": "DS 6 d'informatique — 2025",
+"url": "https://www.di.ens.fr/~fbourse/enseignement/DS6-MP2I.pdf",
+"source": "Lycée Colbert",
+"licence": ""
+},
+{
+"id": "xfd0ae41f38d6",
+"cle": "ds|mp2i-mathematiques-physique-ingenierie-et-informatique|1re année|Physique|*|*",
+"titre": "Devoirs de physique (dossier)",
+"url": "https://cahier-de-prepa.fr/mp2i-fermat/docs",
+"source": "Lycée Pierre de Fermat",
+"licence": ""
+},
+{
+"id": "x0aa4c3e955ac",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 1 — 2026-2027",
+"url": "https://dsembely.github.io/CURRENT/DS01.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xd8e5b3fb8416",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 2 — 2026-2027",
+"url": "https://dsembely.github.io/CURRENT/DS02.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x86611c121768",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 3 — 2026-2027",
+"url": "https://dsembely.github.io/CURRENT/DS03.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xfcd1ac13925d",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 1 — 2025-2026",
+"url": "https://dsembely.github.io/DS_A/DS01.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x96374592b222",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 2 — 2025-2026",
+"url": "https://dsembely.github.io/DS_A/DS02.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x13061b60cfa2",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 3 — 2025-2026",
+"url": "https://dsembely.github.io/DS_A/DS03.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x2380b3fbde5b",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 4 — 2025-2026",
+"url": "https://dsembely.github.io/DS_A/DS04.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x792d3bfa2c89",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 5 — 2025-2026",
+"url": "https://dsembely.github.io/DS_A/DS05.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xc24f77659655",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 6 — 2025-2026",
+"url": "https://dsembely.github.io/DS_A/DS06.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x2a62f629b1da",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 7 — 2025-2026",
+"url": "https://dsembely.github.io/DS_A/DS07.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xa6d61928df50",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 8 — 2025-2026",
+"url": "https://dsembely.github.io/DS_A/DS08.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xd75d1993b944",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 1 — 2024-2025",
+"url": "https://dsembely.github.io/DS_AA/DS01.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x452e857d328f",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 2 — 2024-2025",
+"url": "https://dsembely.github.io/DS_AA/DS02.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xfc3cd591621d",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 3 — 2024-2025",
+"url": "https://dsembely.github.io/DS_AA/DS03.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x6c76a6a6a247",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 4 — 2024-2025",
+"url": "https://dsembely.github.io/DS_AA/DS04.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x8c9339336467",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 5 — 2024-2025",
+"url": "https://dsembely.github.io/DS_AA/DS05.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xdd82cd5f5bdb",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 6 — 2024-2025",
+"url": "https://dsembely.github.io/DS_AA/DS06.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "x4b9e66d3e10b",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 7 — 2024-2025",
+"url": "https://dsembely.github.io/DS_AA/DS07.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xaea3cf1574bd",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 8 — 2024-2025",
+"url": "https://dsembely.github.io/DS_AA/DS08.pdf",
+"source": "PTSI 2, La Martinière Monplaisir",
+"licence": ""
+},
+{
+"id": "xae283c247c9e",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 4 — 2024-2025",
+"url": "https://ptsi-deodat.heb3.org/documents/archives/devoir_surveille4.pdf",
+"source": "Lycée Déodat de Séverac",
+"licence": ""
+},
+{
+"id": "x8689290b4db8",
+"cle": "ds|ptsi-physique-technologie-et-sciences-de-l-ingenieur|1re année|Mathématiques|*|*",
+"titre": "DS 7 — 2024-2025",
+"url": "https://ptsi-deodat.heb3.org/documents/archives/devoir_surveille7.pdf",
+"source": "Lycée Déodat de Séverac",
+"licence": ""
+},
+{
+"id": "x4479c4994c6f",
+"cle": "ds|mp-mathematiques-et-physique|2e année|Mathématiques|*|*",
+"titre": "DS 1 — 2026-2027",
+"url": "https://www.mp2-chato.fr/wp-content/uploads/2026/09/2627ds01.pdf",
+"source": "mp2-chato.fr",
+"licence": ""
+},
+{
+"id": "x84b2fc3aba9e",
+"cle": "ds|mp-mathematiques-et-physique|2e année|Mathématiques|*|*",
+"titre": "DS 2 — 2026-2027",
+"url": "https://www.mp2-chato.fr/wp-content/uploads/2026/10/2627ds02.pdf",
+"source": "mp2-chato.fr",
+"licence": ""
+},
+{
+"id": "xad0745fe1923",
+"cle": "ds|mp-mathematiques-et-physique|2e année|Mathématiques|*|*",
+"titre": "DS 3, version simple — 2026-2027",
+"url": "https://www.mp2-chato.fr/wp-content/uploads/2026/11/2627ds03-simple.pdf",
+"source": "mp2-chato.fr",
+"licence": ""
+},
+{
+"id": "xa8d9b47663b1",
+"cle": "ds|mp-mathematiques-et-physique|2e année|Mathématiques|*|*",
+"titre": "DS 3, version difficile — 2026-2027",
+"url": "https://www.mp2-chato.fr/wp-content/uploads/2026/11/2627ds03-difficile.pdf",
+"source": "mp2-chato.fr",
+"licence": ""
+},
+{
+"id": "xd197b609501c",
+"cle": "ds|mp-mathematiques-et-physique|2e année|Mathématiques|*|*",
+"titre": "DS 4 — 2026-2027",
+"url": "https://www.mp2-chato.fr/wp-content/uploads/2026/11/2627-ds04.pdf",
+"source": "mp2-chato.fr",
+"licence": ""
+},
+{
+"id": "x33d3fa4b2069",
+"cle": "ds|mp-mathematiques-et-physique|2e année|Mathématiques|*|*",
+"titre": "DS 2 — 2025-2026",
+"url": "https://www.mp2-chato.fr/wp-content/uploads/2025/10/2526ds02.pdf",
+"source": "mp2-chato.fr",
+"licence": ""
+},
+{
+"id": "x00d433620156",
+"cle": "ds|psi-physique-et-sciences-de-l-ingenieur|2e année|Mathématiques|*|*",
+"titre": "DS 1 — 2025-2026",
+"url": "https://archive.cpge-brizeux.fr/wordpress/wp-content/uploads/ds126.pdf",
+"source": "Lycée Brizeux",
+"licence": ""
+},
+{
+"id": "xae02c641b061",
+"cle": "ds|psi-physique-et-sciences-de-l-ingenieur|2e année|Mathématiques|*|*",
+"titre": "DS 2 — 2025-2026",
+"url": "https://archive.cpge-brizeux.fr/wordpress/wp-content/uploads/ds226.pdf",
+"source": "Lycée Brizeux",
+"licence": ""
+},
+{
+"id": "x2e93b1ddf378",
+"cle": "ds|psi-physique-et-sciences-de-l-ingenieur|2e année|Mathématiques|*|*",
+"titre": "DS 3 — 2025-2026",
+"url": "https://archive.cpge-brizeux.fr/wordpress/wp-content/uploads/ds326.pdf",
+"source": "Lycée Brizeux",
+"licence": ""
+},
+{
+"id": "x3c0a877aa025",
+"cle": "ds|pc-physique-et-chimie|2e année|Mathématiques|*|*",
+"titre": "DS 1 — 2026-2027",
+"url": "https://cahier-de-prepa.fr/pc*-poincare/download?id=3363",
+"source": "PC*, lycée Poincaré",
+"licence": ""
+},
+{
+"id": "x4ebeadb1b451",
+"cle": "ds|pc-physique-et-chimie|2e année|Mathématiques|*|*",
+"titre": "DS 2, piste bleue — 2026-2027",
+"url": "https://cahier-de-prepa.fr/pc*-poincare/download?id=3398",
+"source": "PC*, lycée Poincaré",
+"licence": ""
+},
+{
+"id": "x5d3c346f3ad0",
+"cle": "ds|pc-physique-et-chimie|2e année|Mathématiques|*|*",
+"titre": "DS 2, piste rouge — 2026-2027",
+"url": "https://cahier-de-prepa.fr/pc*-poincare/download?id=3399",
+"source": "PC*, lycée Poincaré",
+"licence": ""
+},
+{
+"id": "x60e4fbbdc888",
+"cle": "ds|pc-physique-et-chimie|2e année|Mathématiques|*|*",
+"titre": "DS 3 — 2026-2027",
+"url": "https://cahier-de-prepa.fr/pc*-poincare/download?id=3440",
+"source": "PC*, lycée Poincaré",
+"licence": ""
+},
+{
+"id": "xfbd4aa6df28e",
+"cle": "ds|pc-physique-et-chimie|2e année|Mathématiques|*|*",
+"titre": "DS 4, piste bleue — 2026-2027",
+"url": "https://cahier-de-prepa.fr/pc*-poincare/download?id=3475",
+"source": "PC*, lycée Poincaré",
+"licence": ""
+},
+{
+"id": "x9e8a0c3e5f05",
+"cle": "ds|pc-physique-et-chimie|2e année|Mathématiques|*|*",
+"titre": "DS 4, problème 1 (pistes rouge et noire) — 2026-2027",
+"url": "https://cahier-de-prepa.fr/pc*-poincare/download?id=3481",
+"source": "PC*, lycée Poincaré",
+"licence": ""
+},
+{
+"id": "xe01ffeaa8537",
+"cle": "ds|pc-physique-et-chimie|2e année|Mathématiques|*|*",
+"titre": "DS 4, problème 2 (piste rouge) — 2026-2027",
+"url": "https://cahier-de-prepa.fr/pc*-poincare/download?id=3477",
+"source": "PC*, lycée Poincaré",
+"licence": ""
+},
+{
+"id": "x1449401781d9",
+"cle": "ds|pc-physique-et-chimie|2e année|Mathématiques|*|*",
+"titre": "DS 4, problème 2 (piste noire) — 2026-2027",
+"url": "https://cahier-de-prepa.fr/pc*-poincare/download?id=3478",
+"source": "PC*, lycée Poincaré",
+"licence": ""
+},
+{
+"id": "x9b1157f88b4d",
+"cle": "ds|pc-physique-et-chimie|2e année|Physique|*|*",
+"titre": "DS 5 de physique, piste bleue — 2025-2026",
+"url": "https://cahier-de-prepa.fr/pc*-buffon/download?id=4653",
+"source": "PC*, lycée Buffon",
+"licence": ""
+},
+{
+"id": "xda20dd542fb2",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Physique-chimie|*|*",
+"titre": "DS 1 (A)",
+"url": "https://drive.google.com/file/d/1k3VViSeBaAJIGv7ZNcpVyIQN_J-mY1OI/view?usp=sharing",
+"source": "J. Valentin, lycée Berthelot",
+"licence": ""
+},
+{
+"id": "x89340cccd54d",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Physique-chimie|*|*",
+"titre": "DS 1 (B)",
+"url": "https://drive.google.com/file/d/1TWC0AXcPsVQ5O97jGmHlsKRoROT7wF6G/view?usp=sharing",
+"source": "J. Valentin, lycée Berthelot",
+"licence": ""
+},
+{
+"id": "xfd6779d05f05",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Physique-chimie|*|*",
+"titre": "DS 2",
+"url": "https://drive.google.com/file/d/1pMn8fUWsJlE2GO-i6PvMvCy7MW2uFg3T/view?usp=sharing",
+"source": "J. Valentin, lycée Berthelot",
+"licence": ""
+},
+{
+"id": "x7f81fc636cc0",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Physique-chimie|*|*",
+"titre": "DS 3 (A)",
+"url": "https://drive.google.com/file/d/1EXNawx1i8g35sO4zWi4JJouI6PKgJAwT/view?usp=sharing",
+"source": "J. Valentin, lycée Berthelot",
+"licence": ""
+},
+{
+"id": "x969b43b24a49",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Physique-chimie|*|*",
+"titre": "DS 3 (B)",
+"url": "https://drive.google.com/file/d/1ERtyIYgdbKyQzMKygQjM4R-fwmTffDkv/view?usp=sharing",
+"source": "J. Valentin, lycée Berthelot",
+"licence": ""
+},
+{
+"id": "x19da9cf6a8d9",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Physique-chimie|*|*",
+"titre": "DS 4",
+"url": "https://drive.google.com/file/d/1kIQk5w1A7g-IyL85T9GmnltePuHx_H8_/view?usp=sharing",
+"source": "J. Valentin, lycée Berthelot",
+"licence": ""
+},
+{
+"id": "x3dfec1a74b10",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Physique-chimie|*|*",
+"titre": "DS 5",
+"url": "https://drive.google.com/file/d/1TwIKnhPfmilayQ879VsJNlmp9mtAGI7S/view?usp=sharing",
+"source": "J. Valentin, lycée Berthelot",
+"licence": ""
+},
+{
+"id": "x117f98abcde0",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Physique-chimie|*|*",
+"titre": "DS 7",
+"url": "https://drive.google.com/file/d/1oHI8upYWeWhRqCQphbl8YQRXMji-biNe/view?usp=sharing",
+"source": "J. Valentin, lycée Berthelot",
+"licence": ""
+},
+{
+"id": "x5df97f653799",
+"cle": "ds|bcpst-biologie-chimie-physique-et-sciences-de-la-terre|2e année|Physique-chimie|*|*",
+"titre": "DS 8",
+"url": "https://drive.google.com/file/d/1WecDI0t0s0myGXSbApt0QF40uc9Xtdvp/view?usp=sharing",
+"source": "J. Valentin, lycée Berthelot",
+"licence": ""
+},
+{
+"id": "x6ce431adf2f5",
+"cle": "ds|pt-physique-et-technologie|2e année|Informatique|*|*",
+"titre": "DS 1 d'informatique PT*",
+"url": "https://mathematice.fr/fichier.php?menu=cpge&adr=Dsptstar1.pdf&vid=7",
+"source": "mathematice.fr",
+"licence": ""
+},
+{
+"id": "x4aef74f3055d",
+"cle": "ds|pt-physique-et-technologie|2e année|Informatique|*|*",
+"titre": "DS 2 d'informatique PT*",
+"url": "https://mathematice.fr/fichier.php?menu=cpge&adr=Dsptstar2.pdf&vid=7",
+"source": "mathematice.fr",
+"licence": ""
 }
 ]
