@@ -978,7 +978,6 @@ let annaleExamFilter = "";
 const CLASSES_COLLEGE = ["6e", "5e", "4e", "3e"];
 let controlesCollege = null;          // null : pas encore chargé
 let controlesClasse = "6e";
-let liensOuverts = false;
 let EXAM = null;
 let examTimer = null;
 
@@ -1070,7 +1069,8 @@ function renderAnnales() {
   };
   fl.appendChild(mkBtn("Tous", ""));
   const maths = !window.MB_MAT || MB_MAT.estMaths();
-  if (maths) {
+  const avecControles = maths || MB_MAT.id === "physique-chimie";
+  if (avecControles) {
     // « Brevet » puis « Contrôle », côte à côte, même si la base n'en contient pas
     ["Brevet", "Contrôle"].forEach(e => fl.appendChild(mkBtn(e, e)));
     exams.filter(e => e !== "Brevet" && e !== "Contrôle").forEach(e => fl.appendChild(mkBtn(e, e)));
@@ -1081,7 +1081,7 @@ function renderAnnales() {
   const grid = document.getElementById("annales-grid");
   grid.innerHTML = "";
   let list = LOADED_ANNALES.filter(a => !annaleExamFilter || a.exam === annaleExamFilter);
-  const controles = maths && annaleExamFilter === "Contrôle";
+  const controles = avecControles && annaleExamFilter === "Contrôle";
   if (controles) {
     list = renderControlesCollege(grid, list);
   } else if (!list.length) {
@@ -1121,8 +1121,10 @@ function renderAnnales() {
    du site à afficher (ceux de la classe choisie). */
 function renderControlesCollege(grid, enBase) {
   const classeDe = a => CLASSES_COLLEGE.find(c => String(a.classe || "").startsWith(c[0])) || "Autres";
-  const choix = enBase.some(a => classeDe(a) === "Autres") ? [...CLASSES_COLLEGE, "Autres"] : CLASSES_COLLEGE;
-  if (!choix.includes(controlesClasse)) controlesClasse = "6e";
+  /* la physique-chimie commence en 5e */
+  const classes = !window.MB_MAT || MB_MAT.estMaths() ? CLASSES_COLLEGE : CLASSES_COLLEGE.filter(c => c !== "6e");
+  const choix = enBase.some(a => classeDe(a) === "Autres") ? [...classes, "Autres"] : classes;
+  if (!choix.includes(controlesClasse)) controlesClasse = classes[0];
 
   const barre = document.createElement("div");
   barre.className = "filter-row controles-classes";
@@ -1139,7 +1141,7 @@ function renderControlesCollege(grid, enBase) {
   return liste;
 }
 
-/* Liens vers d'autres sites : repliés, sous les contrôles du site. */
+/* Liens vers les contrôles des professeurs, sous ceux hébergés sur le site. */
 function renderLiensControles(grid) {
   if (controlesClasse === "Autres") return;
 
@@ -1148,7 +1150,7 @@ function renderLiensControles(grid) {
   grid.appendChild(info);
   if (!controlesCollege) {
     info.textContent = "Chargement des contrôles…";
-    fetch("controles-college.json")
+    fetch(!window.MB_MAT || MB_MAT.estMaths() ? "controles-college.json" : "controles-college-physique-chimie.json")
       .then(r => { if (!r.ok) throw new Error(); return r.json(); })
       .then(d => { controlesCollege = d; renderAnnales(); })
       .catch(() => { info.textContent = "La liste des contrôles n'a pas pu être chargée. Recharge la page."; });
@@ -1157,13 +1159,7 @@ function renderLiensControles(grid) {
 
   const { sources, controles } = controlesCollege;
   const deLaClasse = controles.filter(x => x.c === controlesClasse);
-  info.textContent = "";
-  const plus = document.createElement("button");
-  plus.className = "annale-btn";
-  plus.textContent = (liensOuverts ? "Masquer" : "Voir aussi") + ` les ${deLaClasse.length} liens vers d'autres sites (${controlesClasse})`;
-  plus.onclick = () => { liensOuverts = !liensOuverts; renderAnnales(); };
-  info.appendChild(plus);
-  if (!liensOuverts) return;
+  info.remove();
   Object.entries(sources).forEach(([cle, s]) => {
     const items = deLaClasse.filter(x => x.s === cle);
     if (!items.length) return;
@@ -1231,7 +1227,7 @@ function openAnnale(id) {
       </div>
     </div>
     <div class="annale-sheet">
-      <div class="sheet-band"><span>Coll\u00e8ge Polymathes</span><span>\u00c9valuation de math\u00e9matiques</span></div>
+      <div class="sheet-band"><span>Coll\u00e8ge Polymathes</span><span>\u00c9valuation de ${escapeHtml(((window.MB_MAT && MB_MAT.nom) || 'Math\u00e9matiques').toLowerCase())}</span></div>
       <div class="sheet-title">${escapeHtml(a.title)}</div>
       <div class="sheet-meta">${meta.join(" \u00b7 ")}</div>
       <div class="sheet-fields">

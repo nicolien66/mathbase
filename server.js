@@ -861,39 +861,27 @@ async function importerAnnalesFournies() {
   }
 }
 
-/* ═══════════ CONTRÔLES ORIGINAUX DE COLLÈGE ═══════════
-   data/controles-college.json : contrôles sans PDF (énoncés et corrigés en texte).
-   Ils sont reconnus par leur classe et leur titre ; ceux qu'un administrateur a
-   supprimés sont notés dans annales_retirees et ne reviennent pas. */
+/* Un contrôle sans PDF supprimé par l'administrateur est noté dans annales_retirees. */
 const cleControle = (classe, title) => "controle:" + classe + "|" + title;
-async function importerControlesCollege() {
+/* Les contrôles rédigés pour le site sont retirés : seuls des sujets réels sont
+   proposés. On efface ceux qui avaient été importés (classe et titre exacts). */
+async function retirerControlesRediges() {
   try {
-    await pool.query(`CREATE TABLE IF NOT EXISTS annales_retirees (image_url TEXT PRIMARY KEY)`);
-    const fichier = path.join(__dirname, "data", "controles-college.json");
+    const fichier = path.join(__dirname, "data", "controles-retires.json");
     if (!fs.existsSync(fichier)) return;
-    const retirees = new Set((await pool.query("SELECT image_url FROM annales_retirees")).rows.map(r => r.image_url));
-    let ajouts = 0, majs = 0;
-    for (const a of JSON.parse(fs.readFileSync(fichier, "utf8"))) {
-      if (retirees.has(cleControle(a.classe, a.title))) continue;
-      const ex = await pool.query(
-        "SELECT id FROM annales WHERE title = $1 AND classe = $2 AND image_url IS NULL LIMIT 1", [a.title, a.classe]);
-      const v = [a.title, a.exam, a.year, a.level, a.classe, a.subject, a.duration, a.content,
-                 JSON.stringify(a.questions || []), a.matiere];
-      if (ex.rows.length) {
-        await pool.query(
-          `UPDATE annales SET title=$1, exam=$2, year=$3, level=$4, classe=$5, subject=$6, duration=$7,
-             content=$8, questions=$9, matiere=$10 WHERE id=$11`, [...v, ex.rows[0].id]);
-        majs++;
-      } else {
-        await pool.query(
-          `INSERT INTO annales (title, exam, year, level, classe, subject, duration, content, questions, matiere)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`, v);
-        ajouts++;
+    let n = 0;
+    for (const [classe, title] of JSON.parse(fs.readFileSync(fichier, "utf8"))) {
+      const r = await pool.query(
+        "DELETE FROM annales WHERE classe = $1 AND title = $2 AND exam = 'Contrôle' AND image_url IS NULL RETURNING id",
+        [classe, title]);
+      if (r.rowCount) {
+        n += r.rowCount;
+        await pool.query("DELETE FROM examen_sessions WHERE annale_id = ANY($1)", [r.rows.map(x => x.id)]).catch(() => {});
       }
     }
-    console.log("[controles] collège : " + ajouts + " ajouté(s), " + majs + " à jour");
+    if (n) console.log("[controles] " + n + " contrôle(s) rédigé(s) retiré(s)");
   } catch (e) {
-    console.error("[controles] import des contrôles de collège impossible :", e.message);
+    console.error("[controles] retrait des contrôles rédigés impossible :", e.message);
   }
 }
 
@@ -2177,7 +2165,7 @@ async function initDB() {
   await pool.query(`UPDATE annales SET matiere = 'mathematiques' WHERE matiere IS NULL`);
   await pool.query(`CREATE INDEX IF NOT EXISTS idx_annales_matiere ON annales (matiere)`);
   await importerAnnalesFournies();
-  await importerControlesCollege();
+  await retirerControlesRediges();
   await retirerAnnalesIllisibles();
   /* ── SIGNALEMENTS ──
      Ce que l'élève remonte après une épreuve : un énoncé illisible, une
