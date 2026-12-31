@@ -27,6 +27,10 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .eyebrow em{font-style:italic;}
 h1{font-family:var(--serif);font-size:clamp(2rem,4.6vw,3rem);font-weight:700;line-height:1.15;margin-bottom:.9rem;}
 h1 em{font-style:italic;color:var(--accent);}
+.btn-orientation{display:inline-block;padding:.9rem 2rem;border-radius:999px;background:var(--accent);color:#14130f;
+  text-decoration:none;font-size:.62em;transition:transform .2s ease,background .2s ease;}
+.btn-orientation:hover{transform:translateY(-2px);background:#d6c98e;}
+.btn-orientation:focus-visible{outline:2px solid #f0ece0;outline-offset:3px;}
 .sub{color:var(--muted);font-size:.96rem;line-height:1.7;max-width:520px;margin:0 auto;}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:1.1rem;}
@@ -226,7 +230,7 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
 <div class="wrap">
   <div class="head">
     <p class="eyebrow">Poly<em>mathes</em></p>
-    <h1 id="titre">Quelle matière<br>veux-tu <em>explorer</em> ?</h1>
+    <h1 id="titre"><a class="btn-orientation" href="orientation.html">Parcours et orientation</a></h1>
     <p class="sub">Choisis une matière pour accéder à ses cours, tutoriels et exercices.</p>
     <a class="compte-btn" href="compte.html" title="Mon compte : profil, progression">Compte</a>
   </div>
@@ -1267,17 +1271,6 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
     t.textContent = txt; t.classList.add('on');
     clearTimeout(tid); tid = setTimeout(() => t.classList.remove('on'), 2600);
   }
-
-  /* accueil personnalisé une fois la session connue */
-  document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => {
-      const u = window.MB_AUTH && MB_AUTH.user();
-      if (u && u.pseudo) {
-        document.getElementById('titre').innerHTML =
-          'Bonjour ' + escapeHtml(u.pseudo) + ',<br>que veux-tu <em>explorer</em> ?';
-      }
-    }, 60);
-  });
 
   function escapeHtml(t){
     return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

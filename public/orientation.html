@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polymathes — Parcours et orientation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b09;--surface:#111110;--surface2:#181815;--border2:rgba(255,255,255,.13);
+  --accent:#c8b97a;--text:#f0ece0;--muted:rgba(240,236,224,.55);
+  --serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;}
+.wrap{max-width:1050px;margin:0 auto;padding:2rem 1.2rem 3rem;}
+.retour{color:var(--accent);text-decoration:none;font-size:.85rem;}
+h1{font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.4rem);margin:1rem 0 .5rem;}
+h1 em{color:var(--accent);}
+.note{color:var(--muted);font-size:.85rem;line-height:1.6;max-width:720px;margin-bottom:1.6rem;}
+.colonnes{display:grid;grid-template-columns:270px 1fr;gap:1.2rem;align-items:start;}
+.bloc{background:var(--surface);border:1px solid var(--border2);border-radius:16px;padding:1.1rem;}
+h2{font-family:var(--mono);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--border2);background:none;color:var(--text);padding:.55rem 1.1rem;}
+button.plein{background:var(--accent);border-color:var(--accent);color:#14130f;font-weight:500;}
+button:disabled{opacity:.5;cursor:default;}
+#liste{list-style:none;margin-top:.9rem;max-height:55vh;overflow-y:auto;}
+#liste li{display:flex;gap:.3rem;margin-bottom:.4rem;}
+#liste .ouvrir{flex:1;min-width:0;text-align:left;border-radius:10px;padding:.55rem .7rem;font-size:.84rem;line-height:1.4;overflow-wrap:anywhere;}
+#liste .ouvrir small{display:block;color:var(--muted);font-size:.72rem;}
+#liste li.actif .ouvrir{border-color:var(--accent);}
+#liste .suppr{border:none;color:var(--muted);padding:.2rem .5rem;}
+.vide{color:var(--muted);font-size:.84rem;margin-top:.9rem;}
+#fil{display:flex;flex-direction:column;gap:.8rem;min-height:300px;max-height:58vh;overflow-y:auto;padding-right:.3rem;}
+.msg{max-width:85%;padding:.75rem 1rem;border-radius:14px;line-height:1.6;font-size:.93rem;white-space:pre-wrap;overflow-wrap:anywhere;}
+.msg.assistant{background:var(--surface2);border:1px solid var(--border2);align-self:flex-start;}
+.msg.user{background:rgba(200,185,122,.16);align-self:flex-end;}
+form{display:flex;gap:.6rem;margin-top:1rem;align-items:flex-end;}
+textarea{flex:1;min-width:0;resize:vertical;min-height:52px;background:var(--bg);color:var(--text);border:1px solid var(--border2);border-radius:12px;padding:.7rem;font:inherit;}
+#etat{color:var(--muted);font-size:.84rem;margin-top:.6rem;min-height:1.2em;line-height:1.5;}
+@media (max-width:760px){.colonnes{grid-template-columns:1fr;}#liste{max-height:30vh;}.msg{max-width:95%;}}
+</style>
+<script src="auth.js" data-protect></script>
+</head>
+<body>
+<div class="wrap">
+  <a class="retour" href="matieres.html">← Les matières</a>
+  <h1>Parcours et <em>orientation</em></h1>
+  <p class="note">Réponds aux questions pour découvrir des métiers et les études qui y mènent. Tes réponses sont envoyées à un service d'intelligence artificielle (Mistral) : n'écris ni ton nom, ni ton adresse, ni ton établissement, ni rien sur ta santé. L'IA peut se tromper : vérifie sur <a class="retour" href="https://www.onisep.fr" target="_blank" rel="noopener">onisep.fr</a> et avec ton professeur principal.</p>
+  <div class="colonnes">
+    <aside class="bloc">
+      <h2>Parcours</h2>
+      <button class="plein" id="nouveau" type="button">+ Nouveau parcours</button>
+      <ul id="liste"></ul>
+      <p class="vide" id="vide" hidden>Aucune discussion pour l'instant.</p>
+    </aside>
+    <main class="bloc">
+      <div id="fil" aria-live="polite"></div>
+      <form id="saisie">
+        <textarea id="texte" maxlength="800" placeholder="Ta réponse…" aria-label="Ta réponse" required></textarea>
+        <button class="plein" id="envoyer" type="submit">Envoyer</button>
+      </form>
+      <p id="etat" role="status"></p>
+    </main>
+  </div>
+</div>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  let courante = null, question = "", discussions = [], occupe = false;
+
+  async function api(url, opts) {
+    const r = await MB_AUTH.apiFetch(url, opts);
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "Une erreur est survenue.");
+    return d;
+  }
+  /* textContent uniquement : rien de ce qui est écrit n'est interprété en HTML */
+  function bulle(role, texte) {
+    const p = document.createElement("div");
+    p.className = "msg " + role; p.textContent = texte;
+    $("fil").appendChild(p);
+    return p;
+  }
+  function afficher(messages) {
+    $("fil").textContent = "";
+    messages.forEach(m => bulle(m.role === "user" ? "user" : "assistant", m.content));
+    const f = $("fil"), dernier = f.lastElementChild;
+    if (dernier) f.scrollTop = dernier.offsetTop - f.offsetTop;
+  }
+  function dire(t) { $("etat").textContent = t || ""; }
+
+  function dessinerListe() {
+    const ul = $("liste"); ul.textContent = "";
+    $("vide").hidden = discussions.length > 0;
+    discussions.forEach(d => {
+      const li = document.createElement("li");
+      if (d.id === courante) li.className = "actif";
+      const o = document.createElement("button");
+      o.type = "button"; o.className = "ouvrir"; o.textContent = d.titre;
+      const s = document.createElement("small");
+      s.textContent = new Date(d.updated_at || d.created_at).toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
+      o.appendChild(s);
+      o.onclick = () => ouvrir(d.id);
+      const x = document.createElement("button");
+      x.type = "button"; x.className = "suppr"; x.textContent = "✕";
+      x.setAttribute("aria-label", "Supprimer la discussion " + d.titre);
+      x.onclick = () => supprimer(d);
+      li.append(o, x); ul.appendChild(li);
+    });
+  }
+  async function rafraichir() {
+    const d = await api("/orientation/discussions");
+    question = d.question; discussions = d.discussions;
+    dessinerListe();
+  }
+  function nouveau() {
+    if (occupe) return;
+    courante = null; dire(""); afficher([{ role: "assistant", content: question }]); dessinerListe();
+  }
+  async function ouvrir(id) {
+    if (occupe) return;
+    try {
+      const d = await api("/orientation/discussions/" + id);
+      courante = d.id; dire(""); afficher(d.messages); dessinerListe();
+    } catch (e) { dire(e.message); }
+  }
+  async function supprimer(d) {
+    if (occupe || !confirm("Supprimer définitivement cette discussion ?")) return;
+    try {
+      await api("/orientation/discussions/" + d.id, { method: "DELETE" });
+      const etait = d.id === courante;
+      await rafraichir();
+      if (etait) nouveau();
+    } catch (e) { dire(e.message); }
+  }
+  $("nouveau").onclick = nouveau;
+  $("texte").addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("saisie").requestSubmit(); }
+  });
+  $("saisie").addEventListener("submit", async e => {
+    e.preventDefault();
+    const texte = $("texte").value.trim();
+    if (!texte || occupe) return;
+    occupe = true; $("envoyer").disabled = true; dire("Le conseiller réfléchit…");
+    const attente = bulle("user", texte);
+    $("fil").scrollTop = $("fil").scrollHeight;
+    try {
+      const url = courante ? "/orientation/discussions/" + courante + "/messages" : "/orientation/discussions";
+      const d = await api(url, { method: "POST", body: JSON.stringify({ texte }) });
+      courante = d.id; $("texte").value = ""; dire(""); afficher(d.messages);
+      await rafraichir();
+    } catch (err) { attente.remove(); dire(err.message); }
+    finally { occupe = false; $("envoyer").disabled = false; }
+  });
+
+  rafraichir().then(nouveau).catch(e => dire(e.message));
+})();
+</script>
+</body>
+</html>

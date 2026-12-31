@@ -823,6 +823,8 @@ app.delete("/admin/users/:id", auth, requireAdmin, async (req, res) => {
   if (id === req.user.id) return res.status(400).json({ error: "Impossible de supprimer son propre compte." });
   await pool.query("DELETE FROM users WHERE id = $1", [id]);
   oublierCompte(id);
+  await pool.query("DELETE FROM orientation_discussions WHERE user_id = $1", [id]);
+  await pool.query("DELETE FROM orientation_usage WHERE user_id = $1", [id]);
   res.json({ ok: true });
 });
 
@@ -3499,6 +3501,8 @@ app.delete("/auth/me", auth, async (req, res) => {
 
     await pool.query("DELETE FROM progression WHERE user_id = $1", [req.user.id]);
     await pool.query("DELETE FROM credits     WHERE user_id = $1", [req.user.id]);
+    await pool.query("DELETE FROM orientation_discussions WHERE user_id = $1", [req.user.id]);
+    await pool.query("DELETE FROM orientation_usage WHERE user_id = $1", [req.user.id]);
     await pool.query("UPDATE signalements SET user_id = NULL WHERE user_id = $1", [req.user.id]);
     await pool.query("DELETE FROM users WHERE id = $1", [req.user.id]);
     res.json({ supprime: true });
@@ -4009,6 +4013,9 @@ app.post("/cours/progression", auth, async (req, res) => {
     res.json({ ok: true });
   } catch (err) { erreurServeur(req, res, err); }
 });
+
+/* ── PARCOURS ET ORIENTATION ── */
+require("./orientation")(app, { pool, auth, erreurServeur, mistralUrl: MISTRAL_URL });
 
 /* ── LANCEMENT ── */
 const PORT = process.env.PORT || 3000;
