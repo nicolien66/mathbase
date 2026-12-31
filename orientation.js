@@ -34,7 +34,7 @@ const DETRESSE = /suicid|me tuer|mourir|en finir avec (la|ma) vie|plus envie de 
 const AIDE = "Ce que tu écris compte, et tu n'as pas à rester seul avec ça. Tu peux appeler le 3114 (gratuit, jour et nuit). " +
   "En cas de danger immédiat, appelle le 15 ou le 112. Parle-en aussi dès aujourd'hui à un adulte en qui tu as confiance.";
 
-module.exports = function orientation(app, { pool, auth, erreurServeur, mistralUrl }) {
+module.exports = function orientation(app, { pool, auth, erreurServeur, mistralUrl, estFermee }) {
   const MAX_JOUR = Number(process.env.ORIENTATION_MAX_JOUR) || 30;
   const MODELE = process.env.MISTRAL_MODEL_ORIENTATION || "mistral-small-latest";
 
@@ -115,6 +115,14 @@ module.exports = function orientation(app, { pool, auth, erreurServeur, mistralU
     }
     return [moi, { role: "assistant", content: reponse }];
   }
+
+  /* Caché aux élèves par l'administrateur (page Admin) : toute l'API leur est fermée. */
+  app.use("/orientation/discussions", auth, async (req, res, next) => {
+    try {
+      if (await estFermee(req.user)) return res.status(403).json({ error: "Parcours et orientation n'est pas disponible pour le moment." });
+      next();
+    } catch (e) { erreurServeur(req, res, e); }
+  });
 
   app.get("/orientation/discussions", auth, async (req, res) => {
     try {

@@ -31,6 +31,7 @@ h1 em{font-style:italic;color:var(--accent);}
   text-decoration:none;font-size:.62em;transition:transform .2s ease,background .2s ease;}
 .btn-orientation:hover{transform:translateY(-2px);background:#d6c98e;}
 .btn-orientation:focus-visible{outline:2px solid #f0ece0;outline-offset:3px;}
+.tag-orientation{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#e08a78;}
 .sub{color:var(--muted);font-size:.96rem;line-height:1.7;max-width:520px;margin:0 auto;}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:1.1rem;}
@@ -230,7 +231,7 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
 <div class="wrap">
   <div class="head">
     <p class="eyebrow">Poly<em>mathes</em></p>
-    <h1 id="titre"><a class="btn-orientation" href="orientation.html">Parcours et orientation</a></h1>
+    <h1 id="titre">Quelle matière<br>veux-tu <em>explorer</em> ?</h1>
     <p class="sub">Choisis une matière pour accéder à ses cours, tutoriels et exercices.</p>
     <a class="compte-btn" href="compte.html" title="Mon compte : profil, progression">Compte</a>
   </div>
@@ -854,6 +855,14 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
   const VISIBLES = new Set();
   let ETAT_LU = false;
   const SUIS_ADMIN = !!(window.MB_AUTH && MB_AUTH.user() && MB_AUTH.user().role === 'admin');
+  /* Le bouton remplace le titre, sauf pour un élève quand l'administrateur l'a caché.
+     Tant que le réglage n'est pas lu, le titre reste : rien n'apparaît par erreur. */
+  function boutonOrientation(cache) {
+    if (cache && !SUIS_ADMIN) return;
+    document.getElementById('titre').innerHTML =
+      '<a class="btn-orientation" href="orientation.html">Parcours et orientation</a>' +
+      (cache ? '<br><span class="tag-orientation">🔒 Caché aux élèves</span>' : '');
+  }
   function etatMatieres() {
     if (!window.MB_AUTH || MB_AUTH.isDemo()) return Promise.resolve();
     const lecture = MB_AUTH.apiFetch('/matieres/etat')
@@ -862,6 +871,7 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
         if (d && Array.isArray(d.a_venir)) d.a_venir.forEach(c => FERME.add(c));
         if (d && Array.isArray(d.cours_visibles)) d.cours_visibles.forEach(c => VISIBLES.add(c));
         if (d) ETAT_LU = true;
+        if (d) boutonOrientation((d.scolaire_masques || []).includes('orientation'));
       })
       .catch(() => {});
     /* serveur trop lent : on affiche quand même (tout accessible) plutôt que de bloquer la page */

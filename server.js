@@ -577,7 +577,8 @@ app.use(async (req, res, next) => {
         const matiere = typeof req.query.matiere === "string" ? req.query.matiere : "";
         if (await partieFermee(u, partie, matiere)) {
           res.set("Cache-Control", "no-store");
-          return res.redirect(302, "/app.html" + (matiere ? "?matiere=" + encodeURIComponent(matiere) : ""));
+          return res.redirect(302, partie === "orientation" ? "/matieres.html"
+            : "/app.html" + (matiere ? "?matiere=" + encodeURIComponent(matiere) : ""));
         }
       } catch (e) { console.error("[fichiers]", e.message); return res.status(503).send("Service momentanément indisponible."); }
     }
@@ -693,11 +694,13 @@ const COURS_LIBRES = [];
    Deux interrupteurs réservés à l'administrateur (page Admin). Une clé présente
    dans scolaire_masques (« cours » ou « exercices ») ferme cette partie aux élèves ;
    l'administrateur garde l'accès à tout, et les annales restent ouvertes. */
-const PARTIES_SCOLAIRES = ["cours", "exercices"];
+const PARTIES_SCOLAIRES = ["cours", "exercices", "orientation"];
+/* « orientation » (Parcours et orientation) ne dépend d'aucune matière. */
 const MATIERES_MASQUABLES = ["mathematiques", "physique-chimie"];
 const PAGES_MASQUABLES = {
   "/cours.html": "cours", "/tutoriel.html": "cours", "/tutoriels.html": "cours",
   "/kholleur.html": "exercices",
+  "/orientation.html": "orientation",
 };
 async function partiesMasquees() {
   const { rows } = await pool.query("SELECT cle FROM scolaire_masques ORDER BY cle");
@@ -706,7 +709,7 @@ async function partiesMasquees() {
 /* Cette partie est-elle fermée à ce compte, pour cette matière ? */
 async function partieFermee(user, partie, matiere) {
   if (user.role === "admin") return false;
-  if (!MATIERES_MASQUABLES.includes(matiere || "mathematiques")) return false;
+  if (partie !== "orientation" && !MATIERES_MASQUABLES.includes(matiere || "mathematiques")) return false;
   return (await partiesMasquees()).includes(partie);
 }
 const REFUS_EXERCICES = { error: "Les exercices ne sont pas disponibles pour le moment." };
@@ -714,7 +717,7 @@ const REFUS_EXERCICES = { error: "Les exercices ne sont pas disponibles pour le 
 app.put("/admin/scolaire/masques", auth, requireAdmin, async (req, res) => {
   try {
     const { partie, cache } = req.body || {};
-    if (!PARTIES_SCOLAIRES.includes(partie)) return res.status(400).json({ error: "Partie inconnue (cours ou exercices)." });
+    if (!PARTIES_SCOLAIRES.includes(partie)) return res.status(400).json({ error: "Partie inconnue (cours, exercices ou orientation)." });
     if (typeof cache !== "boolean") return res.status(400).json({ error: "« cache » doit valoir true ou false." });
     if (cache) {
       await pool.query(
@@ -4015,7 +4018,8 @@ app.post("/cours/progression", auth, async (req, res) => {
 });
 
 /* ── PARCOURS ET ORIENTATION ── */
-require("./orientation")(app, { pool, auth, erreurServeur, mistralUrl: MISTRAL_URL });
+require("./orientation")(app, { pool, auth, erreurServeur, mistralUrl: MISTRAL_URL,
+  estFermee: user => partieFermee(user, "orientation") });
 
 /* ── LANCEMENT ── */
 const PORT = process.env.PORT || 3000;

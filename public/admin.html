@@ -95,6 +95,15 @@
     </div>
   </div>
 
+  <!-- ── PARCOURS ET ORIENTATION ── -->
+  <div class="panel" style="margin-bottom:1.6rem">
+    <div class="panel-head">Parcours et orientation</div>
+    <div style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;padding:1rem 1.2rem">
+      <div style="flex:1;min-width:14rem">Bouton et conversation d'orientation <span class="muted" id="etat-orientation">…</span></div>
+      <button type="button" class="act" data-partie="orientation" disabled>…</button>
+    </div>
+  </div>
+
   <!-- ── ACCÈS AUX MATIÈRES : accessible / à venir ── -->
   <a class="panel depots-lien" href="admin-matieres.html" style="display:flex;align-items:center;gap:1.2rem;padding:1.1rem 1.3rem;margin-bottom:1.6rem;text-decoration:none;color:inherit">
     <div style="font-family:'Playfair Display',Georgia,serif;font-size:2rem;color:var(--gold);min-width:2.5rem;text-align:center">⚙</div>
@@ -274,7 +283,7 @@
 <script>
 /* Boutons « cacher / montrer » les cours et les exercices scolaires. */
 (function(){
-  const boutons = [...document.querySelectorAll("#masques button")];
+  const boutons = [...document.querySelectorAll("button[data-partie]")];
   const erreur = document.getElementById("masques-erreur");
   const caches = new Set();
   function dessiner() {
