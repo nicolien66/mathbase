@@ -1,0 +1,5 @@
+Sujets de devoirs surveillés de 5e — auteur : Thierry Fontanet.
+Source : https://tfontanet.github.io/cinquieme (dépôt https://github.com/tfontanet/tfontanet.github.io).
+Diffusés par leur auteur sous licence GFDL (GNU Free Documentation License).
+Texte de la licence : https://www.gnu.org/licenses/fdl-1.3.html
+Fichiers reproduits sans modification.

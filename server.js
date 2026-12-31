@@ -809,6 +809,42 @@ async function importerAnnalesFournies() {
   }
 }
 
+/* ═══════════ CONTRÔLES ORIGINAUX DE COLLÈGE ═══════════
+   data/controles-college.json : contrôles sans PDF (énoncés et corrigés en texte).
+   Ils sont reconnus par leur classe et leur titre ; ceux qu'un administrateur a
+   supprimés sont notés dans annales_retirees et ne reviennent pas. */
+const cleControle = (classe, title) => "controle:" + classe + "|" + title;
+async function importerControlesCollege() {
+  try {
+    await pool.query(`CREATE TABLE IF NOT EXISTS annales_retirees (image_url TEXT PRIMARY KEY)`);
+    const fichier = path.join(__dirname, "data", "controles-college.json");
+    if (!fs.existsSync(fichier)) return;
+    const retirees = new Set((await pool.query("SELECT image_url FROM annales_retirees")).rows.map(r => r.image_url));
+    let ajouts = 0, majs = 0;
+    for (const a of JSON.parse(fs.readFileSync(fichier, "utf8"))) {
+      if (retirees.has(cleControle(a.classe, a.title))) continue;
+      const ex = await pool.query(
+        "SELECT id FROM annales WHERE title = $1 AND classe = $2 AND image_url IS NULL LIMIT 1", [a.title, a.classe]);
+      const v = [a.title, a.exam, a.year, a.level, a.classe, a.subject, a.duration, a.content,
+                 JSON.stringify(a.questions || []), a.matiere];
+      if (ex.rows.length) {
+        await pool.query(
+          `UPDATE annales SET title=$1, exam=$2, year=$3, level=$4, classe=$5, subject=$6, duration=$7,
+             content=$8, questions=$9, matiere=$10 WHERE id=$11`, [...v, ex.rows[0].id]);
+        majs++;
+      } else {
+        await pool.query(
+          `INSERT INTO annales (title, exam, year, level, classe, subject, duration, content, questions, matiere)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`, v);
+        ajouts++;
+      }
+    }
+    console.log("[controles] collège : " + ajouts + " ajouté(s), " + majs + " à jour");
+  } catch (e) {
+    console.error("[controles] import des contrôles de collège impossible :", e.message);
+  }
+}
+
 /* ═══════════ SUJETS DE BREVET ILLISIBLES ═══════════
    Ces sept sujets n'ont jamais eu de PDF valable (le fichier téléchargé était
    une page d'erreur de 583 octets) : ils sont retirés de la base au démarrage,
@@ -1762,10 +1798,11 @@ app.delete("/annales/:id", auth, requireAdmin, async (req, res) => {
     if (!Number.isInteger(id)) return res.status(400).json({ error: "Identifiant invalide." });
     /* On répond franchement quand rien n'a été supprimé : un « ok » silencieux
        sur zéro ligne laisse croire à une suppression qui n'a pas eu lieu. */
-    const r = await pool.query("DELETE FROM annales WHERE id = $1 RETURNING image_url", [id]);
+    const r = await pool.query("DELETE FROM annales WHERE id = $1 RETURNING image_url, title, classe, exam", [id]);
     if (!r.rowCount) return res.status(404).json({ error: "Aucun sujet ne porte l'identifiant " + id + "." });
     /* sujet fourni avec le site : on retient qu'il a été retiré, pour ne pas le recréer au démarrage */
-    const url = r.rows[0] && r.rows[0].image_url;
+    const sup = r.rows[0] || {};
+    const url = sup.image_url || (sup.exam === "Contrôle" ? cleControle(sup.classe, sup.title) : null);
     if (url) await pool.query(
       "CREATE TABLE IF NOT EXISTS annales_retirees (image_url TEXT PRIMARY KEY)").catch(() => {});
     if (url) await pool.query("INSERT INTO annales_retirees (image_url) VALUES ($1) ON CONFLICT DO NOTHING", [url]).catch(() => {});
@@ -2081,6 +2118,7 @@ async function initDB() {
   await pool.query(`UPDATE annales SET matiere = 'mathematiques' WHERE matiere IS NULL`);
   await pool.query(`CREATE INDEX IF NOT EXISTS idx_annales_matiere ON annales (matiere)`);
   await importerAnnalesFournies();
+  await importerControlesCollege();
   await retirerAnnalesIllisibles();
   /* ── SIGNALEMENTS ──
      Ce que l'élève remonte après une épreuve : un énoncé illisible, une

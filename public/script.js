@@ -976,6 +976,7 @@ let annaleExamFilter = "";
 const CLASSES_COLLEGE = ["6e", "5e", "4e", "3e"];
 let controlesCollege = null;          // null : pas encore chargé
 let controlesClasse = "6e";
+let liensOuverts = false;
 let EXAM = null;
 let examTimer = null;
 
@@ -1078,9 +1079,9 @@ function renderAnnales() {
   const grid = document.getElementById("annales-grid");
   grid.innerHTML = "";
   let list = LOADED_ANNALES.filter(a => !annaleExamFilter || a.exam === annaleExamFilter);
-  if (maths && annaleExamFilter === "Contrôle") {
+  const controles = maths && annaleExamFilter === "Contrôle";
+  if (controles) {
     list = renderControlesCollege(grid, list);
-    if (!list.length) return;
   } else if (!list.length) {
     grid.innerHTML = `<div class="chap-placeholder">Aucune annale pour l'instant — ajoute des sujets depuis l'onglet Ajouter !</div>`;
     return;
@@ -1111,10 +1112,11 @@ function renderAnnales() {
     card.onclick = () => openAnnale(a.id);
     grid.appendChild(card);
   });
+  if (controles) renderLiensControles(grid);
 }
 
-/* Choix de la classe puis liens vers les contrôles. Rend la liste des contrôles
-   de la base à afficher à la suite (ceux de la classe choisie). */
+/* Choix de la classe. Rend la liste des contrôles
+   du site à afficher (ceux de la classe choisie). */
 function renderControlesCollege(grid, enBase) {
   const classeDe = a => CLASSES_COLLEGE.find(c => String(a.classe || "").startsWith(c[0])) || "Autres";
   const choix = enBase.some(a => classeDe(a) === "Autres") ? [...CLASSES_COLLEGE, "Autres"] : CLASSES_COLLEGE;
@@ -1130,8 +1132,14 @@ function renderControlesCollege(grid, enBase) {
     barre.appendChild(b);
   });
   grid.appendChild(barre);
-  const liste = enBase.filter(a => classeDe(a) === controlesClasse);
-  if (controlesClasse === "Autres") return liste;
+  const liste = enBase.filter(a => classeDe(a) === controlesClasse)
+    .sort((x, y) => String(x.title).localeCompare(String(y.title), "fr", { numeric: true }));
+  return liste;
+}
+
+/* Liens vers d'autres sites : repliés, sous les contrôles du site. */
+function renderLiensControles(grid) {
+  if (controlesClasse === "Autres") return;
 
   const info = document.createElement("div");
   info.className = "controles-info";
@@ -1142,12 +1150,18 @@ function renderControlesCollege(grid, enBase) {
       .then(r => { if (!r.ok) throw new Error(); return r.json(); })
       .then(d => { controlesCollege = d; renderAnnales(); })
       .catch(() => { info.textContent = "La liste des contrôles n'a pas pu être chargée. Recharge la page."; });
-    return liste;
+    return;
   }
 
   const { sources, controles } = controlesCollege;
   const deLaClasse = controles.filter(x => x.c === controlesClasse);
-  info.textContent = `${deLaClasse.length} liens en ${controlesClasse}. Chaque sujet s'ouvre sur le site de son auteur.`;
+  info.textContent = "";
+  const plus = document.createElement("button");
+  plus.className = "annale-btn";
+  plus.textContent = (liensOuverts ? "Masquer" : "Voir aussi") + ` les ${deLaClasse.length} liens vers d'autres sites (${controlesClasse})`;
+  plus.onclick = () => { liensOuverts = !liensOuverts; renderAnnales(); };
+  info.appendChild(plus);
+  if (!liensOuverts) return;
   Object.entries(sources).forEach(([cle, s]) => {
     const items = deLaClasse.filter(x => x.s === cle);
     if (!items.length) return;
@@ -1175,7 +1189,6 @@ function renderControlesCollege(grid, enBase) {
       grid.appendChild(card);
     });
   });
-  return liste;
 }
 
 /* ── consultation d'un sujet (avec corrigés dépliables) ── */
