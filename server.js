@@ -558,7 +558,19 @@ app.use(async (req, res, next) => {
   let u = null;
   try { u = await sessionDe(jetonDuCookie(req)); }
   catch (e) { console.error("[fichiers]", e.message); return res.status(503).send("Service momentanément indisponible."); }
-  if (u) return statiqueProtege(req, res, next);
+  if (u) {
+    const partie = PAGES_MASQUABLES[req.path.toLowerCase()];
+    if (partie) {
+      try {
+        const matiere = typeof req.query.matiere === "string" ? req.query.matiere : "";
+        if (await partieFermee(u, partie, matiere)) {
+          res.set("Cache-Control", "no-store");
+          return res.redirect(302, "/app.html" + (matiere ? "?matiere=" + encodeURIComponent(matiere) : ""));
+        }
+      } catch (e) { console.error("[fichiers]", e.message); return res.status(503).send("Service momentanément indisponible."); }
+    }
+    return statiqueProtege(req, res, next);
+  }
   /* Visiteur sans session : une page renvoie vers la connexion ; le reste
      passe aux routes de l'API, sans jamais toucher au disque. */
   if (/\.html$/i.test(req.path)) {
@@ -665,12 +677,52 @@ app.post("/auth/login", async (req, res) => {
    servis par ces mêmes pages, toujours ouverts. */
 const COURS_PAGES  = ["medecine.html", "permis.html"];
 const COURS_LIBRES = ["medecine.html?matiere=svt"];
+/* ── COURS ET EXERCICES SCOLAIRES : maths et physique-chimie ──
+   Deux interrupteurs réservés à l'administrateur (page Admin). Une clé présente
+   dans scolaire_masques (« cours » ou « exercices ») ferme cette partie aux élèves ;
+   l'administrateur garde l'accès à tout, et les annales restent ouvertes. */
+const PARTIES_SCOLAIRES = ["cours", "exercices"];
+const MATIERES_MASQUABLES = ["mathematiques", "physique-chimie"];
+const PAGES_MASQUABLES = {
+  "/cours.html": "cours", "/tutoriel.html": "cours", "/tutoriels.html": "cours",
+  "/kholleur.html": "exercices",
+};
+async function partiesMasquees() {
+  const { rows } = await pool.query("SELECT cle FROM scolaire_masques ORDER BY cle");
+  return rows.map(r => r.cle);
+}
+/* Cette partie est-elle fermée à ce compte, pour cette matière ? */
+async function partieFermee(user, partie, matiere) {
+  if (user.role === "admin") return false;
+  if (!MATIERES_MASQUABLES.includes(matiere || "mathematiques")) return false;
+  return (await partiesMasquees()).includes(partie);
+}
+const REFUS_EXERCICES = { error: "Les exercices ne sont pas disponibles pour le moment." };
+
+app.put("/admin/scolaire/masques", auth, requireAdmin, async (req, res) => {
+  try {
+    const { partie, cache } = req.body || {};
+    if (!PARTIES_SCOLAIRES.includes(partie)) return res.status(400).json({ error: "Partie inconnue (cours ou exercices)." });
+    if (typeof cache !== "boolean") return res.status(400).json({ error: "« cache » doit valoir true ou false." });
+    if (cache) {
+      await pool.query(
+        `INSERT INTO scolaire_masques (cle, modifie_par) VALUES ($1, $2)
+         ON CONFLICT (cle) DO UPDATE SET modifie_par = EXCLUDED.modifie_par, modifie_le = CURRENT_TIMESTAMP`,
+        [partie, req.user.pseudo || String(req.user.id)]);
+    } else {
+      await pool.query("DELETE FROM scolaire_masques WHERE cle = $1", [partie]);
+    }
+    res.json({ ok: true, scolaire_masques: await partiesMasquees() });
+  } catch (e) { console.error(e); res.status(500).json({ error: "Erreur serveur." }); }
+});
+
 app.get("/matieres/etat", auth, async (req, res) => {
   try {
     const { rows } = await pool.query("SELECT cle FROM matieres_a_venir ORDER BY cle");
     const vis = await pool.query("SELECT cle FROM matieres_cours_visibles ORDER BY cle");
     res.json({ a_venir: rows.map(r => r.cle), cours_visibles: vis.rows.map(r => r.cle),
-               cours_pages: COURS_PAGES, cours_libres: COURS_LIBRES });
+               cours_pages: COURS_PAGES, cours_libres: COURS_LIBRES,
+               scolaire_masques: await partiesMasquees() });
   } catch (e) { console.error(e); res.status(500).json({ error: "Erreur serveur." }); }
 });
 
@@ -2089,6 +2141,13 @@ async function initDB() {
     )
   `);
   await pool.query(`
+    CREATE TABLE IF NOT EXISTS scolaire_masques (
+      cle         TEXT PRIMARY KEY,
+      modifie_par TEXT,
+      modifie_le  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+  await pool.query(`
     CREATE TABLE IF NOT EXISTS matieres_a_venir (
       cle         TEXT PRIMARY KEY,
       modifie_par TEXT,
@@ -3288,6 +3347,9 @@ app.post("/exercises", auth, requireAdmin, async (req, res) => {
 /* ── RÉCUPÉRER LES EXERCICES ── */
 app.get("/exercises", auth, async (req, res) => {
   const { level, subject, difficulty, type, chapitre, matiere, famille, classe } = req.query;
+  try {
+    if (await partieFermee(req.user, "exercices", matiere)) return res.status(403).json(REFUS_EXERCICES);
+  } catch (err) { return erreurServeur(req, res, err); }
   let query  = "SELECT * FROM exercises WHERE 1=1";
   let params = [];
   let i      = 1;
@@ -3655,6 +3717,7 @@ app.get("/exercises/:id", auth, async (req, res) => {
     if (result.rows.length === 0) return res.status(404).json({ error: "Exercice introuvable." });
     const ex = result.rows[0];
     if (ex.type === "kholle") return res.status(403).json({ error: "Les khôlles se consultent via /kholles." });
+    if (await partieFermee(req.user, "exercices", ex.matiere)) return res.status(403).json(REFUS_EXERCICES);
     res.json(ex);
   } catch (err) {
     erreurServeur(req, res, err);
@@ -3732,6 +3795,7 @@ app.get("/kholles", auth, async (req, res) => {
   const matiere  = req.query.matiere || "mathematiques";
   const chapitre = req.query.chapitre || null;
   try {
+    if (await partieFermee(req.user, "exercices", matiere)) return res.status(403).json(REFUS_EXERCICES);
     const params = [req.user.id, matiere];
     let sql = `
       SELECT e.id, e.title, e.chapitre, e.classe, e.level, e.subject AS theme,
@@ -3752,6 +3816,7 @@ app.get("/kholles/:id", auth, async (req, res) => {
   try {
     const ex = await chargerKholle(req.params.id);
     if (!ex) return res.status(404).json({ error: "Khôlle introuvable." });
+    if (await partieFermee(req.user, "exercices", ex.matiere)) return res.status(403).json(REFUS_EXERCICES);
     const s = await chargerSession(req.user.id, ex.id);
     const out = { kholle: kholleVisible(ex), session: sessionVisible(s) };
     /* Le corrigé n'est révélé qu'une fois la copie rendue. */
@@ -3765,6 +3830,7 @@ app.post("/kholles/:id/reset", auth, async (req, res) => {
   try {
     const ex = await chargerKholle(req.params.id);
     if (!ex) return res.status(404).json({ error: "Khôlle introuvable." });
+    if (await partieFermee(req.user, "exercices", ex.matiere)) return res.status(403).json(REFUS_EXERCICES);
     await pool.query("DELETE FROM kholle_sessions WHERE user_id = $1 AND exercise_id = $2",
       [req.user.id, ex.id]);
     res.json({ ok: true });
@@ -3780,6 +3846,7 @@ app.post("/kholles/:id/chat", auth, async (req, res) => {
   try {
     const ex = await chargerKholle(req.params.id);
     if (!ex) return res.status(404).json({ error: "Khôlle introuvable." });
+    if (await partieFermee(req.user, "exercices", ex.matiere)) return res.status(403).json(REFUS_EXERCICES);
 
     let s = await chargerSession(req.user.id, ex.id);
     if (!s) {
@@ -3829,6 +3896,7 @@ app.post("/kholles/:id/reponse", auth, async (req, res) => {
   try {
     const ex = await chargerKholle(req.params.id);
     if (!ex) return res.status(404).json({ error: "Khôlle introuvable." });
+    if (await partieFermee(req.user, "exercices", ex.matiere)) return res.status(403).json(REFUS_EXERCICES);
     const s = await chargerSession(req.user.id, ex.id);
     if (!s || s.etat !== "valide")
       return res.status(403).json({ error: "Ton raisonnement doit d'abord être validé par le khôlleur." });

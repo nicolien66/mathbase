@@ -78,6 +78,23 @@
     <span class="act">Ouvrir →</span>
   </a>
 
+  <!-- ── COURS ET EXERCICES SCOLAIRES : maths et physique-chimie ── -->
+  <div class="panel" style="margin-bottom:1.6rem">
+    <div class="panel-head">Maths et physique-chimie (scolaire)</div>
+    <div id="masques" style="display:flex;flex-direction:column;gap:.9rem;padding:1rem 1.2rem">
+      <div style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:center">
+        <div style="flex:1;min-width:14rem">Cours et tutoriels <span class="muted" id="etat-cours">…</span></div>
+        <button type="button" class="act" data-partie="cours" disabled>…</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:center">
+        <div style="flex:1;min-width:14rem">Exercices, entraînement et khôlleur <span class="muted" id="etat-exercices">…</span></div>
+        <button type="button" class="act" data-partie="exercices" disabled>…</button>
+      </div>
+      <div class="muted" style="font-size:.82rem">Ces boutons ne concernent que les élèves : tu gardes l'accès à tout. Les annales restent visibles.</div>
+      <div class="muted" style="font-size:.82rem;color:var(--coral)" id="masques-erreur"></div>
+    </div>
+  </div>
+
   <!-- ── ACCÈS AUX MATIÈRES : accessible / à venir ── -->
   <a class="panel depots-lien" href="admin-matieres.html" style="display:flex;align-items:center;gap:1.2rem;padding:1.1rem 1.3rem;margin-bottom:1.6rem;text-decoration:none;color:inherit">
     <div style="font-family:'Playfair Display',Georgia,serif;font-size:2rem;color:var(--gold);min-width:2.5rem;text-align:center">⚙</div>
@@ -252,6 +269,36 @@
     document.getElementById("sig-sous").textContent =
       "· " + c.non_lus + " non lu" + (c.non_lus > 1 ? "s" : "") + " · " + c.a_traiter + " à traiter";
   } catch (_) {}
+})();
+</script>
+<script>
+/* Boutons « cacher / montrer » les cours et les exercices scolaires. */
+(function(){
+  const boutons = [...document.querySelectorAll("#masques button")];
+  const erreur = document.getElementById("masques-erreur");
+  const caches = new Set();
+  function dessiner() {
+    boutons.forEach(b => {
+      const cache = caches.has(b.dataset.partie);
+      b.disabled = false;
+      b.textContent = cache ? "Montrer aux élèves" : "Cacher aux élèves";
+      document.getElementById("etat-" + b.dataset.partie).textContent = cache ? "— 🔒 cachés aux élèves" : "— visibles par les élèves";
+    });
+  }
+  async function appel(url, options) {
+    const res = await MB_AUTH.apiFetch(url, options);
+    if (!res.ok) throw new Error();
+    const d = await res.json();
+    caches.clear(); (d.scolaire_masques || []).forEach(c => caches.add(c));
+    erreur.textContent = ""; dessiner();
+  }
+  boutons.forEach(b => b.onclick = () => {
+    b.disabled = true;
+    appel("/admin/scolaire/masques", { method: "PUT",
+      body: JSON.stringify({ partie: b.dataset.partie, cache: !caches.has(b.dataset.partie) }) })
+      .catch(() => { b.disabled = false; erreur.textContent = "Le réglage n'a pas été enregistré. Réessaie."; });
+  });
+  appel("/matieres/etat").catch(() => { erreur.textContent = "Réglage indisponible : serveur injoignable."; });
 })();
 </script>
 </body>

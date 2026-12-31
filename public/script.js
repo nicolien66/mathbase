@@ -249,6 +249,7 @@ let bibliotheque = false;
 let garderBibliotheque = false;
 function rubriqueActive() { return bibliotheque ? "entrainement" : rubrique; }
 function ouvrirBibliotheque() {
+  if (partieCachee("exercices")) return;
   bibliotheque = true; garderBibliotheque = true;
   showView("browse");
 }
@@ -348,6 +349,7 @@ function lireCiblageUrl() {
 }
 
 function openSeance(mode) {
+  if (partieCachee("exercices")) return;
   /* Une ouverture ordinaire efface tout ciblage résiduel. */
   seanceFamille = ""; seanceClasse = ""; seanceCible = false;
   // Le type se choisit désormais dans l'écran de configuration.
@@ -2581,6 +2583,7 @@ async function loadExercises() {
   url = avecMatiere(url);
   try {
     const res = await MB_AUTH.apiFetch(url);
+    if (res.status === 403) { renderByChapter([]); return; }   // exercices cachés aux élèves
     if (!res.ok) throw new Error();
     const data = await res.json();
     renderByChapter(data);
@@ -3910,8 +3913,11 @@ async function startSeance() {
     let data;
     try {
       const res = await MB_AUTH.apiFetch(url);
-      if (!res.ok) throw new Error();
-      data = await res.json();
+      if (res.status === 403) data = [];             // exercices cachés aux élèves
+      else {
+        if (!res.ok) throw new Error();
+        data = await res.json();
+      }
       DEMO_MODE = false;
     } catch {
       DEMO_MODE = true;
@@ -4317,6 +4323,7 @@ function restartSeance() {
    mènent désormais à kholleur.html. Le chapitre courant est transmis pour que
    la page n'affiche que ses khôlles. */
 function ouvrirKholleur(chapitre) {
+  if (partieCachee("exercices")) return;
   let href = "kholleur.html";
   if (chapitre) href += "?chapitre=" + encodeURIComponent(chapitre);
   location.href = window.MB_MAT ? MB_MAT.lien(href) : href;
@@ -4353,6 +4360,47 @@ if (window.MB_MAT && !MB_MAT.estMaths()) {
     if (!gardees.includes(RUBRIQUES[k].id)) RUBRIQUES.splice(k, 1);
 }
 let rubrique = "entrainement";
+
+/* Cours et exercices que l'administrateur a cachés aux élèves (maths et
+   physique-chimie). Le serveur les refuse aussi : ici, on retire les boutons. */
+const MASQUES = { cours: false, exercices: false };
+function partieCachee(partie) {
+  if (!MASQUES[partie]) return false;
+  showToast(partie === "cours" ? "Les cours ne sont pas disponibles pour le moment."
+                               : "Les exercices ne sont pas disponibles pour le moment.", "info");
+  return true;
+}
+async function lireMasques() {
+  if (!window.MB_AUTH || MB_AUTH.isDemo()) return;
+  const u = MB_AUTH.user();
+  if (!u || u.role === "admin") return;
+  const matiere = (window.MB_MAT && MB_MAT.id) || "mathematiques";
+  if (!["mathematiques", "physique-chimie"].includes(matiere)) return;
+  try {
+    const res = await MB_AUTH.apiFetch("/matieres/etat");
+    if (!res.ok) return;
+    ((await res.json()).scolaire_masques || []).forEach(p => { MASQUES[p] = true; });
+  } catch (_) { return; }
+  if (!MASQUES.cours && !MASQUES.exercices) return;
+
+  const retirees = [].concat(MASQUES.cours ? ["cours", "tutoriel"] : [], MASQUES.exercices ? ["entrainement"] : []);
+  for (let k = RUBRIQUES.length - 1; k >= 0; k--)
+    if (retirees.includes(RUBRIQUES[k].id)) RUBRIQUES.splice(k, 1);
+  const cartes = [].concat(
+    MASQUES.cours ? ['.home-card[href*="cours.html"]', '.home-card[href*="tutoriels.html"]'] : [],
+    MASQUES.exercices ? ['.home-card[onclick^="openSeance"]', '.home-card[onclick^="ouvrirKholleur"]',
+                         '.home-card[onclick^="ouvrirBibliotheque"]'] : []);
+  document.querySelectorAll(cartes.join(",")).forEach(c => c.remove());
+
+  const ouverte = id => { const v = document.getElementById("view-" + id); return v && v.classList.contains("active"); };
+  if (MASQUES.exercices && (bibliotheque || ouverte("seance") || ouverte("chapter"))) {
+    bibliotheque = false;
+    showView("browse");
+  }
+  if (rangRubrique(rubrique) < 0) rubrique = rangRubrique("annales") >= 0 ? "annales" : RUBRIQUES[0].id;
+  dessinerCarrousel(0);
+  if (ouverte("browse")) appliquerRubrique();
+}
 
 function rangRubrique(id) { return RUBRIQUES.findIndex(r => r.id === id); }
 
@@ -4780,6 +4828,7 @@ function dessinerClasses(sens) {
     if (e.key === "ArrowLeft")  { e.preventDefault(); tournerRubrique(-1); }
   });
   dessinerCarrousel(0);
+  lireMasques();
 })();
 
 
