@@ -552,6 +552,18 @@ function statique(portee) {
 }
 const statiqueLibre = statique("public"), statiqueProtege = statique("private");
 
+/* Anciennes pages de Français, Histoire, Géographie et SVT : remplacées par
+   la banque d'annales de la matière. */
+const ANCIENNES_PAGES = /^\/(francais(-[a-z]+)?|apercu-francais|histoire|geographie|humanites)\.html$/i;
+app.get(ANCIENNES_PAGES, (req, res) => {
+  const nom = req.path.slice(1).toLowerCase();
+  const matiere = nom.startsWith("histoire") || nom.startsWith("humanites") ? "histoire"
+                : nom.startsWith("geographie") ? "geographie" : "francais";
+  res.redirect(302, "/app.html?matiere=" + matiere);
+});
+app.get("/medecine.html", (req, res, next) =>
+  req.query.matiere === "svt" ? res.redirect(302, "/app.html?matiere=svt") : next());
+
 app.use(async (req, res, next) => {
   if (req.method !== "GET" && req.method !== "HEAD") return next();
   if (FICHIERS_LIBRES.has(req.path)) return statiqueLibre(req, res, next);
@@ -676,7 +688,7 @@ app.post("/auth/login", async (req, res) => {
    COURS_PAGES : les pages qui portent ces cours ; COURS_LIBRES : les cours scolaires
    servis par ces mêmes pages, toujours ouverts. */
 const COURS_PAGES  = ["medecine.html", "permis.html"];
-const COURS_LIBRES = ["medecine.html?matiere=svt"];
+const COURS_LIBRES = [];
 /* ── COURS ET EXERCICES SCOLAIRES : maths et physique-chimie ──
    Deux interrupteurs réservés à l'administrateur (page Admin). Une clé présente
    dans scolaire_masques (« cours » ou « exercices ») ferme cette partie aux élèves ;

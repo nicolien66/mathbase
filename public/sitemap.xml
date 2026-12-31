@@ -39,7 +39,6 @@
     Ce sont elles qui feront ton référencement, pas ce fichier :
 
     <url><loc>https://polymathes.fr/mathematiques.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    <url><loc>https://polymathes.fr/francais.html</loc>      <changefreq>monthly</changefreq><priority>0.8</priority></url>
     <url><loc>https://polymathes.fr/annales-brevet.html</loc> <changefreq>weekly</changefreq> <priority>0.9</priority></url>
     <url><loc>https://polymathes.fr/tarifs.html</loc>         <changefreq>yearly</changefreq> <priority>0.6</priority></url>
     <url><loc>https://polymathes.fr/mentions-legales.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>

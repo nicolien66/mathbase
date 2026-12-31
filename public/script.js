@@ -1027,9 +1027,14 @@ const MSG_A_VENIR = "Ce sujet arrive bientôt : son corrigé est en préparation
 
 async function loadAnnales() {
   try {
+    const geo = window.MB_MAT && MB_MAT.id === "geographie";
     const res = await MB_AUTH.apiFetch(avecMatiere("/annales"));
     if (!res.ok) throw new Error();
     LOADED_ANNALES = await res.json();
+    if (geo) {   // au brevet, histoire et géographie forment une seule épreuve
+      const hg = await MB_AUTH.apiFetch("/annales?matiere=histoire&exam=Brevet");
+      if (hg.ok) LOADED_ANNALES = LOADED_ANNALES.concat(await hg.json());
+    }
     DEMO_MODE = false;
   } catch {
     DEMO_MODE = true;
@@ -1069,7 +1074,7 @@ function renderAnnales() {
   };
   fl.appendChild(mkBtn("Tous", ""));
   const maths = !window.MB_MAT || MB_MAT.estMaths();
-  const avecControles = maths || MB_MAT.id === "physique-chimie";
+  const avecControles = maths || MB_MAT.id === "physique-chimie" || ANNALES_SEULES.includes(MB_MAT.id);
   if (avecControles) {
     // « Brevet » puis « Contrôle », côte à côte, même si la base n'en contient pas
     ["Brevet", "Contrôle"].forEach(e => fl.appendChild(mkBtn(e, e)));
@@ -1122,7 +1127,7 @@ function renderAnnales() {
 function renderControlesCollege(grid, enBase) {
   const classeDe = a => CLASSES_COLLEGE.find(c => String(a.classe || "").startsWith(c[0])) || "Autres";
   /* la physique-chimie commence en 5e */
-  const classes = !window.MB_MAT || MB_MAT.estMaths() ? CLASSES_COLLEGE : CLASSES_COLLEGE.filter(c => c !== "6e");
+  const classes = window.MB_MAT && MB_MAT.id === "physique-chimie" ? CLASSES_COLLEGE.filter(c => c !== "6e") : CLASSES_COLLEGE;
   const choix = enBase.some(a => classeDe(a) === "Autres") ? [...classes, "Autres"] : classes;
   if (!choix.includes(controlesClasse)) controlesClasse = classes[0];
 
@@ -1150,7 +1155,7 @@ function renderLiensControles(grid) {
   grid.appendChild(info);
   if (!controlesCollege) {
     info.textContent = "Chargement des contrôles…";
-    fetch(!window.MB_MAT || MB_MAT.estMaths() ? "controles-college.json" : "controles-college-physique-chimie.json")
+    fetch(!window.MB_MAT || MB_MAT.estMaths() ? "controles-college.json" : "controles-college-" + MB_MAT.id + ".json")
       .then(r => { if (!r.ok) throw new Error(); return r.json(); })
       .then(d => { controlesCollege = d; renderAnnales(); })
       .catch(() => { info.textContent = "La liste des contrôles n'a pas pu être chargée. Recharge la page."; });
@@ -4350,12 +4355,15 @@ const RUBRIQUES = [
    elles ont un contenu prévu (physique-chimie : toutes ; une rubrique encore
    vide y affiche « à venir »). Ailleurs : ENTRAÎNEMENT et ANNALES. */
 const RUBRIQUES_PAR_MATIERE = { "physique-chimie": ["cours", "tutoriel", "entrainement", "annales", "competitions"] };
+/* Matières réduites à leur banque d'annales. */
+const ANNALES_SEULES = ["francais", "histoire", "geographie", "svt"];
+ANNALES_SEULES.forEach(m => { RUBRIQUES_PAR_MATIERE[m] = ["annales"]; });
 if (window.MB_MAT && !MB_MAT.estMaths()) {
   const gardees = RUBRIQUES_PAR_MATIERE[MB_MAT.id] || ["entrainement", "annales"];
   for (let k = RUBRIQUES.length - 1; k >= 0; k--)
     if (!gardees.includes(RUBRIQUES[k].id)) RUBRIQUES.splice(k, 1);
 }
-let rubrique = "entrainement";
+let rubrique = RUBRIQUES.some(r => r.id === "entrainement") ? "entrainement" : RUBRIQUES[0].id;
 
 /* Cours et exercices que l'administrateur a cachés aux élèves (maths et
    physique-chimie). Le serveur les refuse aussi : ici, on retire les boutons. */
@@ -5105,15 +5113,10 @@ document.querySelectorAll(".modal-overlay, .annale-modal").forEach(m => m.classL
    liens internes suivent celle qui est ouverte. */
 (function appliquerMatiere() {
   if (!window.MB_MAT) return;
-  /* Chaque matière a son accueil. Le français et l'histoire-géographie ont
-     leur propre page, sur papier : si on arrive ici par un lien direct, on
-     les y renvoie plutôt que de leur servir une interface qui n'est pas la
-     leur. */
-  /* … sauf pour composer un sujet ouvert depuis la page Brevet (&annale=…) */
-  if (MB_MAT.accueil && MB_MAT.accueil !== "app.html" && !/[?&]annale=\d/.test(location.search)) {
-    location.replace(MB_MAT.lien(MB_MAT.accueil));
-    return;
-  }
+  /* Matière réduite aux annales : le tiroir d'accueil ne garde que les annales
+     et l'ajout d'un sujet. */
+  if (ANNALES_SEULES.includes(MB_MAT.id))
+    document.querySelectorAll('.home-card:not([onclick*="annales"]):not([onclick*="\'add\'"])').forEach(c => c.remove());
   const tag = document.getElementById("home-tag");
   const nom = document.getElementById("home-matiere");
   if (tag) tag.textContent = "Polymathes · " + MB_MAT.nom;

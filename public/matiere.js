@@ -23,13 +23,8 @@
 
   /* Catalogue unique : matieres.html s'en sert pour ses boutons, et les
      autres pages pour afficher le nom et la couleur de la matière. */
-  /* `accueil` : chaque matière ouvre sur sa propre page. Les matières
-     scientifiques partagent l'interface sombre (app.html) ; le français
-     (francais.html, qui ouvre son atelier), l'histoire (histoire.html) et
-     la géographie (geographie.html) ont la leur, sur papier.
-     humanites.html reste le gabarit des matières littéraires réduites à
-     un sommaire. La SVT ouvre sur la plateforme de cours (medecine.html),
-     qui lit le même paramètre ?matiere= et charge college/svt-college.js. */
+  /* `accueil` : toutes les matières ouvertes s'affichent dans app.html. Français,
+     Histoire, Géographie et SVT n'y proposent que leur banque d'annales. */
   const MATIERES = [
     { id:"mathematiques",   nom:"Mathématiques",       icone:"📐", couleur:"#7ac8a0", ouverte:true,
       accueil:"app.html",
@@ -38,20 +33,20 @@
       accueil:"app.html",
       desc:"Matière, mouvements, énergie et signaux : cours, exercices et annales." },
     { id:"francais",        nom:"Français",            icone:"📖", couleur:"#a07ac8", ouverte:true,
-      accueil:"francais.html",
-      desc:"Cours, exercices, dictées corrigées, conjugueur et mémento." },
+      accueil:"app.html",
+      desc:"Annales : sujets du brevet et contrôles de la 6e à la 3e." },
     { id:"histoire",        nom:"Histoire",            icone:"🏛️", couleur:"#c8a07a", ouverte:true,
-      accueil:"histoire.html",
-      desc:"Chaque période du programme : frises, fiches de révision et quiz, du collège au lycée." },
+      accueil:"app.html",
+      desc:"Annales : sujets du brevet et contrôles de la 6e à la 3e." },
     { id:"geographie",      nom:"Géographie",          icone:"🌍", couleur:"#7a9ec8", ouverte:true,
-      accueil:"geographie.html",
-      desc:"Habiter la Terre, ressources, mondialisation et territoires." },
+      accueil:"app.html",
+      desc:"Annales : sujets du brevet et contrôles de la 6e à la 3e." },
     { id:"anglais",         nom:"Anglais",             icone:"🗣️", couleur:"#c8b97a", ouverte:false,
       accueil:"app.html",
       desc:"Vocabulaire, grammaire et compréhension orale et écrite." },
     { id:"svt",             nom:"SVT",                 icone:"🧬", couleur:"#c87a9a", ouverte:true,
-      accueil:"medecine.html",
-      desc:"Tout le programme du collège, de la 6e à la 3e : cours, méthodes du brevet et QCM." },
+      accueil:"app.html",
+      desc:"Annales : sujets du brevet et contrôles de la 6e à la 3e." },
     /* Technologie : sert aux sujets du brevet (épreuve de sciences) ; pas de
        carte dans la page des matières tant qu'elle n'a pas d'autre contenu. */
     { id:"technologie",     nom:"Technologie",         icone:"⚙️", couleur:"#8a9aae", ouverte:true,
@@ -68,10 +63,8 @@
      l'Histoire — c'est elle qui hérite de la page et de son contenu. */
   const ANCIENS = { "histoire-geo": "histoire" };
 
-  /* Matières qui ont leur propre plateforme (accueil hors app.html) et ne
-     doivent pas devenir la matière « mémorisée » des pages app.html, arbre,
-     exercices… : on ne les retient que si l'URL les demande explicitement. */
-  const HORS_APP = ["svt"];
+  /* Matières à plateforme séparée, à ne pas mémoriser (aucune aujourd'hui). */
+  const HORS_APP = [];
 
   /* ── Quelle matière ? l'URL prime, sinon le dernier choix, sinon maths ── */
   function resoudre() {

@@ -13,20 +13,10 @@ Disallow: /cours.html
 Disallow: /tree.html
 Disallow: /tutoriel.html
 Disallow: /tutoriels.html
-Disallow: /humanites.html
-Disallow: /histoire.html
-Disallow: /geographie.html
-Disallow: /francais.html
-Disallow: /francais-cours.html
-Disallow: /francais-exercices.html
-Disallow: /francais-dictee.html
-Disallow: /francais-conjugueur.html
-Disallow: /francais-memento.html
 
 # Pages d'aperçu servant au développement : elles n'ont pas vocation à être
 # trouvées par un élève, et un contenu de test mal indexé nuit à l'image du site.
 Disallow: /apercu-axe.html
-Disallow: /apercu-francais.html
 Disallow: /quadrillage.html
 
 # Sujets d'annales : ce sont des documents officiels de l'Éducation nationale,
