@@ -46,7 +46,7 @@
       desc:"Vocabulaire, grammaire et compréhension orale et écrite." },
     { id:"svt",             nom:"SVT",                 icone:"🧬", couleur:"#c87a9a", ouverte:true,
       accueil:"app.html",
-      desc:"Annales : sujets du brevet et contrôles de la 6e à la seconde." },
+      desc:"Annales : sujets du brevet et contrôles de la 6e à la terminale." },
     /* Technologie : sert aux sujets du brevet (épreuve de sciences) ; pas de
        carte dans la page des matières tant qu'elle n'a pas d'autre contenu. */
     { id:"technologie",     nom:"Technologie",         icone:"⚙️", couleur:"#8a9aae", ouverte:true,

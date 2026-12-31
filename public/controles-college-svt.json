@@ -47,6 +47,15 @@
     "2nde": "https://coursvt.jimdofree.com/secondes/th%C3%A8me-1-la-terre-la-vie-et-l-organistion-du-vivant/contr%C3%B4les/"
    },
    "licence": ""
+  },
+  "bouchaud": {
+   "nom": "Les SVT au lycée (N. Bouchaud) — corrigé ou barème souvent joint",
+   "page": {
+    "2nde": "https://svtbouchaud.fr/2019/12/02/seconde-devoirs-2019-2020/",
+    "1re": "https://svtbouchaud.fr/2019/09/24/specialite-1ere-devoirs-2019-2020/",
+    "Tle": "https://svtbouchaud.fr/2020/09/25/specialite-terminale-devoirs-2020-2021/"
+   },
+   "licence": ""
   }
  },
  "controles": [
@@ -462,6 +471,132 @@
    "t": "Photosynthèse (Word)",
    "u": "https://coursvt.jimdofree.com/app/download/9954499394/Contr%C3%B4le+de+seconde+photosynth%C3%A8se.docx?t=1434457871",
    "s": "coursvt"
+  },
+  {
+   "c": "Tle",
+   "a": "2024-2025",
+   "t": "La plante et la vie fixée",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2020/09/25_tspe_p1_dst.pdf",
+   "s": "bouchaud"
+  },
+  {
+   "c": "Tle",
+   "a": "2024-2025",
+   "t": "Datation",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2020/09/25_tspe_t1_dst.pdf",
+   "s": "bouchaud"
+  },
+  {
+   "c": "Tle",
+   "a": "2024-2025",
+   "t": "Génétique (interrogation)",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2020/09/25_tspe_g1_interro.pdf",
+   "s": "bouchaud"
+  },
+  {
+   "c": "Tle",
+   "a": "2024-2025",
+   "t": "Génétique",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2020/09/25_tspe_g1_dst.pdf",
+   "s": "bouchaud"
+  },
+  {
+   "c": "Tle",
+   "a": "2024-2025",
+   "t": "Réflexe myotatique et contraction musculaire",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2020/09/25_tspe_m_n_dst.pdf",
+   "s": "bouchaud"
+  },
+  {
+   "c": "Tle",
+   "a": "2024-2025",
+   "t": "Système nerveux et climat",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2020/09/25_tspe_n_c_dst.pdf",
+   "s": "bouchaud"
+  },
+  {
+   "c": "Tle",
+   "a": "2024-2025",
+   "t": "Chapitres C1 et T1",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2020/09/25_tspe_c_t_dst.pdf",
+   "s": "bouchaud"
+  },
+  {
+   "c": "Tle",
+   "a": "2024-2025",
+   "t": "Système nerveux",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2020/09/25_tspe_n_dst.pdf",
+   "s": "bouchaud"
+  },
+  {
+   "c": "Tle",
+   "a": "2024-2025",
+   "t": "Chapitre G4",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2020/09/25_tspe_g4_dst.pdf",
+   "s": "bouchaud"
+  },
+  {
+   "c": "2nde",
+   "a": "2025-2026",
+   "t": "Devoir surveillé n°1",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2019/12/27_2nde_v1_dst.pdf",
+   "s": "bouchaud"
+  },
+  {
+   "c": "2nde",
+   "a": "2025-2026",
+   "t": "Devoir surveillé n°2",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2019/12/27_2nde_v1_dst2.pdf",
+   "s": "bouchaud"
+  },
+  {
+   "c": "2nde",
+   "a": "2025-2026",
+   "t": "Devoir surveillé n°3",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2026/11/27_2nde_v2_u1_dst.pdf",
+   "s": "bouchaud"
+  },
+  {
+   "c": "2nde",
+   "a": "2025-2026",
+   "t": "Devoir surveillé n°4",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2026/11/27_2nde_v2_u1_dst2.pdf",
+   "s": "bouchaud"
+  },
+  {
+   "c": "1re",
+   "a": "2022-2023",
+   "t": "Spécialité : Chapitres F1 et F2",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2019/09/27_1spe_f1_f2_dst.pdf",
+   "s": "bouchaud"
+  },
+  {
+   "c": "1re",
+   "a": "2022-2023",
+   "t": "Spécialité : Réplication, mitose et méiose",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2019/09/27_1spe_b1_b2_dst.pdf",
+   "s": "bouchaud"
+  },
+  {
+   "c": "1re",
+   "a": "2022-2023",
+   "t": "Spécialité : Chapitre F3",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2026/12/27_1spe_f3_dst.pdf",
+   "s": "bouchaud"
+  },
+  {
+   "c": "1re",
+   "a": "2021-2022",
+   "t": "Enseignement scientifique : la Terre, un astre singulier",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2026/10/27_1es_ltas3_dst_v3.pdf",
+   "s": "bouchaud"
+  },
+  {
+   "c": "1re",
+   "a": "2021-2022",
+   "t": "Enseignement scientifique : le Soleil, source d’énergie",
+   "u": "https://svtbouchaud.fr/wp-content/uploads/2021/10/27_1es_lsse1_dst1.pdf",
+   "s": "bouchaud"
   }
  ]
 }
