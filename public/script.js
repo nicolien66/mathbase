@@ -971,6 +971,11 @@ function normaliseTitre(t) {
    ═══════════════════════════════════════════ */
 let LOADED_ANNALES = [];
 let annaleExamFilter = "";
+/* Bouton « Contrôle » des maths : liens vers des contrôles de 6e à 3e publiés
+   par leurs auteurs (public/controles-college.json) — rien n'est recopié ici. */
+const CLASSES_COLLEGE = ["6e", "5e", "4e", "3e"];
+let controlesCollege = null;          // null : pas encore chargé
+let controlesClasse = "6e";
 let EXAM = null;
 let examTimer = null;
 
@@ -1061,12 +1066,22 @@ function renderAnnales() {
     return b;
   };
   fl.appendChild(mkBtn("Tous", ""));
-  exams.forEach(e => fl.appendChild(mkBtn(e, e)));
+  const maths = !window.MB_MAT || MB_MAT.estMaths();
+  if (maths) {
+    // « Brevet » puis « Contrôle », côte à côte, même si la base n'en contient pas
+    ["Brevet", "Contrôle"].forEach(e => fl.appendChild(mkBtn(e, e)));
+    exams.filter(e => e !== "Brevet" && e !== "Contrôle").forEach(e => fl.appendChild(mkBtn(e, e)));
+  } else {
+    exams.forEach(e => fl.appendChild(mkBtn(e, e)));
+  }
 
   const grid = document.getElementById("annales-grid");
   grid.innerHTML = "";
-  const list = LOADED_ANNALES.filter(a => !annaleExamFilter || a.exam === annaleExamFilter);
-  if (!list.length) {
+  let list = LOADED_ANNALES.filter(a => !annaleExamFilter || a.exam === annaleExamFilter);
+  if (maths && annaleExamFilter === "Contrôle") {
+    list = renderControlesCollege(grid, list);
+    if (!list.length) return;
+  } else if (!list.length) {
     grid.innerHTML = `<div class="chap-placeholder">Aucune annale pour l'instant — ajoute des sujets depuis l'onglet Ajouter !</div>`;
     return;
   }
@@ -1096,6 +1111,71 @@ function renderAnnales() {
     card.onclick = () => openAnnale(a.id);
     grid.appendChild(card);
   });
+}
+
+/* Choix de la classe puis liens vers les contrôles. Rend la liste des contrôles
+   de la base à afficher à la suite (ceux de la classe choisie). */
+function renderControlesCollege(grid, enBase) {
+  const classeDe = a => CLASSES_COLLEGE.find(c => String(a.classe || "").startsWith(c[0])) || "Autres";
+  const choix = enBase.some(a => classeDe(a) === "Autres") ? [...CLASSES_COLLEGE, "Autres"] : CLASSES_COLLEGE;
+  if (!choix.includes(controlesClasse)) controlesClasse = "6e";
+
+  const barre = document.createElement("div");
+  barre.className = "filter-row controles-classes";
+  choix.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "filter-btn" + (controlesClasse === c ? " active" : "");
+    b.textContent = c;
+    b.onclick = () => { controlesClasse = c; renderAnnales(); };
+    barre.appendChild(b);
+  });
+  grid.appendChild(barre);
+  const liste = enBase.filter(a => classeDe(a) === controlesClasse);
+  if (controlesClasse === "Autres") return liste;
+
+  const info = document.createElement("div");
+  info.className = "controles-info";
+  grid.appendChild(info);
+  if (!controlesCollege) {
+    info.textContent = "Chargement des contrôles…";
+    fetch("controles-college.json")
+      .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+      .then(d => { controlesCollege = d; renderAnnales(); })
+      .catch(() => { info.textContent = "La liste des contrôles n'a pas pu être chargée. Recharge la page."; });
+    return liste;
+  }
+
+  const { sources, controles } = controlesCollege;
+  const deLaClasse = controles.filter(x => x.c === controlesClasse);
+  info.textContent = `${deLaClasse.length} liens en ${controlesClasse}. Chaque sujet s'ouvre sur le site de son auteur.`;
+  Object.entries(sources).forEach(([cle, s]) => {
+    const items = deLaClasse.filter(x => x.s === cle);
+    if (!items.length) return;
+    const titre = document.createElement("h3");
+    titre.className = "controles-source";
+    titre.textContent = `${s.nom} (${items.length})`;
+    if (s.page[controlesClasse]) {
+      const a = document.createElement("a");
+      a.href = s.page[controlesClasse]; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "voir le site" + (s.licence ? ` · licence ${s.licence}` : "");
+      titre.appendChild(a);
+    }
+    grid.appendChild(titre);
+    items.sort((x, y) => String(y.a).localeCompare(String(x.a)));
+    items.forEach(x => {
+      const card = document.createElement("a");
+      card.className = "annale-card controle-lien";
+      card.href = x.u; card.target = "_blank"; card.rel = "noopener";
+      card.innerHTML = `
+        <div class="annale-badges"><span class="annale-badge exam">Contrôle</span>
+          ${x.a ? `<span class="annale-badge">${escapeHtml(x.a)}</span>` : ""}
+          <span class="annale-badge">${escapeHtml(x.c)}</span></div>
+        <div class="annale-title">${escapeHtml(x.t)}</div>
+        <div class="annale-meta">Ouvrir ↗</div>`;
+      grid.appendChild(card);
+    });
+  });
+  return liste;
 }
 
 /* ── consultation d'un sujet (avec corrigés dépliables) ── */

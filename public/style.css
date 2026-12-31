@@ -2602,3 +2602,11 @@ tr.cpx-partiel td:nth-child(4){color:#e6c26e;}
   .exam-grille { position: static; }
 }
 @media (prefers-reduced-motion: reduce) { .exam-grille, .grille-ligne { animation: none; } }
+
+/* Contrôles 6e–3e (bouton « Contrôle » des annales de maths) */
+.controles-classes, .controles-info, .controles-source { grid-column: 1 / -1; }
+.controles-classes { margin-bottom: 0; }
+.controles-info { font-size: 0.88rem; color: var(--muted); }
+.controles-source { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; color: var(--text); margin-top: 1rem; }
+.controles-source a { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); margin-left: 0.8rem; }
+.controle-lien { text-decoration: none; }
