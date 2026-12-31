@@ -22,6 +22,11 @@
    "nom": "P'tit blog de Segpa — contrôles adaptés",
    "page": {},
    "licence": ""
+  },
+  "sfrecola": {
+   "nom": "Blog HGEMC S. Frecola",
+   "page": {},
+   "licence": ""
   }
  },
  "controles": [
@@ -157,6 +162,62 @@
    "t": "L'influence de la France dans le monde",
    "u": "https://ekladata.com/-xbgPUbI2CXWT3xHQy8phBWGRQI/Controle-influence-france-monde.pdf",
    "s": "segpa"
+  },
+  {
+   "c": "6e",
+   "a": "littoraux",
+   "t": "Habiter un littoral",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/04/nomcontrc3b4le-littoral.pdf",
+   "s": "sfrecola"
+  },
+  {
+   "c": "5e",
+   "a": "inégalités",
+   "t": "Richesse et pauvreté dans le monde",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/06/controlerichessepauvretc3a9.pdf",
+   "s": "sfrecola"
+  },
+  {
+   "c": "4e",
+   "a": "urbanisation",
+   "t": "New York",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/controle-new-york.docx",
+   "s": "sfrecola"
+  },
+  {
+   "c": "4e",
+   "a": "migrations",
+   "t": "Les migrants",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/migrantcontrole.docx",
+   "s": "sfrecola"
+  },
+  {
+   "c": "4e",
+   "a": "migrations",
+   "t": "Les migrations",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/contrc3b4le-migrations.docx",
+   "s": "sfrecola"
+  },
+  {
+   "c": "3e",
+   "a": "faibles densités",
+   "t": "Les espaces de faible densité",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/controleespacesfaiblesdensite.docx",
+   "s": "sfrecola"
+  },
+  {
+   "c": "3e",
+   "a": "espaces productifs",
+   "t": "Les espaces productifs",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/contrc3b4le-espaces-productifs.docx",
+   "s": "sfrecola"
+  },
+  {
+   "c": "3e",
+   "a": "aires urbaines",
+   "t": "L'armature urbaine française",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/contrc3b4le-armature-franc3a7aise-3c3a8me.docx",
+   "s": "sfrecola"
   }
  ]
 }

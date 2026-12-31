@@ -27,6 +27,11 @@
    "nom": "Collège Léo-Othily (Guyane)",
    "page": {},
    "licence": ""
+  },
+  "sfrecola": {
+   "nom": "Blog HGEMC S. Frecola",
+   "page": {},
+   "licence": ""
   }
  },
  "controles": [
@@ -246,6 +251,83 @@
    "t": "Évaluation sur la colonisation (page du collège)",
    "u": "https://clg-leo-othily.eta.ac-guyane.fr/Travail-a-la-maison-Mme-POLLET-THIOLLIER-4e-du-19-mai-au-29-mai.html",
    "s": "othily"
+  },
+  {
+   "c": "6e",
+   "a": "premiers États",
+   "t": "Les premiers États",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/histoire-evaluation-premiers-c3a9tats.docx",
+   "s": "sfrecola"
+  },
+  {
+   "c": "6e",
+   "a": "Paléolithique",
+   "t": "La préhistoire : le Paléolithique",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/contrc3b4le-sixic3a8me-palc3a9olithique.docx",
+   "s": "sfrecola"
+  },
+  {
+   "c": "4e",
+   "a": "Lumières",
+   "t": "Les Lumières",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/controlelumieres.docx",
+   "s": "sfrecola"
+  },
+  {
+   "c": "4e",
+   "a": "Révolution",
+   "t": "La Révolution française",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/contrc3b4le-quatric3a8me-rc3a9vo.pdf",
+   "s": "sfrecola"
+  },
+  {
+   "c": "4e",
+   "a": "industrialisation",
+   "t": "La révolution industrielle",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/contrc3b4le-rc3a9volution-industrielle.pdf",
+   "s": "sfrecola"
+  },
+  {
+   "c": "4e",
+   "a": "industrialisation",
+   "t": "La révolution industrielle (autre version)",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/contrc3b4le-rc3a9volution-industrielle-1.pdf",
+   "s": "sfrecola"
+  },
+  {
+   "c": "4e",
+   "a": "colonisation",
+   "t": "Conquêtes et sociétés coloniales",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/contrc3b4le-conquc3aates-et-socic3a9tc3a9s.pdf",
+   "s": "sfrecola"
+  },
+  {
+   "c": "3e",
+   "a": "Première Guerre mondiale",
+   "t": "La Première Guerre mondiale",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/evaluation-ww1.odt",
+   "s": "sfrecola"
+  },
+  {
+   "c": "3e",
+   "a": "totalitarismes",
+   "t": "Les régimes totalitaires",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/evaluation_regimes_totalitaires.pdf",
+   "s": "sfrecola"
+  },
+  {
+   "c": "3e",
+   "a": "Seconde Guerre mondiale",
+   "t": "La Seconde Guerre mondiale",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/histoire-evaluation-la-seconde-guerre-mondiale-3e.pdf",
+   "s": "sfrecola"
+  },
+  {
+   "c": "3e",
+   "a": "guerre froide",
+   "t": "La guerre froide",
+   "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/contrc3b4le-guerre-froide.pdf",
+   "s": "sfrecola"
   }
  ]
 }
