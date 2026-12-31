@@ -40,13 +40,13 @@
       desc:"Annales : sujets du brevet et contrôles de la 6e à la 3e." },
     { id:"geographie",      nom:"Géographie",          icone:"🌍", couleur:"#7a9ec8", ouverte:true,
       accueil:"app.html",
-      desc:"Annales : sujets du brevet et contrôles de la 6e à la 3e." },
+      desc:"Annales : sujets du brevet et contrôles de la 6e à la terminale." },
     { id:"anglais",         nom:"Anglais",             icone:"🗣️", couleur:"#c8b97a", ouverte:false,
       accueil:"app.html",
       desc:"Vocabulaire, grammaire et compréhension orale et écrite." },
     { id:"svt",             nom:"SVT",                 icone:"🧬", couleur:"#c87a9a", ouverte:true,
       accueil:"app.html",
-      desc:"Annales : sujets du brevet et contrôles de la 6e à la 3e." },
+      desc:"Annales : sujets du brevet et contrôles de la 6e à la seconde." },
     /* Technologie : sert aux sujets du brevet (épreuve de sciences) ; pas de
        carte dans la page des matières tant qu'elle n'a pas d'autre contenu. */
     { id:"technologie",     nom:"Technologie",         icone:"⚙️", couleur:"#8a9aae", ouverte:true,

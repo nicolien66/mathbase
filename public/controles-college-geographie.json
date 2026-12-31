@@ -27,6 +27,14 @@
    "nom": "Blog HGEMC S. Frecola",
    "page": {},
    "licence": ""
+  },
+  "cazaulon": {
+   "nom": "Géographie (S. Cazaulon)",
+   "page": {
+    "1re": "https://sebastiencazaulon.wixsite.com/hist-et-geo/copie-de-sujets-corriges-tes",
+    "Tle": "https://sebastiencazaulon.wixsite.com/hist-et-geo/copie-de-sujets-corrig%C3%A9s-1"
+   },
+   "licence": ""
   }
  },
  "controles": [
@@ -218,6 +226,20 @@
    "t": "L'armature urbaine française",
    "u": "https://courshistoiregeosfrecola.wordpress.com/wp-content/uploads/2020/03/contrc3b4le-armature-franc3a7aise-3c3a8me.docx",
    "s": "sfrecola"
+  },
+  {
+   "c": "Tle",
+   "a": "",
+   "t": "Croquis : la France, une puissance maritime",
+   "u": "https://130e9907-e687-c68e-cf4a-f248bdf930a7.filesusr.com/ugd/8db737_4d9b991e5d8d4789b30add090676a15d.pdf",
+   "s": "cazaulon"
+  },
+  {
+   "c": "1re",
+   "a": "2020-2021",
+   "t": "La métropolisation (avec éléments de correction)",
+   "u": "https://130e9907-e687-c68e-cf4a-f248bdf930a7.filesusr.com/ugd/8db737_8fad1e689aef41918ce1621e944eb92e.pdf",
+   "s": "cazaulon"
   }
  ]
 }

@@ -976,6 +976,8 @@ let annaleExamFilter = "";
 /* Bouton « Contrôle » des maths : liens vers des contrôles de 6e à 3e publiés
    par leurs auteurs (public/controles-college.json) — rien n'est recopié ici. */
 const CLASSES_COLLEGE = ["6e", "5e", "4e", "3e"];
+/* Le bouton d'une classe de lycée n'apparaît que si la liste contient des contrôles pour elle. */
+const CLASSES_LYCEE = ["2nde", "1re", "Tle"];
 let controlesCollege = null;          // null : pas encore chargé
 let controlesClasse = "6e";
 let EXAM = null;
@@ -1125,9 +1127,11 @@ function renderAnnales() {
 /* Choix de la classe. Rend la liste des contrôles
    du site à afficher (ceux de la classe choisie). */
 function renderControlesCollege(grid, enBase) {
-  const classeDe = a => CLASSES_COLLEGE.find(c => String(a.classe || "").startsWith(c[0])) || "Autres";
   /* la physique-chimie commence en 5e */
-  const classes = window.MB_MAT && MB_MAT.id === "physique-chimie" ? CLASSES_COLLEGE.filter(c => c !== "6e") : CLASSES_COLLEGE;
+  const college = window.MB_MAT && MB_MAT.id === "physique-chimie" ? CLASSES_COLLEGE.filter(c => c !== "6e") : CLASSES_COLLEGE;
+  const lycee = CLASSES_LYCEE.filter(c => controlesCollege && controlesCollege.controles.some(x => x.c === c));
+  const classes = [...college, ...lycee];
+  const classeDe = a => classes.find(c => String(a.classe || "").startsWith(c[0])) || "Autres";
   const choix = enBase.some(a => classeDe(a) === "Autres") ? [...classes, "Autres"] : classes;
   if (!choix.includes(controlesClasse)) controlesClasse = classes[0];
 

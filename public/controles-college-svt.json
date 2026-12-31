@@ -40,6 +40,13 @@
    "nom": "Collège des Saints-Cœurs Sioufi (Liban)",
    "page": {},
    "licence": ""
+  },
+  "coursvt": {
+   "nom": "CourSVT (Mme Wilczynski, lycée de Draguignan)",
+   "page": {
+    "2nde": "https://coursvt.jimdofree.com/secondes/th%C3%A8me-1-la-terre-la-vie-et-l-organistion-du-vivant/contr%C3%B4les/"
+   },
+   "licence": ""
   }
  },
  "controles": [
@@ -413,6 +420,48 @@
    "t": "Épreuve : transformation des aliments, micro-organismes, cellule (2013)",
    "u": "https://sioufi.sscc.edu.lb/sioufi/asp/menugenerator/pedagogie/13svt_6e_E2.pdf",
    "s": "sioufi"
+  },
+  {
+   "c": "2nde",
+   "a": "",
+   "t": "La Terre, planète habitée",
+   "u": "https://coursvt.jimdofree.com/app/download/8481143094/Contr%C3%B4le+1+de+SVT+de+seconde.pdf?t=1434457840",
+   "s": "coursvt"
+  },
+  {
+   "c": "2nde",
+   "a": "",
+   "t": "Vivant et non vivant",
+   "u": "https://coursvt.jimdofree.com/app/download/8251026894/Contr%C3%B4le+vivant+et+non+vivant.pdf?t=1434457840",
+   "s": "coursvt"
+  },
+  {
+   "c": "2nde",
+   "a": "",
+   "t": "Métabolisme cellulaire",
+   "u": "https://coursvt.jimdofree.com/app/download/8254952794/Contr%C3%B4le+sur+le+m%C3%A9tabolisme+cellulaire+et+l.pdf?t=1434457840",
+   "s": "coursvt"
+  },
+  {
+   "c": "2nde",
+   "a": "",
+   "t": "Contrôle bilan (Word)",
+   "u": "https://coursvt.jimdofree.com/app/download/9954494594/Contr%C3%B4le+bilan+2nde.docx?t=1434457840",
+   "s": "coursvt"
+  },
+  {
+   "c": "2nde",
+   "a": "",
+   "t": "Cellules et métabolisme (Word)",
+   "u": "https://coursvt.jimdofree.com/app/download/9954499194/Contr%C3%B4le+de+seconde+cellules+m%C3%A9tabolisme.docx?t=1434457884",
+   "s": "coursvt"
+  },
+  {
+   "c": "2nde",
+   "a": "",
+   "t": "Photosynthèse (Word)",
+   "u": "https://coursvt.jimdofree.com/app/download/9954499394/Contr%C3%B4le+de+seconde+photosynth%C3%A8se.docx?t=1434457871",
+   "s": "coursvt"
   }
  ]
 }
