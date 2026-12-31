@@ -24,6 +24,11 @@
    "nom": "Livret de dictées 6e (blog de professeur)",
    "page": {},
    "licence": ""
+  },
+  "enseignons": {
+   "nom": "Enseignons.be (partage entre professeurs, Belgique)",
+   "page": {},
+   "licence": ""
   }
  },
  "controles": [
@@ -796,6 +801,13 @@
    "t": "Dictées 6e avec évaluations : accord sujet-verbe, pluriels",
    "u": "http://ekladata.com/8QIkYsUjaCWJzRIEKNmbUOiz-gQ/dictee.pdf",
    "s": "dictees6"
+  },
+  {
+   "c": "6e",
+   "a": "homophones",
+   "t": "Évaluation : savoir écrire les homophones (école belge)",
+   "u": "https://www.enseignons.be/media/2008/11/03-11-08evaluation_homophones_6eme-2.doc",
+   "s": "enseignons"
   }
  ]
 }

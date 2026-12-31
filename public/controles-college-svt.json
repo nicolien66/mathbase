@@ -17,11 +17,6 @@
    },
    "licence": ""
   },
-  "bl": {
-   "nom": "Collège Michel Bégon (Blois) — contrôles",
-   "page": {},
-   "licence": ""
-  },
   "ly": {
    "nom": "Académie de Lyon — exemple d'évaluation",
    "page": {},
@@ -38,6 +33,11 @@
   },
   "segpa": {
    "nom": "P'tit blog de Segpa — contrôles adaptés",
+   "page": {},
+   "licence": ""
+  },
+  "sioufi": {
+   "nom": "Collège des Saints-Cœurs Sioufi (Liban)",
    "page": {},
    "licence": ""
   }
@@ -248,27 +248,6 @@
   },
   {
    "c": "6e",
-   "a": "",
-   "t": "Contrôle SVT n°5",
-   "u": "https://clg-blois-begon-blois.tice.ac-orleans-tours.fr/eva/sites/clg-blois-begon-blois/IMG/pdf/6e-svt-pouzet-009.pdf",
-   "s": "bl"
-  },
-  {
-   "c": "6e",
-   "a": "",
-   "t": "Contrôle SVT n°6",
-   "u": "https://clg-blois-begon-blois.tice.ac-orleans-tours.fr/eva/sites/clg-blois-begon-blois/IMG/pdf/6c-svt-pouzet-018.pdf",
-   "s": "bl"
-  },
-  {
-   "c": "5e",
-   "a": "",
-   "t": "Contrôle SVT n°6 : la nutrition des plantes",
-   "u": "https://clg-blois-begon-blois.tice.ac-orleans-tours.fr/eva/sites/clg-blois-begon-blois/IMG/pdf/5b-svt-pouzet-018.pdf",
-   "s": "bl"
-  },
-  {
-   "c": "6e",
    "a": "2011",
    "t": "Le peuplement d'un milieu selon les saisons (avec réponses)",
    "u": "https://svt.enseigne.ac-lyon.fr/spip/IMG/pdf/Dossier4-Fiche_DS6o.pdf",
@@ -427,6 +406,13 @@
    "t": "La flore intestinale",
    "u": "https://data.eklablog.com/1/22/78/01/20261010/ob_b7f42a_sujet-eval-flore-intestinale.pdf",
    "s": "segpa"
+  },
+  {
+   "c": "6e",
+   "a": "alimentation",
+   "t": "Épreuve : transformation des aliments, micro-organismes, cellule (2013)",
+   "u": "https://sioufi.sscc.edu.lb/sioufi/asp/menugenerator/pedagogie/13svt_6e_E2.pdf",
+   "s": "sioufi"
   }
  ]
 }
