@@ -564,6 +564,8 @@ app.get(ANCIENNES_PAGES, (req, res) => {
 app.get("/medecine.html", (req, res, next) => {
   const m = String(req.query.matiere || "");
   if (m === "svt") return res.redirect(302, "/app.html?matiere=svt");
+  /* cours de médecine remplacés par les banques d'annales */
+  if (/^(biologie-cellulaire|histologie|anatomie|embryologie)$/.test(m)) return res.redirect(302, "/annales-sup.html?g=medecine&f=" + m);
   /* cours de bac pro remplacés par les banques de sujets */
   if (/^(pse|eco-gestion|eco-droit)$|^(bp|fam)-/.test(m)) return res.redirect(302, "/matieres.html#filiere-professionnelle");
   next();

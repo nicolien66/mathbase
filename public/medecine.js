@@ -1,9 +1,10 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POLYMATHES — medecine.js : plateforme de cours de première année de médecine
+   POLYMATHES — medecine.js : plateforme de cours par chapitres (medecine.html)
 
-   Une seule page (medecine.html) sert les quatre matières. La matière vient de
-   l'adresse (?matiere=anatomie) ; son cours est chargé à la demande depuis
-   med/med-<id>.js, qui déclare window.MED_COURS[<id>] (voir med/FORMAT-COURS.md).
+   La matière vient de l'adresse (?matiere=macroeconomie) ; son cours est chargé
+   à la demande depuis le fichier indiqué dans MATIERES, qui déclare
+   window.MED_COURS[<id>]. Les cours de médecine ont été remplacés par des
+   banques d'annales : la page ne sert plus qu'à la macroéconomie.
 
    Ce que fait la page :
    · sommaire par parties et chapitres, progression, chapitre courant ;
@@ -16,11 +17,6 @@
   "use strict";
 
   const MATIERES = [
-    { id: "biologie-cellulaire", nom: "Biologie cellulaire", icone: "🧫", couleur: "#7ac8b4" },
-    { id: "histologie",          nom: "Histologie",          icone: "🔬", couleur: "#c87a9a" },
-    { id: "anatomie",            nom: "Anatomie",            icone: "🫀", couleur: "#c87a7a" },
-    { id: "embryologie",         nom: "Embryologie",         icone: "🧬", couleur: "#a07ac8" },
-    /* Hors médecine : même plateforme, autre groupe (le menu ⇄ ne propose que les matières du même groupe). */
     { id: "macroeconomie", nom: "Macroéconomie", icone: "🌐", couleur: "#7ab4c8", groupe: "eco",
       fichier: "eco/eco-macroeconomie.js", sous: "Licence · L1 à L3", eyebrow: "Économie et gestion · licence" },
   ];
@@ -55,7 +51,7 @@
 
   /* ── Menu de changement de matière ── */
   function dessinerMenu() {
-    $("som-menu").innerHTML = MATIERES.filter(m => (m.groupe || "med") === ((META && META.groupe) || "med")).map(m =>
+    $("som-menu").innerHTML = MATIERES.filter(m => m.groupe === ((META && META.groupe) || "eco")).map(m =>
       `<a href="medecine.html?matiere=${m.id}" class="${m.id === matiereId ? "actif" : ""}"><span class="m-ic">${m.icone}</span>${esc(m.nom)}</a>`).join("");
     $("som-switch").onclick = e => { e.stopPropagation(); $("som-menu").classList.toggle("on"); };
     document.addEventListener("click", () => $("som-menu").classList.remove("on"));
@@ -69,7 +65,7 @@
   if (!META) {
     dessinerMenu();
     erreur(`<p style="font-family:var(--serif);font-size:1.4rem;margin-bottom:.8rem">Quelle matière ?</p>
-      <p style="color:var(--muted);margin-bottom:1.2rem">Choisis une matière de médecine :</p>
+      <p style="color:var(--muted);margin-bottom:1.2rem">Choisis une matière :</p>
       ${MATIERES.map(m => `<a class="btn" style="margin:.25rem" href="medecine.html?matiere=${m.id}">${m.icone} ${esc(m.nom)}</a>`).join("")}`);
     return;
   }
@@ -78,15 +74,15 @@
   document.title = "Polymathes — " + META.nom;
   $("som-icone").textContent = META.icone;
   $("som-nom").textContent = META.nom;
-  $("som-sous").textContent = META.sous || "PASS · 1re année";
+  $("som-sous").textContent = META.sous || "Licence";
   $("fil").innerHTML = `<b>${esc(META.nom)}</b>`;
   dessinerMenu();
   $("vue-accueil").innerHTML = `<div class="vide">Chargement du cours…</div>`;
 
   const s = document.createElement("script");
-  s.src = META.fichier || ("med/med-" + matiereId + ".js");
+  s.src = META.fichier;
   s.onload = () => { COURS = window.MED_COURS && window.MED_COURS[matiereId]; COURS ? demarrer() : erreur("Le cours est introuvable dans le fichier chargé."); };
-  s.onerror = () => erreur(`<p>Le cours de <strong>${esc(META.nom)}</strong> n'a pas pu être chargé.</p><p style="color:var(--muted);font-size:.9rem;margin-top:.5rem">Le fichier <code>${esc(META.fichier || "med/med-" + matiereId + ".js")}</code> est absent du serveur.</p>`);
+  s.onerror = () => erreur(`<p>Le cours de <strong>${esc(META.nom)}</strong> n'a pas pu être chargé.</p><p style="color:var(--muted);font-size:.9rem;margin-top:.5rem">Le fichier <code>${esc(META.fichier)}</code> est absent du serveur.</p>`);
   document.head.appendChild(s);
 
   /* ── Démarrage ── */
@@ -131,7 +127,7 @@
   }
   function majSousTitre() {
     const o = optionChoisie();
-    $("som-sous").innerHTML = esc(META.sous || "PASS · 1re année")
+    $("som-sous").innerHTML = esc(META.sous || "Licence")
       + (o ? `<br><a href="#option" class="som-opt">${esc(nomOption(o))} · changer</a>` : "");
   }
 
@@ -262,7 +258,7 @@
     const faits = nbLus();
     $("vue-accueil").innerHTML = `
       <div class="acc-tete">
-        <div class="acc-eyebrow">${esc(META.eyebrow || "Médecine · PASS · 1re année")}</div>
+        <div class="acc-eyebrow">${esc(META.eyebrow || "Licence")}</div>
         <h1>${esc(COURS.nom)}<em>.</em></h1>
         <p class="acc-intro">${esc(COURS.intro || "")}</p>
         ${optionChoisie() ? `<a class="acc-opt" href="#option"><b>${esc(nomOption(optionChoisie()))}</b> · changer d'option</a>` : ""}
