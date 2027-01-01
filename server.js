@@ -561,8 +561,13 @@ app.get(ANCIENNES_PAGES, (req, res) => {
                 : nom.startsWith("geographie") ? "geographie" : "francais";
   res.redirect(302, "/app.html?matiere=" + matiere);
 });
-app.get("/medecine.html", (req, res, next) =>
-  req.query.matiere === "svt" ? res.redirect(302, "/app.html?matiere=svt") : next());
+app.get("/medecine.html", (req, res, next) => {
+  const m = String(req.query.matiere || "");
+  if (m === "svt") return res.redirect(302, "/app.html?matiere=svt");
+  /* cours de bac pro remplacés par les banques de sujets */
+  if (/^(pse|eco-gestion|eco-droit)$|^(bp|fam)-/.test(m)) return res.redirect(302, "/matieres.html#filiere-professionnelle");
+  next();
+});
 
 app.use(async (req, res, next) => {
   if (req.method !== "GET" && req.method !== "HEAD") return next();

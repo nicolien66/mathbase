@@ -367,47 +367,6 @@
   "etablissement": "Examen national (Éducation nationale)"
  },
  {
-  "id": "bordeaux-lettres-histoire-lp",
-  "page": "https://ent2d.ac-bordeaux.fr/disciplines/lettres-histoire/?p=38",
-  "source": "Académie de Bordeaux (lettres-histoire en lycée professionnel)",
-  "exclure": "dnb|dnc|profr|prohgemc|cuenca|bobin|sujet-21-sept|grille|annexe|note|infographie|attendus|rep[eè]res|progr|ensel|\\bBP\\b|BP-|BF-FR|\\bcap\\b|CAP-",
-  "regles": [
-   {
-    "si": "sujetzero",
-    "g": "filiere-professionnelle",
-    "f": "",
-    "niveau": "Bac pro (épreuves générales)",
-    "ordre": 3,
-    "titre": "Français / histoire-géographie — sujet zéro (réforme 2021)"
-   },
-   {
-    "si": "hg|hist|g[ée]o",
-    "g": "filiere-professionnelle",
-    "f": "",
-    "niveau": "Bac pro (épreuves générales)",
-    "ordre": 3,
-    "titre": "Histoire-géographie et EMC"
-   },
-   {
-    "si": "fran|\\bfr\\b|bcf",
-    "g": "filiere-professionnelle",
-    "f": "",
-    "niveau": "Bac pro (épreuves générales)",
-    "ordre": 3,
-    "titre": "Français"
-   },
-   {
-    "si": "^.*\\|\\s*Sujet$",
-    "g": "filiere-professionnelle",
-    "f": "",
-    "niveau": "Bac pro (épreuves générales)",
-    "ordre": 3,
-    "titre": "Histoire-géographie et EMC"
-   }
-  ],
-  "etablissement": "Examen national du bac pro (Éducation nationale) — site de l'académie de Bordeaux"
- },
- {
   "id": "chlorofil-btsa",
   "type": "chlorofil",
   "page": "https://chlorofil.fr/diplomes-et-ressources-pour-lenseignement/examens/annales",

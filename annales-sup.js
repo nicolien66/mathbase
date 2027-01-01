@@ -517,6 +517,11 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     });
     /* un bouton qui a un programme (années, UE) s'ouvre même sans sujet : il est compté 0 */
     Object.keys(PROGRAMMES).forEach(k => { if (!(k in c)) c[k] = 0; });
+    /* bac pro : chaque bouton a sa banque de sujets, même encore vide */
+    Object.keys((LIBELLES["filiere-professionnelle"] || {}).items || {}).forEach(f => {
+      const k = "filiere-professionnelle/" + f;
+      if (!(k in c)) c[k] = 0;
+    });
     res.set("Cache-Control", "private, max-age=300");
     res.json(c);
   });
