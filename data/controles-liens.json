@@ -1686,5 +1686,421 @@
 "url": "http://www.emmanuelmorand.net/supTSI-1213/Chap01/supTSI1213Chap01DS.pdf",
 "source": "E. Morand",
 "licence": ""
+},
+{
+"id": "xf924828c1b1b",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 1 (version carmin) — 2026-2027",
+"url": "https://www.dblottiere.org/mpimpietoile2627/ds01_carmin.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "x5859ad01bef8",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 1 (version verte) — 2026-2027",
+"url": "https://www.dblottiere.org/mpimpietoile2627/ds01_vert.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "x63ed4b0f6d42",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 2 — 2026-2027",
+"url": "https://www.dblottiere.org/mpimpietoile2627/ds2.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "x7038cf8b626f",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 3 (version rouge) — 2026-2027",
+"url": "https://www.dblottiere.org/mpimpietoile2627/ds3_rouge.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "xc2de01f58387",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 3 (version verte) — 2026-2027",
+"url": "https://www.dblottiere.org/mpimpietoile2627/ds3_vert.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "x39c9272fb597",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 4 — 2026-2027",
+"url": "https://www.dblottiere.org/mpimpietoile2627/ds4.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "x5abf75d40ec7",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 1 — 2025-2026",
+"url": "https://www.dblottiere.org/mpimpietoile2526/ds1.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "x6d57df11b40f",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 2 — cours et topologie matricielle — 2025-2026",
+"url": "https://www.dblottiere.org/mpimpietoile2526/ds2_questionCours_exerciceTopologieMatricielle.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "x375ff6c7bf8b",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 3 (piste bleue) — 2025-2026",
+"url": "https://www.dblottiere.org/mpimpietoile2526/ds3_pisteBleue.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "xba6821be5d06",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 3 (piste carmin) — 2025-2026",
+"url": "https://www.dblottiere.org/mpimpietoile2526/ds3_pisteCarmin.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "xcf93d346fe93",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 4 (piste turquoise) — 2025-2026",
+"url": "https://www.dblottiere.org/mpimpietoile2526/ds4_turquoise.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "x78d746e16eab",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 4 (piste vermillon) — 2025-2026",
+"url": "https://www.dblottiere.org/mpimpietoile2526/ds4_vermillon.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "x63f31d2a7187",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 5 — 2025-2026",
+"url": "https://www.dblottiere.org/mpimpietoile2526/ds5.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "xe26095f001ec",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 6 (piste rouge) — 2025-2026",
+"url": "https://www.dblottiere.org/mpimpietoile2526/ds6_rouge.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "x1665cf2f76a9",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 1 — 2024-2025",
+"url": "https://www.dblottiere.org/mpimpietoile2425/ds1.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "x9fc61d0cc942",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 2 — 2024-2025",
+"url": "https://www.dblottiere.org/mpimpietoile2425/ds2.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "x56dd678e55f9",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 3 — 2024-2025",
+"url": "https://www.dblottiere.org/mpimpietoile2425/ds3.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "xdde4aef275a4",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 4 (MPI) — 2024-2025",
+"url": "https://www.dblottiere.org/mpimpietoile2425/ds4Mpi.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "xeba2f2fd1557",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 4 (MPI*) — 2024-2025",
+"url": "https://www.dblottiere.org/mpimpietoile2425/ds4MpiEtoile.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "xae0860fd3f36",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 5 — 2024-2025",
+"url": "https://www.dblottiere.org/mpimpietoile2425/ds5.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "xec650c87d019",
+"cle": "ds|mpi-mathematiques-physique-et-informatique|2e année|Mathématiques|*|*",
+"titre": "DS 7 — 2024-2025",
+"url": "https://www.dblottiere.org/mpimpietoile2425/ds7.pdf",
+"source": "Lycée Henri-Poincaré (Nancy), MPI",
+"licence": ""
+},
+{
+"id": "xfb3499445905",
+"cle": "ds|ecg-economique-et-commerciale-generale|2e année|Mathématiques appliquées|*|*",
+"titre": "DS 1 — Rentrée, espaces vectoriels — 2025-2026",
+"url": "https://jeremylegendre.fr/wp-content/uploads/DS01-20252026-Rentree-EV-SUJET.pdf",
+"source": "J. Legendre, ECG mathématiques appliquées",
+"licence": ""
+},
+{
+"id": "x76e69ab8c168",
+"cle": "ds|ecg-economique-et-commerciale-generale|2e année|Mathématiques appliquées|*|*",
+"titre": "DS 5 — Algèbre linéaire, variables à densité et discrètes — 2025-2026",
+"url": "https://jeremylegendre.fr/wp-content/uploads/DS05-2025-2026-AL-VA-a-densite-VA-discretes-SUJET.pdf",
+"source": "J. Legendre, ECG mathématiques appliquées",
+"licence": ""
+},
+{
+"id": "x77c2f8217cd9",
+"cle": "ds|ecg-economique-et-commerciale-generale|2e année|Mathématiques appliquées|*|*",
+"titre": "DS 1 — Suites, séries, variables discrètes — 2024-2025",
+"url": "https://jeremylegendre.fr/wp-content/uploads/2024-2025-DS01-Suites-et-series-couples-de-VA-discretes-SUJET.pdf",
+"source": "J. Legendre, ECG mathématiques appliquées",
+"licence": ""
+},
+{
+"id": "x1666f4efb132",
+"cle": "ds|ecg-economique-et-commerciale-generale|1re année|Mathématiques appliquées|*|*",
+"titre": "DS 1 — Les bases, fonctions — 2022-2023",
+"url": "https://jeremylegendre.fr/wp-content/uploads/2024/06/1A-22-23-DS01-Raisonnements-fonctions-SUJET.pdf",
+"source": "J. Legendre, ECG mathématiques appliquées",
+"licence": ""
+},
+{
+"id": "xc828bcaca145",
+"cle": "ds|ecg-economique-et-commerciale-generale|1re année|Mathématiques appliquées|*|*",
+"titre": "DS 2 — Fonctions, suites, sommes — 2022-2023",
+"url": "https://jeremylegendre.fr/wp-content/uploads/2024/06/1A-22-23-DS02-Fonctions-sommes-suites-SUJET.pdf",
+"source": "J. Legendre, ECG mathématiques appliquées",
+"licence": ""
+},
+{
+"id": "xc8c51fd0e13a",
+"cle": "ds|ecg-economique-et-commerciale-generale|1re année|Mathématiques appliquées|*|*",
+"titre": "DS 4 — Suites, probabilités — 2022-2023",
+"url": "https://jeremylegendre.fr/wp-content/uploads/2024/06/1A-22-23-DS04-ProbasCV-de-suites-SUJET.pdf",
+"source": "J. Legendre, ECG mathématiques appliquées",
+"licence": ""
+},
+{
+"id": "xd4f5fa92ac2e",
+"cle": "ds|ecg-economique-et-commerciale-generale|1re année|Mathématiques appliquées|*|*",
+"titre": "DS 5 — Suites implicites, séries, espaces vectoriels — 2022-2023",
+"url": "https://jeremylegendre.fr/wp-content/uploads/2024/06/1A-22-23-DS05-Suites-implicites-series-EV-SUJET.pdf",
+"source": "J. Legendre, ECG mathématiques appliquées",
+"licence": ""
+},
+{
+"id": "x2ccd4d4ce3b0",
+"cle": "ds|ecg-economique-et-commerciale-generale|1re année|Mathématiques appliquées|*|*",
+"titre": "DS 6 — Séries, intégrales, variables discrètes — 2022-2023",
+"url": "https://jeremylegendre.fr/wp-content/uploads/2024/06/1A-22-23-DS06-VA-discretes-IAF-integrales-SUJET.pdf",
+"source": "J. Legendre, ECG mathématiques appliquées",
+"licence": ""
+},
+{
+"id": "xcbefe2172f8f",
+"cle": "ds|ecg-economique-et-commerciale-generale|1re année|Mathématiques appliquées|*|*",
+"titre": "DS 1 — Les bases, fonctions — 2021-2022",
+"url": "https://jeremylegendre.fr/wp-content/uploads/2024/06/1A-21-22-DS01-Raisonnements-fonctions-SUJET.pdf",
+"source": "J. Legendre, ECG mathématiques appliquées",
+"licence": ""
+},
+{
+"id": "x278c2efb4bb3",
+"cle": "ds|ecg-economique-et-commerciale-generale|1re année|Mathématiques appliquées|*|*",
+"titre": "DS 2 — Fonctions, suites, sommes — 2021-2022",
+"url": "https://jeremylegendre.fr/wp-content/uploads/2024/06/1A-21-22-DS02-Fonctions-sommes-suites-SUJET.pdf",
+"source": "J. Legendre, ECG mathématiques appliquées",
+"licence": ""
+},
+{
+"id": "x7ec01d5d488b",
+"cle": "ds|ecg-economique-et-commerciale-generale|1re année|Mathématiques appliquées|*|*",
+"titre": "DS 4 — Suites, fonctions, probabilités — 2021-2022",
+"url": "https://jeremylegendre.fr/wp-content/uploads/2024/06/1A-21-22-DS04-Limites-de-suites-probas-SUJET.pdf",
+"source": "J. Legendre, ECG mathématiques appliquées",
+"licence": ""
+},
+{
+"id": "xdb3c61686a8d",
+"cle": "ds|ecg-economique-et-commerciale-generale|1re année|Mathématiques appliquées|*|*",
+"titre": "DS 5 — Suites implicites, séries, espaces vectoriels — 2021-2022",
+"url": "https://jeremylegendre.fr/wp-content/uploads/2024/06/1A-21-22-DS05-Suites-series-EV-SUJET.pdf",
+"source": "J. Legendre, ECG mathématiques appliquées",
+"licence": ""
+},
+{
+"id": "x89d55a692912",
+"cle": "ds|ecg-economique-et-commerciale-generale|1re année|Mathématiques appliquées|*|*",
+"titre": "DS 6 — Algèbre linéaire, intégrales, variables discrètes — 2021-2022",
+"url": "https://jeremylegendre.fr/wp-content/uploads/2024/06/1A-21-22-DS06-AL-VA-discretes-suites-rec-integrales-SUJET.pdf",
+"source": "J. Legendre, ECG mathématiques appliquées",
+"licence": ""
+},
+{
+"id": "xf94f93a67f95",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 1 — nombres complexes — 2011-2012",
+"url": "https://www.emmanuelmorand.net/supTSI-1112/Chap01/supTSI1112Chap01DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
+},
+{
+"id": "x951d4e8e8f40",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 2 — géométrie du plan — 2011-2012",
+"url": "https://www.emmanuelmorand.net/supTSI-1112/Chap03/supTSI1112Chap03DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
+},
+{
+"id": "x4cb1ae07b346",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 3 — géométrie de l’espace — 2011-2012",
+"url": "https://www.emmanuelmorand.net/supTSI-1112/Chap05/supTSI1112Chap05DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
+},
+{
+"id": "x1d355460030d",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 4 — ensembles de nombres — 2011-2012",
+"url": "https://www.emmanuelmorand.net/supTSI-1112/Chap07/supTSI1112Chap07DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
+},
+{
+"id": "xa0a7398d5032",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 5 — polynômes — 2011-2012",
+"url": "https://www.emmanuelmorand.net/supTSI-1112/Chap09/supTSI1112Chap09DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
+},
+{
+"id": "x00a3e2114da9",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 6 — espaces vectoriels — 2011-2012",
+"url": "https://www.emmanuelmorand.net/supTSI-1112/Chap11/supTSI1112Chap11DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
+},
+{
+"id": "x8fc21e22ccae",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 7 — matrices — 2011-2012",
+"url": "https://www.emmanuelmorand.net/supTSI-1112/Chap13/supTSI1112Chap13DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
+},
+{
+"id": "x70afe1ea219c",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 8 — calcul différentiel — 2011-2012",
+"url": "https://www.emmanuelmorand.net/supTSI-1112/Chap16/supTSI1112Chap16DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
+},
+{
+"id": "x5ff83ce92b43",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 1 — chapitre 1 — 2012-2013",
+"url": "https://www.emmanuelmorand.net/supTSI-1213/Chap01/supTSI1213Chap01DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
+},
+{
+"id": "x0698cb5d01ca",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 2 — chapitre 2 — 2012-2013",
+"url": "https://www.emmanuelmorand.net/supTSI-1213/Chap02/supTSI1213Chap02DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
+},
+{
+"id": "x2d66a2595aac",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 3 — chapitre 3 — 2012-2013",
+"url": "https://www.emmanuelmorand.net/supTSI-1213/Chap03/supTSI1213Chap03DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
+},
+{
+"id": "x8ccb5355d20a",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 4 — chapitre 4 — 2012-2013",
+"url": "https://www.emmanuelmorand.net/supTSI-1213/Chap04/supTSI1213Chap04DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
+},
+{
+"id": "x610985599e95",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 5 — chapitre 5 — 2012-2013",
+"url": "https://www.emmanuelmorand.net/supTSI-1213/Chap05/supTSI1213Chap05DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
+},
+{
+"id": "x1785e5add3b5",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 6 — chapitre 7 — 2012-2013",
+"url": "https://www.emmanuelmorand.net/supTSI-1213/Chap07/supTSI1213Chap07DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
+},
+{
+"id": "x7f009f387c0b",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 7 — chapitre 9 — 2012-2013",
+"url": "https://www.emmanuelmorand.net/supTSI-1213/Chap09/supTSI1213Chap09DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
+},
+{
+"id": "xcd230d052396",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 8 — chapitre 11 — 2012-2013",
+"url": "https://www.emmanuelmorand.net/supTSI-1213/Chap11/supTSI1213Chap11DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
+},
+{
+"id": "xcb0fa74cb195",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 9 — chapitre 13 — 2012-2013",
+"url": "https://www.emmanuelmorand.net/supTSI-1213/Chap13/supTSI1213Chap13DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
+},
+{
+"id": "x0f38cc49b67b",
+"cle": "ds|tsi-technologie-et-sciences-industrielles|1re année|Mathématiques|*|*",
+"titre": "DS 10 — chapitre 15 — 2012-2013",
+"url": "https://www.emmanuelmorand.net/supTSI-1213/Chap15/supTSI1213Chap15DS.pdf",
+"source": "E. Morand, TSI 1re année",
+"licence": ""
 }
 ]

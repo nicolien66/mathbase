@@ -474,11 +474,18 @@ h1 em{font-style:italic;color:var(--accent);}
     const ds = PREPA && SCIENTIFIQUE.test(S.f);
     if (S.m && !nomsUe.includes(S.m) && !(PREPA && S.m === FEUILLES_M) && !(ds && S.m === ANNALES_M)) S.m = '';
     const sujetsDe = nom => RANG.get(S.a).get(nom) || [];
+    /* prépas : les contrôles continus de l'année comptent aussi dans leur matière */
+    const toutesDs = PREPA ? feuillesDe('ds|' + [S.f, S.a, ''].join('|')) : [];
+    const controlesDe = nom => {
+      if (!toutesDs) return toutesDs;
+      const vus = new Set();
+      return toutesDs.filter(x => x.cle.split('|')[3] === nom && !vus.has(x.url || x.id) && vus.add(x.url || x.id));
+    };
     /* prépas : la matière choisie a sa propre page */
     if (PREPA && S.m === FEUILLES_M) return pageFeuilles();
     if (ds && S.m === ANNALES_M) return pageFeuilles(true);
-    if (PREPA && S.m) return pageMatiere(ues.find(m => m.nom === S.m), sujetsDe(S.m));
-    const nA = nAn(S.a);
+    if (PREPA && S.m) return pageMatiere(ues.find(m => m.nom === S.m), sujetsDe(S.m), controlesDe(S.m));
+    const nA = nAn(S.a) + new Set((toutesDs || []).map(x => x.url || x.id)).size;
     let html = (PROG.sansAnnee && annees.length === 1 ? '' : carrouselRb('annees', annees, S.a, a => a, true)) +
       `<p class="rb-legende">${nA ? nA + ' document' + (nA > 1 ? 's' : '') : 'pas encore de sujet'}</p>` +
       carrouselRb('blocs', idsBlocs, S.o, nomBloc, false);
@@ -486,11 +493,11 @@ h1 em{font-style:italic;color:var(--accent);}
     html += `<p class="rb-legende">${ues.filter(m => m.nom !== RECUEILS && m.nom !== AUTRE).length} ${PREPA ? 'matières' : 'UE'}</p>`;
     /* boutons des UE, groupés par semestre quand le programme le précise */
     const bouton = m => {
-      const k = m.nom, l = sujetsDe(k), c = categorie(k);
-      return `<button class="mat${l.length || PREPA ? '' : ' vide-mat'}${k === S.m ? ' on' : ''}" data-ue="${esc(k)}">` +
+      const k = m.nom, l = sujetsDe(k), c = categorie(k), n = l.length + (controlesDe(k) || []).length;
+      return `<button class="mat${n || PREPA ? '' : ' vide-mat'}${k === S.m ? ' on' : ''}" data-ue="${esc(k)}">` +
         (c === 'recueil' || c === 'autre' ? `<span class="c-cat cat-${c}" style="align-self:flex-start">${esc(CATEGORIES[c])}</span>` : '') +
         `<span class="mat-nom">${esc(parParcours ? k : court(k))}</span>` +
-        `<span class="mat-n">${l.length ? '📚 ' + l.length + ' document' + (l.length > 1 ? 's' : '') : '<span style="color:var(--muted)">Pas encore de sujet</span>'}</span></button>`;
+        `<span class="mat-n">${n ? '📚 ' + n + ' document' + (n > 1 ? 's' : '') : '<span style="color:var(--muted)">Pas encore de sujet</span>'}</span></button>`;
     };
     const sems = uniq(ues.map(m => m.sem).filter(Boolean)).sort((x, y) => +x.slice(1) - +y.slice(1));
     const groupes = uniq(ues.map(m => m.groupe).filter(Boolean));
@@ -564,7 +571,7 @@ h1 em{font-style:italic;color:var(--accent);}
   }
 
   /* page d'une matière de prépa : un onglet Chapitres (programme officiel), un onglet Annales */
-  function pageMatiere(M, sujets) {
+  function pageMatiere(M, sujets, controles) {
     document.body.classList.add('page-matiere');
     document.title = 'Polymathes — ' + S.m + ' · ' + (NOMS[S.f] || '');
     $('titre').innerHTML = esc(S.m) + ' · <em>' + esc(S.a) + '</em>';
@@ -579,11 +586,24 @@ h1 em{font-style:italic;color:var(--accent);}
     if (!S.t && S.c && liste[+S.c]) return pageChapitre(liste[+S.c], prefixe);
     S.c = '';
     const onglet = (t, nom, n) => `<button type="button" role="tab" aria-selected="${S.t === t}" class="onglet${S.t === t ? ' on' : ''}" data-t="${t}">${nom}<span class="n">${n}</span></button>`;
-    $('nav').innerHTML = `<div class="onglets fiche-onglets" role="tablist">${onglet('', 'Chapitres', liste.length)}${onglet('annales', 'Annales', sujets.length)}</div>`;
+    $('nav').innerHTML = `<div class="onglets fiche-onglets" role="tablist">${onglet('', 'Chapitres', liste.length)}${onglet('annales', 'Annales', sujets.length + (controles || []).length)}</div>`;
     $('nav').querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.t = b.dataset.t; montres = PAGE; pousser(); tout(); });
     if (S.t === 'annales') {
-      if (!sujets.length) { $('liste').innerHTML = '<p class="vide">Pas encore d\'annales pour cette matière.<br>Elles arrivent au fur et à mesure que nous les rassemblons.</p>'; return; }
-      return lister(sujets.slice().sort((a, b) => rangEp(a.epreuve) - rangEp(b.epreuve) || tri(b.session, a.session) || tri(a.titre, b.titre)), e => e.epreuve);
+      const ds = controles || [];
+      if (!sujets.length && !ds.length) {
+        $('liste').innerHTML = controles === null ? '<p class="vide">Chargement…</p>'
+          : '<p class="vide">Pas encore d\'annales pour cette matière.<br>Elles arrivent au fur et à mesure que nous les rassemblons.</p>';
+        return;
+      }
+      if (sujets.length) lister(sujets.slice().sort((a, b) => rangEp(a.epreuve) - rangEp(b.epreuve) || tri(b.session, a.session) || tri(a.titre, b.titre)), e => e.epreuve);
+      else $('liste').innerHTML = '';
+      if (ds.length) {
+        const chapitre = x => { const c = x.cle.split('|')[5]; return c === '*' ? '' : c; };
+        $('liste').insertAdjacentHTML('afterbegin', `<div class="bloc" id="controles-continus"><div class="bloc-titre">Contrôles continus · ${ds.length}</div>` +
+          ds.map(x => ligneFeuille(x, false, chapitre(x))).join('') + '</div>');
+        $('controles-continus').querySelectorAll('[data-voir]').forEach(b => b.onclick = () => ouvrirFeuille(ds.find(x => String(x.id) === b.dataset.voir)));
+      }
+      return;
     }
     const feuilles = liste.length ? feuillesDe(prefixe) : [];
     let g = null, h = '';

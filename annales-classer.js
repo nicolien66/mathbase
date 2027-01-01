@@ -41,7 +41,7 @@ function epreuveDe(e, matiereBrute) {
   if (e.type === "recueil") return "Recueil de sujets";
   if (/sujet z[ée]ro|sujet 0\b/.test(t)) return "Sujet zéro (exemple officiel)";
   const g = e.g;
-  if (g === "licences" || g === "medecine" && !/\becn\b|\bedn\b/.test(t)) {
+  if (g === "licences" || g === "informatique" || g === "medecine" && !/\becn\b|\bedn\b/.test(t)) {
     if (/contr[oô]le continu|\bcc ?\d?\b|galop d'essai|interrogation|devoir surveill|\bds ?\d?\b|contr[oô]le (?:n°|no )?\d|\bcontr[oô]le\b(?! terminal)/.test(t)) return "Contrôle continu";
     if (/partiel|mi-semestre|midterm/.test(t)) return "Partiel";
     if (/rattrapage|2(?:nde|e|ème) session|seconde session|session 2|septembre/.test(t)) return "Rattrapage (2e session)";

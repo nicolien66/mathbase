@@ -12,6 +12,7 @@
    (iframe) n'envoie pas l'en-tête d'authentification. */
 const fs = require("fs");
 const path = require("path");
+const zlib = require("zlib");
 
 const FICHIER_CATALOGUE = path.join(__dirname, "data", "annales-sup.json");
 /* programmes officiels ou types (années, options, matières ou UE) de chaque bouton */
@@ -76,7 +77,7 @@ function anneeCursusDe(e) {
   if (/^DSCG/.test(n)) return "Bac+5 (DSCG)";
   if (/^Bac pro/.test(n)) return "Bac pro (terminale)";
   if (/^CAP/.test(n)) return "CAP";
-  if (g === "medecine") return n;
+  if (g === "medecine" || /^Master [12] \(M[12]\)$/.test(n)) return n;
   if (/enseignement \(CRPE/.test(n)) return "Bac+3 à bac+5 (concours de recrutement des enseignants)";
   if (g === "instituts-d-etudes-politiques-sciences-po" || /médecins des armées/.test(n)) return "Après le bac (concours post-bac)";
   if (/CPGE|Concours D[12]|Concours BL|Concours D3|Concours BCPST|Concours Design|Concours scientifiques|rapports du jury|ECT/.test(n)) return "Bac+2 (concours après classe préparatoire)";
@@ -95,6 +96,7 @@ function domaineDe(e) {
   return b ? G.titre + " › " + b : G.titre + " (toute la partie)";
 }
 const { classer, anneeCourte, unifierOptions } = require("./annales-classer");
+const { lireEduscol } = require("./annales-eduscol");
 function ficher(e, sourceEtab) {
   const anneeCursus = anneeCursusDe(e);
   return { ...e, etablissement: etablissementDe(e, sourceEtab), anneeCursus, annee: anneeCourte(anneeCursus),
@@ -118,11 +120,15 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
   function assembler() {
     const sourceEtab = new Map();
     try { lireSources().forEach(s => { if (s.etablissement) sourceEtab.set(s.source, s.etablissement); }); } catch (_) {}
-    const deja = new Set(base.map(e => e.url + "|" + e.g + "|" + e.f));
+    /* Éduscol publie le même fichier sous deux adresses : une seule entrée */
+    const cleDe = e => e.url.replace(/^https?:\/\/(sti\.)?eduscol\.education\.fr\/(sti\/)?/, "eduscol:") + "|" + e.g + "|" + e.f;
+    const deja = new Set(base.map(cleDe));
     catalogue = base.map(e => ficher(e, sourceEtab));
     for (const liste of dynamiques.values())
       for (const e of liste) {
-        const k = e.url + "|" + e.g + "|" + e.f;
+        /* banques professionnelles : pas d'enseignement général (français, maths…) ni de CAP */
+        if (e.g === "filiere-professionnelle" && !e.f) continue;
+        const k = cleDe(e);
         if (!deja.has(k)) { deja.add(k); catalogue.push(ficher(e, sourceEtab)); }
       }
     unifierOptions(catalogue);
@@ -255,8 +261,27 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     return { entrees, ignores };
   }
 
+  /* Éduscol : une page à la fois, sans se presser ; si le site est débordé, on patiente,
+     et on n'insiste pas quand il refuse */
+  async function lireDoux(u) {
+    let erreur;
+    for (const attente of [500, 5000, 20000]) {
+      await new Promise(ok => setTimeout(ok, attente));
+      try {
+        const r = await fetch(u, { headers: { "User-Agent": "Polymathes-annales/1.0", "Accept": "text/html", "Accept-Language": "fr-FR" },
+          signal: AbortSignal.timeout(30000) });
+        if (r.ok) return await r.text();
+        erreur = new Error("HTTP " + r.status);
+        if (r.status === 403 || r.status === 404 || r.status === 410) break;
+      } catch (e) { erreur = e; }
+    }
+    throw erreur;
+  }
+
   async function lirePage(src) {
     if (src.type === "chlorofil") return lireChlorofil(src);
+    if (src.type === "eduscol-sti")
+      return lireEduscol(src, lireDoux, u => crypto.createHash("sha1").update(u).digest("hex").slice(0, 12));
     const ENT = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
       "Accept": "text/html,*/*;q=0.8", "Accept-Language": "fr-FR,fr;q=0.9" };
     let liens;
@@ -489,8 +514,15 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     if (g) liste = liste.filter(e => e.g === g);
     if (f) liste = liste.filter(e => e.f === f || e.f === "");
     res.set("Cache-Control", "no-cache");
-    res.json({
+    const corps = JSON.stringify({
       entrees: liste.map(e => ({ ...e, copie: etats.get(e.fichier || e.id) === "copie" })),
+    });
+    res.type("json");
+    if (!/\bgzip\b/.test(req.headers["accept-encoding"] || "")) return res.send(corps);
+    zlib.gzip(corps, (err, zip) => {
+      if (err) return res.send(corps);
+      res.set({ "Content-Encoding": "gzip", "Vary": "Accept-Encoding" });
+      res.send(zip);
     });
   });
 
