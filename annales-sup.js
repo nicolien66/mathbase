@@ -490,7 +490,7 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     if (f) liste = liste.filter(e => e.f === f || e.f === "");
     res.set("Cache-Control", "no-cache");
     res.json({
-      entrees: liste.map(e => ({ ...e, copie: etats.get(e.id) === "copie" })),
+      entrees: liste.map(e => ({ ...e, copie: etats.get(e.fichier || e.id) === "copie" })),
     });
   });
 
@@ -528,8 +528,10 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
 
   /* le fichier : copie en base, sinon copiée maintenant, sinon l'original */
   app.get("/annales-sup/f/:id", async (req, res) => {
-    const e = parId.get(req.params.id);
+    let e = parId.get(req.params.id);
     if (!e) return res.status(404).send("Sujet inconnu.");
+    /* plusieurs entrées (une par épreuve) peuvent viser le même PDF : une seule copie en base */
+    if (e.fichier) e = parId.get(e.fichier) || e;
     await pret;
     try {
       const r = await pool.query("SELECT contenu, type FROM annales_sup_fichiers WHERE id=$1 AND contenu IS NOT NULL", [e.id]);
@@ -652,7 +654,7 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     if (travail && travail.enCours) return res.json(travail);
     await lireEtats();
     const refaire = !!(req.body && req.body.refaireEchecs);
-    const aFaire = [...parId.values()].filter(e => !/\.docx?$/i.test(e.url)).filter(e => {
+    const aFaire = [...parId.values()].filter(e => !e.fichier && !/\.docx?$/i.test(e.url)).filter(e => {
       const s = etats.get(e.id);
       return !s || (refaire && s === "echec");
     });

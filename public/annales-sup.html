@@ -884,7 +884,8 @@ h1 em{font-style:italic;color:var(--accent);}
   /* lecteur : le PDF s'affiche dans la page ; la première ouverture copie le fichier sur le site */
   function ouvrir(e) {
     if (!e) return;
-    afficher(e.titre + (e.session ? ' — ' + e.session : ''), '/annales-sup/f/' + encodeURIComponent(e.id), e.url);
+    afficher(e.titre + (e.session ? ' — ' + e.session : ''), '/annales-sup/f/' + encodeURIComponent(e.id) + (e.page ? '#page=' + e.page : ''),
+      e.page ? e.url + '#page=' + e.page : e.url);
   }
   function afficher(titre, src, source) {
     $('lecteur-titre').textContent = titre;
