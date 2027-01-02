@@ -122,8 +122,15 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     try { lireSources().forEach(s => { if (s.etablissement) sourceEtab.set(s.source, s.etablissement); }); } catch (_) {}
     /* Éduscol publie le même fichier sous deux adresses : une seule entrée */
     const cleDe = e => e.url.replace(/^https?:\/\/(sti\.)?eduscol\.education\.fr\/(sti\/)?/, "eduscol:") + "|" + e.g + "|" + e.f;
-    const deja = new Set(base.map(cleDe));
-    catalogue = base.map(e => ficher(e, sourceEtab));
+    /* liens « de secours » (sujets Éduscol ajoutés au catalogue) : cachés quand la lecture automatique d'Éduscol
+       a déjà des fichiers pour le même bouton et la même session */
+    const lus = new Set();
+    for (const liste of dynamiques.values())
+      for (const e of liste)
+        if (e.session && /eduscol\.education\.fr/.test(e.url)) lus.add(e.g + "|" + e.f + "|" + e.session);
+    const gardes = base.filter(e => !(e.secours && lus.has(e.g + "|" + e.f + "|" + e.session)));
+    const deja = new Set(gardes.map(cleDe));
+    catalogue = gardes.map(e => ficher(e, sourceEtab));
     for (const liste of dynamiques.values())
       for (const e of liste) {
         /* banques professionnelles : pas d'enseignement général (français, maths…) ni de CAP */
@@ -512,7 +519,7 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     const g = String(req.query.g || ""), f = String(req.query.f || "");
     let liste = catalogue;
     if (g) liste = liste.filter(e => e.g === g);
-    if (f) liste = liste.filter(e => e.f === f || e.f === "");
+    if (f) liste = liste.filter(e => e.f === f || (e.f === "" && !(e.sauf || []).includes(f)));
     res.set("Cache-Control", "no-cache");
     const corps = JSON.stringify({
       entrees: liste.map(e => ({ ...e, copie: etats.get(e.fichier || e.id) === "copie" })),
@@ -540,12 +547,15 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
   app.get("/annales-sup/comptes", (req, res) => {
     const c = {};
     const vus = new Set();
+    const communs = {}, propres = {};
     catalogue.forEach(e => {
       const k = e.g + "/" + e.f;
       const u = k + "#" + e.id;
       if (vus.has(u)) return;
       vus.add(u);
       c[k] = (c[k] || 0) + 1;
+      if (e.f) (propres[k] || (propres[k] = new Set())).add(e.url);
+      else (communs[e.g] || (communs[e.g] = [])).push(e);
     });
     /* un bouton qui a un programme (années, UE) s'ouvre même sans sujet : il est compté 0 */
     Object.keys(PROGRAMMES).forEach(k => { if (!(k in c)) c[k] = 0; });
@@ -553,6 +563,14 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     Object.keys((LIBELLES["filiere-professionnelle"] || {}).items || {}).forEach(f => {
       const k = "filiere-professionnelle/" + f;
       if (!(k in c)) c[k] = 0;
+    });
+    /* épreuves communes à une partie, comptées à part pour chaque bouton qui les montre
+       (clé « +partie/bouton ») : le total de la partie ne les compte ainsi qu'une fois */
+    Object.keys(c).forEach(k => {
+      const [g, f] = k.split("/");
+      if (!f || !communs[g]) return;
+      const n = communs[g].filter(e => !(e.sauf || []).includes(f) && !(propres[k] && propres[k].has(e.url))).length;
+      if (n) c["+" + k] = n;
     });
     res.set("Cache-Control", "private, max-age=300");
     res.json(c);
@@ -686,7 +704,7 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
     if (travail && travail.enCours) return res.json(travail);
     await lireEtats();
     const refaire = !!(req.body && req.body.refaireEchecs);
-    const aFaire = [...parId.values()].filter(e => !e.fichier && !/\.docx?$/i.test(e.url)).filter(e => {
+    const aFaire = [...parId.values()].filter(e => !e.fichier && !/\.(docx?|zip)$/i.test(e.url)).filter(e => {
       const s = etats.get(e.id);
       return !s || (refaire && s === "echec");
     });
@@ -744,6 +762,7 @@ module.exports = function installerAnnalesSup(app, pool, auth, requireAdmin) {
         return { statut: "bloque", code, detail: "le site refuse le serveur (non concluant)" };
       if (code >= 400) return { statut: "mort", code, detail: "HTTP " + code };
       if (/\.docx?$/i.test(url)) return { statut: "ok", code, detail: "document Word" };
+      if (/\.zip$/i.test(url)) return { statut: "ok", code, detail: "archive ZIP" };
       if (debut.slice(0, 5).toString() === "%PDF-" || /pdf/i.test(type)) return { statut: "ok", code, detail: type };
       return { statut: "pas_pdf", code, detail: "le lien ne renvoie pas un PDF (" + (type || "type inconnu") + ")" };
     } catch (err) {

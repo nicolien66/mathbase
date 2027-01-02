@@ -1,0 +1,821 @@
+{
+"source": {
+"nom": "éduscol, ministère de l’Éducation nationale",
+"Brevet": "https://eduscol.education.gouv.fr/5202/preparer-le-diplome-national-du-brevet-dnb-avec-les-sujets-des-annales",
+"Bac": "https://eduscol.education.gouv.fr/5199/annales-des-epreuves-du-baccalaureat-des-voies-generale-et-technologique"
+},
+"sujets": [
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Anglais — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26lvanan1-130620.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Anglais — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26lvanag1-130788.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Anglais — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26lvanaa1-130641.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Anglais — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26lvang11-130692.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Anglais — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26lvanme1-130833.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Anglais — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26lvanme3-130863.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Anglais — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26lvanpo1-130722.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Anglais — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25lvanan1pdf-116757.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Anglais — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25lvanag1v1pdf-116865.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Anglais — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25lvanaa1pdf-116787.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Anglais — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25lvang11v1pdf-116823.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Anglais — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25lvanme1v1-1pdf-116907.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Anglais — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25lvanme3v1pdf-117048.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Anglais — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25lvanpo1v1pdf-116961.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Anglais — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24lvanan1pdf-110235.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Anglais — Amérique du Sud",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24lvanas1pdf-110238.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Anglais — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24lvanag1pdf-110181.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Anglais — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24lvanaa1pdf-110277.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Anglais — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24lvang11pdf-110451.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Anglais — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24lvanme1pdf-110316.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Anglais — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24lvanme3v1pdf-110400.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Anglais — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24lvanpo1pdf-110505.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Anglais — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23lvanan1pdf-102396.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Anglais — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23lvanag3-dnb-2023-sujet-sept-23pdf-102921.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Anglais — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23lvanaa1pdf-102450.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Anglais — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23lvang11pdf-102480.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Anglais — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23lvanme1pdf-102531.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Anglais — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23lvannc1pdf-104733.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Anglais — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23lvanpo1pdf-102597.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Anglais — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-lvanme1-antillespdf-100197.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Anglais — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-lvanme1pdf-100179.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Anglais — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22lvanpo1pdf-98253.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Anglais — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21lvannc3pdf-94251.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Anglais — Centres étrangers — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20lvang11pdf-112410.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Anglais — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19lvang11pdf-97935.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Anglais — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18lvanan1pdf-80394.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Anglais — Pondichéry",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18lvanin1pdf-80370.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Anglais (LLCER) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-llceranan1-127685.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Anglais (LLCER) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-llceranag1-128352.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Anglais (LLCER) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-llceranja1-127751.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Anglais (LLCER) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-llcerang11-128481.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Anglais (LLCER) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-llceranme1-128133.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Anglais (LLCER) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-llceranpo1-127883.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Anglais, monde contemporain (LLCER) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-llceranmcan1-127688.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Anglais, monde contemporain (LLCER) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-llceranmcag1-128355.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Anglais, monde contemporain (LLCER) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-llceranmcja1-127754.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Anglais, monde contemporain (LLCER) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-llceranmcg11-128484.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Anglais, monde contemporain (LLCER) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-llceranmcme1-128130.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Anglais, monde contemporain (LLCER) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-llceranmcpo1-127880.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Anglais (LLCER) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-llceranpe2v1pdf-113040.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Anglais (LLCER) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-llceranja1v1pdf-113097.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Anglais (LLCER) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25llcerang11v1-123734.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Anglais (LLCER) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-llceranme1v1pdf-112557.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Anglais (LLCER) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-llceranme3v1-01pdf-120393.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Anglais (LLCER) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-llcerannc1v1-123683.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Anglais (LLCER) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-llceranpo1v1pdf-113016.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Anglais (LLCER) — Polynésie française — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25llceranpo3v1pdf-120522.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Anglais, monde contemporain (LLCER) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-llceranmcpe2v1pdf-113037.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Anglais, monde contemporain (LLCER) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-llceranmcja1v1pdf-113100.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Anglais, monde contemporain (LLCER) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-llceranmcg11v1-123731.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Anglais, monde contemporain (LLCER) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-llceranmcme1v1pdf-112554.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Anglais, monde contemporain (LLCER) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-llceranmcme3v1pdf-120390.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Anglais, monde contemporain (LLCER) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-llceranmcnc1v1pdf-123686.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Anglais, monde contemporain (LLCER) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-llceranmcpo1-v2v3pdf-112953.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Anglais (LLCER) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-llceranan1v1pdf-106659.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Anglais (LLCER) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-llceranja1v1pdf-106698.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Anglais (LLCER) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-llcerang11bisv1pdf-106383.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Anglais (LLCER) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-llceranme1v1-0pdf-106254.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Anglais (LLCER) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-llceranme3pdf-110607.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Anglais (LLCER) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-llceranpo1v1pdf-106536.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Anglais, monde contemporain (LLCER) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-llceranmcan1v1pdf-106662.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Anglais, monde contemporain (LLCER) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-llceranmcja1v1pdf-106701.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Anglais, monde contemporain (LLCER) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-llceranmcg11bisv1pdf-106386.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Anglais, monde contemporain (LLCER) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-llceranmcme1v1-0pdf-106251.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Anglais, monde contemporain (LLCER) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-llceranmcme3pdf-110604.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Anglais, monde contemporain (LLCER) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-llceranmcpo1v1pdf-106533.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Anglais (LLCER) — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-llcer-anglais-133616pdf-98904.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Anglais (LLCER) — Centres étrangers, jour 4",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-llcer-anglais-134099pdf-98973.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Anglais (LLCER) — La Réunion",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-llceranlr1pdf-105957.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Anglais (LLCER) — Métropole, Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-llcer-anglais-133919pdf-98658.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Anglais (LLCER) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-llcerannc1pdf-105240.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Anglais (LLCER) — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-llcer-anglais-133688pdf-98823.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Anglais, monde contemporain (LLCER) — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-llcer-anglais-monde-contemporain-133613pdf-98907.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Anglais, monde contemporain (LLCER) — Centres étrangers, jour 4",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-llcer-anglais-monde-contemporain-134102pdf-98967.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Anglais, monde contemporain (LLCER) — Métropole, Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-llcer-anglais-monde-contemporain-133913pdf-98655.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Anglais, monde contemporain (LLCER) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-llceranmcnc1pdf-105237.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Anglais, monde contemporain (LLCER) — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-llcer-anglais-monde-contemporain-133685pdf-98829.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais (LLCER) — Amérique du Nord, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sujet-22-llceranan1pdf-96903.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais (LLCER) — Amérique du Sud — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-llceranas1pdf-97176.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais (LLCER) — Asie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/bgtasiellcer-anglaissujet-22-llceranja1pdf-96825.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais (LLCER) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-llcerang11pdf-100086.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais (LLCER) — Mayotte",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-langues-litt-ratures-et-cultures-trang-res-et-r-gionales-anglais-mayotte-114644pdf-96045.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais (LLCER) — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-langues-litt-ratures-et-cultures-trang-res-et-r-gionales-anglais-preuve-du-12-mai-2022-114323pdf-96351.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais (LLCER) — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-llceranme3pdf-97077.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais (LLCER) — Nouvelle-Calédonie — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-llcerannc1pdf-97395.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais (LLCER) — Nouvelle-Calédonie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-llcerannc1pdf-96807.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais (LLCER) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-langues-litt-ratures-et-cultures-trang-res-et-r-gionales-anglais-pf-114743pdf-96267.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais, monde contemporain (LLCER) — Amérique du Nord, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sujet-22-llceranmcan1pdf-96900.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais, monde contemporain (LLCER) — Asie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/bgtasiellcer-anglais-monde-contemporainsujet-22-llceranmcja1pdf-96828.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais, monde contemporain (LLCER) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-llceranmcg11pdf-100089.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais, monde contemporain (LLCER) — Mayotte",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-langues-litt-ratures-et-cultures-trang-res-et-r-gionales-anglais-monde-contemporain-mayotte-114647pdf-96048.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais, monde contemporain (LLCER) — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-langues-litt-ratures-et-cultures-trang-res-et-r-gionales-anglais-monde-contemporain-preuve-du-12-mai-2022-114320pdf-96348.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais, monde contemporain (LLCER) — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-llceranmcme3pdf-97074.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais, monde contemporain (LLCER) — Nouvelle-Calédonie — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sujet-22-llceranmcnc1pdf-97392.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais, monde contemporain (LLCER) — Nouvelle-Calédonie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sujet-22-llceranmcnc1pdf-96804.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Anglais, monde contemporain (LLCER) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-langues-litt-ratures-et-cultures-trang-res-et-r-gionales-anglais-monde-contemporain-pf-114740pdf-96264.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Anglais (LLCER) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/llceranan1pdf-91449.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Anglais (LLCER) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/llceranja1pdf-91488.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Anglais (LLCER) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-llcerang1pdf-91395.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Anglais (LLCER) — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-llceranmepdf-91167.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Anglais (LLCER) — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-llceranme3pdf-91233.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Anglais (LLCER) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/langues-litteratures-et-cultures-etrangeres-et-regionales-anglais-21-llceranpo1pdf-91128.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Anglais, monde contemporain (LLCER) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/llceranmcan1pdf-91452.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Anglais, monde contemporain (LLCER) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-llceranmcg1-pdf-91398.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Anglais, monde contemporain (LLCER) — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-llceamcmepdf-91173.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Anglais, monde contemporain (LLCER) — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-llceranmcme3pdf-91236.pdf"
+}
+]
+}

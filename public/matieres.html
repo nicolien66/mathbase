@@ -916,7 +916,7 @@ div.subject.ready,div.bac.ready{cursor:pointer;}
   const coursVisible = href => !!href && (VISIBLES.has(href) || !ETAT_LU && !(window.MB_AUTH && !MB_AUTH.isDemo()));
   function parties(m) {
     const cle = gCle + '/' + cleTexte(m.nom);
-    const n = gCle ? (ANNALES[cle] || 0) : 0;
+    const n = gCle ? (ANNALES[cle] || 0) + (ANNALES['+' + cle] || 0) : 0;
     /* compté (même 0) = le bouton a sa page d'annales : programme et matières, sujets s'il y en a */
     const ann = gCle && !gScol && cle in ANNALES ? 'annales-sup.html?g=' + encodeURIComponent(gCle) + '&f=' + encodeURIComponent(cleTexte(m.nom)) : null;
     const vis = coursVisible(m.href);

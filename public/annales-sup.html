@@ -239,11 +239,14 @@ h1 em{font-style:italic;color:var(--accent);}
       let best = [], bs = 0;
       cand.forEach(a => a.matieres.forEach(m => {
         let sc = 0;
-        if (m.code && e.matiere) {
+        /* « dans » : matière(s) choisie(s) à la main pour ce sujet, qui remplacent les mots-clés (sinon tout
+           titre contenant « chimie » tombe par exemple en chimie minérale) ; liste vide = « Autre » */
+        if (e.dans) sc = e.dans.includes(m.nom) ? 1000 : 0;
+        else if (m.code && e.matiere) {
           if (e.matiere === m.code) sc = 1000;
           else if (e.matiere.startsWith(m.code) && !a.matieres.some(z => z.code === e.matiere)) sc = 500;
         }
-        (m.mots || []).forEach(k => {
+        if (!e.dans) (m.mots || []).forEach(k => {
           if (!k) return;
           const kk = ' ' + k + ' ';
           if (tm.includes(kk)) sc = Math.max(sc, 200 + k.length);
@@ -251,9 +254,9 @@ h1 em{font-style:italic;color:var(--accent);}
         });
         if (sc > bs) { bs = sc; best = [[a, m]]; } else if (sc && sc === bs) best.push([a, m]);
       }));
-      if (bs) {
+      if (bs && !(e.f === '' && S.f && !sure)) {
         const vus = new Set();
-        best.forEach(([a, m]) => { if (vus.has(a.annee)) return; vus.add(a.annee); R.get(a.annee).get(m.nom).push(e); });
+        best.forEach(([a, m]) => { const k = e.dans ? a.annee + '|' + m.nom : a.annee; if (vus.has(k)) return; vus.add(k); R.get(a.annee).get(m.nom).push(e); });
       } else if (e.f === '' && S.f && e.type !== 'recueil') {
         /* épreuve commune à toute la partie, sans rapport avec ce bouton : on ne l'affiche pas */
       } else {
@@ -266,6 +269,20 @@ h1 em{font-style:italic;color:var(--accent);}
         if (!m.has(tiroir)) { const autre = m.get(AUTRE); m.delete(AUTRE); m.set(tiroir, []); m.set(AUTRE, autre); }
         m.get(tiroir).push(e);
       }
+    });
+    /* BTS : une matière de cours (sans mots-clés) montre aussi les sujets de l'épreuve d'examen du même
+       nom ; pour les matières générales, ceux d'une épreuve qui la contient (« mathématiques et … ») */
+    const nomCourt = t => N(String(t).replace(/^(?:[EU]\d+[a-z]?\s*[—–-]|Épreuve\s*:)\s*/i, '').replace(/\([^)]*\)/g, ''));
+    const GENERALES = [' mathematiques ', ' physique chimie ', ' anglais ', ' langue vivante ', ' informatique ', ' biologie ecologie '];
+    P.annees.forEach(a => {
+      const boite = R.get(a.annee);
+      const epreuves = a.matieres.filter(m => (m.mots || []).length);
+      a.matieres.filter(m => !(m.mots || []).length).forEach(m => {
+        if (!boite.get(m.nom) || boite.get(m.nom).length) return;
+        const n = nomCourt(m.nom), vus = new Set();
+        epreuves.filter(x => { const y = nomCourt(x.nom); return y === n || (GENERALES.includes(n) && y.includes(n)); })
+          .forEach(x => boite.get(x.nom).forEach(e => { if (!vus.has(e.id)) { vus.add(e.id); boite.get(m.nom).push(e); } }));
+      });
     });
     return R;
   }
@@ -301,8 +318,13 @@ h1 em{font-style:italic;color:var(--accent);}
     tout();
   }).catch(() => { $('liste').innerHTML = '<p class="vide">Le catalogue des annales est indisponible pour le moment.</p>'; });
 
-  /* sujets du bouton choisi (les épreuves communes à toute la partie, f vide, en font partie) */
-  const duBouton = () => TOUT.filter(e => !S.f || e.f === S.f || e.f === '');
+  /* sujets du bouton choisi, ou de toute la partie. Les épreuves communes (f vide) en font partie,
+     sauf pour les boutons cités dans « sauf » et sans répéter un fichier déjà présent */
+  const duBouton = () => {
+    const propres = TOUT.filter(e => S.f ? e.f === S.f : e.f);
+    const vus = new Set(propres.map(e => e.url));
+    return propres.concat(TOUT.filter(e => !e.f && !vus.has(e.url) && !(e.sauf || []).includes(S.f)));
+  };
   const uniques = l => { const v = new Set(); return l.filter(e => !v.has(e.id) && v.add(e.id)); };
 
   function preparerFormations() {
@@ -872,7 +894,7 @@ h1 em{font-style:italic;color:var(--accent);}
         <div class="sujet-titre">${esc(e.titre)}</div>
         <div class="sujet-meta">${genre}${e.session ? ' · ' + esc(e.session) : ''}${e.semestre ? ' · ' + esc(e.semestre) : ''}${cursus}</div>
         <div class="sujet-fiche">${e.etablissement ? '<span title="Établissement">🏛 ' + esc(e.etablissement) + '</span>' : ''}${(e.options || []).length ? '<span title="Option">🎯 ' + esc(e.options.join(', ')) + '</span>' : ''}</div></div>
-        ${/\.docx?$/i.test(e.url) ? `<a class="btn" href="${esc(e.url)}" target="_blank" rel="noopener">Télécharger (Word)</a>` : `<button class="btn" data-id="${esc(e.id)}">Ouvrir</button>`}</div>`;
+        ${/\.(docx?|zip)$/i.test(e.url) ? `<a class="btn" href="${esc(e.url)}" target="_blank" rel="noopener">Télécharger (${/\.zip$/i.test(e.url) ? 'ZIP' : 'Word'})</a>` : `<button class="btn" data-id="${esc(e.id)}">Ouvrir</button>`}</div>`;
     });
     html += '</div>';
     if (l.length > montres) html += `<button class="btn plus" id="plus">Afficher plus (${l.length - montres} restants)</button>`;

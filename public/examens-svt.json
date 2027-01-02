@@ -1,0 +1,1031 @@
+{
+"source": {
+"nom": "éduscol, ministère de l’Éducation nationale",
+"Brevet": "https://eduscol.education.gouv.fr/5202/preparer-le-diplome-national-du-brevet-dnb-avec-les-sujets-des-annales",
+"Bac": "https://eduscol.education.gouv.fr/5199/annales-des-epreuves-du-baccalaureat-des-voies-generale-et-technologique"
+},
+"sujets": [
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Sciences (SVT, technologie) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genscpo1-130725.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26proscmeag1-130746.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26proscmeag3-130851.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genscmeag3-130848.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Sciences (physique-chimie, SVT) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26proscpo1-130698.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Sciences (physique-chimie, biologie-écologie) — Métropole, Antilles-Guyane (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26proagriscmeag1-130743.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Sciences (physique-chimie, biologie-écologie) — Métropole, Antilles-Guyane (série professionnelle agricole) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26proagriscmeag3-130845.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Sciences (physique-chimie, biologie-écologie) — Polynésie française (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26proagriscpo1-130716.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (SVT, technologie) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25proscnc1pdf-123518.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, SVT) — Amérique du Sud — version Arial 16",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-genscas1-a16pdf-124433.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, SVT) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genscaa1pdf-116784.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, SVT) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genscg11v1pdf-116829.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, SVT) — Métropole (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25proagriscmeag1v1pdf-116922.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, SVT) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25proscmeag1v1pdf-116928.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, SVT) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genscmeag3pdf-117051.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, biologie-écologie) — Métropole (série professionnelle agricole) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25proagriscmeag3v1-1pdf-117054.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, biologie-écologie) — Polynésie française (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25proagriscpo1v1pdf-116964.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (SVT, technologie) — Métropole, Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24proscmeag1pdf-110352.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (SVT, technologie) — Métropole, Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24proscmeag3pdf-110745.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (SVT, technologie) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24proscpo1pdf-110520.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (SVT, technologie) — Polynésie française (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24proscpo3pdf-110787.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (physique-chimie, SVT) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genscpo1pdf-110523.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (physique-chimie, SVT) — Polynésie française — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genscpo3pdf-110784.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (physique-chimie, biologie-écologie) — Métropole, Antilles-Guyane (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24proscagrimeag1pdf-110358.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (physique-chimie, biologie-écologie) — Métropole, Antilles-Guyane (série professionnelle agricole) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24proagriscmeag3pdf-110409.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (physique-chimie, biologie-écologie) — Polynésie française (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24proargiscpo1pdf-110517.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (SVT, technologie) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genscnc1pdf-104709.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23proscmeag1pdf-102561.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23proscmeag3pdf-102984.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genscmeag3pdf-102972.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (physique-chimie, biologie-écologie) — Métropole, Antilles-Guyane (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23proagriscmeag1pdf-102564.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (physique-chimie, biologie-écologie) — Métropole, Antilles-Guyane (série professionnelle agricole) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23proagriscmeag3pdf-102975.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (physique-chimie, biologie-écologie) — Polynésie française (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23proagriscpo1pdf-102615.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (SVT, technologie) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genscaa1pdf-98136.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (SVT, technologie) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genscg11pdf-98199.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (SVT, technologie) — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb22genscmeagpdf-96474.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, SVT) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genscan1pdf-98094.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, SVT) — Amérique du Sud",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genscas1pdf-100170.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb22proscmeagpdf-96477.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, SVT) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22gennc1-sciencespdf-98169.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, SVT) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genscpo1pdf-98250.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, SVT) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/2022proscpo1pdf-98229.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, biologie-écologie) — Métropole, Antilles-Guyane (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-proagriscmeag1pdf-100203.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, biologie-écologie) — Polynésie française (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22proagriscpo1pdf-98259.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Sciences (physique-chimie, SVT) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genscan1pdf-98058.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genscmeag1pdf-94191.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Sciences (SVT, technologie) — Métropole, Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20proscmeag1pdf-94170.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Sciences (physique-chimie, SVT) — Amérique du Nord — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genscan1pdf-97998.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Sciences (physique-chimie, SVT) — Centres étrangers — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genscg11pdf-98019.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Sciences (physique-chimie, SVT) — Nouvelle-Calédonie (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20proscnc1pdf-94293.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Sciences (physique-chimie, SVT) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genscan1pdf-97953.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Sciences (physique-chimie, SVT) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genscg11pdf-97914.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genscmeag1pdf-80271.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19proscmeag2pdf-80274.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Sciences (SVT, technologie) — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genscmeag1pdf-80313.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Sciences (SVT, technologie) — Pondichéry",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genscin1pdf-80367.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Sciences (physique-chimie, SVT) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genscan1pdf-80391.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — SVT — Amérique du Nord, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-svt-j1an1-127724.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — SVT — Amérique du Nord, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-svtj2an1-127727.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — SVT — Antilles-Guyane, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-svtj1ag1-128424.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — SVT — Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-svtj2ag1-128427.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — SVT — Asie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-svtj1ja1-127802.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — SVT — Asie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-svtj2ja1-127805.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — SVT — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-svtj1g11-128544.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — SVT — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-svtj2g11-128547.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — SVT — Métropole, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-svtj1me1-128229.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — SVT — Métropole, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-svtj2me1-128232.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — SVT — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-svtj1po1-127940.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — SVT — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-svtj2po1-127943.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Amérique du Nord — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svtj1me3v1pdf-120408.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Amérique du Nord, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svtj1an1v1pdf-113070.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Amérique du Nord, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svtpe2v1pdf-113073.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Amérique du Sud, jour 2 — version Arial 16",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svtj2as1-a16pdf-124865.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Asie — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svttpe4v1pdf-120498.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Asie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svtj1ja1v1pdf-113139.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Asie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svtj2ja1v1pdf-113142.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svtj1g11v1-123800.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svtj2g11v2-123797.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Métropole, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svtj1me1v1pdf-112677.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Métropole, jour 1, sujet 3bis — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svtme3bisv1pdf-120414.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Métropole, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svtj2me1v1pdf-112680.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Métropole, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svtj2me3v1pdf-120411.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Nouvelle-Calédonie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svtj1nc1v1-123704.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Nouvelle-Calédonie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svtj2nc1v1-123701.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Polynésie française — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svtj2po3v1pdf-120540.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svtj1po1-sujetv1pdf-113001.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — SVT — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-svtj2po1-sujetv1pdf-113004.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — SVT — Amérique du Nord, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-svtj1an1v1pdf-106650.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — SVT — Amérique du Nord, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-svtj2an1v1pdf-106677.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — SVT — Asie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-svtj1ja1v1pdf-106737.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — SVT — Asie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-svtj2ja1v1pdf-106740.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — SVT — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-svtg11bisv1pdf-106401.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — SVT — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-svtj1g11v1pdf-106434.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — SVT — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-svtj2g11v1pdf-106473.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — SVT — Métropole, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-svtj1me1v1-0pdf-106236.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — SVT — Métropole, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-svtj1me3pdf-110658.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — SVT — Métropole, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-svtj2me1v1-0pdf-106272.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — SVT — Métropole, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-svtj2me3pdf-110661.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — SVT — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-svtj1po1v1pdf-106524.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — SVT — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-svtj2po1v1pdf-106560.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — SVT — Amérique du Nord, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-svtj1an1pdf-105906.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — SVT — Amérique du Nord, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-svtj2an1pdf-105909.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — SVT — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-sciences-de-la-vie-et-de-la-terre-133589pdf-98871.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — SVT — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-sciences-de-la-vie-et-de-la-terre-133634pdf-98886.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — SVT — Centres étrangers, jour 3",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-sciences-de-la-vie-et-de-la-terre-134018pdf-98940.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — SVT — Centres étrangers, jour 4",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-sciences-de-la-vie-et-de-la-terre-134060pdf-98985.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — SVT — La Réunion, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-svtj1lr1pdf-105876.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — SVT — La Réunion, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-svtj2lr1pdf-105879.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — SVT — Métropole, Antilles-Guyane, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-sciences-de-la-vie-et-de-la-terre-1338380pdf-98580.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — SVT — Métropole, Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-sciences-de-la-vie-et-de-la-terre-133970pdf-98748.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — SVT — Nouvelle-Calédonie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-svtj1nc1-1pdf-105267.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — SVT — Nouvelle-Calédonie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-svtj2nc1pdf-105270.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — SVT — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-sciences-de-la-vie-et-de-la-terre-133658pdf-98775.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — SVT — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-sciences-de-la-vie-et-de-la-terre-133703pdf-98811.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Amérique du Nord, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sujet-svt-22-svtj1an1pdf-96891.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Amérique du Nord, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sujet-svt-22-svtj2an1pdf-96918.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Amérique du Sud — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/svt-j1pdf-97206.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Asie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/bg-asiesvtjour-1sujet-22-svtj1ja1pdf-96801.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Asie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/bg-asiesvtjour-2sujet-22-svtj2ja1pdf-96849.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-svtj1g11pdf-100128.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-svtj2g11pdf-100131.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Mayotte, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-sciences-de-la-vie-et-de-la-terre-mayotte-jour-1-114686pdf-96078.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Mayotte, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-sciences-de-la-vie-et-de-la-terre-mayotte-jour-2-114689pdf-96081.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Métropole, Antilles-Guyane, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-sciences-de-la-vie-et-de-la-terre-1142540pdf-96414.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Métropole, Antilles-Guyane, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22svtj1me3pdf-97062.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Métropole, Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-sciences-de-la-vie-et-de-la-terre-preuve-du-12-mai-2022-114356pdf-96417.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Métropole, Antilles-Guyane, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22svtj2me3pdf-97098.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Nouvelle-Calédonie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-svtj1nc1pdf-96768.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Nouvelle-Calédonie, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-svtj1nc1pdf-97383.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Nouvelle-Calédonie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-svtj2nc1pdf-96858.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Nouvelle-Calédonie, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-svtj2nc1pdf-97413.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-sciences-de-la-vie-et-de-la-terre-pf-jour-1-114773pdf-96297.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Polynésie française, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sujet-svt-j1pdf-97002.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-sciences-de-la-vie-et-de-la-terre-pf-jour-2-114776pdf-96300.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — SVT — Polynésie française, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sujet-svt-j2pdf-97005.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — SVT — Amérique du Nord, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/svtj1an1pdf-91473.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — SVT — Amérique du Nord, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/svtj2an1pdf-91476.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — SVT — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21svtj2ja1pdf-91506.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — SVT — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-svtj1g1pdf-91428.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — SVT — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-svtj2g1pdf-91431.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — SVT — Métropole, Antilles-Guyane, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21svtj1mepdf-91092.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — SVT — Métropole, Antilles-Guyane, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21svtj1me3pdf-91278.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — SVT — Métropole, Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21svtj2mepdf-91095.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — SVT — Métropole, Antilles-Guyane, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21svtj2me3pdf-91281.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — SVT — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sciences-de-la-vie-et-de-la-terrebaccalaureat-generalj121-svtj1po1pdf-91131.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — SVT — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sciences-de-la-vie-et-de-la-terrebaccalaureat-generalj221-svtj2po1pdf-91134.pdf"
+}
+]
+}

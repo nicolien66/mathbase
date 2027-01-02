@@ -1,0 +1,1360 @@
+{
+"source": {
+"nom": "éduscol, ministère de l’Éducation nationale",
+"Brevet": "https://eduscol.education.gouv.fr/5202/preparer-le-diplome-national-du-brevet-dnb-avec-les-sujets-des-annales",
+"Bac": "https://eduscol.education.gouv.fr/5199/annales-des-epreuves-du-baccalaureat-des-voies-generale-et-technologique"
+},
+"sujets": [
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26proscmeag1-130746.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26proscmeag3-130851.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genscmeag3-130848.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Sciences (physique-chimie, SVT) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26proscpo1-130698.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Sciences (physique-chimie, biologie-écologie) — Métropole, Antilles-Guyane (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26proagriscmeag1-130743.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Sciences (physique-chimie, biologie-écologie) — Métropole, Antilles-Guyane (série professionnelle agricole) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26proagriscmeag3-130845.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Sciences (physique-chimie, biologie-écologie) — Polynésie française (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26proagriscpo1-130716.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, SVT) — Amérique du Sud — version Arial 16",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-genscas1-a16pdf-124433.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, SVT) — Métropole (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25proagriscmeag1v1pdf-116922.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, SVT) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25proscmeag1v1pdf-116928.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, SVT) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genscmeag3pdf-117051.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, biologie-écologie) — Métropole (série professionnelle agricole) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25proagriscmeag3v1-1pdf-117054.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, biologie-écologie) — Polynésie française (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25proagriscpo1v1pdf-116964.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, technologie) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25proscmeag3-v1-1pdf-117063.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, technologie) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genscnc1pdf-123497.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, technologie) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genscpo1v1pdf-116970.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, technologie) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25proscpo1v1-1pdf-116967.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (physique-chimie, SVT) — Polynésie française — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genscpo3pdf-110784.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (physique-chimie, biologie-écologie) — Métropole, Antilles-Guyane (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24proscagrimeag1pdf-110358.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (physique-chimie, biologie-écologie) — Métropole, Antilles-Guyane (série professionnelle agricole) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24proagriscmeag3pdf-110409.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (physique-chimie, biologie-écologie) — Polynésie française (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24proargiscpo1pdf-110517.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (physique-chimie, technologie) — Amérique du Sud",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genscas1pdf-110259.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (physique-chimie, technologie) — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genscmeag3pdf-110742.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23proscmeag1pdf-102561.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23proscmeag3pdf-102984.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genscmeag3pdf-102972.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (physique-chimie, biologie-écologie) — Métropole, Antilles-Guyane (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23proagriscmeag1pdf-102564.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (physique-chimie, biologie-écologie) — Métropole, Antilles-Guyane (série professionnelle agricole) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23proagriscmeag3pdf-102975.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (physique-chimie, biologie-écologie) — Polynésie française (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23proagriscpo1pdf-102615.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (physique-chimie, technologie) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23proscnc1-assemblepdf-104730.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (physique-chimie, technologie) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23proscpo1pdf-102612.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, SVT) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genscan1pdf-98094.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, SVT) — Amérique du Sud",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genscas1pdf-100170.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb22proscmeagpdf-96477.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, SVT) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22gennc1-sciencespdf-98169.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, SVT) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genscpo1pdf-98250.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, SVT) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/2022proscpo1pdf-98229.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, biologie-écologie) — Métropole, Antilles-Guyane (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-proagriscmeag1pdf-100203.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, biologie-écologie) — Polynésie française (série professionnelle agricole)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22proagriscpo1pdf-98259.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, technologie) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22pronc1-sciencespdf-98187.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Sciences (physique-chimie, SVT) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genscan1pdf-98058.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genscmeag1pdf-94191.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Sciences (physique-chimie, technologie) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genscg11pdf-98076.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Sciences (physique-chimie, technologie) — Métropole, Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21proscmeag1pdf-94194.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Sciences (physique-chimie, technologie) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genscnc3pdf-94248.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Sciences (physique-chimie, SVT) — Amérique du Nord — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genscan1pdf-97998.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Sciences (physique-chimie, SVT) — Centres étrangers — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genscg11pdf-98019.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Sciences (physique-chimie, SVT) — Nouvelle-Calédonie (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20proscnc1pdf-94293.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Sciences (physique-chimie, technologie) — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genscmeag1pdf-94167.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Sciences (physique-chimie, technologie) — Nouvelle-Calédonie — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genscnc1pdf-94272.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Sciences (physique-chimie, SVT) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genscan1pdf-97953.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Sciences (physique-chimie, SVT) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genscg11pdf-97914.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genscmeag1pdf-80271.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Sciences (physique-chimie, SVT) — Métropole, Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19proscmeag2pdf-80274.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Sciences (physique-chimie, SVT) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genscan1pdf-80391.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Sciences (physique-chimie, technologie) — Métropole, Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18proscmeag1pdf-80316.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Physique-chimie — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-pycj1po1-127925.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Physique-chimie — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-pycj2po1-127928.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STI2D : physique-chimie et mathématiques — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2dpcmaag1-128262.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STI2D : physique-chimie et mathématiques — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2dpcmame1-128043.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STI2D : physique-chimie et mathématiques — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2dpcmapo1-127826.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STL : physique-chimie et mathématiques — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-tlpcmaag1-128433.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STL : physique-chimie et mathématiques — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-tlpcmame1-128238.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STL : physique-chimie et mathématiques — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-tlpcmapo1-127949.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STL : sciences physiques et chimiques en laboratoire — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-tlspclag1-128436.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STL : sciences physiques et chimiques en laboratoire — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-tlspclme1-128241.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STL : sciences physiques et chimiques en laboratoire — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-tlspclpo1-127952.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Physique-chimie — Amérique du Nord, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj1an1v1pdf-113058.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Physique-chimie — Amérique du Nord, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycpe2v1-1-113061.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Physique-chimie — Amérique du Sud, jour 2 — version Arial 16",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj2as1-a16pdf-124859.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Physique-chimie — Asie — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycpe4v1pdf-120495.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Physique-chimie — Asie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj1ja1v1pdf-113127.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Physique-chimie — Asie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj2ja1v1pdf-113130.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Physique-chimie — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj1g11v1-123764.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Physique-chimie — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj2g11v1-123761.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Physique-chimie — Métropole, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj1me1v1pdf-112653.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Physique-chimie — Métropole, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj1me3v2pdf-120459.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Physique-chimie — Métropole, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj2me3v1pdf-120462.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Physique-chimie — Métropole, jour 2, sujet 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj2me1v2pdf-112656.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Physique-chimie — Métropole, jour 2, sujet 4",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj2me4v1pdf-112659.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Physique-chimie — Nouvelle-Calédonie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj1nc1-sujetv1-123719.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Physique-chimie — Nouvelle-Calédonie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj2nc1-sujetv1-123716.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Physique-chimie — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj1po1v1pdf-112986.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Physique-chimie — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj2po1v1pdf-112989.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : physique-chimie et mathématiques — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2dpcmame1v1pdf-112497.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : physique-chimie et mathématiques — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2dpcmanc1v1-123836.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : physique-chimie et mathématiques — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2dpcmapo1v1-1pdf-112902.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STL : physique-chimie et mathématiques — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-tlpcmame1v1pdf-112545.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STL : physique-chimie et mathématiques — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-tlpcmame3v1pdf-120564.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STL : physique-chimie et mathématiques — Métropole, sujet 3 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2dpcmame3v1pdf-120588.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STL : physique-chimie et mathématiques — Métropole, sujet 4 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2dpcmame4v1pdf-120591.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STL : physique-chimie et mathématiques — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-tlpcmanc1v1-123860.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STL : physique-chimie et mathématiques — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-tlpcmapo1v1pdf-113010.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STL : sciences physiques et chimiques en laboratoire — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-tlspclme1v1pdf-112548.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STL : sciences physiques et chimiques en laboratoire — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-tlspclnc1-sujet-stl-spcl-2025v1-123857.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STL : sciences physiques et chimiques en laboratoire — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-tlspclpo1v1pdf-113013.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Physique-chimie — Amérique du Nord, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-pycj1an1v1pdf-106644.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Physique-chimie — Amérique du Nord, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-pycj2an1v1pdf-106671.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Physique-chimie — Asie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-pycj1ja1v1pdf-106725.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Physique-chimie — Asie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-pycj2ja1v1pdf-106728.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Physique-chimie — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-pycg11bisv1pdf-106395.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Physique-chimie — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-pycj1g11v1pdf-106425.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Physique-chimie — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-pycj2g11v1pdf-106464.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Physique-chimie — Métropole, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-pycj1me1v1-0pdf-106227.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Physique-chimie — Métropole, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-pycj1me3pdf-110643.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Physique-chimie — Métropole, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-pycj2me1v1-0pdf-106263.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Physique-chimie — Métropole, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-pycj2me3pdf-110646.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Physique-chimie — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-pycj1po1v1pdf-106518.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Physique-chimie — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-pycj2po1v1pdf-106551.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STI2D : physique-chimie et mathématiques — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2dpcmame1v1-0pdf-106305.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STI2D : physique-chimie et mathématiques — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2dpcmame3pdf-110544.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STI2D : physique-chimie et mathématiques — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2dpcmapo1v1pdf-106572.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STL : physique-chimie et mathématiques — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-tlpcmame1v1-0pdf-106326.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STL : physique-chimie et mathématiques — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-tlpcmame3v1pdf-110667.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STL : physique-chimie et mathématiques — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-tlpcmapo1v1pdf-106593.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STL : sciences physiques et chimiques en laboratoire — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-tlspclme1v1-0pdf-106353.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STL : sciences physiques et chimiques en laboratoire — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-tlspclme3pdf-110670.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STL : sciences physiques et chimiques en laboratoire — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-tlspclpo1v1pdf-106620.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Physique-chimie — Amérique du Nord, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-pycj2an1pdf-105903.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Physique-chimie — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-physique-chimie-133583pdf-98865.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Physique-chimie — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-physique-chimie-133628pdf-98892.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Physique-chimie — Centres étrangers, jour 3",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-physique-chimie-134015pdf-98943.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Physique-chimie — Centres étrangers, jour 4",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-physique-chimie-134057pdf-98982.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Physique-chimie — La Réunion, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-pycj1lr1pdf-105864.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Physique-chimie — La Réunion, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-pycj2lr1pdf-105867.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Physique-chimie — Métropole, Antilles-Guyane, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-physique-chimie-1338350pdf-98583.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Physique-chimie — Métropole, Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-physique-chimie-133958pdf-98739.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Physique-chimie — Nouvelle-Calédonie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-pycj1nc1-sujetpdf-105252.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Physique-chimie — Nouvelle-Calédonie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-pycj2nc1-sujetpdf-105255.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Physique-chimie — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-physique-chimie-133667pdf-98766.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Physique-chimie — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-physique-chimie-133697pdf-98817.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : physique-chimie et mathématiques — La Réunion",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-2dpcmalr1pdf-105837.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : physique-chimie et mathématiques — Mexique",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-2dpcmamx1pdf-105987.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : physique-chimie et mathématiques — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2023-sti2d-physique-chimie-et-math-matiques-1338560pdf-98679.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : physique-chimie et mathématiques — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-2dpcmanc1pdf-105300.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : physique-chimie et mathématiques — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2023-sti2d-physique-chimie-et-math-matiques-133733pdf-98877.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STL : physique-chimie et mathématiques — La Réunion",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-tlpcmalr1pdf-105885.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STL : physique-chimie et mathématiques — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2023-stl-physique-chimie-et-math-matiques-1338650pdf-98643.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STL : physique-chimie et mathématiques — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-tlpcmanc1pdf-105321.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STL : physique-chimie et mathématiques — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2023-stl-physique-chimie-et-math-matiques-133715pdf-98799.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STL : sciences physiques et chimiques en laboratoire — La Réunion",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-tlspcllr1pdf-105888.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STL : sciences physiques et chimiques en laboratoire — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2023-stl-sciences-physiques-et-chimiques-en-laboratoire-133967pdf-98709.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STL : sciences physiques et chimiques en laboratoire — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-tlspclnc1pdf-105324.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STL : sciences physiques et chimiques en laboratoire — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2023-stl-sciences-physiques-et-chimiques-en-laboratoire-133712pdf-98796.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Amérique du Nord, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sujet-22-pycj1an1-ann-et-rempl-pdf-96885.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Amérique du Sud, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-pycj1as1pdf-97194.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Amérique du Sud, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-pycj2as1pdf-97197.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Asie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/bg-asiephys-chimjour-1sujet-22pycj1ja1pdf-96795.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Asie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/bg-asiephys-chimjour-2sujet-22pycj2ja1pdf-96843.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22pycj1g11pdf-100110.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22pycj2g11pdf-100113.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Mayotte, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-physique-chimie-mayotte-santorin-jour-1-114668pdf-96066.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Mayotte, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-physique-chimie-mayotte-santorin-jour-2-114671pdf-96069.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Métropole, Antilles-Guyane, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-physique-chimie-1142450pdf-96402.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Métropole, Antilles-Guyane, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-pycj1me3pdf-97053.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Métropole, Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-physique-chimie-preuve-du-12-mai-2022-114347pdf-96405.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Métropole, Antilles-Guyane, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-pycj2me3pdf-97089.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Nouvelle-Calédonie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-pycj1nc1pdf-96747.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Nouvelle-Calédonie, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-pycj1nc1pdf-97374.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Nouvelle-Calédonie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-pycj2nc1pdf-96822.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Nouvelle-Calédonie, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-pycj2nc1pdf-97407.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-physique-chimie-pf-1-114761pdf-96285.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Physique-chimie — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-physique-chimie-pf-2-114764pdf-96288.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : physique-chimie et mathématiques — Mayotte",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-physique-chimie-et-math-matiques-mayottepdf-96192.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : physique-chimie et mathématiques — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-physique-chimie-et-math-matiquespdf-96147.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : physique-chimie et mathématiques — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-2dpcmame3pdf-97140.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : physique-chimie et mathématiques — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-2dpcmanc1pcmpdf-96936.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : physique-chimie et mathématiques — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-ing-nierie-innovation-et-d-veloppement-durable-physique-chimie-et-math-matiques-pfpdf-96225.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STL : physique-chimie et mathématiques — Mayotte",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-stl-physique-chimie-et-math-matiques-mayottepdf-96195.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STL : physique-chimie et mathématiques — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-stl-physique-chimie-et-math-matiquespdf-96153.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STL : physique-chimie et mathématiques — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-tlpcm3pdf-97122.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STL : physique-chimie et mathématiques — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-tlpcmanc1pdf-96963.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STL : physique-chimie et mathématiques — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-stl-physique-chimie-et-math-matiques-pf-114806pdf-96234.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STL : sciences physiques et chimiques en laboratoire — Mayotte",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-stl-sciences-physiques-et-chimiques-en-laboratoire-mayottepdf-96198.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STL : sciences physiques et chimiques en laboratoire — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-stl-sciences-physiques-et-chimiques-en-laboratoirepdf-96156.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STL : sciences physiques et chimiques en laboratoire — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-tlspclme3pdf-97134.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STL : sciences physiques et chimiques en laboratoire — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/stl-spclpdf-96960.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STL : sciences physiques et chimiques en laboratoire — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-stl-sciences-physiques-et-chimiques-en-laboratoire-pf-114809pdf-96237.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Physique-chimie — Amérique du Nord, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/pycj1an1pdf-91464.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Physique-chimie — Amérique du Nord, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/pycj2an1pdf-91467.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Physique-chimie — Asie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-pycj1ja1pdf-91497.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Physique-chimie — Asie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-pycj2ja1pdf-91500.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Physique-chimie — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-pycj1g1pdf-91416.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Physique-chimie — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-pycj2g1pdf-91419.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Physique-chimie — Métropole, Antilles-Guyane, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-pycj1mepdf-91110.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Physique-chimie — Métropole, Antilles-Guyane, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-pycj1me3pdf-91257.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Physique-chimie — Métropole, Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-pycj2mepdf-91113.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Physique-chimie — Métropole, Antilles-Guyane, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-pycj2me3pdf-91260.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Physique-chimie — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/physique-chimie-baccalaureat-generalj1-21-pycj1po1pdf-91125.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac technologique 2021 — STI2D : physique-chimie et mathématiques — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/physique-chimie-maths-sti2dpdf-91305.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac technologique 2021 — STI2D : physique-chimie et mathématiques — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-2dpcmame3pdf-91356.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac technologique 2021 — STL : physique-chimie et mathématiques — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/physique-chimie-maths-stlpdf-91320.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac technologique 2021 — STL : sciences physiques et chimiques en laboratoire — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-tlspclme2pdf-91323.pdf"
+}
+]
+}

@@ -1042,7 +1042,21 @@ async function loadAnnales() {
     DEMO_MODE = true;
     LOADED_ANNALES = demoDispo() ? DEMO_ANNALES.map(a => ({ ...a })) : [];
   }
+  await chargerExamens();
   renderAnnales();
+}
+
+/* Sujets officiels du brevet et du bac publiés par éduscol, présentés en liens
+   (public/examens-<matière>.json) — rien n'est recopié sur le site. */
+let examensOfficiels = null;          // null : pas encore chargés
+let examensAnnee = "";                // année choisie sous « Brevet » ou « Bac »
+async function chargerExamens() {
+  if (examensOfficiels) return;
+  const id = window.MB_MAT ? MB_MAT.id : "mathematiques";
+  try {
+    const r = await fetch("examens-" + id + ".json");
+    examensOfficiels = r.ok ? await r.json() : { sujets: [] };
+  } catch { examensOfficiels = { sujets: [] }; }
 }
 
 function annaleBadges(a) {
@@ -1065,7 +1079,8 @@ function annaleMeta(a) {
 
 function renderAnnales() {
   const fl = document.getElementById("annales-filters");
-  const exams = [...new Set(LOADED_ANNALES.map(a => a.exam).filter(Boolean))];
+  const officiels = (examensOfficiels && examensOfficiels.sujets) || [];
+  const exams = [...new Set([...LOADED_ANNALES.map(a => a.exam), ...officiels.map(s => s.e)].filter(Boolean))];
   fl.innerHTML = "";
   const mkBtn = (label, val) => {
     const b = document.createElement("button");
@@ -1078,9 +1093,11 @@ function renderAnnales() {
   const maths = !window.MB_MAT || MB_MAT.estMaths();
   const avecControles = maths || MB_MAT.id === "physique-chimie" || ANNALES_SEULES.includes(MB_MAT.id);
   if (avecControles) {
-    // « Brevet » puis « Contrôle », côte à côte, même si la base n'en contient pas
-    ["Brevet", "Contrôle"].forEach(e => fl.appendChild(mkBtn(e, e)));
-    exams.filter(e => e !== "Brevet" && e !== "Contrôle").forEach(e => fl.appendChild(mkBtn(e, e)));
+    // « Brevet » puis « Contrôle », côte à côte, même si la base n'en contient pas ;
+    // « Bac » entre les deux quand la matière a des sujets de bac
+    const principaux = ["Brevet", ...(exams.includes("Bac") ? ["Bac"] : []), "Contrôle"];
+    principaux.forEach(e => fl.appendChild(mkBtn(e, e)));
+    exams.filter(e => !principaux.includes(e)).forEach(e => fl.appendChild(mkBtn(e, e)));
   } else {
     exams.forEach(e => fl.appendChild(mkBtn(e, e)));
   }
@@ -1088,10 +1105,31 @@ function renderAnnales() {
   const grid = document.getElementById("annales-grid");
   grid.innerHTML = "";
   let list = LOADED_ANNALES.filter(a => !annaleExamFilter || a.exam === annaleExamFilter);
+  let liens = officiels.filter(s => !annaleExamFilter || s.e === annaleExamFilter);
   const controles = avecControles && annaleExamFilter === "Contrôle";
+  if (!controles && (annaleExamFilter === "Brevet" || annaleExamFilter === "Bac")) {
+    const annees = [...new Set([...list.map(a => Number(a.year)), ...liens.map(s => s.a)].filter(Boolean))].sort((a, b) => b - a);
+    if (!annees.includes(examensAnnee)) examensAnnee = "";
+    if (annees.length > 2 && list.length + liens.length > 30) {
+      const barre = document.createElement("div");
+      barre.className = "filter-row controles-classes";
+      ["", ...annees].forEach(an => {
+        const b = document.createElement("button");
+        b.className = "filter-btn" + (examensAnnee === an ? " active" : "");
+        b.textContent = an || "Toutes les années";
+        b.onclick = () => { examensAnnee = an; renderAnnales(); };
+        barre.appendChild(b);
+      });
+      grid.appendChild(barre);
+      if (examensAnnee) {
+        list = list.filter(a => Number(a.year) === examensAnnee);
+        liens = liens.filter(s => s.a === examensAnnee);
+      }
+    }
+  }
   if (controles) {
     list = renderControlesCollege(grid, list);
-  } else if (!list.length) {
+  } else if (!list.length && !liens.length) {
     grid.innerHTML = `<div class="chap-placeholder">Aucune annale pour l'instant — ajoute des sujets depuis l'onglet Ajouter !</div>`;
     return;
   }
@@ -1122,6 +1160,52 @@ function renderAnnales() {
     grid.appendChild(card);
   });
   if (controles) renderLiensControles(grid);
+  else renderLiensExamens(grid, liens);
+}
+
+/* Sujets d'examen en liens (éduscol, et l'APMEP pour le bac de maths d'avant
+   la réforme), du plus récent au plus ancien. */
+function renderLiensExamens(grid, liens) {
+  if (!liens.length) return;
+  const src = examensOfficiels.source || {};
+  const autres = examensOfficiels.sources || {};
+  const lien = (href, texte) => {
+    const a = document.createElement("a");
+    a.href = href; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = texte;
+    return a;
+  };
+  const info = document.createElement("div");
+  info.className = "controles-info";
+  const officiels = liens.filter(s => !s.s);
+  if (officiels.length) {
+    info.append("Sujets officiels — source : " + (src.nom || "éduscol") + " ");
+    [...new Set(officiels.map(s => s.e))].filter(e => src[e])
+      .forEach(e => info.append(lien(src[e], "voir la page " + e.toLowerCase() + " ↗"), " "));
+  }
+  [...new Set(liens.map(s => s.s).filter(Boolean))].filter(k => autres[k])
+    .forEach(k => info.append(" Bac d'avant la réforme : " + autres[k].nom + " ", lien(autres[k].page, "voir la page ↗")));
+  grid.appendChild(info);
+  [...new Set(liens.map(s => s.a))].sort((a, b) => b - a).forEach(an => {
+    const items = liens.filter(s => s.a === an)
+      .sort((x, y) => x.e.localeCompare(y.e) || x.t.localeCompare(y.t, "fr", { numeric: true }));
+    const titre = document.createElement("h3");
+    titre.className = "controles-source";
+    titre.textContent = `Sujets ${an} (${items.length})`;
+    grid.appendChild(titre);
+    items.forEach(x => {
+      const card = document.createElement("a");
+      card.className = "annale-card controle-lien";
+      card.href = x.u; card.target = "_blank"; card.rel = "noopener";
+      card.innerHTML = `
+        <div class="annale-badges"><span class="annale-badge exam">${escapeHtml(x.e)}</span>
+          <span class="annale-badge">${x.a}</span>
+          <span class="annale-badge">${escapeHtml(x.c)}</span></div>
+        <div class="annale-title">${escapeHtml(x.t)}</div>
+        <div class="annale-meta">Ouvrir ↗</div>`;
+      grid.appendChild(card);
+    });
+  });
 }
 
 /* Choix de la classe. Rend la liste des contrôles

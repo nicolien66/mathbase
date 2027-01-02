@@ -1,0 +1,905 @@
+{
+"source": {
+"nom": "éduscol, ministère de l’Éducation nationale",
+"Brevet": "https://eduscol.education.gouv.fr/5202/preparer-le-diplome-national-du-brevet-dnb-avec-les-sujets-des-annales",
+"Bac": "https://eduscol.education.gouv.fr/5199/annales-des-epreuves-du-baccalaureat-des-voies-generale-et-technologique"
+},
+"sujets": [
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Sciences de l'ingénieur — Antilles-Guyane, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-scipcj1ag1-128409.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Sciences de l'ingénieur — Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-scipcj2ag1-128412.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Sciences de l'ingénieur — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-scipcj1g11-128532.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Sciences de l'ingénieur — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-scipcj2g11-128535.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Sciences de l'ingénieur — Métropole, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-scipcj1me1-128217.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Sciences de l'ingénieur — Métropole, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-scipcj2me1-128220.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Sciences de l'ingénieur — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-scipcj1po1-127931.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2d2idacag1-128250.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2d2idacme1-128028.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2d2idacpo1-127814.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2d2iditecag1-128256.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2d2iditecme1-128034.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2d2iditecpo1-127820.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2d2idsinag1-128259.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Métropole, sujet 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2d2idsinme1-128037.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Métropole, sujet 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2d2idsinme2-128040.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2d2idsinpo1-127823.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2d2ideeag1-128253.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2d2ideeme1-128031.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac technologique 2026 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2d2ideepo1-127817.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Sciences de l'ingénieur — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-scipcj1g11v1-123812.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Sciences de l'ingénieur — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-scipcj2g11v1-123809.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Sciences de l'ingénieur — Métropole, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-scipcj1me1v1pdf-112662.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Sciences de l'ingénieur — Métropole, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-scipcj1me3v1pdf-120465.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Sciences de l'ingénieur — Métropole, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-scipcj2me1v2pdf-112665.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Sciences de l'ingénieur — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-scipcj2nc1v1-123713.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Sciences de l'ingénieur — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-scipcj2po1v2pdf-112992.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2d2idacme1v1pdf-112485.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2d2idacme3v1pdf-120573.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2d2idacnc1v1-123848.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2d2idacpo1v1pdf-112890.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2d2iditecme1v2v1pdf-112491.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2d2iditecme3v1pdf-120579.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2d2iditecnc1v1-123842.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2d2iditecpo1v1pdf-112896.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2d2idsinme1v1pdf-112494.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2d2idsinme3v1pdf-120585.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2d2idsinnc1v1-123839.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2d2idsinpo1v1pdf-112899.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2d2ideeme1v1pdf-112488.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2d2ideeme3v1pdf-120576.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2d2ideenc1v1-123845.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac technologique 2025 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2d2ideepo1v1pdf-112893.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Sciences de l'ingénieur — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-scipcj1g11v1pdf-106428.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Sciences de l'ingénieur — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-scipcj2g11v1pdf-106467.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Sciences de l'ingénieur — Métropole, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-scipcj1me1v1-0pdf-106230.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Sciences de l'ingénieur — Métropole, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-scipcj1me3pdf-110649.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Sciences de l'ingénieur — Métropole, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-scipcj2me1v1-0pdf-106266.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Sciences de l'ingénieur — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-scipcj2po1v1pdf-106554.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2d2idacme1pdf-106332.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2d2idacme3pdf-110532.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2d2idacpo1v1pdf-106599.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2d2iditecme1pdf-106338.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2d2iditecme3pdf-110538.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2d2iditecpo1v1pdf-106605.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2d2idsinme1pdf-106341.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2d2idsinme3pdf-110541.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2d2idsinpo1v1pdf-106608.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2d2ideeme1pdf-106335.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2d2ideeme3pdf-110535.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac technologique 2024 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2d2ideepo1v1pdf-106602.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Sciences de l'ingénieur — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-sciences-de-l-ing-nieur-133592pdf-98874.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Sciences de l'ingénieur — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-sciences-de-l-ing-nieur-133637pdf-98883.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Sciences de l'ingénieur — La Réunion, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-scipcj1lr1pdf-105870.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Sciences de l'ingénieur — La Réunion, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-scipcj2lr1pdf-105873.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Sciences de l'ingénieur — Métropole, Antilles-Guyane, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-sciences-de-l-ing-nieur-1338170pdf-98577.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Sciences de l'ingénieur — Métropole, Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-sciences-de-l-ing-nieur-134024pdf-98730.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Sciences de l'ingénieur — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-scipcj1nc1pdf-105258.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Sciences de l'ingénieur — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-sciences-de-l-ing-nieur-133664pdf-98769.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — La Réunion",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-2d2idaclr1pdf-105825.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2023-sti2d-architecture-et-construction-133976pdf-98712.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-2d2idacnc1pdf-105288.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2023-sti2d-architecture-et-construction-133742-1pdf-98958.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — La Réunion",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-2d2iditeclr1pdf-105831.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2023-sti2d-innovation-technologique-et-co-conception-133982pdf-98718.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-2d2iditecnc1pdf-105294.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — La Réunion",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-2d2idsinlr1pdf-105834.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2023-sti2d-syst-mes-d-information-et-num-rique-133985pdf-98715.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-2d2idsinnc1pdf-105297.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2023-sti2d-syst-mes-d-information-et-num-rique-133736-1pdf-98880.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — La Réunion",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-2d2ideelr1pdf-105828.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2023-sti2d-nergies-et-environnement-133979pdf-98751.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-2d2ideenc1pdf-105291.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac technologique 2023 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2023-sti2d-nergies-et-environnement-133739pdf-98955.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Sciences de l'ingénieur — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-scipcj1g11pdf-100116.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Sciences de l'ingénieur — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-scipcj2g11pdf-100119.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Sciences de l'ingénieur — Mayotte, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-sciences-de-l-ing-nieur-mayotte-santorin-jour-1-114674pdf-96084.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Sciences de l'ingénieur — Mayotte, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-sciences-de-l-ing-nieur-mayotte-santorin-jour-2-114677pdf-96087.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Sciences de l'ingénieur — Métropole, Antilles-Guyane, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-sciences-de-l-ing-nieur-1142480pdf-96420.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Sciences de l'ingénieur — Métropole, Antilles-Guyane, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-scipcj1me3pdf-97059.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Sciences de l'ingénieur — Métropole, Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-sciences-de-l-ing-nieur-preuve-du-12-mai-2022-114350pdf-96423.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Sciences de l'ingénieur — Métropole, Antilles-Guyane, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-scipcj2me3pdf-97095.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Sciences de l'ingénieur — Nouvelle-Calédonie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-scipcj1nc1pdf-96759.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Sciences de l'ingénieur — Nouvelle-Calédonie, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-scipcj1nc1pdf-97380.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Sciences de l'ingénieur — Nouvelle-Calédonie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-scipcj2nc1pdf-96855.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Sciences de l'ingénieur — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-sciences-de-l-ing-nieur-pf-jour-1-114818pdf-96303.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Sciences de l'ingénieur — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-sciences-de-l-ing-nieur-pf-jour-2-114821pdf-96306.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Mayotte",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-ing-nierie-innovation-et-d-veloppement-durable-architecture-et-construction-mayottepdf-96180.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-ing-nierie-innovation-et-d-veloppement-durable-architecture-et-constructionpdf-96135.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-2d2idacme3pdf-97146.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-2d2idacnc1pdf-96939.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-ing-nierie-innovation-et-d-veloppement-durable-architecture-et-construction-pfpdf-96216.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Mayotte",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-ing-nierie-innovation-et-d-veloppement-durable-innovation-technologique-et-co-conceptionpdf-96183.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-ing-nierie-innovation-et-d-veloppement-durable-innovation-technologique-et-co-conceptionpdf-96138.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-2d2iditecme3pdf-97152.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-2d2iditecnc1pdf-96945.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-ing-nierie-innovation-et-d-veloppement-durable-innovation-technologique-et-co-conceptionpdf-96219.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Mayotte",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-ing-nierie-innovation-et-d-veloppement-durable-syst-me-d-information-et-num-rique-mayottepdf-96189.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-ing-nierie-innovation-et-d-veloppement-durable-syst-me-d-information-et-num-riquepdf-96144.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-2d2idsinme3pdf-97155.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-2d2idsinnc1pdf-96948.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-ing-nierie-innovation-et-d-veloppement-durable-syst-me-d-information-et-num-rique-pfpdf-96228.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Mayotte",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-ing-nierie-innovation-et-d-veloppement-durable-nergie-et-environnement-mayottepdf-96186.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-ing-nierie-innovation-et-d-veloppement-durable-nergies-et-environnementpdf-96141.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-2d2ideeme3pdf-97149.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-2d2ideenc1pdf-96942.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac technologique 2022 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-ing-nierie-innovation-et-d-veloppement-durable-nergies-et-environnement-pfpdf-96222.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Sciences de l'ingénieur — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-scipcj2me3pdf-91263.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Sciences de l'ingénieur — Métropole, Antilles-Guyane, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-scipcj1mepdf-91104.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Sciences de l'ingénieur — Métropole, Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-scipcj2mepdf-91107.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac technologique 2021 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/2i2d-acrchitecture-et-constructionpdf-91296.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac technologique 2021 — STI2D : ingénierie, innovation et développement durable — Architecture et construction — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sujet-acpdf-91359.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac technologique 2021 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/2i2d-innovation-techno-et-eco-conceptionpdf-91299.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac technologique 2021 — STI2D : ingénierie, innovation et développement durable — Innovation technologique et éco-conception — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sujetitecpdf-91362.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac technologique 2021 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/2i2d-systemes-dino-numeriquespdf-91302.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac technologique 2021 — STI2D : ingénierie, innovation et développement durable — Systèmes d'information et numérique — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sujetsinpdf-91353.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac technologique 2021 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/2d2i-energiers-et-enviropdf-91293.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac technologique 2021 — STI2D : ingénierie, innovation et développement durable — Énergies et environnement — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sti2d-ee-me3pdf-91350.pdf"
+}
+]
+}

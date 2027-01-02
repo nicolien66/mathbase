@@ -1,0 +1,1199 @@
+{
+"source": {
+"nom": "éduscol, ministère de l’Éducation nationale",
+"Brevet": "https://eduscol.education.gouv.fr/5202/preparer-le-diplome-national-du-brevet-dnb-avec-les-sujets-des-annales",
+"Bac": "https://eduscol.education.gouv.fr/5199/annales-des-epreuves-du-baccalaureat-des-voies-generale-et-technologique"
+},
+"sujets": [
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Histoire-géographie et EMC — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26prohgemcag1-130797.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Histoire-géographie et EMC — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26prohgemcag3-130887.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Histoire-géographie et EMC — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genhgemcag3-130890.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Histoire-géographie et EMC — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26prohgemcme1-130761.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Histoire-géographie et EMC — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26prohgemcme3-130872.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Histoire-géographie et EMC — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genhgemcme3-130875.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Histoire-géographie et EMC — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genhgemcpo1-130731.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Histoire-géographie et EMC — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26prohgemcpo1-130704.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Histoire-géographie et EMC — Amérique du Sud — version Arial 16",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-genhgemcas1-a16pdf-124427.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Histoire-géographie et EMC — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genhgemcag1pdf-116862.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Histoire-géographie et EMC — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25prohgemcag1v1pdf-116859.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Histoire-géographie et EMC — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25prohgemcag3v1pdf-117012.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Histoire-géographie et EMC — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genhgemcag3pdf-117009.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Histoire-géographie et EMC — Liban — version Arial 16",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-genhgemcli1-a16pdf-124562.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Histoire-géographie et EMC — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25prohgemcme1pdf-116925.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Histoire-géographie et EMC — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25prohgemcme3pdf-117057.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Histoire-géographie et EMC — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genhgemcme3pdf-117066.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Histoire-géographie et EMC — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genhgemcnc1pdf-123503.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Histoire-géographie et EMC — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25prohgemcnc1pdf-123524.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Histoire-géographie et EMC — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genhgemcpo1pdf-116979.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Histoire-géographie et EMC — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25prohgemcpo1pdf-116973.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Histoire-géographie et EMC — Amérique du Sud",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genhgemcas1v1pdf-110739.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Histoire-géographie et EMC — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genhgemcag1pdf-110172.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Histoire-géographie et EMC — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24prohgemcag1pdf-110175.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Histoire-géographie et EMC — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24prohgemcag3v1pdf-110211.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Histoire-géographie et EMC — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genhgemcag3v1pdf-110208.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Histoire-géographie et EMC — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24prohgemcme1v1pdf-110310.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Histoire-géographie et EMC — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24prohgemcme3v1pdf-110388.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Histoire-géographie et EMC — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genhgemcme4pdf-110385.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Histoire-géographie et EMC — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genhgemcpo1pdf-110499.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Histoire-géographie et EMC — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24prohgemcpo1pdf-110502.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Histoire-géographie et EMC — Polynésie française (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24prohgemcpo3pdf-110775.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Histoire-géographie et EMC — Polynésie française — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genhgemcpo3pdf-110772.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Histoire-géographie et EMC — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genhgemcan1pdf-102387.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Histoire-géographie et EMC — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genhgemcag1pdf-102411.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Histoire-géographie et EMC — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23prohgemcag1pdf-102426.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Histoire-géographie et EMC — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23prohgemcag3pdf-102939.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Histoire-géographie et EMC — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genhgemcag3pdf-102918.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Histoire-géographie et EMC — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genhgemcaa1pdf-102441.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Histoire-géographie et EMC — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genhgemcg11pdf-102468.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Histoire-géographie et EMC — Liban — version Arial 16",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-genhgemcli1-a16pdf-103113.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Histoire-géographie et EMC — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genhgemcme1pdf-102522.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Histoire-géographie et EMC — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23prohgemcme1pdf-102525.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Histoire-géographie et EMC — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23prohgemcme3pdf-102978.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Histoire-géographie et EMC — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genhgemcme3pdf-102966.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Histoire-géographie et EMC — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genhgemcnc1pdf-104703.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Histoire-géographie et EMC — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23prohgemcnc1pdf-104724.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Histoire-géographie et EMC — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genhgemcpo1pdf-102591.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Histoire-géographie et EMC — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23prohgemcpo1pdf-102594.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Histoire-géographie et EMC — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genhgemcan1pdf-98088.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Histoire-géographie et EMC — Amérique du Sud",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genhgemcas1pdf-100164.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Histoire-géographie et EMC — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genhgemcag1pdf-98106.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Histoire-géographie et EMC — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22prohgemcag1pdf-98118.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Histoire-géographie et EMC — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genhgemcaa1pdf-98130.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Histoire-géographie et EMC — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genhgemcg11pdf-98193.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Histoire-géographie et EMC — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb22genhgemcme2pdf-96012.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Histoire-géographie et EMC — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb22prohgemcme1pdf-96000.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Histoire-géographie et EMC — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22gennc1-hgemcpdf-98160.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Histoire-géographie et EMC — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22pronc1hgemcpdf-98190.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Histoire-géographie et EMC — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genhgemcpo1-sn-principalpdf-98244.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Histoire-géographie et EMC — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22prohgemcpo1pdf-98211.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Histoire-géographie et EMC — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genhgemcan1pdf-98052.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Histoire-géographie et EMC — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genhgemcag1pdf-98040.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Histoire-géographie et EMC — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21prohgemcag1pdf-98043.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Histoire-géographie et EMC — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genhgemcg11pdf-98079.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Histoire-géographie et EMC — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genhgemcme4pdf-94185.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Histoire-géographie et EMC — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21prohgemcme1pdf-94188.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Histoire-géographie et EMC — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genhgemcnc3pdf-98082.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Histoire-géographie et EMC — Amérique du Nord — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genhgemcan1pdf-98001.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Histoire-géographie et EMC — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20prohgemcag1pdf-97980.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Histoire-géographie et EMC — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genhgemcag1pdf-97977.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Histoire-géographie et EMC — Centres étrangers — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genhgemcg11pdf-98013.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Histoire-géographie et EMC — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20prohgemcme1pdf-94176.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Histoire-géographie et EMC — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genhgemcme1pdf-94173.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Histoire-géographie et EMC — Nouvelle-Calédonie (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20prohgemcn1pdf-94284.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Histoire-géographie et EMC — Nouvelle-Calédonie — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genhgemcnc1pdf-94266.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Histoire-géographie et EMC — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genhgemcan1pdf-97947.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Histoire-géographie et EMC — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genhgemcg11pdf-97929.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Histoire-géographie et EMC — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genhgemcme1pdf-80265.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Histoire-géographie et EMC — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19prohgemcme1pdf-80268.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Histoire-géographie et EMC — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genhgemcan1pdf-80388.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Histoire-géographie et EMC — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genhgemcag1pdf-80343.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Histoire-géographie et EMC — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18prohgemcag1pdf-80346.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Histoire-géographie et EMC — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genhgemcme2pdf-80307.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Histoire-géographie et EMC — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18prohgemcme1pdf-80310.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Histoire-géographie et EMC — Pondichéry",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genhgemcin1pdf-80364.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Histoire-géographie, géopolitique et sciences politiques — Amérique du Nord, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-hggspj1an1-127673.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Histoire-géographie, géopolitique et sciences politiques — Amérique du Nord, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-hggspj2an1-127676.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Histoire-géographie, géopolitique et sciences politiques — Antilles-Guyane, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-hggspj1ag1-128328.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Histoire-géographie, géopolitique et sciences politiques — Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-hggspj2ag1-128331.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Histoire-géographie, géopolitique et sciences politiques — Asie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-hggspj1ja1-127739.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Histoire-géographie, géopolitique et sciences politiques — Asie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-hggspj2ja1-127742.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Histoire-géographie, géopolitique et sciences politiques — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-hggspj1g11-128463.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Histoire-géographie, géopolitique et sciences politiques — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-hggspj2g11-128466.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Histoire-géographie, géopolitique et sciences politiques — Métropole, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-hggspj1me1-128103.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Histoire-géographie, géopolitique et sciences politiques — Métropole, jour 2, sujet 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-hggspj2me1-128106.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Histoire-géographie, géopolitique et sciences politiques — Métropole, jour 2, sujet 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-hggspj2me2-128109.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Histoire-géographie, géopolitique et sciences politiques — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-hggspj1po1-127859.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "Tle",
+"t": "Bac 2026 — Histoire-géographie, géopolitique et sciences politiques — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-hggspj2po1-127862.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Histoire-géographie, géopolitique et sciences politiques — Amérique du Nord, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hggspj1an1v1pdf-113025.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Histoire-géographie, géopolitique et sciences politiques — Amérique du Nord, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hggsppe2v1pdf-113028.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Histoire-géographie, géopolitique et sciences politiques — Amérique du Sud, jour 2 — version Arial 16",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hggspj2as1-a16pdf-124841.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Histoire-géographie, géopolitique et sciences politiques — Asie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hggspj1ja1v1pdf-113085.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Histoire-géographie, géopolitique et sciences politiques — Asie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hggspj2ja1v1pdf-113088.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Histoire-géographie, géopolitique et sciences politiques — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hggspj1g11v1-123749.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Histoire-géographie, géopolitique et sciences politiques — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hggspj2g11v1-123746.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Histoire-géographie, géopolitique et sciences politiques — Métropole, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hggspj1me1v1pdf-112623.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Histoire-géographie, géopolitique et sciences politiques — Métropole, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hggspj1me3v1pdf-120438.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Histoire-géographie, géopolitique et sciences politiques — Métropole, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hggspj2me1v1pdf-112626.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Histoire-géographie, géopolitique et sciences politiques — Métropole, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hggspj2me3v1pdf-120441.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Histoire-géographie, géopolitique et sciences politiques — Nouvelle-Calédonie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hggspj1nc1v1-123641.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Histoire-géographie, géopolitique et sciences politiques — Nouvelle-Calédonie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hggspj2nc1v1-123638.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Histoire-géographie, géopolitique et sciences politiques — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hggspj1po1v1pdf-112938.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "Tle",
+"t": "Bac 2025 — Histoire-géographie, géopolitique et sciences politiques — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-hggspj2po1v1pdf-112941.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Histoire-géographie, géopolitique et sciences politiques — Amérique du Nord, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-hggspj1an1v1pdf-106635.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Histoire-géographie, géopolitique et sciences politiques — Amérique du Nord, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-hggspj2an1v1pdf-106653.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Histoire-géographie, géopolitique et sciences politiques — Asie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-hggspj1ja1sujv1pdf-106686.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Histoire-géographie, géopolitique et sciences politiques — Asie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-hggspj2ja1sujv1pdf-106689.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Histoire-géographie, géopolitique et sciences politiques — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-hggspg11bisv1pdf-106377.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Histoire-géographie, géopolitique et sciences politiques — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-hggspj1g11sujv1pdf-106416.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Histoire-géographie, géopolitique et sciences politiques — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-hggspj2g11sujv1pdf-106455.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Histoire-géographie, géopolitique et sciences politiques — Métropole, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-hggspj1me1v1-0pdf-106215.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Histoire-géographie, géopolitique et sciences politiques — Métropole, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-hggspj1me3pdf-110589.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Histoire-géographie, géopolitique et sciences politiques — Métropole, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-hggspj2me1v1-0pdf-106242.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Histoire-géographie, géopolitique et sciences politiques — Métropole, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-hggspj2me3pdf-110592.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Histoire-géographie, géopolitique et sciences politiques — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-hggspj1po1v1pdf-106506.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "Tle",
+"t": "Bac 2024 — Histoire-géographie, géopolitique et sciences politiques — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-hggspj2po1v1pdf-106527.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Histoire-géographie, géopolitique et sciences politiques — Amérique du Nord, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-hggspj1an1pdf-105984.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Histoire-géographie, géopolitique et sciences politiques — Amérique du Nord, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-hggspj2an1pdf-105978.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Histoire-géographie, géopolitique et sciences politiques — Asie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-hlpj1ja1pdf-105969.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Histoire-géographie, géopolitique et sciences politiques — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-histoire-g-ographie-g-opolitique-et-sciences-politiques-133565pdf-98847.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Histoire-géographie, géopolitique et sciences politiques — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-histoire-g-ographie-g-opolitique-et-sciences-politiques-133598pdf-98919.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Histoire-géographie, géopolitique et sciences politiques — Centres étrangers, jour 3",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-histoire-g-ographie-g-opolitique-et-sciences-politiques-133991pdf-98928.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Histoire-géographie, géopolitique et sciences politiques — Centres étrangers, jour 4",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-histoire-g-ographie-g-opolitique-et-sciences-politiques-134039pdf-98988.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Histoire-géographie, géopolitique et sciences politiques — La Réunion, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-hggspj1lr1pdf-105981.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Histoire-géographie, géopolitique et sciences politiques — La Réunion, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-hggspj2lr1pdf-105975.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Histoire-géographie, géopolitique et sciences politiques — Métropole, Antilles-Guyane, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-histoire-g-ographie-g-opolitique-et-sciences-politiques-1338440pdf-98598.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Histoire-géographie, géopolitique et sciences politiques — Métropole, Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-histoire-g-ographie-g-opolitique-et-sciences-politiques-133901pdf-98640.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Histoire-géographie, géopolitique et sciences politiques — Nouvelle-Calédonie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-hggspj1nc1-1pdf-105222.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Histoire-géographie, géopolitique et sciences politiques — Nouvelle-Calédonie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-hggspj2nc1pdf-105225.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Histoire-géographie, géopolitique et sciences politiques — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-histoire-g-ographie-g-opolitique-et-sciences-politiques-133673pdf-98760.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "Tle",
+"t": "Bac 2023 — Histoire-géographie, géopolitique et sciences politiques — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2023-histoire-g-ographie-g-opolitique-et-sciences-politiques-133679pdf-98835.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Amérique du Nord, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sujet-22-hggsp-j1-an1pdf-96873.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Amérique du Nord, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-hggsp-j2-an1pdf-96894.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Amérique du Sud, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-hggsp-j1-as1pdf-97164.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Amérique du Sud, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-hggsp-j2-as1pdf-97167.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Asie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/bg-asiehggspjour-1sujet-22-hggspj1ja1pdf-96783.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Asie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/bg-asiehggspjour-2sujet-22-hggspj2ja1pdf-96831.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-hggspj1g11pdf-100071.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-hggspj2g11pdf-100074.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Mayotte, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-histoire-g-ographie-g-opolitique-et-sciences-politiques-mayotte-jour-1-114629pdf-96030.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Mayotte, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-histoire-g-ographie-g-opolitique-et-sciences-politiques-mayotte-jour-2-114632pdf-96033.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Métropole, Antilles-Guyane, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-histoire-g-ographie-g-opolitique-et-sciences-politiques-1142300pdf-96333.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Métropole, Antilles-Guyane, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-hggspj1me3-arpdf-97041.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Métropole, Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-histoire-g-ographie-g-opolitique-et-sciences-politiques-preuve-du-12-mai-2022-114311pdf-96336.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Métropole, Antilles-Guyane, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-hggspj2me3-arpdf-97065.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Nouvelle-Calédonie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-hggspj1nc1pdf-96723.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Nouvelle-Calédonie, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-hggspj1nc1pdf-97362.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Nouvelle-Calédonie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-hggspj2nc1pdf-96771.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Nouvelle-Calédonie, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-hggspj2nc1pdf-97386.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-histoire-g-ographie-g-opolitique-et-sciences-politiques-pf-jour-1-114728pdf-96252.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "Tle",
+"t": "Bac 2022 — Histoire-géographie, géopolitique et sciences politiques — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-g-n-ral-2022-histoire-g-ographie-g-opolitique-et-sciences-politiques-pf-jour-2-114731pdf-96255.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Histoire-géographie, géopolitique et sciences politiques — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21hggspj1an1pdf-91440.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Histoire-géographie, géopolitique et sciences politiques — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21hggspj2ja1pdf-91479.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Histoire-géographie, géopolitique et sciences politiques — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-hggspj1g1pdf-91377.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Histoire-géographie, géopolitique et sciences politiques — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-hggspj2g1pdf-91380.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Histoire-géographie, géopolitique et sciences politiques — Métropole, Antilles-Guyane, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-hggspj1mepdf-91197.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Histoire-géographie, géopolitique et sciences politiques — Métropole, Antilles-Guyane, jour 1 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-hggspj1me3pdf-91218.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Histoire-géographie, géopolitique et sciences politiques — Métropole, Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-hggspj2mepdf-91200.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "Tle",
+"t": "Bac 2021 — Histoire-géographie, géopolitique et sciences politiques — Métropole, Antilles-Guyane, jour 2 — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-hggspj2me3pdf-91221.pdf"
+}
+]
+}

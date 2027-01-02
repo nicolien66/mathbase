@@ -110,7 +110,7 @@
         msg(liste.length+' bouton(s) visible(s) pour les élèves');});
       else msg(liste.length+' bouton(s) visible(s) pour les élèves');});
   }
-  function nAnn(g,b){ return b.bac===false ? 0 : (ANNALES[cleTexte(g.titre)+'/'+cleTexte(b.cle)]||0); }
+  function nAnn(g,b){ const k=cleTexte(g.titre)+'/'+cleTexte(b.cle); return b.bac===false ? 0 : (ANNALES[k]||0)+(ANNALES['+'+k]||0); }
 
   async function envoyer(url, corps, apres){
     try{

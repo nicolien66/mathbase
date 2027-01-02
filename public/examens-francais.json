@@ -1,0 +1,3187 @@
+{
+"source": {
+"nom": "éduscol, ministère de l’Éducation nationale",
+"Brevet": "https://eduscol.education.gouv.fr/5202/preparer-le-diplome-national-du-brevet-dnb-avec-les-sujets-des-annales",
+"Bac": "https://eduscol.education.gouv.fr/5199/annales-des-epreuves-du-baccalaureat-des-voies-generale-et-technologique"
+},
+"sujets": [
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée aménagée) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrdaan1-130632.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée aménagée) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrdaag1-130842.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée aménagée) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrdaag1-130839.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée aménagée) — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrdaag3-131180.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée aménagée) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrdaag3-131182.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée aménagée) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrdaaa1-130659.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée aménagée) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrdag11-130677.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée aménagée) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrdame1-130785.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée aménagée) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrdame1-130782.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée aménagée) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrdame3-131168.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée aménagée) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrdame3-131178.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée aménagée) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrdapo1-131164.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée aménagée) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrdapo1-131170.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrdan1-130635.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrdag1-130818.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrdag1-130806.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée) — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrdag3-130902.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrdag3-130899.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrdaa1-130653.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrdg11-130680.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrdme1-130773.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrdme1-130779.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrdme3-131172.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrdme3-130881.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrdpo1-130740.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (dictée) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrdpo1-130713.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (grammaire et compréhension) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrqgcag1-130812.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (grammaire et compréhension) — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrqgcag3-130905.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (grammaire et compréhension) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrqgcag3-130908.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (grammaire et compréhension) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrqgcme1-130776.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (grammaire et compréhension) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrqgcme3-131174.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (grammaire et compréhension) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrqgcme3-130884.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (grammaire et compréhension) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrqgcpo1-130737.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (grammaire et compréhension) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrqgcpo1-130710.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (rédaction) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrrag1-130803.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (rédaction) — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrrag3-130893.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (rédaction) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrrag3-130896.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (rédaction) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrrme1-130770.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (rédaction) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrrme3-131176.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (rédaction) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrrme3-130878.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (rédaction) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genfrrpo1-130734.pdf"
+},
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Français (rédaction) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26profrrpo1-130707.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée aménagée) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdaan1pdf-116760.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée aménagée) — Amérique du Sud — version Arial 16",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-genfrdaas1-a16pdf-124418.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée aménagée) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdaag1-1pdf-116853.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée aménagée) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrdaag1v1pdf-116841.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée aménagée) — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrdaag3v1pdf-116988.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée aménagée) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdaag3pdf-117000.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée aménagée) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdaaa1v1pdf-116796.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée aménagée) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdag11-v1-1pdf-116805.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée aménagée) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdame1v1pdf-116886.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée aménagée) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrdame1-dictee-amenageev1-1pdf-116874.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée aménagée) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrdame3-dictee-amenageev1pdf-117015.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée aménagée) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdame3v1pdf-117027.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée aménagée) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdanc1pdf-123512.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée aménagée) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrdanc1pdf-123533.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée aménagée) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdapo1v1pdf-116952.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée aménagée) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrdapo1v1pdf-116940.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdan1pdf-116763.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdag1v1pdf-116856.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrdag1v1pdf-116844.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée) — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrdag3v1pdf-116991.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdag3v1-1pdf-117003.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdaa1v1pdf-116793.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdg11v1pdf-116808.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdme1v1pdf-116889.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrdme1-dicteev1pdf-116877.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrdme3-dicteev1pdf-117018.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdme3v1pdf-117030.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdnc1pdf-123515.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrdnc1pdf-123536.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrdpo1v1pdf-116955.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (dictée) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrdpo1v1pdf-116943.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (grammaire et compréhension) — Amérique du Sud — version Arial 16",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-genfrqgcas1-a16pdf-124421.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (grammaire et compréhension) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrqgcag1v1pdf-116835.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (grammaire et compréhension) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrqgcag1pdf-116847.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (grammaire et compréhension) — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrqgcag3v1pdf-116994.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (grammaire et compréhension) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrqgcag3v1pdf-117006.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (grammaire et compréhension) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrqgcme1-questionsv1pdf-116880.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (grammaire et compréhension) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrqgcme3-grammairev1pdf-117021.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (grammaire et compréhension) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrqgcme3v1pdf-117033.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (grammaire et compréhension) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrqgcnc1pdf-123509.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (grammaire et compréhension) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrqgcnc1pdf-123530.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (grammaire et compréhension) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrqgcpo1v1pdf-116958.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (grammaire et compréhension) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrqgcpo1v1pdf-116946.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (rédaction) — Amérique du Sud — version Arial 16",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-genfrras1-a16pdf-124424.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (rédaction) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrrag1v1pdf-116838.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (rédaction) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrrag1v1pdf-116850.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (rédaction) — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrrag3v1pdf-116997.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (rédaction) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrrag3v1pdf-116985.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (rédaction) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrrme1-redactionv1pdf-116883.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (rédaction) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrrme3-redactionv1pdf-117024.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (rédaction) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrrme3v1pdf-117036.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (rédaction) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrrnc1pdf-123506.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (rédaction) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrrnc1pdf-123527.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (rédaction) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genfrrpo1v1pdf-116937.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Français (rédaction) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25profrrpo1v1pdf-116949.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée aménagée) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdaan1pdf-110214.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée aménagée) — Amérique du Sud",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdaas1pdf-110244.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée aménagée) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdaag1v11pdf-110157.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée aménagée) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrdaag1v1pdf-110166.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée aménagée) — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrdaaag3pdf-110202.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée aménagée) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdaag3v1pdf-110193.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée aménagée) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdaaa1pdf-110283.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée aménagée) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdag11pdf-110472.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée aménagée) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdame1v1pdf-110292.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée aménagée) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrdame1pdf-110298.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée aménagée) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrdame3pdf-110373.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée aménagée) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdaame3pdf-110361.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée aménagée) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdapo1pdf-110481.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée aménagée) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrdapo1pdf-110496.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée aménagée) — Polynésie française (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrdapo3pdf-110760.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée aménagée) — Polynésie française — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdapo3pdf-110748.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdan1pdf-110217.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée) — Amérique du Sud",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdas1pdf-110247.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdag1v11pdf-110148.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrdag1v1pdf-110169.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée) — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrdag3v11pdf-110205.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdag3v1pdf-110184.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdaa1pdf-110280.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdg11pdf-110454.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdme1v1pdf-110295.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrdme1pdf-110301.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrdme3pdf-110376.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdme3pdf-110364.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdpo1pdf-110484.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrdpo1pdf-110487.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée) — Polynésie française (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrdpo3pdf-110763.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (dictée) — Polynésie française — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrdpo3pdf-110751.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (grammaire et compréhension) — Amérique du Sud",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrqgcas1pdf-110250.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (grammaire et compréhension) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrqgcag1pdf-110151.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (grammaire et compréhension) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrqgcag1v1pdf-110160.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (grammaire et compréhension) — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrqgcag3v11pdf-110196.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (grammaire et compréhension) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrqgcag3v1pdf-110187.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (grammaire et compréhension) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrqgcme1pdf-110304.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (grammaire et compréhension) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrqgcme3pdf-110379.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (grammaire et compréhension) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrqgcme3pdf-110367.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (grammaire et compréhension) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrqgcpo1pdf-110475.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (grammaire et compréhension) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrqgcpo1pdf-110490.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (grammaire et compréhension) — Polynésie française (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrqgcpo3pdf-110766.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (grammaire et compréhension) — Polynésie française — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrqgcpo3pdf-110754.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (rédaction) — Amérique du Sud",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrras1pdf-110253.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (rédaction) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrrag1v1pdf-110154.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (rédaction) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrrag1v1pdf-110163.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (rédaction) — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrrag3v11pdf-110199.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (rédaction) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrrag3v1pdf-110190.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (rédaction) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrrme1pdf-110307.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (rédaction) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrrme3pdf-110382.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (rédaction) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrrme3pdf-110370.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (rédaction) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrrpo1pdf-110478.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (rédaction) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrrpo1pdf-110493.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (rédaction) — Polynésie française (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24profrrpo3pdf-110769.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Français (rédaction) — Polynésie française — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genfrrpo3pdf-110757.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée aménagée) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdaan1pdf-102375.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée aménagée) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdaag1pdf-102399.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée aménagée) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrdaag1pdf-102414.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée aménagée) — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrdaag3pdf-102927.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée aménagée) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdaag3pdf-102906.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée aménagée) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdaaa1pdf-102432.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée aménagée) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdag11pdf-102456.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée aménagée) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdame1pdf-102498.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée aménagée) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrdame1pdf-102510.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée aménagée) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrdame3-dictee-ampdf-102954.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée aménagée) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdame3pdf-102942.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée aménagée) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdanc1pdf-104691.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée aménagée) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrdanc1pdf-104712.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée aménagée) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdapo1pdf-102567.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée aménagée) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrdapo1pdf-102579.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdan1pdf-102378.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdag1pdf-102402.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrdag1pdf-102417.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée) — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrdag3pdf-102930.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdag3pdf-102909.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdaa1pdf-102429.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdg11pdf-102459.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdme1pdf-102501.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrdme1pdf-102513.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrdme3-dicteepdf-102957.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdme3pdf-102945.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdnc1pdf-104694.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrdnc1pdf-104715.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrdpo1pdf-102570.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (dictée) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrdpo1pdf-102582.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (grammaire et compréhension) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrqgcan1pdf-102381.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (grammaire et compréhension) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrqgcag1pdf-102405.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (grammaire et compréhension) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrqgcag1pdf-102420.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (grammaire et compréhension) — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrqgcag3pdf-102933.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (grammaire et compréhension) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrqgcag3pdf-102912.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (grammaire et compréhension) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrqcgaa1pdf-102435.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (grammaire et compréhension) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrqgcg11pdf-102462.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (grammaire et compréhension) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrqgcme1pdf-102504.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (grammaire et compréhension) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrqgcme1pdf-102516.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (grammaire et compréhension) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrqgcme3-questionspdf-102960.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (grammaire et compréhension) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrqgcme3pdf-102948.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (grammaire et compréhension) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrqgcnc1pdf-104697.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (grammaire et compréhension) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrqgcnc1pdf-104718.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (grammaire et compréhension) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrqcpo1pdf-102573.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (grammaire et compréhension) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrqcpo1pdf-102585.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (rédaction) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrran1pdf-102384.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (rédaction) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrrag1pdf-102408.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (rédaction) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrrag1pdf-102423.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (rédaction) — Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrrag3pdf-102936.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (rédaction) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrrag3pdf-102915.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (rédaction) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrraa1pdf-102438.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (rédaction) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrrg11pdf-102465.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (rédaction) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrrme1pdf-102507.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (rédaction) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrrme1pdf-102519.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (rédaction) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrrme3-redacpdf-102963.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (rédaction) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrrme3pdf-102951.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (rédaction) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrrnc1pdf-104700.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (rédaction) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrrnc1pdf-104721.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (rédaction) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genfrrpo1pdf-102576.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Français (rédaction) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23profrrpo1pdf-102588.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (dictée aménagée) — Amérique du Sud",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrdaas1pdf-100155.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (dictée aménagée) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22gennc1-dictee-amenageepdf-98151.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (dictée aménagée) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22pronc1-dictee-amenageepdf-98178.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (dictée aménagée) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrdapo1pdf-98232.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (dictée aménagée) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/2022profrdapdf-98217.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (dictée) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrdan1pdf-98097.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (dictée) — Amérique du Sud",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrdas1pdf-100152.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (dictée) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrdag1-dicteepdf-98121.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (dictée) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22profrdag1-dicteepdf-98109.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (dictée) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrdaa1pdf-98139.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (dictée) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrdg11-dicteepdf-98202.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (dictée) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb22genfrdicteme1pdf-96018.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (dictée) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb22profrdicteme1pdf-96009.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (dictée) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22gennc1-dicteepdf-98154.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (dictée) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22pro-nc1-dicteepdf-98172.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (dictée) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrdpo1pdf-98235.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (dictée) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/2022profrdpdf-98214.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (grammaire et compréhension) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrqgcan1pdf-98100.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (grammaire et compréhension) — Amérique du Sud",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrqgcas1pdf-100158.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (grammaire et compréhension) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrqgcag1-questionspdf-98124.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (grammaire et compréhension) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22profrqgcag1-questionspdf-98112.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (grammaire et compréhension) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrqgcaa1pdf-98142.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (grammaire et compréhension) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrqgcg11-questions-arpdf-98205.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (grammaire et compréhension) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrqgcme1pdf-100173.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (grammaire et compréhension) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb22profrgramcomprme1pdf-96006.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (grammaire et compréhension) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22gennc1-francais-grammaire-et-comprehensionpdf-98157.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (grammaire et compréhension) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22pronc1-grammaire-et-comprehensionpdf-98181.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (grammaire et compréhension) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrqgcpo1pdf-98238.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (grammaire et compréhension) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/2022profrqgcpo1pdf-98220.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (rédaction) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrran1pdf-98085.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (rédaction) — Amérique du Sud",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrras1pdf-100161.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (rédaction) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrrag1-redactionpdf-98103.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (rédaction) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22profrrag1-redactionpdf-98115.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (rédaction) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrraa1pdf-98145.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (rédaction) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrrg11-redaction-arpdf-98208.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (rédaction) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb22genfrredacme1pdf-96015.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (rédaction) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb22profrrme1pdf-96003.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (rédaction) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22gennc1-redactionpdf-98166.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (rédaction) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22pro-nc1-redactionpdf-98175.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (rédaction) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrrpo1pdf-98241.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Français (rédaction) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/2022profrrp01pdf-98223.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (dictée aménagée) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genfrdaag1pdf-98031.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (dictée aménagée) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genfrdame1pdf-94203.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (dictée aménagée) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21profrdame1pdf-94206.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (dictée) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genfrdan1pdf-98061.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (dictée) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21profrdag1pdf-98034.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (dictée) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genfrdg11pdf-98070.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (dictée) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genfrdme1pdf-94197.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (dictée) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21profrdme1pdf-94200.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (grammaire et compréhension) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genfrqgcan1pdf-98046.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (grammaire et compréhension) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genfrqgcag1pdf-98037.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (grammaire et compréhension) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21profrqgcag1pdf-98025.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (grammaire et compréhension) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genfrqgcg11pdf-98064.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (grammaire et compréhension) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genfrqgcme1pdf-94215.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (grammaire et compréhension) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21profrqgcme1pdf-94218.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (grammaire et compréhension) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genfrqgcnc3pdf-94242.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (rédaction) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genfrran1pdf-98049.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (rédaction) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genfrrag1pdf-98022.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (rédaction) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21profrrag1pdf-98028.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (rédaction) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genfrrg11pdf-98067.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (rédaction) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genfrrme1pdf-94209.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (rédaction) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21profrrme1bispdf-94212.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Français (rédaction) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21frgenrnc3pdf-94239.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (dictée aménagée) — Amérique du Nord — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrdan1pdf-97983.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (dictée aménagée) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrdaag1pdf-97974.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (dictée aménagée) — Centres étrangers — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrdag11pdf-112416.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (dictée aménagée) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20profrdame1pdf-70251.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (dictée aménagée) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrdame1pdf-70248.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (dictée aménagée) — Nouvelle-Calédonie (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20frprodancpdf-94278.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (dictée aménagée) — Nouvelle-Calédonie — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20frgendanc1pdf-94257.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (dictée) — Amérique du Nord — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrdaan1pdf-97992.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (dictée) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrdag1pdf-97971.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (dictée) — Centres étrangers — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrdg11pdf-98010.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (dictée) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20profrdme1pdf-70257.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (dictée) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrdme1pdf-70254.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (dictée) — Nouvelle-Calédonie (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20profrdnc1pdf-94275.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (dictée) — Nouvelle-Calédonie — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20frgendnc1pdf-94254.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (grammaire et compréhension) — Amérique du Nord — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrqgcan1pdf-97986.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (grammaire et compréhension) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrqgcag1pdf-97965.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (grammaire et compréhension) — Centres étrangers — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrqgcg11pdf-98004.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (grammaire et compréhension) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sujet-dnb2020-fra-grammaire-p-73611.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (grammaire et compréhension) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrqgcme1pdf-73608.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (grammaire et compréhension) — Nouvelle-Calédonie (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20frprogcnc1pdf-94281.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (grammaire et compréhension) — Nouvelle-Calédonie — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrqgcnc1pdf-94260.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (rédaction) — Amérique du Nord — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrran1pdf-97989.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (rédaction) — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrrag1pdf-97968.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (rédaction) — Centres étrangers — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrrg11pdf-98007.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (rédaction) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20profrrme1pdf-73617.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (rédaction) — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrrme1pdf-73614.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (rédaction) — Nouvelle-Calédonie (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20profrrncpdf-94287.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Français (rédaction) — Nouvelle-Calédonie — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20frgenrnc1pdf-94263.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Français (dictée aménagée) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genfrdaan1pdf-97956.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Français (dictée aménagée) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genfrdag11pdf-97923.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Français (dictée aménagée) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genfrdame1pdf-80244.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Français (dictée aménagée) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19profrdame1pdf-80250.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Français (dictée) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genfrdan1pdf-97959.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Français (dictée) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genfrdg11pdf-97926.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Français (dictée) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genfrdme1pdf-80241.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Français (dictée) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19profrdme1pdf-80247.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Français (grammaire et compréhension) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genfrqgcan1pdf-97962.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Français (grammaire et compréhension) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genfrqgcg11pdf-97917.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Français (grammaire et compréhension) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genfrqgcme1pdf-80253.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Français (grammaire et compréhension) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19profrqgcme1pdf-80256.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Français (rédaction) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genfrran1pdf-97944.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Français (rédaction) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genfrrg11pdf-97920.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Français (rédaction) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19genfrrme1pdf-80259.pdf"
+},
+{
+"e": "Brevet",
+"a": 2019,
+"c": "3e",
+"t": "Brevet 2019 — Français (rédaction) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/19profrrme1pdf-80262.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (dictée aménagée) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrdaan1pdf-80379.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (dictée aménagée) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrdaag1pdf-80322.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (dictée aménagée) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18profrdaag1pdf-80328.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (dictée aménagée) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrdame1pdf-80286.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (dictée aménagée) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18profrdame1pdf-80292.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (dictée aménagée) — Pondichéry",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrdain1pdf-80355.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (dictée) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrdan1pdf-80376.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (dictée) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrdag1pdf-80319.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (dictée) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18profrdag1pdf-80325.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (dictée) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrdme1pdf-80283.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (dictée) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18profrdme1pdf-80289.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (dictée) — Pondichéry",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrdin1pdf-80352.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (grammaire et compréhension) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrqgcan1pdf-80382.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (grammaire et compréhension) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrqgcag1pdf-80331.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (grammaire et compréhension) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18profrqgcag1pdf-80334.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (grammaire et compréhension) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrqgcme1pdf-80295.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (grammaire et compréhension) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18profrqgcme1pdf-80298.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (grammaire et compréhension) — Pondichéry",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrqgcin1pdf-80358.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (rédaction) — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrran1pdf-80385.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (rédaction) — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrrag1pdf-80337.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (rédaction) — Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18profrrag1pdf-80340.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (rédaction) — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrrme1pdf-80301.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (rédaction) — Métropole (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18profrrme1pdf-80304.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Français (rédaction) — Pondichéry",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genfrrin1pdf-80361.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "1re",
+"t": "Bac 2026 — Français — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-frgean1-127670.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "1re",
+"t": "Bac 2026 — Français — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-frgeag1-128325.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "1re",
+"t": "Bac 2026 — Français — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-frgeja1-127736.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "1re",
+"t": "Bac 2026 — Français — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-frgeg11-128460.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "1re",
+"t": "Bac 2026 — Français — Métropole, sujet 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-frgeme1-128097.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "1re",
+"t": "Bac 2026 — Français — Métropole, sujet 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-frgeme2-128100.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "1re",
+"t": "Bac 2026 — Français — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-frgepo1-127856.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "1re",
+"t": "Bac technologique 2026 — Français — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-franteag1-128322.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "1re",
+"t": "Bac technologique 2026 — Français — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-frantein1-127733.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "1re",
+"t": "Bac technologique 2026 — Français — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-franteg11-128457.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "1re",
+"t": "Bac technologique 2026 — Français — Métropole, sujet 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-franteme1-128091.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "1re",
+"t": "Bac technologique 2026 — Français — Métropole, sujet 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-franteme2-128094.pdf"
+},
+{
+"e": "Bac",
+"a": 2026,
+"c": "1re",
+"t": "Bac technologique 2026 — Français — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26-frantepo1-127853.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac 2025 — Français — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-frgean1v1pdf-113022.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac 2025 — Français — Amérique du Nord — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-frgeag3v1pdf-120489.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac 2025 — Français — Amérique du Sud — version Arial 16",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-frgeas1-a16pdf-124835.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac 2025 — Français — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-frgeag1v1pdf-112476.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac 2025 — Français — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-frgeja1v1pdf-113082.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac 2025 — Français — Asie — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-frgeme3v1pdf-120435.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac 2025 — Français — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-frgeg11v1-123752.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac 2025 — Français — Métropole, sujet 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-frgeme1v1pdf-112473.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac 2025 — Français — Métropole, sujet 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-frgeme2v1pdf-112470.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac 2025 — Français — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25frgenc1v1-123644.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac 2025 — Français — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-frgepo1v1pdf-112935.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac 2025 — Français — Polynésie française — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-frgepo3v1pdf-120516.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac technologique 2025 — Français — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-franteag1v1pdf-112515.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac technologique 2025 — Français — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-franteag3v1pdf-120486.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac technologique 2025 — Français — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-frantein1v1pdf-113079.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac technologique 2025 — Français — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-franteg11v1-123755.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac technologique 2025 — Français — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-franteme3v1pdf-120558.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac technologique 2025 — Français — Métropole, sujet 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-franteme1v1pdf-112518.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac technologique 2025 — Français — Métropole, sujet 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-franteme2v1pdf-112521.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac technologique 2025 — Français — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-frantenc1v1-123878.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac technologique 2025 — Français — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-frantepo1v1pdf-112932.pdf"
+},
+{
+"e": "Bac",
+"a": 2025,
+"c": "1re",
+"t": "Bac technologique 2025 — Français — Polynésie française — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25-frantepo3v1pdf-120513.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "1re",
+"t": "Bac 2024 — Français — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-frgean1v1pdf-106623.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "1re",
+"t": "Bac 2024 — Français — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-frgeag1v1pdf-106359.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "1re",
+"t": "Bac 2024 — Français — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-frgeag3pdf-110583.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "1re",
+"t": "Bac 2024 — Français — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-frgeja1pdf-109911.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "1re",
+"t": "Bac 2024 — Français — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-frgeg11v1pdf-106374.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "1re",
+"t": "Bac 2024 — Français — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-frgeme1v1-0pdf-106293.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "1re",
+"t": "Bac 2024 — Français — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-frgeme3pdf-110586.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "1re",
+"t": "Bac 2024 — Français — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sujetbcgeaf24-frgepo1v1pdf-106491.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "1re",
+"t": "Bac technologique 2024 — Français — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/btn-eaf-sujet-1-antilles-juin-2024-24-franteag1v1pdf-106365.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "1re",
+"t": "Bac technologique 2024 — Français — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-franteag3pdf-110577.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "1re",
+"t": "Bac technologique 2024 — Français — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-franteg11v1pdf-106371.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "1re",
+"t": "Bac technologique 2024 — Français — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-franteme1v2v1-0pdf-106356.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "1re",
+"t": "Bac technologique 2024 — Français — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24-franteme3pdf-110580.pdf"
+},
+{
+"e": "Bac",
+"a": 2024,
+"c": "1re",
+"t": "Bac technologique 2024 — Français — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/btn-eaf-sujet-3-polynesie-juin-2024-24-frantepo1v1pdf-106566.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "1re",
+"t": "Bac 2023 — Français — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23frgean1pdf-103560.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "1re",
+"t": "Bac 2023 — Français — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-frgeag1pdf-103509.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "1re",
+"t": "Bac 2023 — Français — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-frgeag3pdf-103521.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "1re",
+"t": "Bac 2023 — Français — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-frgeja1pdf-103539.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "1re",
+"t": "Bac 2023 — Français — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-frgeg11pdf-103533.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "1re",
+"t": "Bac 2023 — Français — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-frgeme1pdf-103482.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "1re",
+"t": "Bac 2023 — Français — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-frgeme3pdf-103494.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "1re",
+"t": "Bac 2023 — Français — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23frgenc1v1pdf-105273.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "1re",
+"t": "Bac 2023 — Français — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-frgepo1pdf-103551.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "1re",
+"t": "Bac technologique 2023 — Français — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-franteag1pdf-103506.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "1re",
+"t": "Bac technologique 2023 — Français — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-franteag3pdf-103518.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "1re",
+"t": "Bac technologique 2023 — Français — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-frantein1pdf-103536.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "1re",
+"t": "Bac technologique 2023 — Français — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-franteg11pdf-103530.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "1re",
+"t": "Bac technologique 2023 — Français — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-franteme1pdf-103485.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "1re",
+"t": "Bac technologique 2023 — Français — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-franteme3pdf-103497.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "1re",
+"t": "Bac technologique 2023 — Français — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-frantenc1v1pdf-105309.pdf"
+},
+{
+"e": "Bac",
+"a": 2023,
+"c": "1re",
+"t": "Bac technologique 2023 — Français — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23-frantepo1pdf-103548.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac 2022 — Français — Amérique du Nord",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-frgean1pdf-96864.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac 2022 — Français — Amérique du Sud — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/bg-eaf-as1pdf-97161.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac 2022 — Français — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-frgeag1pdf-97017.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac 2022 — Français — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-frgeag3pdf-96729.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac 2022 — Français — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/bg-asiefrancaissujet-22-frgeja1pdf-96753.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac 2022 — Français — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-frgeg11pdf-96702.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac 2022 — Français — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-frgeme2pdf-96429.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac 2022 — Français — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-frgeme3pdf-97107.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac 2022 — Français — Nouvelle-Calédonie — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-frgenc1pdf-97347.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac 2022 — Français — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-frgepo1pdf-96951.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac 2022 — Français — Polynésie française — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sujet-francais-voie-generalepdf-96978.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac technologique 2022 — Français — Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22franteag1pdf-97011.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac technologique 2022 — Français — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22franteag3pdf-96738.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac technologique 2022 — Français — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/bt-asiefrancaistechnosujet-22-frantein1pdf-96762.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac technologique 2022 — Français — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-franteg11pdf-96717.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac technologique 2022 — Français — Métropole",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-franteme1pdf-96426.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac technologique 2022 — Français — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-franteme3-pdf-97104.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac technologique 2022 — Français — Nouvelle-Calédonie — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22-frantenc1pdf-97344.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac technologique 2022 — Français — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22frantepo1pdf-96975.pdf"
+},
+{
+"e": "Bac",
+"a": 2022,
+"c": "1re",
+"t": "Bac technologique 2022 — Français — Polynésie française — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/sujet-francais-voie-technologiquepdf-96981.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac 2021 — Français — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21frgeag3pdf-93873.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac 2021 — Français — Antilles-Guyane, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21frgeag1pdf-93879.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac 2021 — Français — Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21frgeag1bispdf-93876.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac 2021 — Français — Asie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-frgeja1pdf-93903.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac 2021 — Français — Asie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-frgeja1bispdf-93900.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac 2021 — Français — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21frgeg11pdf-93915.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac 2021 — Français — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21frgeg11bispdf-93912.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac 2021 — Français — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-frgeme3pdf-93927.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac 2021 — Français — Métropole, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-frgeme1pdf-93933.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac 2021 — Français — Métropole, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-frgeme1bispdf-93930.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac 2021 — Français — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21frgepo1pdf-93960.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac 2021 — Français — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-frgepo1bispdf-93957.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac technologique 2021 — Français — Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21franteag3-1pdf-93885.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac technologique 2021 — Français — Antilles-Guyane, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21franteag1pdf-93891.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac technologique 2021 — Français — Antilles-Guyane, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21franteag1-bispdf-93888.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac technologique 2021 — Français — Asie, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-frantein1pdf-93897.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac technologique 2021 — Français — Asie, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-frantein1bispdf-93894.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac technologique 2021 — Français — Centres étrangers, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-franteg11pdf-93921.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac technologique 2021 — Français — Centres étrangers, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-franteg11bispdf-93918.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac technologique 2021 — Français — Métropole — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-franteme3-pdf-93939.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac technologique 2021 — Français — Métropole, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-franteme1pdf-93945.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac technologique 2021 — Français — Métropole, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21-franteme1bispdf-93942.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac technologique 2021 — Français — Polynésie française, jour 1",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21frantepo1pdf-93954.pdf"
+},
+{
+"e": "Bac",
+"a": 2021,
+"c": "1re",
+"t": "Bac technologique 2021 — Français — Polynésie française, jour 2",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21frantepo1-bispdf-93951.pdf"
+}
+]
+}

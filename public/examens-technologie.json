@@ -1,0 +1,212 @@
+{
+"source": {
+"nom": "éduscol, ministère de l’Éducation nationale",
+"Brevet": "https://eduscol.education.gouv.fr/5202/preparer-le-diplome-national-du-brevet-dnb-avec-les-sujets-des-annales",
+"Bac": "https://eduscol.education.gouv.fr/5199/annales-des-epreuves-du-baccalaureat-des-voies-generale-et-technologique"
+},
+"sujets": [
+{
+"e": "Brevet",
+"a": 2026,
+"c": "3e",
+"t": "Brevet 2026 — Sciences (SVT, technologie) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/26genscpo1-130725.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (SVT, technologie) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25proscnc1pdf-123518.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, technologie) — Métropole (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25proscmeag3-v1-1pdf-117063.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, technologie) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genscnc1pdf-123497.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, technologie) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25genscpo1v1pdf-116970.pdf"
+},
+{
+"e": "Brevet",
+"a": 2025,
+"c": "3e",
+"t": "Brevet 2025 — Sciences (physique-chimie, technologie) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/25proscpo1v1-1pdf-116967.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (SVT, technologie) — Métropole, Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24proscmeag1pdf-110352.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (SVT, technologie) — Métropole, Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24proscmeag3pdf-110745.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (SVT, technologie) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24proscpo1pdf-110520.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (SVT, technologie) — Polynésie française (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24proscpo3pdf-110787.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (physique-chimie, technologie) — Amérique du Sud",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genscas1pdf-110259.pdf"
+},
+{
+"e": "Brevet",
+"a": 2024,
+"c": "3e",
+"t": "Brevet 2024 — Sciences (physique-chimie, technologie) — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/24genscmeag3pdf-110742.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (SVT, technologie) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genscnc1pdf-104709.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (SVT, technologie) — Polynésie française",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23genscpo1pdf-102609.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (physique-chimie, technologie) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23proscnc1-assemblepdf-104730.pdf"
+},
+{
+"e": "Brevet",
+"a": 2023,
+"c": "3e",
+"t": "Brevet 2023 — Sciences (physique-chimie, technologie) — Polynésie française (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/23proscpo1pdf-102612.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (SVT, technologie) — Asie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genscaa1pdf-98136.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (SVT, technologie) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22genscg11pdf-98199.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (SVT, technologie) — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb22genscmeagpdf-96474.pdf"
+},
+{
+"e": "Brevet",
+"a": 2022,
+"c": "3e",
+"t": "Brevet 2022 — Sciences (physique-chimie, technologie) — Nouvelle-Calédonie (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/22pronc1-sciencespdf-98187.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Sciences (physique-chimie, technologie) — Centres étrangers",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genscg11pdf-98076.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Sciences (physique-chimie, technologie) — Métropole, Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21proscmeag1pdf-94194.pdf"
+},
+{
+"e": "Brevet",
+"a": 2021,
+"c": "3e",
+"t": "Brevet 2021 — Sciences (physique-chimie, technologie) — Nouvelle-Calédonie",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/21genscnc3pdf-94248.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Sciences (SVT, technologie) — Métropole, Antilles-Guyane (série professionnelle) — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20proscmeag1pdf-94170.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Sciences (physique-chimie, technologie) — Métropole, Antilles-Guyane — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genscmeag1pdf-94167.pdf"
+},
+{
+"e": "Brevet",
+"a": 2020,
+"c": "3e",
+"t": "Brevet 2020 — Sciences (physique-chimie, technologie) — Nouvelle-Calédonie — session de remplacement",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/20genscnc1pdf-94272.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Sciences (SVT, technologie) — Métropole, Antilles-Guyane",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genscmeag1pdf-80313.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Sciences (SVT, technologie) — Pondichéry",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18genscin1pdf-80367.pdf"
+},
+{
+"e": "Brevet",
+"a": 2018,
+"c": "3e",
+"t": "Brevet 2018 — Sciences (physique-chimie, technologie) — Métropole, Antilles-Guyane (série professionnelle)",
+"u": "https://eduscol.education.gouv.fr/sites/default/files/document/18proscmeag1pdf-80316.pdf"
+}
+]
+}
